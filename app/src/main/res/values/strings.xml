@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">catKeyboard</string>
+    <string name="subtype">Emoji Kitchen search</string>
+    <string name="search_hint">Search: cat, cat + fire, sad</string>
+    <string name="loading">Loading…</string>
+    <string name="no_results">No combinations found</string>
+    <string name="copied">Copied. Long-press and paste to insert it.</string>
+    <string name="download_failed">Couldn\'t load that image. Check your connection.</string>
+    <string name="back">Back to previous keyboard</string>
+    <string name="clear">Clear search</string>
+    <string name="backspace">Backspace</string>
+    <string name="space">Space</string>
+    <string name="setup_intro">catKeyboard searches Emoji Kitchen and works alongside your normal keyboard.</string>
+    <string name="setup_enable">1. Turn on catKeyboard</string>
+    <string name="setup_pick">2. Switch keyboard</string>
+    <string name="setup_try">3. Try it here</string>
+</resources>

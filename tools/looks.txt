@@ -1,0 +1,417 @@
+# Extra search words for how each emoji looks or feels, by its name in the metadata.
+# A combined image inherits the words of both its emojis. Rebuild with build_index.py.
+magic_wand: wizard magician sparkles spell stars
+grinning: cheerful teeth open mouth
+smiley: cheerful wide eyes
+smile: cheerful squinting
+grin: cheesy teeth cheerful
+laughing: squinting hilarious giggling
+sweat_smile: nervous awkward relieved sweatdrop
+joy: laughing crying hilarious lmao lol dying
+rolling_on_the_floor_laughing: tilted hilarious lmao dying crying
+sob: waterfall streaming sobbing heartbroken devastated crybaby
+wink: winking playful cheeky
+kissing: smooch pucker whistling
+kissing_smiling_eyes: smooch pucker whistling
+kissing_closed_eyes: smooch pucker blushing
+kissing_heart: smooch blowing heart winking romantic
+smiling_face_with_3_hearts: hearts floating adoring loved blushing cute
+heart_eyes: adoring crush obsessed lovestruck hearts
+star_struck: starry stars amazed fan celebrity
+partying_face: party confetti celebrating blower festive
+head_shaking_vertically: nodding agree yes
+head_shaking_horizontally: shaking disagree no nope
+upside_down_face: flipped inverted ironic
+slightly_smiling_face: polite passive aggressive calm
+smiling_face_with_tear: bittersweet teary touched happy crying
+face_holding_back_tears: teary watery big eyes cute emotional touched
+yum: licking hungry tasty tongue
+stuck_out_tongue: tongue silly teasing
+stuck_out_tongue_closed_eyes: tongue silly squinting teasing
+stuck_out_tongue_winking_eye: tongue silly winking teasing
+zany_face: insane derpy tongue unhinged silly mad
+innocent: angelic halo holy saint good dead
+blush: shy rosy cheeks sweet content cute
+relaxed: rosy cheeks sweet content calm
+smirk: sly flirty suspicious
+relieved: peaceful calm zen content closed eyes
+pensive: gloomy down lonely sorry
+expressionless: blank done flat lines annoyed
+neutral_face: blank flat unimpressed bored
+no_mouth: speechless mouthless silent
+saluting_face: soldier military sir hand
+thinking_face: wondering pondering curious confused hand
+shushing_face: finger secret quiet
+face_with_open_eyes_and_hand_over_mouth: gasping shocked hand
+face_with_hand_over_mouth: giggling oops shy hand
+yawning_face: sleepy exhausted hand
+hugging_face: hugging cuddle warm welcoming hands
+face_with_peeking_eye: peeking hiding shy embarrassed cringe hands
+scream: screaming shocked terrified horrified ghostly hands
+face_with_raised_eyebrow: skeptical suspicious doubtful judging
+face_with_monocle: fancy gentleman detective inspecting curious
+unamused: annoyed side eye unimpressed grumpy
+face_with_rolling_eyes: annoyed whatever sassy
+face_exhaling: sighing smoke breath tired
+triumph: huffing steam angry fuming snorting
+angry: furious frowning cross
+rage: furious red raging
+face_with_symbols_on_mouth: furious swearing red censored raging
+pleading_face: puppy eyes begging cute big sad please
+worried: anxious uneasy sad
+disappointed_relieved: anxious sweating sad
+cry: teardrop single tear weeping
+white_frowning_face: frowning unhappy
+slightly_frowning_face: frowning unhappy
+face_with_diagonal_mouth: unsure meh awkward
+confused: unsure puzzled
+zipper_mouth_face: zipped silent secret
+cold_sweat: anxious panicking sweating scared blue
+fearful: afraid scared pale blue
+anguished: horrified upset
+frowning: shocked dismayed
+open_mouth: shocked gasping surprised
+hushed: surprised quiet
+astonished: shocked gasping stunned
+flushed: wide eyes embarrassed blushing red cheeks
+exploding_head: mind blown explosion shocked mushroom cloud
+grimacing: cringe awkward teeth yikes
+sweat: stressed sweating tired
+disappointed: down gloomy let down
+confounded: frustrated scrunched squiggly
+persevere: struggling scrunched
+weary: exhausted dramatic whining
+tired_face: exhausted dramatic whining
+dizzy_face: dead x eyes spiral knocked out
+dotted_line_face: invisible fading outline transparent
+sleeping: asleep zzz snoring nap bed
+sleepy: snot bubble asleep nap
+drooling_face: drooling hungry thirsty
+last_quarter_moon_with_face: crescent moon yellow night sky
+new_moon_with_face: dark black moon creepy smirk night
+full_moon_with_face: moon round yellow night
+sun_with_face: sunny yellow bright sunshine rays
+melting_face: melting puddle dripping hot dying
+face_in_clouds: cloudy foggy dazed high smoke
+woozy_face: drunk tipsy wobbly derpy
+hot_face: sweating red burning hot tongue
+cold_face: frozen freezing blue icicles shivering winter
+nauseated_face: green sick queasy
+face_vomiting: green puking throwing up gross
+face_with_bags_under_eyes: exhausted eyebags sleepless
+sneezing_face: tissue sick cold sneezing
+face_with_thermometer: sick fever ill
+face_with_head_bandage: hurt injured bandaged
+mask: sick doctor nurse surgeon
+face_with_cowboy_hat: cowboy western sheriff yeehaw brown
+money_mouth_face: greedy rich dollar cash green
+sunglasses: cool shades glasses chill
+nerd_face: glasses smart buck teeth studying
+disguised_face: mustache glasses spy fake
+lying_face: pinocchio long nose liar
+clown_face: clown circus red nose makeup silly joker
+ghost: ghostly spooky white boo halloween floating
+hankey: poop poo crap brown pile smelly
+alien: ufo green grey space big eyes
+space_invader: pixel purple retro alien arcade
+robot_face: robot metal machine android
+japanese_ogre: oni red demon horns
+japanese_goblin: tengu red long nose demon
+jack_o_lantern: pumpkin orange halloween carved spooky glowing
+smiling_imp: devil evil purple horns naughty mischievous
+imp: devil evil purple horns angry
+fire: flaming burning flame hot lit red orange
+dizzy: stars shooting swirl yellow
+star: yellow starry shiny
+star2: yellow glowing shiny sparkle
+boom: exploding explosion bang
+100: hundred perfect red score
+bubbles: soap bubble floating blue
+hole: black pit falling
+confetti_ball: party celebration colorful festive
+pink_heart: love pink
+heart: love red romantic
+orange_heart: love orange
+yellow_heart: love yellow
+green_heart: love green
+light_blue_heart: love blue cyan
+blue_heart: love blue
+purple_heart: love purple
+brown_heart: love brown
+grey_heart: love grey gray
+black_heart: love black goth emo
+white_heart: love white
+hearts: love red card suit
+cupid: arrow love heart pink romantic
+gift_heart: ribbon bow love heart pink present
+sparkling_heart: sparkles love heart pink
+heartpulse: growing love heart pink
+heartbeat: beating love heart pink
+revolving_hearts: hearts love pink
+two_hearts: hearts love pink
+love_letter: envelope mail heart romantic
+heavy_heart_exclamation_mark_ornament: heart exclamation red love
+mending_heart: bandage healing heart red love
+broken_heart: heartbroken breakup sad cracked heart red
+kiss: lips lipstick red smooch
+people_hugging: hugging hug cuddle embrace blue
+speaking_head_in_silhouette: talking shouting speaking
+footprints: feet steps walking
+brain: smart pink mind thinking
+anatomical_heart: organ red real heart
+lungs: organ breathing pink
+drop_of_blood: blood bleeding red vampire
+microbe: germ virus bacteria green
+tooth: teeth dentist white
+bone: skeleton white dog
+skull: skeleton dead bones spooky
+eyes: looking staring watching
+eye: looking staring watching
+biting_lip: lips flirty nervous sexy
++1: thumbs up thumbsup like approve good yes hand
+facepunch: fist punch bump hand
+muscle: strong arm flexing bicep buff gym
+raised_hands: celebrating praise hands hooray
+pray: praying please thanks hands namaste
+index_pointing_at_the_viewer: pointing you finger hand
+shrug: idk dunno shrugging whatever
+parachute: falling skydiving floating
+bouquet: flowers bunch floral pretty
+rose: red flower romantic floral
+wilted_flower: dead rose sad droopy flower
+hibiscus: pink flower tropical floral
+tulip: pink flower spring floral
+cherry_blossom: sakura pink flower spring floral
+lotus: pink flower water zen
+white_flower: flower floral
+rosette: flower gold badge
+hyacinth: purple flower floral
+sunflower: yellow flower sunny floral
+blossom: yellow flower daisy floral
+fallen_leaf: autumn fall brown leaves
+maple_leaf: autumn fall red orange canada
+mushroom: toadstool red spots fungus
+ear_of_rice: wheat grain farm
+seedling: sprout plant green growing baby
+herb: plant green leaf
+leaves: leaf green wind
+four_leaf_clover: lucky green luck irish
+potted_plant: houseplant green pot
+cactus: prickly spiky green desert
+palm_tree: tropical beach green
+deciduous_tree: tree green nature
+evergreen_tree: tree pine christmas green
+empty_nest: nest twigs bird
+mountain: rock peak hiking
+snow_capped_mountain: snowy peak mountain
+wood: log wooden brown
+rock: stone boulder grey
+snowman_without_snow: snowman snow winter christmas cold
+ocean: wave water sea blue
+wind_blowing_face: windy blowing cloud
+cyclone: swirl spiral hypnotized blue
+tornado: twister storm spinning
+volcano: lava erupting
+national_park: landscape nature scenery
+beach_with_umbrella: beach summer sand vacation
+sunrise_over_mountains: sunrise morning
+partly_sunny: sun cloud weather
+cloud: cloudy fluffy white
+rain_cloud: rainy raining storm gloomy
+lightning: storm thunder cloud
+droplet: water drop wet blue
+umbrella: rain purple
+zap: lightning electric bolt yellow shocked power
+rainbow: colorful pride multicolored
+comet: meteor space flaming
+milky_way: galaxy space stars night
+earth_africa: earth globe world planet
+ringed_planet: saturn space planet
+see_no_evil: monkey hiding embarrassed covering eyes shy
+monkey_face: ape brown chimp
+lion_face: lion mane king big cat
+tiger: striped orange stripes big cat
+cat: kitty feline orange whiskers ears
+dog: puppy doggy canine
+wolf: grey canine husky
+bear: teddy brown grizzly
+koala: grey gray australian
+panda_face: panda black white bear
+mouse: mice rat grey rodent
+rabbit: bunny white long ears easter
+fox_face: fox orange
+raccoon: trash panda bandit grey
+cow: cattle moo farm
+pig: piggy pink oink farm
+unicorn_face: unicorn horn horse magical rainbow
+dragon: green mythical
+turtle: tortoise shell green slow
+snake: slithering serpent green
+frog: toad green froggy
+poodle: fluffy fancy dog
+racehorse: horse brown
+goat: horns farm
+deer: antlers reindeer bambi
+llama: alpaca fluffy
+sloth: lazy slow
+hedgehog: spiky prickly
+bat: vampire wings halloween
+owl: bird wise night
+bird: blue wings
+chicken: hen bird farm
+peacock: feathers bird colorful
+goose: bird white honk
+dove_of_peace: bird white peace
+flamingo: pink bird tropical
+skunk: smelly black white
+penguin: bird black white winter
+shark: teeth jaws grey ocean
+whale: blue spouting ocean
+fish: blue ocean fins
+lobster: red claws
+crab: red claws pinch
+octopus: tentacles
+oyster: pearl shell
+coral: reef ocean pink
+scorpion: stinger claws
+spider: spooky web legs halloween
+shell: seashell spiral beach
+snail: slow shell slug
+cricket: bug insect green
+beetle: bug insect
+cockroach: roach bug gross
+bee: bumblebee honeybee yellow stripes
+ladybug: ladybird red spots bug
+butterfly: wings blue pretty
+feet: paw prints paws
+strawberry: red fruit berry
+cherries: red fruit cherry
+apple: red fruit
+watermelon: fruit green pink summer
+tangerine: orange citrus fruit
+mango: fruit orange tropical
+pineapple: fruit yellow tropical spiky
+banana: yellow fruit peel
+lemon: yellow sour citrus fruit
+melon: green fruit
+pear: green fruit
+kiwifruit: kiwi green fruit
+olive: green
+blueberries: blueberry blue berry fruit
+grapes: purple fruit
+coconut: tropical brown
+tomato: red round
+hot_pepper: chili spicy red
+carrot: orange vegetable
+onion: crying layers vegetable
+corn: yellow vegetable
+broccoli: green vegetable tree
+cucumber: pickle green vegetable
+leafy_green: lettuce cabbage vegetable
+pea_pod: peas green
+avocado: green toast
+potato: brown spud
+bread: loaf toast loafing brown
+croissant: french pastry bakery
+bagel: donut bread
+waffle: breakfast syrup butter
+pancakes: breakfast syrup stack
+fried_egg: egg breakfast pan yolk
+cheese_wedge: cheesy cheese yellow
+bacon: breakfast meat strips
+cut_of_meat: steak meat
+poultry_leg: chicken drumstick meat
+meat_on_bone: meat
+hamburger: burger fast food bun
+pizza: slice pepperoni cheesy
+hotdog: sausage bun
+fries: chips french fast food
+taco: mexican shell
+burrito: wrapped mexican wrap blanket
+spaghetti: pasta noodles
+ramen: noodles soup bowl
+sushi: japanese fish rice
+fried_shrimp: tempura prawn
+dumpling: gyoza
+rice_ball: onigiri japanese
+shaved_ice: cold dessert
+ice_cream: dessert bowl sundae
+icecream: ice cream cone soft serve dessert
+pie: dessert slice
+cake: slice strawberry dessert
+custard: pudding flan dessert
+birthday: cake candles celebration
+cupcake: frosting dessert sprinkles pink
+lollipop: candy sweet swirl
+candy: sweet wrapper
+chocolate_bar: chocolate brown sweet
+doughnut: donut frosting sprinkles pink
+cookie: biscuit chocolate chip
+honey_pot: honey dripping sticky
+popcorn: movie snack
+ice_cube: frozen cold ice blue
+bubble_tea: boba milk tea drink
+beverage_box: juice box
+glass_of_milk: milk white drink
+baby_bottle: baby milk
+tea: cup green drink
+coffee: cup mug drink steaming brown cafe
+clinking_glasses: cheers toast champagne
+champagne: bottle cork celebration
+wine_glass: wine red drink fancy
+tropical_drink: cocktail drink summer
+octagonal_sign: stop red
+rotating_light: siren alarm police red
+ring_buoy: lifebuoy lifesaver float
+car: driving red vehicle
+flying_saucer: ufo alien spaceship abduction
+rocket: spaceship space launch astronaut
+airplane: plane flying travel pilot
+moyai: stone face statue easter island moai
+european_castle: castle royal
+house: home cozy
+balloon: red floating party
+ribbon: bow pink cute girly
+gift: present box wrapped christmas birthday
+fireworks: sparkles night celebration
+mirror_ball: disco ball sparkly dance silver
+first_place_medal: gold winner
+trophy: gold winner champion cup
+soccer: football ball
+basketball: orange ball
+8ball: black pool ball
+video_game: gamer controller gaming
+camera: photographer photo picture
+art: painter artist paint palette beret
+yarn: ball knitting string
+guitar: rock musician
+microphone: singing singer karaoke
+headphones: music listening dj
+performing_arts: theater drama mask
+iphone: phone mobile texting
+low_battery: tired drained empty
+computer: laptop working office
+money_with_wings: cash rich flying dollar
+shopping_bags: shopping
+bulb: idea light bright lightbulb
+broom: witch sweeping cleaning
+soap: bubbles bath washing clean
+mortar_board: graduation graduate cap student
+crown: king queen royal gold princess prince
+ring: engaged wedding diamond proposal
+gem: diamond blue shiny crystal
+high_heel: shoes red fashion
+newspaper: news paper reading
+package: box cardboard delivery
+alarm_clock: time wake morning
+mag_right: magnifying glass detective searching
+crystal_ball: fortune teller purple magic wizard
+lock: locked padlock
+exclamation: alert red shocked
+question: confused what red
+warning: caution yellow danger
+radioactive_sign: nuclear toxic
+white_check_mark: tick yes done green
+notes: music singing
+right_anger_bubble: shouting yelling
+speech_balloon: talking chatting message

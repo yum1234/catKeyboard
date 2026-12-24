@@ -1,0 +1,124 @@
+# What a specific image shows, where its two emojis don't already say it.
+# Written by looking at the images. Format: name + name: words. Rebuild with build_index.py.
+cat + magic_wand: blob ghost wide chubby
+cat + dizzy: dizzy hypnotized spiral eyes knocked out seeing stars
+cat + star2: seeing stars dizzy
+cat + boom: cats flying everywhere
+cat + bubbles: blue transparent glass
+cat + hole: peeking popping out
+cat + kiss: kissed covered in kisses lipstick marks
+cat + people_hugging: two cats hugging cuddling orange black couple yin yang
+cat + footprints: blue paw prints
+cat + eyes: big googly eyes staring
+cat + eye: cyclops one eye
+cat + biting_lip: fang tooth
+cat + +1: thumbs up paw
+cat + muscle: strong arm flexing
+cat + raised_hands: paws up toe beans high five
+cat + pray: paws together please
+cat + facepunch: fist bump
+cat + index_pointing_at_the_viewer: pointing at you
+cat + rose: rose in teeth romantic flirting tango
+cat + wilted_flower: sad rejected dead roses heartbroken
+cat + hibiscus: hawaiian shirt vacation aloha
+cat + tulip: flower crown pretty
+cat + cherry_blossom: flower on ear pretty
+cat + blossom: daisy flower face
+cat + mushroom: high tripping trippy crazy eyes mind blown mushroom cloud
+cat + seedling: green sprout growing
+cat + evergreen_tree: stuck in tree christmas climbing
+cat + mountain: rock climbing climber
+cat + wood: wooden statue carving
+cat + rock: stone statue sculpture
+cat + snowman_without_snow: top hat snowman
+cat + ocean: surfing surfer wave
+cat + cyclone: many cats spiral galaxy
+cat + tornado: scared help spinning
+cat + volcano: angry erupting furious exploding
+cat + cloud: angel halo heaven wings dead
+cat + rain_cloud: sad wet crying soaked depressed
+cat + lightning: skeleton electrocuted shocked zapped
+cat + rainbow: pride gay colorful
+cat + milky_way: galaxy space cosmic blue
+cat + see_no_evil: covering eyes hiding ashamed cant look
+cat + mouse: friends holding mouse
+cat + raccoon: hat ringed tail davy crockett
+cat + unicorn_face: sparkly eyes magical
+cat + snake: snake scarf wrapped
+cat + racehorse: riding horse
+cat + llama: riding llama
+cat + bird: ate bird eating feather guilty canary
+cat + dove_of_peace: bird on head peaceful
+cat + flamingo: pink sphynx wings hairless
+cat + penguin: tuxedo cat black white bow tie formal
+cat + fish: mermaid tail
+cat + rabbit: bunny costume hood
+cat + frog: frog costume hood hat
+cat + shark: shark costume hood eaten
+cat + dog: dog mask disguise
+cat + butterfly: fairy wings
+cat + tangerine: eating messy peeling
+cat + hot_pepper: drooling hot eyes begging spicy watery
+cat + avocado: siamese brown
+cat + pea_pod: two cats sleeping
+cat + bread: loaf cat
+cat + fried_egg: chef cook cooking frying pan hat
+cat + fortune_cookie: fortune paper
+cat + ice_cube: frozen ice sculpture statue
+cat + coffee: drinking cozy blushing morning
+cat + knife_fork_plate: hungry eating dinner fork knife waiting
+cat + tractor: farmer straw hat pitchfork overalls
+cat + steam_locomotive: train tracks railway
+cat + flying_saucer: abducted alien abduction beam
+cat + rocket: riding rocket space astronaut
+cat + airplane: pilot captain uniform hat
+cat + roller_coaster: riding ride fun friends
+cat + house: cat tree scratching post tower
+cat + city_sunrise: skyline sunset buildings
+cat + balloon: happy birthday holding balloon
+cat + mirror_ball: disco dancer dancing seventies suit
+cat + trophy: hugging trophy winner
+cat + soccer: playing ball
+cat + softball: playing ball
+cat + basketball: playing ball
+cat + volleyball: playing ball
+cat + football: playing ball
+cat + ice_skate: figure skater skating dancing twirl
+cat + ballet_shoes: ballerina dancer dancing tutu
+cat + fishing_pole_and_fish: caught hooked
+cat + martial_arts_uniform: karate kick fighting judo ninja
+cat + boxing_glove: fighting fight brawl
+cat + bowling: strike rolling
+cat + camera: camera eyes binoculars lens staring
+cat + art: messy paint covered colorful splatter
+cat + microphone: singer singing lounge performer pop star
+cat + headphones: listening music vibing dj
+cat + iphone: selfie wallpaper lock screen
+cat + computer: hacker coding programmer coder typing laptop working
+cat + scales: judge lawyer gavel court justice
+cat + bulb: idea eureka
+cat + mortar_board: graduate graduation student
+cat + crown: king queen royal
+cat + gem: crystal diamond blue
+cat + high_heel: flamenco dancer dancing red dress
+cat + athletic_shoe: running runner jogging exercise
+cat + test_tube: scientist chemist lab coat science
+cat + stethoscope: doctor nurse vet medical
+cat + microscope: petri dish lab sample
+cat + hammer_and_wrench: mechanic repairman plumber fixing
+cat + gear: thinking wondering confused pondering hmm
+cat + chains: free breaking escaped
+cat + wastebasket: trash garbage in trash can
+cat + pencil2: pencil costume
+cat + books: reading studying book
+cat + scissors: cut haircut
+cat + alarm_clock: wake up late
+cat + mag_right: detective sherlock spy investigating noir
+cat + crystal_ball: fortune teller magic
+cat + mouse_trap: box trap caught
+cat + exclamation: shocked surprised screaming alarmed
+cat + question: thinking confused wondering
+cat + interrobang: shocked confused what
+cat + hotsprings: steamy sauna foggy glasses businessman
+cat + radioactive_sign: mutant three four eyes glowing green nuclear
+cat + right_anger_bubble: shouting

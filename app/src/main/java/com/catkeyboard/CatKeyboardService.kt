@@ -1,0 +1,305 @@
+package com.catkeyboard
+
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.graphics.Color
+import android.inputmethodservice.InputMethodService
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputContentInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.AbsListView
+import android.widget.BaseAdapter
+import android.widget.FrameLayout
+import android.widget.GridView
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.content.FileProvider
+import java.io.File
+import java.io.IOException
+import java.util.concurrent.Executors
+
+/** Searches Emoji Kitchen, inserts the chosen image, then returns to the previous keyboard. */
+class CatKeyboardService : InputMethodService() {
+    private val main = Handler(Looper.getMainLooper())
+    private val searcher = Executors.newSingleThreadExecutor()
+    private val downloader = Executors.newFixedThreadPool(6)
+    private val sender = Executors.newSingleThreadExecutor()
+    private lateinit var images: ImageStore
+    private val prefs by lazy { getSharedPreferences("recents", MODE_PRIVATE) }
+
+    private var index: EmojiIndex? = null // only touched on the searcher thread
+    private var query = ""
+    @Volatile private var searchId = 0
+    private var inputId = 0
+    private var results: List<Combo> = emptyList()
+
+    private var queryView: TextView? = null
+    private var statusView: TextView? = null
+    private var keysView: View? = null
+    private var grid: GridView? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        images = ImageStore(this)
+        sender.execute { images.trim() }
+    }
+
+    override fun onDestroy() {
+        searcher.shutdownNow()
+        downloader.shutdownNow()
+        sender.shutdownNow()
+        super.onDestroy()
+    }
+
+    override fun onEvaluateFullscreenMode() = false
+
+    override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
+        super.onStartInput(attribute, restarting)
+        if (!restarting) inputId++
+    }
+
+    override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
+        super.onStartInputView(info, restarting)
+        if (!restarting) {
+            keysView?.visibility = View.VISIBLE
+            setQuery("")
+        }
+    }
+
+    // ---- Search ----
+
+    private fun setQuery(text: String) {
+        query = text
+        queryView?.text = text
+        val id = ++searchId
+        if (results.isEmpty()) showStatus(R.string.loading)
+        searcher.execute {
+            if (id != searchId) return@execute // a newer keystroke is already queued
+            val index = index ?: EmojiIndex.load(assets.open("kitchen.bin")).also { index = it }
+            val found = if (text.isBlank()) {
+                (index.find(recents()) + index.search("cat")).distinctBy { it.id }
+            } else {
+                index.search(text)
+            }
+            main.post {
+                if (id == searchId) {
+                    results = found
+                    adapter.notifyDataSetChanged()
+                    grid?.setSelection(0)
+                    showStatus(if (found.isEmpty()) R.string.no_results else null)
+                }
+            }
+        }
+    }
+
+    private fun showStatus(message: Int?) {
+        statusView?.text = message?.let { getString(it) }.orEmpty()
+    }
+
+    private fun recents() =
+        prefs.getString("ids", "").orEmpty().split(',').filter { it.isNotEmpty() }
+
+    private fun remember(combo: Combo) {
+        val ids = (listOf(combo.id) + recents()).distinct().take(24)
+        prefs.edit().putString("ids", ids.joinToString(",")).apply()
+    }
+
+    // ---- Sending ----
+
+    private fun send(combo: Combo) {
+        val id = inputId
+        val accepted = currentInputEditorInfo?.contentMimeTypes.orEmpty()
+        val type = when {
+            STICKER in accepted -> STICKER
+            accepted.any { ClipDescription.compareMimeTypes(PNG, it) } -> PNG
+            else -> null
+        }
+        sender.execute {
+            val file = try {
+                if (type == STICKER) images.sticker(combo) else images.png(combo)
+            } catch (e: IOException) {
+                Log.w(TAG, "Could not fetch ${combo.url}", e)
+                main.post { toast(R.string.download_failed) }
+                return@execute
+            }
+            main.post {
+                // Don't drop the image into a different chat if the user has moved on.
+                if (id == inputId) deliver(combo, file, type)
+            }
+        }
+    }
+
+    private fun deliver(combo: Combo, file: File, type: String?) {
+        val uri = FileProvider.getUriForFile(this, "$packageName.images", file)
+        remember(combo)
+        if (type == null || !commit(uri, combo.label, type)) {
+            val clip = ClipData.newUri(contentResolver, combo.label, uri)
+            getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+            toast(R.string.copied)
+        }
+        goBack()
+    }
+
+    private fun commit(uri: Uri, label: String, type: String): Boolean {
+        val content = InputContentInfo(uri, ClipDescription(label, arrayOf(type)))
+        val flags = InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION
+        return currentInputConnection?.commitContent(content, flags, null) == true
+    }
+
+    private fun goBack() {
+        if (!switchToPreviousInputMethod()) {
+            getSystemService(InputMethodManager::class.java).showInputMethodPicker()
+        }
+    }
+
+    private fun toast(message: Int) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+
+    // ---- Views ----
+
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
+    override fun onCreateInputView(): View {
+        val wide = resources.configuration.screenWidthDp > resources.configuration.screenHeightDp
+        val keys = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val keyHeight = if (wide) 34 else 46
+        for (letters in listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")) {
+            val row = keyRow(keys, keyHeight)
+            if (letters.length == 9) row.setPadding(dp(16), 0, dp(16), 0)
+            for (c in letters) addKey(row, c.toString()) { setQuery(query + c) }
+            if (letters.length == 7) {
+                addKey(row, "⌫", 1.6f, R.string.backspace) { setQuery(query.dropLast(1)) }
+                    .setOnLongClickListener { setQuery(""); true }
+            }
+        }
+        val bottom = keyRow(keys, keyHeight)
+        addKey(bottom, "+", 1.5f) { setQuery(query.trimEnd() + " + ") }
+        addKey(bottom, "", 6f, R.string.space) {
+            if (query.isNotEmpty() && !query.endsWith(" ")) setQuery("$query ")
+        }
+
+        val top = LinearLayout(this)
+        addKey(top, "ABC", 1.2f, R.string.back) { goBack() }
+        queryView = addKey(top, query, 5f) { keys.visibility = View.VISIBLE }.apply {
+            hint = getString(R.string.search_hint)
+            setHintTextColor(getColor(R.color.hint))
+            gravity = Gravity.CENTER_VERTICAL or Gravity.START
+            textSize = 16f
+            setPadding(dp(12), 0, dp(12), 0)
+        }
+        addKey(top, "✕", 0.8f, R.string.clear) { setQuery("") }
+
+        val gridView = GridView(this).apply {
+            numColumns = GridView.AUTO_FIT
+            columnWidth = dp(68)
+            stretchMode = GridView.STRETCH_COLUMN_WIDTH
+            adapter = this@CatKeyboardService.adapter
+            setOnItemClickListener { _, _, position, _ -> results.getOrNull(position)?.let(::send) }
+            setOnScrollListener(object : AbsListView.OnScrollListener {
+                // Browsing: give the letters' space to the results. Tap the search box to undo.
+                override fun onScrollStateChanged(view: AbsListView, state: Int) {
+                    if (state == AbsListView.OnScrollListener.SCROLL_STATE_TOUCH_SCROLL) keys.visibility = View.GONE
+                }
+
+                override fun onScroll(v: AbsListView, first: Int, visible: Int, total: Int) = Unit
+            })
+        }
+        val status = TextView(this).apply {
+            gravity = Gravity.CENTER
+            setTextColor(getColor(R.color.hint))
+        }
+        grid = gridView
+        statusView = status
+        keysView = keys
+
+        val content = FrameLayout(this).apply {
+            addView(gridView)
+            addView(status)
+        }
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(getColor(R.color.panel))
+            setPadding(dp(3), dp(4), dp(3), dp(4))
+            addView(top, LinearLayout.LayoutParams(MATCH, dp(46)))
+            addView(content, LinearLayout.LayoutParams(MATCH, 0, 1f))
+            addView(keys, LinearLayout.LayoutParams(MATCH, ViewGroup.LayoutParams.WRAP_CONTENT))
+        }
+        // The wrapper keeps our fixed height; the input view's own params get replaced.
+        return FrameLayout(this).apply {
+            addView(panel, FrameLayout.LayoutParams(MATCH, dp(if (wide) 260 else 390)))
+        }
+    }
+
+    private fun keyRow(parent: LinearLayout, height: Int) = LinearLayout(this).also {
+        parent.addView(it, LinearLayout.LayoutParams(MATCH, dp(height)))
+    }
+
+    private fun addKey(
+        row: LinearLayout,
+        label: String,
+        weight: Float = 1f,
+        description: Int? = null,
+        onClick: () -> Unit,
+    ): TextView = TextView(this).apply {
+        text = label
+        textSize = if (label.length > 1) 14f else 20f
+        gravity = Gravity.CENTER
+        maxLines = 1
+        setTextColor(getColor(R.color.text))
+        setBackgroundResource(R.drawable.key)
+        description?.let { contentDescription = getString(it) }
+        setOnClickListener { onClick() }
+        row.addView(this, LinearLayout.LayoutParams(0, MATCH, weight).apply {
+            setMargins(dp(2), dp(3), dp(2), dp(3))
+        })
+    }
+
+    private val adapter = object : BaseAdapter() {
+        override fun getCount() = results.size
+        override fun getItem(position: Int) = results[position]
+        override fun getItemId(position: Int) = position.toLong()
+
+        override fun getView(position: Int, recycled: View?, parent: ViewGroup): View {
+            val combo = results[position]
+            val view = recycled as? ImageView ?: ImageView(this@CatKeyboardService).apply {
+                layoutParams = AbsListView.LayoutParams(MATCH, dp(68))
+                setPadding(dp(5), dp(5), dp(5), dp(5))
+                setBackgroundColor(Color.TRANSPARENT)
+            }
+            view.contentDescription = combo.label
+            if (view.tag == combo && view.drawable != null) return view
+            view.tag = combo
+            view.setImageBitmap(images.cachedThumb(combo))
+            if (view.drawable == null || images.cachedThumb(combo) == null) load(combo, view)
+            return view
+        }
+
+        private fun load(combo: Combo, view: ImageView) = downloader.execute {
+            if (view.tag != combo) return@execute // scrolled away before its turn came
+            try {
+                val bitmap = images.thumb(combo)
+                main.post { if (view.tag == combo) view.setImageBitmap(bitmap) }
+            } catch (e: IOException) {
+                Log.w(TAG, "Could not load ${combo.url}", e)
+                main.post { if (view.tag == combo) view.tag = null } // retry on next bind
+            }
+        }
+    }
+
+    private companion object {
+        const val TAG = "catKeyboard"
+        const val PNG = "image/png"
+        const val STICKER = "image/webp.wasticker" // WhatsApp's sticker type
+        const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
+    }
+}
