@@ -44,8 +44,9 @@ final class EmojiIndex {
         static let stem = 90 // another ending of the same word: "smiles" for "smile"
         static let loose = 75 // "sleepy" for "sleep"
         static let synonym = 60 // same group in synonyms.txt
-        static let related = [55, 45, 30, 22] // dictionary: same, kind of, looser, definition
-        static let relatedKnown = [55, 45, 0, 0] // ... for a word the index already has
+        // related.txt: means the same, a kind of, looser, in its definition; nearby.txt: goes with.
+        static let related = [55, 45, 30, 22, 30]
+        static let relatedKnown = [55, 45, 0, 0, 0] // ... for a word the index already has
         static let typoReal = 60 // scales a spelling fix that is less certain
         static let typo1 = 55 // one slip
         static let typo2 = 40 // two slips
@@ -81,7 +82,7 @@ final class EmojiIndex {
     private let right: [Int]
     private let date: [Int]
     private let captionRows: [Int] // rows that have their own description
-    private let related: [UInt8] // tools/related.txt: sorted "word:same;kind of;looser;definition\n"
+    private let related: [UInt8] // sorted "word:same;kind of;looser;definition;goes with\n"
 
     private let nameKey: [[String]]
     private let phrases: [Set<String>]
@@ -284,7 +285,7 @@ final class EmojiIndex {
         return found
     }
 
-    /// What the dictionary says about `word`: lists of known words, closest in meaning first.
+    /// What is known about a word the index lacks: lists of words it has, closest in meaning first.
     private func relatedTo(_ word: String) -> [[String]]? {
         let bytes = Array(word.utf8)
         let at = firstLine(from: bytes)
@@ -364,9 +365,9 @@ final class EmojiIndex {
 
     /// The words of the index that `w` may stand for, each with a quality from 1 to 100: the
     /// word itself and its other endings, words that mean the same (synonyms.txt), what the
-    /// dictionary says it is ("stallion" is a horse), a likely misspelling, and words that
-    /// start the same way. `last` says the word is the one still being typed, so it may be
-    /// only the beginning of a word.
+    /// dictionary says it is ("stallion" is a horse), what it goes with ("barista" and coffee),
+    /// a likely misspelling, and words that start the same way. `last` says the word is the
+    /// one still being typed, so it may be only the beginning of a word.
     private func alternatives(_ w: String, last: Bool) -> Alternatives {
         let cacheKey = last ? w : w + " "
         if let hit = cache[cacheKey] { return hit }

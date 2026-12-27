@@ -3,8 +3,8 @@
 Usage: python tools/build_index.py path/to/metadata.json
 Source: https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json
 The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings are u16 length
-+ ASCII). Also packs looks.txt, captions.txt, colors.txt, associations.txt, synonyms.txt and
-related.txt from this folder.
++ ASCII). Also packs looks.txt, captions.txt, colors.txt, associations.txt, synonyms.txt,
+related.txt and nearby.txt from this folder.
 """
 import json
 import struct
@@ -17,6 +17,7 @@ COLORS = Path(__file__).with_name("colors.txt")
 ASSOCIATIONS = Path(__file__).with_name("associations.txt")
 SYNONYMS = Path(__file__).with_name("synonyms.txt")
 RELATED = Path(__file__).with_name("related.txt")
+NEARBY = Path(__file__).with_name("nearby.txt")
 OUT = Path(__file__).resolve().parent.parent / "app/src/main/assets/kitchen.bin"
 BASE = "https://www.gstatic.com/android/keyboard/emojikitchen"
 
@@ -114,16 +115,20 @@ groups = [" ".join(line.split()) for line in SYNONYMS.read_text(encoding="utf-8"
           if line.strip() and not line.startswith("#")]
 out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 
-# Dictionary of related words: sorted "word:same;kind of;looser;definition" lines, searched
-# in place by the apps.
-related = []
-if RELATED.exists():
-    for line in RELATED.read_text(encoding="utf-8").splitlines():
+# Words related to words the index does not know, as sorted lines the apps search in place:
+# "word:same;kind of;looser;definition;goes with". The first four come from the dictionary
+# (related.txt), the last from word vectors (nearby.txt).
+related = {}
+for path, first in ((RELATED, 0), (NEARBY, 4)):
+    if not path.exists():
+        continue
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             word, _, rest = line.partition(": ")
-            related.append(f"{word}:{rest}")
-related.sort(key=lambda line: line.partition(":")[0])
-blob = "".join(line + "\n" for line in related).encode("ascii")
+            tiers = related.setdefault(word, [""] * 5)
+            for n, tier in enumerate(rest.split(";")):
+                tiers[first + n] = tier.strip()
+blob = "".join(f"{word}:{';'.join(related[word]).rstrip(';')}\n" for word in sorted(related)).encode("ascii")
 out += struct.pack(">I", len(blob)) + blob
 OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "

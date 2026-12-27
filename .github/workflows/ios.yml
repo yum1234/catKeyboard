@@ -15,7 +15,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test search
         working-directory: ios
-        run: swift test
+        # Optimised, because the tests run 1,900 searches over 150,000 images.
+        run: swift test -c release -Xswiftc -enable-testing
       - name: Generate Xcode project
         working-directory: ios
         run: brew install xcodegen && xcodegen generate

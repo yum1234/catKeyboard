@@ -35,7 +35,7 @@ class EmojiIndex private constructor(
     private val captionRows: IntArray, // rows that have their own description
     captionTexts: List<String>, // "what is seen; other words for it; what it brings to mind"
     groups: List<List<String>>, // tools/synonyms.txt
-    private val related: ByteArray, // tools/related.txt: sorted "word:same;kind of;looser;definition\n"
+    private val related: ByteArray, // sorted "word:same;kind of;looser;definition;goes with\n"
 ) {
     private class Term(val word: String, val alts: HashMap<Int, Int>)
     private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean)
@@ -172,7 +172,7 @@ class EmojiIndex private constructor(
         return found
     }
 
-    /** What the dictionary says about [word]: lists of known words, closest in meaning first. */
+    /** What is known about a word the index lacks: lists of words it has, closest in meaning first. */
     private fun relatedTo(word: String): List<List<String>>? {
         val at = firstLineFrom(word)
         if (at >= related.size || compareKey(at, word) != 0) return null
@@ -244,9 +244,9 @@ class EmojiIndex private constructor(
     /**
      * The words of the index that [w] may stand for, each with a quality from 1 to 100: the
      * word itself and its other endings, words that mean the same (synonyms.txt), what the
-     * dictionary says it is ("stallion" is a horse), a likely misspelling, and words that
-     * start the same way. [last] says the word is the one still being typed, so it may be
-     * only the beginning of a word.
+     * dictionary says it is ("stallion" is a horse), what it goes with ("barista" and coffee),
+     * a likely misspelling, and words that start the same way. [last] says the word is the
+     * one still being typed, so it may be only the beginning of a word.
      */
     private fun alternatives(w: String, last: Boolean): Alternatives {
         val cacheKey = if (last) w else "$w "
@@ -487,8 +487,9 @@ class EmojiIndex private constructor(
         private const val STEM = 90 // another ending of the same word: "smiles" for "smile"
         private const val LOOSE = 75 // "sleepy" for "sleep"
         private const val SYNONYM = 60 // same group in synonyms.txt
-        private val RELATED = intArrayOf(55, 45, 30, 22) // dictionary: same, kind of, looser, definition
-        private val RELATED_KNOWN = intArrayOf(55, 45, 0, 0) // ... for a word the index already has
+        // related.txt: means the same, a kind of, looser, in its definition; nearby.txt: goes with.
+        private val RELATED = intArrayOf(55, 45, 30, 22, 30)
+        private val RELATED_KNOWN = intArrayOf(55, 45, 0, 0, 0) // ... for a word the index already has
         private const val TYPO_REAL = 60 // scales a spelling fix that is less certain
         private const val TYPO1 = 55 // one slip
         private const val TYPO2 = 40 // two slips
