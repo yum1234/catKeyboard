@@ -3,9 +3,10 @@ import XCTest
 
 /// The same cases as app/src/test/java/com/catkeyboard/EmojiIndexTest.kt.
 final class EmojiIndexTests: XCTestCase {
+    private static let root = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+
     private static let index: EmojiIndex = {
-        let root = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let file = root.appendingPathComponent("app/src/main/assets/kitchen.bin")
         return try! EmojiIndex(data: Data(contentsOf: file))
     }()
@@ -103,13 +104,81 @@ final class EmojiIndexTests: XCTestCase {
     func testWordsThatMatchNothingDoNotHideTheRest() {
         let found = index.search("cat riding a zzzzqq")
         XCTAssertGreaterThan(found.count, 50)
-        XCTAssertTrue(found.prefix(50).allSatisfy { uses($0, cat) })
+        // The cats that are riding something, then other riders, then other cats.
+        XCTAssertTrue(found.prefix(10).allSatisfy { uses($0, cat) })
+        XCTAssertEqual(Array(found.prefix(10)), Array(index.search("cat riding").prefix(10)))
     }
 
     func testWordEndingsDoNotMatter() {
-        for group in ["smile smiles smiling", "cry cries crying cried", "eye eyes",
-                      "hug hugs hugging", "kiss kisses kissing", "dance dancing"] {
-            XCTAssertEqual(Set(group.split(separator: " ").map { EmojiIndex.stem(String($0)) }).count, 1, group)
+        for group in ["smile smiles smiling smiled", "cry cries crying cried", "eye eyes",
+                      "hug hugs hugging hugged", "kiss kisses kissing kissed", "dance dancing dances",
+                      "fluff fluffy", "sleep sleepy sleeping", "happy happily"] {
+            let forms = group.split(separator: " ").map { Set(EmojiIndex.keys(String($0)).keys) }
+            for one in forms {
+                for other in forms {
+                    XCTAssertFalse(one.isDisjoint(with: other), group)
+                }
+            }
         }
+    }
+
+    func testDifferentWordsThatLookAlikeStayApart() {
+        for (a, b) in [("staring", "star"), ("mad", "made"), ("on", "one"), ("kitty", "kite"),
+                       ("pin", "pine"), ("hoping", "hop")] {
+            XCTAssertTrue(Set(EmojiIndex.keys(a).keys).isDisjoint(with: EmojiIndex.keys(b).keys), "\(a) \(b)")
+        }
+    }
+
+    func testSpellingSlipsCountOnce() {
+        XCTAssertEqual(EmojiIndex.distance("ballon", "balloon", 2), 1)
+        XCTAssertEqual(EmojiIndex.distance("cyring", "crying", 2), 1) // swapped neighbours
+        XCTAssertEqual(EmojiIndex.distance("sungalses", "sunglasses", 2), 2)
+        XCTAssertEqual(EmojiIndex.distance("cat", "balloon", 2), 3) // more than the limit
+    }
+
+    func testWordsNobodyWroteDownStillFindThePicture() {
+        let expected = [
+            "cat ballon": "1f388", // a slip
+            "cat sun glasses": "1f60e", // two words for one
+            "cat furious": "1f621", // synonyms.txt
+            "cat stallion": "1f40e", // the dictionary: a stallion is a horse
+            "cat tarantla": "1f577-fe0f", // a slip in a word only the dictionary knows
+            "cat hive": "1f41d", // associations.txt
+            "blue cat": "1fae7", // colours measured from the image
+        ]
+        for (q, other) in expected {
+            XCTAssertTrue((0...9).contains(place(q, other)), "\(q) put it at \(place(q, other))")
+        }
+    }
+
+    /// tools/search_checks.txt: a line with one name passes when that cat image is in the
+    /// first ten results, a line with several when one of them is in the first three. Each
+    /// section says how many of its lines pass; the Android test checks the same numbers.
+    func testSearchChecksPass() throws {
+        let file = Self.root.appendingPathComponent("tools/search_checks.txt")
+        var expected: [String: Int] = [:]
+        var passed: [String: Int] = [:]
+        var section = ""
+        for raw in try String(contentsOf: file, encoding: .utf8).components(separatedBy: .newlines) {
+            let line = raw.trimmingCharacters(in: .whitespaces)
+            if line.hasPrefix("## ") {
+                let header = line.dropFirst(3).components(separatedBy: "=")
+                section = header[0].trimmingCharacters(in: .whitespaces)
+                expected[section] = Int(header[1].trimmingCharacters(in: .whitespaces))
+            }
+            if line.isEmpty || line.hasPrefix("#") { continue }
+            let halves = line.components(separatedBy: "=>")
+            let query = halves[0].trimmingCharacters(in: .whitespaces)
+            let names = halves[1].components(separatedBy: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+            var labels = Set<String>()
+            for name in names {
+                labels.insert("cat + \(name)")
+                labels.insert("\(name) + cat")
+            }
+            let place = index.search(query).firstIndex { labels.contains($0.label) } ?? -1
+            if place >= 0 && place < (names.count == 1 ? 10 : 3) { passed[section, default: 0] += 1 }
+        }
+        XCTAssertGreaterThanOrEqual(expected.count, 7)
+        XCTAssertEqual(passed, expected)
     }
 }

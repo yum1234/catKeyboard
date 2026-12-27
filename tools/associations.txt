@@ -1,0 +1,383 @@
+# What each cat picture brings to mind: not what is drawn (that is captions.txt) but the
+# places, occasions, sounds, sayings and people that go with it. "cat hive" should find the
+# bee cat and "cat church" the bell cat, even though neither picture shows a hive or a church.
+# These count for less than the description, so a picture that really shows the thing wins.
+# Format: "cat + name: words". Rebuild with build_index.py.
+
+cat + magic_wand: wizard witch spell sorcery sorcerer magician trick abracadabra hocus pocus fairy godmother enchant conjure illusion potter wizardry mage
+cat + grinning: overjoyed glee gleeful ecstatic thrilled cheery hello hi greeting friendly great
+cat + smiley: overjoyed glee cheery friendly hello hi greeting great classic
+cat + smile: overjoyed gleeful warm friendly delighted cheery great
+cat + grin: beaming overjoyed gleeful giddy toothy cheese excited
+cat + laughing: overjoyed amused cracking chuckling tickled funny joke hahaha
+cat + sweat_smile: sheepish phew awkward relief nervous laugh oops close call embarrassed whoops
+cat + joy: hysterical hysterics dying funny joke crack hilarious comedy howling stitches lmao
+cat + rolling_on_the_floor_laughing: hysterical hysterics dying funny joke hilarious comedy howling stitches rofl tumbling
+cat + sob: inconsolable bawling blubbering devastated grief mourning heartbreak waterfall tragic distraught
+cat + wink: flirt joke kidding secret hint tease playful nudge
+cat + kissing: smooch pucker whistle whistling peck affection
+cat + kissing_smiling_eyes: smooch pucker peck affection sweet
+cat + kissing_closed_eyes: smooch pucker peck affection tender romantic
+cat + kissing_heart: blow kiss flirt darling sweetheart goodnight xoxo romantic affection
+cat + smiling_face_with_3_hearts: besotted adored loved affection affectionate cherished romance warm fuzzy valentine
+cat + heart_eyes: besotted smitten infatuated obsessed gorgeous beautiful crush desire want valentine swoon
+cat + star_struck: dazzled wowed amazed celebrity fan idol impressed awe glamour famous
+cat + partying_face: birthday celebration festive new year congratulations confetti hat horn rave fun cheers
+cat + head_shaking_vertically: nod nodding yes agree agreement approve okay bobbing
+cat + upside_down_face: upturned sarcasm sarcastic irony ironic silly oh well flipped topsy turvy
+cat + slightly_smiling_face: fine okay polite mild content passive
+cat + smiling_face_with_tear: bittersweet touched grateful moved brave proud choked emotional relief
+cat + face_holding_back_tears: choked emotional touched moved welling brave fighting tears proud
+cat + yum: savoring tasty delicious yummy hungry licking lips dinner treat scrumptious appetite
+cat + stuck_out_tongue: taunting tease teasing playful joking cheeky bleh raspberry mocking
+cat + stuck_out_tongue_closed_eyes: taunting tease teasing playful joking cheeky bleh raspberry mocking
+cat + stuck_out_tongue_winking_eye: taunting tease teasing playful joking cheeky kidding prank mocking
+cat + zany_face: wacky crazy goofy bonkers hyper taunting madcap lunatic wild
+cat + innocent: cherub angel halo heaven saint pure blessed virtuous harmless
+cat + blush: rosy bashful flattered shy modest pleased warm
+cat + relaxed: rosy content peaceful pleased serene warm satisfied
+cat + smirk: conceited smug arrogant cocky sly flirty suggestive knowing confident vain
+cat + relieved: relief calm peaceful content phew soothed grateful
+cat + pensive: wistful thoughtful regret remorse melancholy reflective nostalgic sorry lonely
+cat + expressionless: deadpan blank unimpressed stoic bored annoyed indifferent flat
+cat + neutral_face: deadpan blank stoic indifferent poker unimpressed plain
+cat + no_mouth: mute speechless silent wordless quiet blank nothing
+cat + saluting_face: soldier army military respect sir yes captain officer duty attention troops
+cat + thinking_face: ruminating pondering wondering considering curious hmm doubt question chin puzzle
+cat + shushing_face: quiet silence secret hush library whisper mute shh
+cat + face_with_open_eyes_and_hand_over_mouth: gasp shocked oops scandal speechless omg horrified
+cat + face_with_hand_over_mouth: tittering giggle snicker oops chuckle secret coy teehee
+cat + yawning_face: lethargic bored tired sleepy drowsy morning boring fatigue
+cat + hugging_face: affectionate embrace cuddle warm welcome thanks comfort friendly squeeze
+cat + face_with_peeking_eye: peekaboo shy scared hiding curious horror peek embarrassed
+cat + scream: shriek horror terror terrified panic munch painting nightmare aaah
+cat + face_with_raised_eyebrow: quizzical skeptical doubt suspicious really questioning disbelief hmm judging
+cat + face_with_monocle: aristocrat posh fancy inspect inspecting scrutinize gentleman classy curious detective
+cat + unamused: disdain annoyed bored unimpressed side eye irritated grumpy meh
+cat + face_with_rolling_eyes: disdain sarcasm whatever annoyed bored exasperated ugh sigh
+cat + face_exhaling: sigh relief phew tired exasperated breath puff
+cat + triumph: snorting huffing fuming proud determined steam nostrils frustrated victory
+cat + angry: irate mad furious cross grumpy annoyed temper vexed
+cat + rage: irate furious livid fuming outraged temper vexed boiling
+cat + face_with_symbols_on_mouth: obscenities swearing cursing profanity censored furious expletives bleep
+cat + pleading_face: imploring begging puppy eyes please pretty adorable needy desperate
+cat + worried: apprehensive anxious nervous concern uneasy dread troubled
+cat + disappointed_relieved: phew anxious sad sweat relief stressed close
+cat + cry: weeping tearful blubbering sad hurt upset sniffle
+cat + white_frowning_face: morose sad unhappy gloomy miserable sorrow down
+cat + slightly_frowning_face: morose sad disappointed unhappy down glum
+cat + face_with_diagonal_mouth: unsure skeptical meh uncertain indifferent doubt hmm
+cat + confused: puzzled unsure lost uncertain baffled huh
+cat + zipper_mouth_face: zipped secret sealed silent quiet mute promise confidential
+cat + cold_sweat: apprehensive anxious nervous stressed dread panic worried
+cat + fearful: apprehensive dread scared frightened terror afraid horror
+cat + anguished: dread distress agony despair pain horror suffering
+cat + frowning: dismay sad upset concern unhappy
+cat + open_mouth: agape gasp surprised wow shocked speechless
+cat + hushed: agape surprised stunned quiet wow amazed
+cat + astonished: agape amazed stunned shocked gasp wow disbelief
+cat + flushed: humiliated embarrassed blushing shy awkward mortified stunned
+cat + exploding_head: detonation mindblown shocked amazed overwhelmed blown mind headache stress
+cat + grimacing: gritted awkward nervous yikes cringe eek oops tense
+cat + sweat: perspiring nervous hot stressed anxious tired workout
+cat + disappointed: crestfallen sad let down dejected regret gloomy
+cat + confounded: vexed frustrated distressed struggling upset annoyed
+cat + persevere: vexed struggling determined enduring frustrated effort trying pain
+cat + weary: depleted exhausted drained fed up tired worn fatigue lethargic
+cat + tired_face: depleted exhausted drained fed up worn fatigue lethargic
+cat + dizzy_face: knocked out unconscious dead stunned fainted ko dazed
+cat + dotted_line_face: camouflaged invisible hidden disappearing fading ignored unseen ghosted lonely
+cat + sleeping: dreaming slumber snoring bedtime nap night zzz rest lethargic
+cat + sleepy: drowsy tired snot bubble nap bedtime lethargic dozing
+cat + drooling_face: salivating hungry desire craving delicious want tasty
+cat + last_quarter_moon_with_face: nighttime night lunar creepy bedtime dark evening
+cat + sun_with_face: daylight sunny summer morning bright weather warm daytime
+cat + melting_face: puddle heat hot embarrassed dissolving sarcasm summer dread
+cat + face_in_clouds: daydreaming dreaming foggy confused forgetful haze absent spaced
+cat + woozy_face: inebriated drunk tipsy dizzy intoxicated wasted dazed hangover
+cat + hot_face: scorching heat sweating summer heatwave fever spicy overheated
+cat + cold_face: frostbite freezing winter frozen ice shivering chilly snow
+cat + nauseated_face: seasick queasy sick ill disgust green vomit carsick
+cat + face_vomiting: seasick puke sick ill disgust throwing hangover food poisoning
+cat + face_with_bags_under_eyes: insomnia sleepless exhausted tired overworked restless awake night
+cat + sneezing_face: allergies allergy flu cold hayfever tissue achoo sick
+cat + face_with_thermometer: flu fever ill sick temperature unwell virus
+cat + face_with_head_bandage: injury injured hurt accident wound concussion hospital clumsy
+cat + mask: surgeon doctor hospital sick flu virus germs pandemic covid medical
+cat + face_with_cowboy_hat: wrangler rodeo ranch western texas sheriff yeehaw howdy rancher
+cat + money_mouth_face: tycoon rich greedy wealthy millionaire profit payday cash dollars jackpot
+cat + sunglasses: suave cool confident smooth summer beach chill swagger
+cat + nerd_face: bookworm geek smart studious clever brainy student glasses
+cat + disguised_face: impostor incognito spy undercover fake hiding groucho secret identity
+cat + lying_face: dishonest liar pinocchio fib deceit false untrue
+cat + clown_face: circus jester fool silly prank carnival creepy joker
+cat + ghost: haunted spooky halloween boo spirit phantom scary spectre
+cat + hankey: dung poop poo manure stinky smelly toilet crap
+cat + alien: ufo space martian extraterrestrial outer roswell abduction
+cat + space_invader: arcade retro game gaming pixel alien video
+cat + robot_face: automaton machine android cyborg mechanical ai bot droid
+cat + japanese_ogre: hellish demon oni monster devil angry mask scary
+cat + jack_o_lantern: halloween pumpkin spooky october carved trick treat
+cat + smiling_imp: hellish devil demon mischief evil naughty wicked horns
+cat + imp: hellish devil demon angry evil wicked horns grumpy
+cat + skull: cranium halloween death dead skeleton bones pirate poison danger
+cat + eyes: staring looking watching peeking shifty observing glance
+cat + eye: staring looking watching seeing vision observing cyclops
+cat + biting_lip: seductive flirty nervous tempting desire anxious
+cat + dizzy: stars spinning concussion dazed seeing swirling
+cat + mushroom: mario toadstool fungus forest shroom toad woodland
+cat + exclamation: urgent important alert attention warning emphasis shout
+cat + fire: blazing flame hot burning lit heat blaze campfire
+cat + star: celestial night sky shining twinkle gold favorite rating
+cat + star2: celestial glowing night sky shining twinkle sparkle
+cat + boom: detonation explosion blast bang crash collision impact comic
+cat + 100: perfect score hundred full marks percent top grade exam
+cat + bubbles: bathtime bath soap wash clean foam underwater
+cat + hole: abyss pit void burrow manhole trapped drain
+cat + confetti_ball: streamers party celebration congratulations birthday surprise popper
+cat + hearts: poker cards suit deck playing love
+cat + cupid: valentine arrow love struck romance aphrodite archer
+cat + gift_heart: valentine present chocolate box ribbon love romantic
+cat + sparkling_heart: valentine love sparkle adore glitter affection
+cat + heartpulse: pulse growing beating swelling love excited
+cat + heartbeat: pulse beating throbbing racing love nervous
+cat + revolving_hearts: orbiting spinning circling love romance dizzy
+cat + two_hearts: valentine love romance pair couple together
+cat + love_letter: postage mail envelope valentine post note romantic stamp
+cat + heavy_heart_exclamation_mark_ornament: love emphasis decoration punctuation
+cat + mending_heart: healing recovery recovering bandaged repair getting better
+cat + broken_heart: breakup heartbreak heartbroken split divorce dumped grief
+cat + kiss: lipstick lips smooch makeup mark valentine
+cat + people_hugging: embrace comfort support friends together consoling thanks
+cat + speaking_head_in_silhouette: announcer talking speech shouting voice speaker announcement loud
+cat + footprints: trail tracks steps walking barefoot path following
+cat + microbe: contagion germ bacteria virus infection disease petri amoeba
+cat + +1: thumbs like approve agree good yes okay great
+cat + facepunch: knuckles fist bump punch bro hit
+cat + muscle: bodybuilder gym workout strong flex bicep strength lifting weights
+cat + raised_hands: hallelujah praise celebration hooray yay worship success
+cat + pray: hallelujah prayer please thanks namaste hope worship blessing grateful
+cat + index_pointing_at_the_viewer: accusing you pointing chosen blame wanted uncle sam
+cat + shrug: indifferent whatever dunno idk unsure clueless who knows
+cat + question: inquiry ask asking confused puzzled unknown mystery what
+cat + interrobang: surprise shock disbelief what question exclamation
+cat + sos: distress emergency help rescue mayday urgent danger
+cat + hotsprings: geyser onsen bath spa steam sauna hot tub relax
+cat + mobile_phone_off: airplane mode silent switch off no phones cinema power
+cat + notes: humming music melody song singing tune whistle
+cat + radioactive_sign: plutonium nuclear radiation toxic uranium hazard atomic reactor
+cat + warning: peril caution danger hazard alert careful beware risk
+cat + recycle: eco environment green reuse sustainable recycling planet waste
+cat + white_check_mark: verified done complete correct approved yes tick passed finished
+cat + new: fresh latest brand recent
+cat + free: complimentary gratis giveaway no cost freebie
+cat + up: ascending rising higher increase upward lift
+cat + ok: okay alright fine agreed good
+cat + yin_yang: harmony balance taoism opposites zen peace duality
+cat + infinity: eternity forever endless limitless always loop
+cat + right_anger_bubble: argument angry shouting yelling fight quarrel rant
+cat + speech_balloon: dialogue chat message talk comment conversation comic text
+cat + parachute: paratrooper skydiving skydive jump falling landing airborne
+cat + bouquet: florist flowers wedding anniversary romance gift bride
+cat + rose: petals romance valentine thorns love flower red garden
+cat + wilted_flower: decaying dying dead withered sad drooping neglected
+cat + hibiscus: tropical petals hawaii island flower aloha
+cat + tulip: petals spring holland dutch flower garden
+cat + cherry_blossom: sakura petals spring japan flower tree bloom
+cat + white_flower: petals stamp well done flower daisy
+cat + blossom: petals spring flower bloom garden daisy
+cat + seedling: germinate sprout grow growing garden plant shoot spring
+cat + cactus: desert prickly spiky succulent dry mexico western
+cat + evergreen_tree: christmas pine forest fir woods conifer xmas
+cat + mountain: alpine peak summit hiking climbing snowcap range
+cat + wood: lumberjack log timber lumber firewood stump tree bark
+cat + rock: granite stone boulder pebble hard heavy solid
+cat + snowman_without_snow: wintry winter frosty christmas snow cold december
+cat + ocean: seaside sea wave surf beach water tide
+cat + wind_blowing_face: blustery breeze gust blowing windy weather gale
+cat + cyclone: whirlpool hurricane typhoon spiral storm vortex swirl
+cat + tornado: funnel twister storm whirlwind kansas oz spinning
+cat + volcano: eruption lava magma erupting hawaii explosion ash
+cat + sunrise_over_mountains: horizon dawn morning daybreak sunset dusk scenery
+cat + partly_sunny: weather cloudy forecast overcast sun peeking
+cat + cloud: weather sky fluffy overcast heaven cloudy
+cat + rain_cloud: monsoon drenched rainy shower storm wet weather drizzle
+cat + lightning: voltage thunder storm electric shock zap bolt electricity
+cat + umbrella: monsoon drenched rain rainy wet shelter parasol weather
+cat + rainbow: prism colours pride spectrum leprechaun arc sky
+cat + milky_way: constellation galaxy space stars night cosmos universe nighttime astronomy
+cat + earth_africa: continent globe planet world africa europe global geography
+cat + see_no_evil: blindfold covering eyes embarrassed peekaboo hiding ashamed monkey
+cat + monkey_face: primate ape chimp banana cheeky jungle zoo
+cat + lion_face: mane king jungle roar safari pride savanna
+cat + tiger: bengal stripes jungle roar big cat wild
+cat + cat: clone twins double meow kitten kitty feline
+cat + dog: canine puppy woof bark pet fetch hound
+cat + wolf: canine howl pack wild moon werewolf husky
+cat + bear: honey grizzly teddy cub forest hibernate
+cat + koala: eucalyptus australia marsupial tree cuddly
+cat + panda_face: bamboo china zoo black white cuddly
+cat + mouse: squeak rodent cheese tiny rat whiskers
+cat + rabbit: easter bunny carrot hop hare ears
+cat + fox_face: cunning sly clever vixen forest foxy
+cat + raccoon: burglar bandit thief trash robber masked
+cat + cow: dairy milk moo farm cattle beef
+cat + pig: bacon pork oink farm snout ham
+cat + unicorn_face: mythical magical fantasy horn rainbow fairytale
+cat + dragon: mythical reptile fire breathing fantasy legend
+cat + turtle: reptile slow shell tortoise pond
+cat + snake: reptile venom slither hiss serpent fangs
+cat + frog: amphibian ribbit croak pond toad lily
+cat + poodle: groomed canine fluffy fancy french show dog
+cat + racehorse: jockey racing derby gallop stallion riding
+cat + goat: bleat horns farm billy kid
+cat + deer: buck antlers stag forest fawn woodland
+cat + llama: alpaca peru andes spit woolly
+cat + sloth: sluggish lazy slow hanging sleepy rainforest
+cat + hedgehog: quills spines spiky prickly porcupine
+cat + bat: nocturnal vampire cave halloween wings night
+cat + owl: nocturnal wise hoot night feathers plumage
+cat + bird: plumage feathers tweet chirp beak wings nest
+cat + chicken: poultry plumage hen rooster cluck farm eggs
+cat + goose: waddle honk plumage feathers gander pond
+cat + dove_of_peace: olive branch peace pigeon plumage white feathers
+cat + flamingo: wading plumage tropical pink bird lagoon one leg
+cat + penguin: antarctic waddle arctic ice tuxedo polar
+cat + shark: predator jaws fin ocean teeth attack
+cat + whale: blowhole ocean spout huge sea mammal
+cat + fish: aquarium swimming pond goldfish bowl tank
+cat + crab: pincers claws beach seafood crustacean sideways
+cat + octopus: suckers tentacles squid ocean arms ink
+cat + scorpion: stinger venom pincers desert sting poison
+cat + spider: cobweb web venom arachnid creepy legs
+cat + snail: slimy sluggish slow shell slug garden
+cat + cockroach: pest bug roach dirty infestation creepy
+cat + bee: hive honey stinger buzz sting pollen
+cat + ladybug: garden lucky spots bug beetle
+cat + butterfly: cocoon caterpillar wings flutter garden
+cat + strawberry: jam berry summer sweet shortcake
+cat + cherries: stems pair sweet fruit pie
+cat + watermelon: rind slice summer seeds picnic melon
+cat + tangerine: peel citrus juice vitamin clementine
+cat + mango: tropical juicy sweet fruit smoothie
+cat + pineapple: tropical hawaii spiky fruit pizza
+cat + banana: peel monkey potassium slip bunch
+cat + lemon: zesty sour citrus lemonade tart
+cat + tomato: ketchup salad sauce vegetable vine
+cat + hot_pepper: cayenne spicy chili jalapeno fiery salsa
+cat + carrot: root vegetable rabbit crunchy veg
+cat + pea_pod: legume peas beans vegetable green
+cat + avocado: guacamole toast brunch pit green
+cat + bread: bakery breakfast loaf toast baker sandwich
+cat + fried_egg: breakfast sunny side yolk frying pan brunch
+cat + cheese_wedge: gouda cheddar swiss dairy holes mouse
+cat + poultry_leg: thigh drumstick chicken fried meat turkey
+cat + pizza: margherita pepperoni slice italian takeaway cheese
+cat + hotdog: mustard ketchup sausage bun barbecue ballpark
+cat + spaghetti: bolognese pasta noodles italian meatballs
+cat + fish_cake: naruto ramen swirl japanese kamaboko
+cat + fortune_cookie: prophecy luck chinese takeaway message future
+cat + birthday: candles cake party wish celebration
+cat + cupcake: frosting icing bakery sprinkles dessert sweet
+cat + candy: wrapper sweet sugar treat halloween
+cat + ice_cube: iceberg frozen cold freezer chill
+cat + beverage_box: straw juice carton drink lunchbox
+cat + coffee: caffeine breakfast morning espresso cafe mug
+cat + knife_fork_plate: restaurant dinner meal cutlery dining lunch
+cat + octagonal_sign: halt stop road traffic no
+cat + rotating_light: ambulance police emergency siren urgent alarm
+cat + fuelpump: refuel petrol gas gasoline station diesel
+cat + vertical_traffic_light: intersection junction traffic stop go crossroads
+cat + truck: freight delivery lorry cargo haulage moving
+cat + tractor: harvest farm farmer field plough countryside
+cat + taxi: chauffeur cab ride fare driver uber
+cat + steam_locomotive: choo train railway engine tracks whistle
+cat + flying_saucer: abduction ufo alien spaceship beam roswell
+cat + rocket: astronaut launch space nasa blastoff moon
+cat + airplane: airline flight flying pilot travel airport
+cat + roller_coaster: theme park fairground amusement ride thrill
+cat + carousel_horse: fairground theme park merry go round funfair ride
+cat + house: residence home building dwelling roof moving
+cat + city_sunrise: metropolis horizon skyline buildings urban downtown
+cat + luggage: holiday tourist travel suitcase vacation trip airport
+cat + balloon: helium party birthday float string
+cat + gift: present surprise birthday christmas wrapped ribbon
+cat + fireworks: new year celebration july bonfire display sparkler
+cat + mirror_ball: nightclub disco dancing party seventies glitter
+cat + first_place_medal: victory winner gold champion olympics podium
+cat + second_place_medal: runner up silver olympics podium
+cat + third_place_medal: bronze olympics podium
+cat + trophy: victory winner champion cup award prize
+cat + soccer: goalkeeper football goal kick pitch match
+cat + baseball: pitcher batter homerun innings catcher
+cat + softball: pitcher batter innings catcher
+cat + basketball: dunk hoop court dribble nba
+cat + volleyball: beach ball spike net serve
+cat + football: touchdown quarterback superbowl nfl tackle
+cat + tennis: wimbledon racket serve court match
+cat + goal_net: goalkeeper score soccer hockey keeper
+cat + ski: slopes skiing snow winter alpine resort
+cat + ice_skate: blades rink skating figure winter hockey
+cat + ballet_shoes: pirouette ballerina dance dancer pointe tutu
+cat + dart: pub game bullseye target board aim
+cat + fishing_pole_and_fish: bait angler rod catch hook lake
+cat + martial_arts_uniform: black belt karate judo dojo fighter
+cat + boxing_glove: knockout punch fight boxer ring fighter
+cat + bowling: alley strike pins lane skittles
+cat + chess_pawn: strategy chess board game checkmate tactics
+cat + jigsaw: missing piece puzzle fit solve
+cat + game_die: roll dice gamble luck board game chance
+cat + slot_machine: fruit machine casino jackpot gamble arcade vegas
+cat + black_joker: trickster card jester poker deck wild
+cat + camera: tourist photo photographer snapshot picture lens
+cat + frame_with_picture: museum gallery painting portrait art exhibition
+cat + art: painter palette artist painting creative easel
+cat + lower_left_crayon: wax drawing colouring child school scribble
+cat + microphone: podcast concert singing karaoke speech singer
+cat + headphones: dj music listening audio podcast beats
+cat + film_frames: projector movie cinema reel negatives footage
+cat + clapper: director movie film action take scene
+cat + admission_tickets: concert entry cinema event show pass
+cat + iphone: texting call smartphone selfie app message
+cat + pager: nineties beeper retro message doctor
+cat + fax: office machine document retro paper
+cat + battery: fully charged power energy full charge
+cat + low_battery: dying phone drained empty flat depleted tired
+cat + floppy_disk: diskette nineties save retro storage computer
+cat + computer: coding programmer desktop work screen typing
+cat + printer: photocopy office paper print ink copy
+cat + money_with_wings: spending expensive bills payday broke losing
+cat + scales: courtroom justice law balance judge weigh
+cat + bulb: eureka idea bright invention light thought
+cat + shirt: laundry clothes tshirt wardrobe outfit
+cat + mortar_board: university graduation college degree student school
+cat + crown: coronation king queen royal monarch throne
+cat + gem: sapphire diamond jewel precious ruby treasure
+cat + high_heel: fashion stiletto glamour shoe dress up
+cat + athletic_shoe: marathon running jogging sneaker trainer gym
+cat + test_tube: experiment laboratory chemistry science lab
+cat + stethoscope: checkup doctor nurse heartbeat hospital medical
+cat + dna: chromosome genes genetics biology helix science
+cat + microscope: laboratory experiment science biology lab research
+cat + magnet: attraction magnetic pull metal stick
+cat + hammer_and_wrench: handyman repair tools fix mechanic build
+cat + gear: machinery settings cog mechanical engine
+cat + chains: prisoner shackles bound locked heavy metal
+cat + linked_paperclips: stationery office clips attach
+cat + wastebasket: discard trash bin rubbish delete throw away
+cat + pencil2: eraser stationery writing drawing school sketch
+cat + books: library reading study school novels stack
+cat + chart_with_upwards_trend: stocks profit growth rising increase gains graph
+cat + chart_with_downwards_trend: stocks recession loss falling decline crash graph
+cat + scissors: haircut cutting snip barber craft trim
+cat + newspaper: journalist news headline press daily reading
+cat + package: shipment delivery parcel box cardboard mail
+cat + ballot_box_with_ballot: democracy vote election voting poll
+cat + watch: punctual time wrist late hour
+cat + alarm_clock: wake up punctual morning ringing late time
+cat + bell: church ring ding dong chime school
+cat + mag_right: investigate search detective zoom inspect clue
+cat + crystal_ball: fortune teller prophecy psychic future predict
+cat + amphora: ancient greece pottery vase antique museum
+cat + mouse_trap: bait cheese snap catch pest
+cat + lock: keyhole padlock secure locked safe key

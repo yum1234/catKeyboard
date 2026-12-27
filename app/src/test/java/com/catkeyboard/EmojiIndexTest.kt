@@ -91,13 +91,76 @@ class EmojiIndexTest {
     @Test fun wordsThatMatchNothingDoNotHideTheRest() {
         val found = index.search("cat riding a zzzzqq")
         assertTrue(found.size > 50)
-        assertTrue(found.take(50).all { it.uses(cat) })
+        // The cats that are riding something, then other riders, then other cats.
+        assertTrue(found.take(10).all { it.uses(cat) })
+        assertEquals(found.take(10), index.search("cat riding").take(10))
     }
 
     @Test fun wordEndingsDoNotMatter() {
-        for (group in listOf("smile smiles smiling", "cry cries crying cried", "eye eyes",
-            "hug hugs hugging", "kiss kisses kissing", "dance dancing")) {
-            assertEquals(group, 1, group.split(' ').map(EmojiIndex::stem).distinct().size)
+        for (group in listOf("smile smiles smiling smiled", "cry cries crying cried", "eye eyes",
+            "hug hugs hugging hugged", "kiss kisses kissing kissed", "dance dancing dances",
+            "fluff fluffy", "sleep sleepy sleeping", "happy happily")) {
+            val forms = group.split(' ').map { EmojiIndex.keys(it).keys }
+            assertTrue(group, forms.all { one -> forms.all { other -> one.any { it in other } } })
         }
+    }
+
+    @Test fun differentWordsThatLookAlikeStayApart() {
+        for ((a, b) in listOf("staring" to "star", "mad" to "made", "on" to "one", "kitty" to "kite",
+            "pin" to "pine", "hoping" to "hop")) {
+            assertTrue("$a $b", EmojiIndex.keys(a).keys.none { it in EmojiIndex.keys(b).keys })
+        }
+    }
+
+    @Test fun spellingSlipsCountOnce() {
+        assertEquals(1, EmojiIndex.distance("ballon", "balloon", 2))
+        assertEquals(1, EmojiIndex.distance("cyring", "crying", 2)) // swapped neighbours
+        assertEquals(2, EmojiIndex.distance("sungalses", "sunglasses", 2))
+        assertEquals(3, EmojiIndex.distance("cat", "balloon", 2)) // more than the limit
+    }
+
+    @Test fun wordsNobodyWroteDownStillFindThePicture() {
+        val expected = mapOf(
+            "cat ballon" to "1f388", // a slip
+            "cat sun glasses" to "1f60e", // two words for one
+            "cat furious" to "1f621", // synonyms.txt
+            "cat stallion" to "1f40e", // the dictionary: a stallion is a horse
+            "cat tarantla" to "1f577-fe0f", // a slip in a word only the dictionary knows
+            "cat hive" to "1f41d", // associations.txt
+            "blue cat" to "1fae7", // colours measured from the image
+        )
+        for ((q, other) in expected) {
+            assertTrue("$q put it at ${place(q, other)}", place(q, other) in 0..9)
+        }
+    }
+
+    /**
+     * tools/search_checks.txt: a line with one name passes when that cat image is in the
+     * first ten results, a line with several when one of them is in the first three. Each
+     * section says how many of its lines pass; the iOS test checks the same numbers.
+     */
+    @Test fun searchChecksPass() {
+        val expected = LinkedHashMap<String, Int>()
+        val passed = HashMap<String, Int>()
+        val failed = ArrayList<String>()
+        var section = ""
+        for (line in File("../tools/search_checks.txt").readLines().map { it.trim() }) {
+            if (line.startsWith("## ")) {
+                section = line.drop(3).substringBefore('=').trim()
+                expected[section] = line.substringAfter('=').trim().toInt()
+            }
+            if (line.isEmpty() || line.startsWith("#")) continue
+            val query = line.substringBefore("=>").trim()
+            val names = line.substringAfter("=>").split(',').map { it.trim() }
+            val labels = names.flatMap { listOf("cat + $it", "$it + cat") }.toSet()
+            val place = index.search(query).indexOfFirst { it.label in labels }
+            if (place in 0 until if (names.size == 1) 10 else 3) {
+                passed[section] = (passed[section] ?: 0) + 1
+            } else {
+                failed += "[$section] $query => ${names.joinToString()} (at $place)"
+            }
+        }
+        assertTrue(expected.size >= 7)
+        assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

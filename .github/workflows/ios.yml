@@ -4,7 +4,8 @@ on:
   push:
     paths:
       - ios/**
-      - app/src/main/assets/kitchen.bin
+      - app/src/main/assets/**
+      - tools/search_checks.txt
       - .github/workflows/ios.yml
   workflow_dispatch:
 jobs:

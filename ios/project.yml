@@ -33,8 +33,9 @@ targets:
     sources:
       - Keyboard
       - Search
-      # The same index file the Android app ships.
+      # The same index file the Android app ships, and the licence of the dictionary in it.
       - path: ../app/src/main/assets/kitchen.bin
+      - path: ../app/src/main/assets/WORDNET-LICENSE.txt
     info:
       path: Keyboard/Info.plist
       properties:

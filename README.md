@@ -17,9 +17,17 @@ the keyboard on. Needs Android 9 or newer.
 - `cat with a smile`: a description. Images that fit every word come first, closest fit
   first, then images that fit only some of the words.
 
-Every cat image has its own written description. Other images are matched on words for the
-two emojis they are made from. Search runs on the phone; only the images are downloaded,
-from Google's server.
+You don't need the emoji's name, or the exact word. Every cat image has its own written
+description of what it looks like, so these all work:
+
+- what you see: `cat blue halo`, `cat big wet eyes`, `orange cat inside a box`
+- another word for it: `cat furious`, `cat stallion` (a horse), `cat brolly` (the umbrella)
+- what it reminds you of: `cat hive` (the bee), `cat church` (the bell), `cat bakery`
+- a slip of the thumb: `cat ballon`, `cat sun glasses`, `cat tarantla`
+
+Rare words count for more than common ones, so `cat halo` is about the halo. Other images
+are matched on words for the two emojis they are made from. Search runs on the phone; only
+the images are downloaded, from Google's server.
 
 ## Building
 
@@ -47,10 +55,26 @@ The search code exists twice, in `EmojiIndex.kt` and `EmojiIndex.swift`, with th
 
 ## Improving search
 
-- `tools/looks.txt`: words for an emoji, shared by every image made from it
-- `tools/captions.txt`: a description of one specific image
+Everything the search knows is in text files in `tools/`:
 
-Then download [metadata.json](https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json)
-(about 100 MB) and run `python tools/build_index.py metadata.json`.
+- `looks.txt`: words for an emoji, shared by every image made from it
+- `captions.txt`: what one specific image shows, then other words for it
+- `associations.txt`: what that image brings to mind (a hive for the bee); counts for less
+- `colors.txt`: the colours of each cat image, measured by `image_colors.py`
+- `synonyms.txt`: groups of words that mean the same, mostly slang and names
+- `related.txt`: for 59,000 dictionary words, the words above that mean the same or name
+  the kind of thing it is. Written by `wordnet_related.py` from
+  [WordNet](https://wordnet.princeton.edu/), whose licence is in
+  `app/src/main/assets/WORDNET-LICENSE.txt`
+
+After editing, download [metadata.json](https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json)
+(about 100 MB) and run `python tools/build_index.py metadata.json`. If you added words that
+are new to the index, run `python tools/wordnet_related.py path/to/WNdb-3.0/dict` and then
+`build_index.py` again, so the dictionary can point at them.
+
+`tools/search_checks.txt` holds 1,900 searches and the image each should find, with the
+number that pass in each section. Both test suites run them, so a change that makes search
+worse fails the build. The `fresh2` section is the honest one: words chosen after everything
+else was written and never used to adjust anything. About half of those find their image.
 
 The images are Google's artwork; this project has no license to redistribute them.

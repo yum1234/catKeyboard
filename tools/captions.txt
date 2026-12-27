@@ -1,381 +1,400 @@
 # One line per image: name + name: what you see; extra search words
-# Words before the semicolon describe the picture and count the most. Words after it are
-# moods, synonyms and uses, and count a little less. Every cat image has a line, written by
-# looking at it. Rebuild with build_index.py.
-cat + magic_wand: old blob style cat with a wide chubby head; classic android blob emoji retro simple round kitty
-cat + last_quarter_moon_with_face: cat as a yellow crescent moon with whiskers; sleepy moon kitty night goodnight
-cat + sun_with_face: cat face as a shining sun with rays; sunny sunshine summer bright good morning
-cat + jack_o_lantern: orange pumpkin with cat ears and whiskers and a carved face; jack o lantern halloween spooky
-cat + fire: cat on fire inside a flame; burning kitty lit hot flaming
-cat + dizzy: dizzy cat with spiral eyes and stars spinning around its head; hypnotized knocked out confused
-cat + star: star shaped yellow cat with a tail; cat star
-cat + star2: cat with sparkling stars over its head; seeing stars dazzled glowing
-cat + boom: explosion with tiny cats flying out; exploding bang blast chaos
-cat + 100: red 100 with a little cat sitting on it; hundred percent perfect score agree
-cat + bubbles: see through light blue bubble cat; soap bubble transparent glass kitty
-cat + hole: cat peeking out of a hole in the ground; hiding popping out manhole
-cat + confetti_ball: cat under a party ball with confetti and streamers raining down; celebration congratulations party
-cat + hearts: heart shaped yellow cat face; love
-cat + kiss: cat covered in red lipstick kiss marks; kissed all over smooched loved kisses
-cat + people_hugging: orange cat and grey cat hugging each other in a cuddle; two cats couple snuggling yin yang hug
-cat + speaking_head_in_silhouette: orange silhouette head talking with a cat outline inside; speaking meowing shouting
-cat + footprints: two blue paw prints; cat tracks pawprints
-cat + microbe: green germ with a cat face inside; bacteria virus microbe sick
-cat + eyes: cat with big googly eyes looking sideways; staring side eye watching
-cat + eye: one eyed cyclops cat with a single big eye; staring watching
-cat + biting_lip: cat biting its lip with a fang; flirty nervous tooth
-cat + +1: orange cat paw giving a thumbs up with pink toe beans; like approve good job yes ok
-cat + facepunch: cat giving a fist bump with its paw; punch bro
-cat + muscle: striped orange cat arm flexing its bicep; strong buff gym muscles
-cat + raised_hands: two cat paws raised in the air showing pink toe beans; hooray praise high five celebrate
-cat + pray: two cat paws pressed together praying; please thank you begging namaste
-cat + index_pointing_at_the_viewer: cat pointing at you with its paw; finger chosen
-cat + shrug: cat shrugging with its paws up; idk dunno whatever no idea
-cat + parachute: cat floating down on a yellow parachute; skydiving falling landing
-cat + bouquet: happy cat holding a bouquet of flowers; giving flowers gift thank you congratulations smiling
-cat + rose: cat grinning with a red rose in its teeth; romantic flirting tango charming smile
-cat + wilted_flower: sad cat holding a bouquet of dead wilted roses; rejected heartbroken disappointed
-cat + hibiscus: hawaiian shirt covered in cat faces and yellow flowers; aloha vacation tropical summer
-cat + tulip: cat wearing a flower crown; pretty spring floral wreath
-cat + cherry_blossom: cat with a pink cherry blossom flower by its ear; pretty cute spring sakura
-cat + white_flower: pink flower stamp with a cat outline inside; well done good job
-cat + blossom: cat face in the middle of a white daisy flower; petals around face
-cat + mushroom: tripping cat with spiral eyes and a red mushroom on its head; high trippy dazed crazy
-cat + seedling: green cat with a little sprout growing from its head; plant leaf growing
-cat + cactus: green cactus cat sitting with yellow spikes; prickly spiky plant
-cat + evergreen_tree: cat climbing on a christmas pine tree; stuck in tree knocking over xmas
-cat + mountain: cat in a harness rock climbing up a grey cliff; climber hiking mountain
-cat + wood: carved wooden cat statue; wood carving sculpture brown
-cat + rock: grey stone cat statue; sculpture carved rock monument
-cat + snowman_without_snow: white snowman cat with a black top hat and whiskers; snow winter christmas
-cat + ocean: cat surfing inside a big blue ocean wave; surfer beach water
-cat + wind_blowing_face: light blue cat in profile blowing a swirl of wind; windy breeze blowing air cold
-cat + cyclone: spiral swirl made of many tiny cat faces; vortex hypnotic galaxy of cats
-cat + tornado: scared cat caught spinning inside a grey tornado; twister storm swept away help
-cat + volcano: angry volcano with a cat face erupting lava; furious exploding rage
-cat + sunrise_over_mountains: cat face rising like the sun over mountains; sunrise sunset good morning landscape
-cat + partly_sunny: sun cat with rays peeking from behind a white cloud; weather sunny cloudy
-cat + cloud: angel cat with a halo standing on a cloud; heaven rip dead passed away wings
-cat + rain_cloud: sad wet cat crying under a rain cloud; rained on soaked gloomy depressed
-cat + lightning: cat struck by lightning showing its skeleton; electrocuted zapped shocked xray
-cat + umbrella: orange umbrella shaped like a cat face with ears and a pink handle; rain cover
-cat + rainbow: rainbow colored cat face; pride colorful gay lgbt
-cat + milky_way: dark blue galaxy cat full of stars; space cosmic night sky nebula
-cat + earth_africa: blue cat wearing planet earth around its head like a hood; world globe global
-cat + see_no_evil: cat covering its eyes with both paws; hiding cant look embarrassed ashamed shy
-cat + monkey_face: brown monkey with a cat face and whiskers; monkey cat hybrid
-cat + lion_face: happy lion cat with a fluffy brown mane; king big cat roar smiling
-cat + tiger: orange tiger cat with black stripes sitting; tiger cub big cat
-cat + cat: cat wearing a cat hood; double cat inside a cat costume kitty
-cat + dog: cat wearing a dog mask with floppy ears and a tongue; dog costume puppy disguise
-cat + wolf: cat in a grey wolf hood; wolf costume
-cat + bear: cat in a brown bear hood; bear costume teddy
-cat + koala: cat in a grey koala hood; koala costume
-cat + panda_face: black and white panda cat; panda colored kitty
-cat + mouse: happy cat holding a little grey mouse; caught mouse friends hugging smiling
-cat + rabbit: cat in a grey bunny hood with long ears; rabbit costume easter
-cat + fox_face: cat in an orange fox hood; fox costume
-cat + raccoon: cat wearing a raccoon fur hat with a striped tail; coonskin cap
-cat + cow: cat in a black and white spotted cow costume with horns; moo
-cat + pig: pink pig with a cat face and snout; piggy cat hybrid
-cat + unicorn_face: unicorn cat with a horn, rainbow mane and sparkly eyes; magical caticorn
-cat + dragon: golden chinese dragon coiled around a cat in a glowing blue orb; lunar new year
-cat + turtle: green cat with a turtle shell on its back; tortoise slow
-cat + snake: cat with a green snake wrapped around its body; snake scarf
-cat + frog: cat in a green frog hood with big eyes; frog costume hat
-cat + poodle: cat with a fluffy grey poodle haircut; fancy groomed pom poms
-cat + racehorse: little cat riding on a galloping horse; jockey cowboy
-cat + goat: cat in a brown goat hood with curved horns; goat costume
-cat + deer: cat in a deer hood with antlers; reindeer costume christmas
-cat + llama: little cat riding on the back of a white llama; alpaca
-cat + sloth: sloth with a cat face; sleepy slow sloth cat hybrid
-cat + hedgehog: cat in a spiky hedgehog hood; hedgehog costume
-cat + bat: orange cat with bat wings; vampire halloween flying
-cat + owl: cat in a brown owl costume; owl hood wise
-cat + bird: guilty cat hiding its mouth with a blue feather sticking out; ate the bird eating canary oops
-cat + chicken: cat in a white chicken hood with a red comb; rooster costume
-cat + goose: cat in a white goose hood with an orange beak; duck costume honk
-cat + dove_of_peace: winking cat with a white dove sitting on its head; bird friend peace
-cat + flamingo: pink cat sitting upright with grey wings; hairless sphynx pink kitty
-cat + penguin: black and white tuxedo cat with a bow tie; formal fancy gentleman
-cat + shark: cat peeking out of a grey shark hood with teeth; shark costume eaten jaws
-cat + whale: cat in a blue whale hood with a water spout; whale costume
-cat + fish: mermaid cat with a blue fish tail; purrmaid swimming
-cat + crab: orange crab cat with claws; crabby pinching
-cat + octopus: cat in an orange octopus costume with tentacles; squid hood
-cat + scorpion: orange scorpion with a cat face and a stinger tail; bug claws
-cat + spider: grey spider with a cat face and eight legs; creepy halloween bug
-cat + snail: cat with a spiral snail shell on its back; slow slug
-cat + cockroach: orange cockroach bug with a cat head; insect roach cricket gross
-cat + bee: yellow and black striped bee cat with antennae; bumblebee buzz
-cat + ladybug: red cat with black spots and antennae; ladybird bug
-cat + butterfly: standing cat with orange monarch butterfly wings; fairy wings
-cat + strawberry: red strawberry cat with seeds and a green leaf top; berry fruit
-cat + cherries: cat in a red cherry costume with a stem and a green leaf; cherry fruit
-cat + watermelon: watermelon cat with a pink face and green rind ears; fruit summer
-cat + tangerine: happy messy cat eating a peeled tangerine; orange fruit snack blushing
-cat + mango: mango colored cat fading red orange and green with a leaf; fruit tropical
-cat + pineapple: sitting pineapple cat with a spiky green crown; fruit tropical
-cat + banana: cat with a banana peel on its head; banana cat fruit yellow
-cat + lemon: yellow lemon with a cat face, ears and green leaves; sour citrus fruit
-cat + tomato: red tomato cat with a green stem; red cat face
-cat + hot_pepper: drooling blushing cat with red chili peppers reflected in its big eyes; craving spicy hungry want it mouth watering
-cat + carrot: orange carrot cat with green leaves growing from its head; vegetable
-cat + pea_pod: tiny cats tucked in a green pea pod; kittens snuggled sleeping peas in a pod
-cat + avocado: avocado half with a brown siamese cat as the pit; avocato
-cat + bread: cat with its face poking through a slice of bread and a loaf body; bread cat inbread toast meme
-cat + fried_egg: chef cat in a white chef hat holding a frying pan with an egg; cook cooking breakfast
-cat + cheese_wedge: orange cheese cat with holes; swiss cheese cheesy
-cat + poultry_leg: cat shaped like a chicken drumstick on a bone; fried chicken leg meat
-cat + pizza: pizza cat face with pepperoni and cheese; pizza slice
-cat + hotdog: cat tucked in a hot dog bun with mustard like a sausage; hotdog costume
-cat + spaghetti: cat face made of spaghetti noodles with meatballs and sauce; pasta
-cat + fish_cake: white fish cake with a pink cat face swirl; narutomaki ramen topping
-cat + fortune_cookie: fortune cookie with a cat on the paper slip; lucky fortune
-cat + birthday: cat as a birthday cake with lit candles on its head; happy birthday party
-cat + cupcake: cat cupcake with frosting and sprinkles in a blue wrapper; dessert sweet birthday
-cat + candy: pink wrapped candy with a cat face; sweet treat
-cat + ice_cube: blue ice sculpture of a cat; frozen statue cold
-cat + beverage_box: yellow juice box with a cat on the front and a straw; drink
-cat + coffee: cozy blushing cat sipping a cup of coffee; drinking tea morning relaxed warm
-cat + knife_fork_plate: hungry happy blushing cat holding a plate with a fork and knife; dinner time waiting to eat feed me smiling
-cat + octagonal_sign: red stop sign with a cat face outline; stop no
-cat + rotating_light: red siren light with a cat face inside; alarm alert emergency police
-cat + fuelpump: yellow gas pump with a cat logo; fuel petrol station
-cat + vertical_traffic_light: traffic light with a cat face in the green light; go signal
-cat + truck: delivery truck with a cat picture on the side; moving van shipping
-cat + tractor: farmer cat in a straw hat and overalls holding a pitchfork; farm country gardening
-cat + taxi: yellow taxi cab with a cat face and ears; cat car driving
-cat + steam_locomotive: giant cat face at the end of railroad tracks; train locomotive railway tunnel
-cat + flying_saucer: ufo beaming up a little cat; alien abduction abducted spaceship
-cat + rocket: cat riding on a rocket ship; astronaut space launch blast off
-cat + airplane: pilot cat in a captain uniform and hat; airline flight flying travel
-cat + roller_coaster: cats riding a roller coaster with their paws up; theme park ride fun friends
-cat + carousel_horse: cat as a carousel horse on a pole with a saddle; merry go round ride
-cat + house: cat tree tower with scratching posts, a cubby and a toy mouse; cat condo furniture home
-cat + city_sunrise: little cat sitting on a rooftop in front of the sunset in a city skyline; buildings evening dusk
-cat + luggage: pink suitcase covered in cat stickers; travel packing vacation trip
-cat + balloon: happy cat holding a red balloon; birthday party celebration smiling
-cat + gift: cat wearing a gift box with a big red bow; present surprise birthday christmas
-cat + fireworks: cat face in the middle of gold fireworks; celebration new year sparkle
-cat + mirror_ball: disco dancer cat in a pink suit pointing up; dancing seventies saturday night fever party
-cat + first_place_medal: gold medal with a cat face; first place winner champion
-cat + second_place_medal: silver medal with a cat face; second place runner up
-cat + third_place_medal: bronze medal with a cat face; third place
-cat + trophy: proud cat hugging a gold trophy; winner champion victory won
-cat + soccer: cat lying on a soccer ball; playing football kick
-cat + baseball: baseball with a cat face stitched on it; ball
-cat + softball: cat lying on a yellow softball; playing ball
-cat + basketball: cat lying on a basketball; playing hoops
-cat + volleyball: cat lying on a volleyball; playing ball
-cat + football: cat lying on an american football; playing rugby
-cat + tennis: crossed tennis rackets with a cat face and a laurel wreath; emblem badge club
-cat + goal_net: cat goalkeeper standing in a soccer goal net; goalie keeper save
-cat + ski: cat sliding down a snowy slope; skiing snowboarding sledding winter sport
-cat + ice_skate: figure skater cat in a pink outfit gliding on ice; skating dancing twirl winter
-cat + ballet_shoes: ballerina cat in a tutu dancing on its toes; ballet dancer twirl
-cat + dart: yellow dartboard with a cat face in the bullseye and an orange dart; target aim goal hit
-cat + fishing_pole_and_fish: cat face dangling from the line of a fishing rod; caught hooked reeled in catfish
-cat + martial_arts_uniform: karate cat in a white gi doing a high kick; kung fu judo ninja fighting black belt
-cat + boxing_glove: cats brawling in a cartoon fight cloud with stars; fighting scuffle punch catfight
-cat + bowling: cat shaped bowling ball knocking over white pins; strike
-cat + chess_pawn: gold chess pawn with a cat head on top; chess piece game
-cat + jigsaw: cat face made of jigsaw puzzle pieces with one piece apart; puzzle
-cat + game_die: white dice with a cat face on one side; die roll luck
-cat + slot_machine: slot machine showing three cats in a row; jackpot casino gambling win
-cat + black_joker: joker playing card with a cat outline; card wild
-cat + camera: cat with camera lenses for eyes; photographer binoculars staring watching
-cat + frame_with_picture: framed portrait painting of a cat in a gold frame; art museum picture
-cat + art: cat splattered with colorful paint; painter messy artist rainbow splatter
-cat + lower_left_crayon: orange crayon with a cat face on the label; drawing coloring
-cat + microphone: singer cat in a pink jacket holding a microphone; singing karaoke pop star performer
-cat + headphones: cat wearing headphones; listening to music vibing dj gamer
-cat + film_frames: pink film strip with a cat face frame; movie cinema
-cat + clapper: movie clapperboard with cat faces; film action director
-cat + admission_tickets: red ticket with a cat face; admit one movie concert
-cat + iphone: phone with a cat on the lock screen wallpaper; selfie mobile cell
-cat + pager: pager showing a text cat face on its green screen; beeper retro message
-cat + fax: fax machine printing a picture of a cat; office retro
-cat + battery: orange battery with a cat face; fully charged energy power
-cat + low_battery: nearly empty battery with a cat face; low energy drained tired exhausted
-cat + floppy_disk: floppy disk with a cat picture on the label; save retro computer
-cat + computer: cat typing behind a laptop; hacker coding programmer working busy office
-cat + printer: printer printing a picture of a cat; office paper
-cat + money_with_wings: flying money bill with a cat face and wings; cash spending broke
-cat + scales: judge cat in a black robe holding a gavel; lawyer court law justice order
-cat + bulb: cat with a glowing lightbulb above its head; idea eureka smart thinking
-cat + shirt: pink t shirt with a cat print; tshirt clothes merch
-cat + mortar_board: cat wearing a graduation cap; graduate student school college congratulations
-cat + crown: cat wearing a gold crown with jewels; king queen royal prince princess
-cat + gem: blue crystal diamond cat face; gemstone jewel shiny ice
-cat + high_heel: flamenco dancer cat in a red dress; dancing salsa lady
-cat + athletic_shoe: cat running in a pink top; jogging runner exercise workout late
-cat + test_tube: scientist cat in a lab coat holding a flask; chemist science experiment
-cat + stethoscope: doctor cat in a white coat with a stethoscope; nurse vet medical hospital
-cat + dna: dna strand with a magnifying glass showing lots of tiny cats; genetics science
-cat + microscope: cat sitting in a petri dish; lab sample science specimen
-cat + magnet: cat shaped like a horseshoe magnet; attraction attracted
-cat + hammer_and_wrench: mechanic cat in blue overalls holding a wrench; repair fixing plumber engineer handyman
-cat + gear: thinking cat with gears turning above its head and a paw on its chin; pondering figuring out hmm
-cat + chains: cat in the middle of a broken chain; breaking free escaped freedom
-cat + linked_paperclips: yellow sticky note with a cat drawing held by a paperclip; note memo reminder
-cat + wastebasket: cat sitting in a trash can with crumpled paper; garbage bin rubbish
-cat + pencil2: cat in a pencil costume; writing school drawing
-cat + books: cat sitting on an open book reading; studying student library homework
-cat + chart_with_upwards_trend: chart with a red rising line and a cat outline; stocks going up growth
-cat + chart_with_downwards_trend: chart with a blue falling line and a cat outline; stocks going down crash loss
-cat + scissors: scissors with red handles and a cat face split across the two blades; cut snip haircut
-cat + newspaper: newspaper with a cat photo on the front page; news headline
-cat + package: cardboard box with a cat face printed on it; cat in a box delivery shipping
-cat + ballot_box_with_ballot: orange ballot box with a cat ballot paper going in; vote voting election
-cat + watch: wristwatch with tiny cat faces on the dial; time clock
-cat + alarm_clock: orange alarm clock with cat faces for numbers; wake up morning late time
-cat + bell: gold bell shaped like a cat with whiskers; ringing notification collar
-cat + mag_right: detective cat in a hat and trench coat holding a magnifying glass; sherlock spy investigating searching noir
-cat + crystal_ball: purple crystal ball with a cat face inside; fortune teller magic future psychic
-cat + amphora: orange greek vase with a cat face painted on it; pottery ancient jar
-cat + mouse_trap: cat sitting under a box propped up with a stick; trap caught bait if i fits i sits
-cat + lock: yellow padlock with a cat face on it; locked secure private
-cat + exclamation: shocked cat with exclamation marks for pupils and its mouth open; alarmed surprised gasp
-cat + question: yellow question mark with a confused cat as the dot; what huh wondering thinking
-cat + interrobang: exclamation mark and question mark with a shocked cat and a confused cat as the dots; what surprised
-cat + sos: red sos sign with a cat outline; help emergency
-cat + hotsprings: cat surrounded by steam in a hot spring; sauna steamy bath spa relaxing
-cat + mobile_phone_off: orange phone off sign with a cat on the phone; silent do not disturb
-cat + notes: music notes with cat faces as the note heads; singing song meow melody
-cat + radioactive_sign: glowing green mutant cat with three eyes; nuclear toxic radioactive
-cat + warning: cat with a yellow warning triangle above its head; caution danger alert
-cat + recycle: orange recycling arrows around a cat face; recycle reuse
-cat + white_check_mark: clipboard checklist of cat faces with a green check mark; done complete todo list
-cat + new: orange new sign with a cat outline; badge
-cat + free: orange free sign with a cat outline; badge
-cat + up: the word up spelled out with tiny cat faces; letters
-cat + ok: the word ok spelled out with tiny cat faces; okay letters
-cat + yin_yang: orange and white yin yang made of two cat faces; balance harmony
-cat + infinity: infinity symbol made of tiny cat faces; forever endless
-cat + right_anger_bubble: cat inside a spiky angry speech bubble; shouting yelling mad
-cat + speech_balloon: cat inside a speech bubble; talking saying meow chat message
-cat + grinning: grinning cat with a big open mouth smile; happy cheerful
-cat + smiley: smiling cat with big eyes and an open mouth; happy cheerful excited smile
-cat + smile: smiling cat with happy closed eyes and an open mouth; joyful glad smile
-cat + grin: beaming cat with a wide toothy smile showing its teeth; cheesy grin grinning
-cat + laughing: laughing cat with squinted eyes and an open mouth; haha lol xd hilarious smiling
-cat + sweat_smile: cat smiling nervously with a sweat drop; awkward laugh relieved phew oops
-cat + joy: cat crying tears of joy; laughing so hard lol lmao hilarious
-cat + rolling_on_the_floor_laughing: cat rolling on the floor laughing with tears; rofl lmao dying of laughter
-cat + sob: cat sobbing and crying with streams of tears pouring down; bawling very sad upset
-cat + wink: winking cat with a smile; playful flirty cheeky joking
-cat + kissing: cat puckering up for a kiss; smooch whistling kissing
-cat + kissing_smiling_eyes: kissing cat with smiling eyes; smooch kiss
-cat + kissing_closed_eyes: kissing cat with closed eyes and blushing cheeks; smooch kiss
-cat + kissing_heart: winking cat blowing a kiss with a red heart; love you mwah goodnight
-cat + smiling_face_with_3_hearts: smiling blushing cat surrounded by three red hearts; in love adoring loved affectionate
-cat + heart_eyes: cat with red heart eyes and an open smile; in love adore crush obsessed
-cat + star_struck: cat with star eyes and a big grin; amazed excited starstruck wow smile
-cat + partying_face: party cat with a striped party hat, a party blower and confetti; celebrating birthday woohoo
-cat + head_shaking_vertically: cat nodding its head yes with closed eyes; agree nod
-cat + upside_down_face: upside down smiling cat; silly sarcastic ironic smile
-cat + slightly_smiling_face: cat with a slight polite smile; fine okay content smiling
-cat + smiling_face_with_tear: smiling cat with a single tear; bittersweet touched grateful happy sad
-cat + face_holding_back_tears: cat with big watery eyes holding back tears; teary emotional touched about to cry
-cat + yum: smiling cat licking its lips with its tongue out; yummy delicious hungry tasty
-cat + stuck_out_tongue: cat sticking its tongue out; silly teasing blep playful
-cat + stuck_out_tongue_closed_eyes: cat sticking its tongue out with squinted eyes; silly teasing blep
-cat + stuck_out_tongue_winking_eye: winking cat sticking its tongue out; silly joking teasing blep
-cat + zany_face: crazy tilted cat with uneven eyes and its tongue out; goofy wild derpy silly unhinged
-cat + innocent: angel cat with a blue halo and a sweet smile; innocent good holy saint smiling
-cat + blush: smiling cat with rosy blushing cheeks; shy happy sweet pleased smile
-cat + relaxed: content cat with rosy cheeks, closed eyes and a gentle smile; calm peaceful happy smiling
-cat + smirk: smirking cat looking to the side; smug sly half smile flirty suggestive
-cat + relieved: relieved cat with peaceful closed eyes; calm content zen phew slight smile
-cat + pensive: sad pensive cat with closed eyes looking down; gloomy sorry regret
-cat + expressionless: cat with flat lines for eyes and mouth; blank annoyed done unimpressed
-cat + neutral_face: straight faced cat with a flat mouth; neutral meh blank unimpressed
-cat + no_mouth: cat with no mouth; speechless silent quiet
-cat + saluting_face: cat saluting with its paw; yes sir respect aye captain
-cat + thinking_face: thinking cat with a paw on its chin and a raised eyebrow; hmm wondering pondering suspicious
-cat + shushing_face: cat shushing with a paw over its lips; quiet shh secret hush
-cat + face_with_open_eyes_and_hand_over_mouth: wide eyed cat covering its mouth with a paw; gasp shocked oh no surprised
-cat + face_with_hand_over_mouth: blushing cat giggling behind its paw; oops tee hee shy laughing
-cat + yawning_face: yawning cat covering its mouth with a paw; sleepy tired bored yawn
-cat + hugging_face: smiling cat with open paws offering a hug; hugs cuddle toe beans jazz hands
-cat + face_with_peeking_eye: cat peeking through the paws covering its face; scared shy embarrassed cant watch cringe
-cat + scream: cat screaming in fear with a blue face and paws on its cheeks; terrified horrified shocked omg scream
-cat + face_with_raised_eyebrow: skeptical cat with one raised eyebrow; suspicious doubtful judging really
-cat + face_with_monocle: fancy cat wearing a monocle; inspecting curious classy detective hmm
-cat + unamused: unamused cat giving side eye with a frown; annoyed unimpressed grumpy meh
-cat + face_with_rolling_eyes: cat rolling its eyes; annoyed whatever sarcastic eyeroll
-cat + face_exhaling: cat sighing out a puff of air; exhale relieved tired phew sigh
-cat + triumph: cat huffing steam from its nose; frustrated fuming angry determined
-cat + angry: angry cat with a frown and furrowed brows; mad grumpy annoyed
-cat + rage: furious red cat scowling; enraged very angry mad pouting
-cat + face_with_symbols_on_mouth: angry red cat cursing with symbols covering its mouth; swearing furious censored
-cat + pleading_face: cat with huge sparkly pleading eyes; puppy eyes begging please cute sad
-cat + worried: worried cat with raised eyebrows and a frown; anxious concerned nervous
-cat + disappointed_relieved: sad cat with a sweat drop; anxious disappointed phew stressed
-cat + cry: sad cat crying a single tear; teardrop upset
-cat + white_frowning_face: frowning sad cat; unhappy upset frown
-cat + slightly_frowning_face: slightly frowning cat; unhappy disappointed a little sad frown
-cat + face_with_diagonal_mouth: cat with a crooked diagonal mouth; unsure meh skeptical confused
-cat + confused: confused cat with a slanted frown; puzzled unsure huh
-cat + zipper_mouth_face: cat with a zipper for a mouth; lips sealed secret quiet shut up
-cat + cold_sweat: anxious cat with a blue forehead and a sweat drop; nervous scared stressed panicking
-cat + fearful: scared cat with a blue forehead and an open mouth; afraid frightened shocked fear
-cat + anguished: anguished cat with an open frown; distressed upset shocked
-cat + frowning: frowning cat with its mouth open; dismayed upset shocked
-cat + open_mouth: surprised cat with its mouth open; wow shocked oh
-cat + hushed: surprised cat with raised eyebrows and a small open mouth; hushed stunned oh
-cat + astonished: astonished cat gasping with wide eyes; shocked amazed wow
-cat + flushed: flushed cat with wide eyes and blushing cheeks; embarrassed shocked shy awkward
-cat + exploding_head: cat with the top of its head exploding; mind blown shocked amazed
-cat + grimacing: grimacing cat clenching its teeth; awkward nervous yikes eek cringe
-cat + sweat: tired sad cat with a sweat drop on its forehead; stressed exhausted hard work
-cat + disappointed: disappointed sad cat with closed eyes; let down upset dejected
-cat + confounded: frustrated cat with scrunched eyes and a squiggly mouth; confounded stressed argh
-cat + persevere: struggling cat with scrunched eyes and a frown; persevering frustrated trying hard
-cat + weary: weary cat wailing with sad eyes; exhausted fed up dramatic whining
-cat + tired_face: tired cat crying out with scrunched eyes; exhausted fed up frustrated whining
-cat + dizzy_face: cat with x eyes and an open mouth; knocked out dead dizzy stunned
-cat + dotted_line_face: pale faded cat with a dotted outline; invisible disappearing ignored hidden
-cat + sleeping: sleeping cat with blue zzz; asleep snoring nap tired goodnight sleepy
-cat + sleepy: sleepy cat with a snot bubble; dozing asleep nap tired
-cat + drooling_face: drooling cat with a happy face; hungry want it delicious mouth watering
-cat + melting_face: melting cat dripping into a puddle; hot embarrassed dying inside awkward
-cat + face_in_clouds: cat with its face hidden in clouds; foggy dazed confused spaced out head in the clouds
-cat + woozy_face: woozy cat with a wavy mouth and droopy eyes; drunk tipsy dizzy dazed
-cat + hot_face: overheated red cat sweating with its tongue out; hot heat summer thirsty panting
-cat + cold_face: frozen blue cat with icicles, snow and chattering teeth; freezing cold winter shivering
-cat + nauseated_face: green nauseated cat about to be sick; queasy disgusted gross ill
-cat + face_vomiting: cat throwing up green vomit; puking sick gross disgusted hairball
-cat + face_with_bags_under_eyes: exhausted cat with bags under its eyes; tired sleepless worn out
-cat + sneezing_face: cat sneezing into a white tissue; sick cold allergies achoo
-cat + face_with_thermometer: sick cat with a thermometer in its mouth; fever ill flu unwell
-cat + face_with_head_bandage: hurt cat with a bandage wrapped around its head; injured ouch pain
-cat + mask: cat wearing a white medical face mask; sick covid doctor germs
-cat + face_with_cowboy_hat: cowboy cat in a brown hat with a big smile; yeehaw western howdy sheriff smiling
-cat + money_mouth_face: cat with dollar sign eyes and a green money tongue; rich greedy cash payday
-cat + sunglasses: cool cat wearing black sunglasses with a smile; shades chill confident summer smiling
-cat + nerd_face: smiling nerd cat with big glasses and buck teeth; geek smart studying
-cat + disguised_face: cat in disguise with glasses, a fake nose, eyebrows and a mustache; incognito spy
-cat + lying_face: lying cat with a long pinocchio nose; liar fibbing
-cat + clown_face: clown cat with white makeup, a red nose and red hair; circus silly joker fool smile
-cat + ghost: white ghost cat with ears, winking with its little arms out; spooky boo halloween
-cat + hankey: brown poop cat with ears and big eyes; poo crap turd smile
-cat + alien: grey alien cat with big black eyes; ufo extraterrestrial space
-cat + space_invader: pink pixel art cat; retro video game arcade 8 bit
-cat + robot_face: grey metal robot cat with an antenna; robocat machine bot
-cat + japanese_ogre: red oni demon cat with horns and fangs; ogre monster scary mask
-cat + smiling_imp: grinning purple devil cat with horns; evil mischievous naughty demon smile
-cat + imp: angry purple devil cat with horns; evil mad demon
-cat + cupid: smiling cat with happy closed eyes and a crown of pink hearts; in love lovestruck valentine
-cat + gift_heart: pink heart with a yellow ribbon bow and a cat face; valentine gift present love
-cat + sparkling_heart: smiling cat with an open mouth and yellow sparkles; sparkling shiny delighted love happy
-cat + heartpulse: heart shaped cat face inside a glowing pink heart; growing heart love
-cat + heartbeat: smiling cat with beating lines pulsing around it; heartbeat excited thump love happy
-cat + revolving_hearts: two cats cuddling with red hearts above them; couple in love together best friends
-cat + two_hearts: smiling cat with two pink hearts; love affection happy
-cat + love_letter: happy cat holding a love letter envelope with hearts; valentine mail message smiling
-cat + heavy_heart_exclamation_mark_ornament: big yellow heart exclamation mark with a little cat as the dot; love
-cat + mending_heart: yellow heart shaped cat wrapped in a bandage; healing recovering mending heart
-cat + broken_heart: sad cat with a broken red heart above it; heartbroken breakup hurt
-cat + skull: grey skull cat with ears; skeleton dead spooky halloween
+# Before the semicolon: what is literally in the picture (shapes, parts, colours, pose), as
+# short phrases separated by commas. These words count the most, and two search words that
+# sit next to each other in a phrase ("red rose") count a little extra.
+# After the semicolon: the idea, moods, uses, slang, and things it could be mistaken for.
+# Every cat image has a line, written by looking at it. Main colours are added automatically
+# from colors.txt. Rebuild with build_index.py.
+
+# faces
+cat + magic_wand: plain simple cat face, wide chubby blob head, dot eyes, little w mouth, whiskers; basic normal regular default ordinary classic old android blob style retro round fat loaf kitty head
+cat + grinning: grinning cat, round open eyes, big open mouth smile, pink tongue; happy cheerful glad excited smiling
+cat + smiley: smiling cat, tall oval eyes, big open mouth smile; happy cheerful excited glad grinning
+cat + smile: smiling cat, happy closed curved eyes, open mouth laughing; joyful glad laugh haha eyes closed
+cat + grin: beaming cat, closed curved eyes, wide toothy grin showing all its white teeth; cheesy grinning smile eee teeth showing
+cat + laughing: laughing cat, eyes squeezed shut like an x, open mouth; haha lol xd hilarious squinting scrunched smiling
+cat + sweat_smile: cat smiling nervously, closed eyes, open mouth laugh, blue sweat drop on its forehead; awkward laugh relieved phew oops embarrassed nervous close call
+cat + joy: cat laughing with tears of joy, closed eyes, open mouth, two big blue tear drops; crying laughing so hard lol lmao hilarious happy tears
+cat + rolling_on_the_floor_laughing: cat tilted over on its side rolling on the floor laughing, eyes squeezed shut, tears flying; rofl lmao dying of laughter crying laughing sideways tipped
+cat + sob: cat sobbing, two streams of blue tears pouring down like rivers, mouth wide open wailing, eyes closed; crying bawling waterfall very sad upset devastated heartbroken
+cat + wink: winking cat, one eye closed, one eye open, smile; playful flirty cheeky joking
+cat + kissing: cat puckering its lips for a kiss, round open eyes; smooch whistling kissing kissy pout
+cat + kissing_smiling_eyes: kissing cat, happy closed curved eyes, puckered lips; smooch kiss kissy whistling
+cat + kissing_closed_eyes: kissing cat, closed eyes, puckered lips, pink blushing cheeks; smooch kiss kissy rosy
+cat + kissing_heart: winking cat blowing a kiss, small red heart by its puckered lips, one eye closed; love you mwah goodnight flirty kissy
+cat + smiling_face_with_3_hearts: smiling cat, three red hearts floating around its face, closed happy eyes, pink cheeks; in love adoring loved affectionate feeling loved blushing
+cat + heart_eyes: cat with big red hearts for eyes, open mouth smile; in love adore crush obsessed lovestruck heart shaped eyes
+cat + star_struck: cat with orange red stars for eyes, big open grin; amazed excited starstruck wow dazzled fan star shaped eyes
+cat + partying_face: party cat, striped cone party hat, blowing a party horn blower, confetti, pink cheeks; celebrating birthday woohoo celebration noisemaker festive new year
+cat + head_shaking_vertically: cat nodding its head up and down, motion lines above, closed eyes, small smile; yes agree nod nodding
+cat + upside_down_face: upside down cat face, flipped the wrong way up, ears at the bottom, small smile; silly sarcastic ironic inverted
+cat + slightly_smiling_face: cat with a slight little smile, round dot eyes; polite fine okay content smiling subtle small calm
+cat + smiling_face_with_tear: smiling cat with a single blue tear on its cheek, round eyes; bittersweet touched grateful happy sad crying smiling through pain
+cat + face_holding_back_tears: cat with big round watery shiny eyes holding back tears, raised sad eyebrows, small smile; teary emotional touched about to cry welling up wet eyes
+cat + yum: smiling cat licking its lips, pink tongue out to the side, closed happy eyes; yummy delicious hungry tasty savoring
+cat + stuck_out_tongue: cat sticking its pink tongue out, round eyes, open mouth; silly teasing blep playful tongue hanging
+cat + stuck_out_tongue_closed_eyes: cat sticking its pink tongue out, eyes squeezed shut like an x; silly teasing blep scrunched squinting
+cat + stuck_out_tongue_winking_eye: winking cat sticking its pink tongue out, one eye closed, one big round eye; silly joking teasing blep
+cat + zany_face: crazy tilted cat, one big eye and one small eye, pink tongue out, wide grin; goofy wild derpy silly unhinged uneven eyes different sizes
+cat + innocent: angel cat, blue halo ring floating above its head, closed happy eyes, sweet smile; innocent good holy saint smiling circle over head
+cat + blush: smiling cat, pink rosy blushing cheeks, closed curved eyes; shy happy sweet pleased smile content
+cat + relaxed: content cat, pink rosy cheeks, closed curved eyes, gentle smile; calm peaceful happy smiling blushing
+cat + smirk: smirking cat, half closed eyes looking sideways, lopsided half smile, raised eyebrows; smug sly flirty suggestive side look
+cat + relieved: relieved cat, peaceful closed eyes, slight smile; calm content zen phew serene
+cat + pensive: sad pensive cat, closed eyes looking down, sad eyebrows, small flat mouth; gloomy sorry regret thoughtful dejected
+cat + expressionless: cat with flat horizontal lines for eyes and a straight line mouth; blank annoyed done unimpressed dash eyes deadpan
+cat + neutral_face: straight faced cat, dot eyes, flat straight line mouth; neutral meh blank unimpressed poker face stare
+cat + no_mouth: cat with no mouth, only eyes and a nose; speechless silent quiet mouthless missing mouth
+cat + saluting_face: cat saluting, paw raised to its forehead, straight mouth; yes sir respect aye captain soldier salute
+cat + thinking_face: thinking cat, orange paw on its chin, one raised eyebrow, frown, eyes looking up; hmm wondering pondering suspicious hand on chin
+cat + shushing_face: cat shushing, paw finger held in front of its lips; quiet shh secret hush be quiet
+cat + face_with_open_eyes_and_hand_over_mouth: cat covering its mouth with a paw, round wide open eyes; gasp shocked oh no surprised oops
+cat + face_with_hand_over_mouth: cat giggling behind its paw, paw over its mouth, closed happy eyes, pink cheeks; oops tee hee shy laughing hehe
+cat + yawning_face: yawning cat, mouth wide open, paw held in front of its mouth, eyes closed; sleepy tired bored yawn
+cat + hugging_face: smiling cat holding up both paws, pink toe beans, closed happy eyes, pink cheeks, big smile; hugs cuddle jazz hands open arms paw pads
+cat + face_with_peeking_eye: cat hiding its face behind its paws, one white eye peeking through its fingers; scared shy embarrassed cant watch cringe peek
+cat + scream: cat screaming in fear, both paws on its cheeks, blue forehead, white wide eyes, long open mouth; terrified horrified shocked omg home alone hands on face
+cat + face_with_raised_eyebrow: skeptical cat, one raised eyebrow, straight mouth; suspicious doubtful judging really hmm
+cat + face_with_monocle: fancy cat wearing a monocle, one round gold eyeglass on a chain over one eye, raised eyebrow, frown; inspecting curious classy posh rich detective hmm eyepiece
+cat + unamused: unamused cat, half closed eyes looking sideways, frown; annoyed unimpressed grumpy meh side eye not impressed
+cat + face_with_rolling_eyes: cat rolling its eyes, big white eyes looking up, flat mouth; annoyed whatever sarcastic eyeroll eye roll
+cat + face_exhaling: cat sighing, blowing out a white puff of air cloud from its mouth, tired half closed eyes, sad eyebrows; exhale relieved tired phew sigh breath
+cat + triumph: cat huffing two white puffs of steam from its nose, closed eyes, angry eyebrows, frown; frustrated fuming angry determined snorting huff
+cat + angry: angry cat, slanted angry eyebrows, frown; mad grumpy annoyed cross
+cat + rage: furious red orange cat face, angry eyebrows, deep frown; enraged very angry mad pouting scowling
+cat + face_with_symbols_on_mouth: angry red orange cat cursing, black bar with white symbols covering its mouth, angry eyebrows; swearing furious censored cussing rectangle
+cat + pleading_face: cat with huge round sparkly brown eyes, white shine in its eyes, sad raised eyebrows, tiny frown; puppy eyes begging please cute sad puss in boots
+cat + worried: worried cat, raised sad eyebrows, frown; anxious concerned nervous uneasy
+cat + disappointed_relieved: sad cat, blue sweat drop on the side of its forehead, sad eyebrows, frown; anxious disappointed phew stressed relieved
+cat + cry: sad cat crying a single blue tear on its cheek, sad eyebrows, frown; teardrop upset one tear
+cat + white_frowning_face: frowning sad cat, big frown, dot eyes; unhappy upset
+cat + slightly_frowning_face: slightly frowning cat, small slight frown, dot eyes; unhappy disappointed a little sad
+cat + face_with_diagonal_mouth: cat with a crooked diagonal slanted line for a mouth, dot eyes; unsure meh skeptical confused
+cat + confused: confused cat, slanted crooked frown, dot eyes; puzzled unsure huh
+cat + zipper_mouth_face: cat with a zipper for a mouth, mouth zipped shut, dot eyes; lips sealed secret quiet shut up zip
+cat + cold_sweat: anxious cat, blue forehead, blue sweat drop, open frowning mouth; nervous scared stressed panicking blue top of head
+cat + fearful: scared cat, blue forehead, raised eyebrows, open mouth; afraid frightened shocked fear blue top of head
+cat + anguished: anguished cat, raised sad eyebrows, open frowning mouth; distressed upset shocked
+cat + frowning: frowning cat, mouth open in a frown, dot eyes; dismayed upset shocked
+cat + open_mouth: surprised cat, round open mouth like an o, dot eyes; wow shocked oh circle mouth
+cat + hushed: surprised cat, raised eyebrows, small round open mouth; hushed stunned oh tiny mouth
+cat + astonished: astonished cat gasping, wide eyes, raised eyebrows, open mouth showing teeth; shocked amazed wow
+cat + flushed: flushed cat, wide round white eyes, pink blushing cheeks, small flat mouth, raised eyebrows; embarrassed shocked shy awkward
+cat + exploding_head: cat with the top of its head exploding in a mushroom cloud, wide eyes, open mouth, colourful sparks; mind blown shocked amazed brain explosion blowing up
+cat + grimacing: grimacing cat, clenched white teeth in a rectangle mouth, dot eyes; awkward nervous yikes eek cringe gritted teeth
+cat + sweat: tired sad cat, blue sweat drop on its forehead, closed downcast eyes, frown; stressed exhausted hard work
+cat + disappointed: disappointed sad cat, closed downcast eyes, frown; let down upset dejected
+cat + confounded: frustrated cat, eyes squeezed shut tight, squiggly zigzag wavy mouth; confounded stressed argh scrunched
+cat + persevere: struggling cat, eyes squeezed shut tight, hard frown, eyebrows; persevering frustrated trying hard scrunched
+cat + weary: weary cat wailing, sad closed droopy eyes, open triangle mouth; exhausted fed up dramatic whining tired crying out
+cat + tired_face: tired cat crying out, eyes squeezed shut tight, open mouth; exhausted fed up frustrated whining scrunched tantrum
+cat + dizzy_face: cat with x eyes, crosses for eyes, round open mouth; knocked out dead dizzy stunned
+cat + dotted_line_face: pale faded cream cat, dashed dotted outline, dot eyes; invisible disappearing ignored hidden ghosted see through fading
+cat + sleeping: sleeping cat, closed eyes, open mouth, blue zzz above its head; asleep snoring nap tired goodnight sleepy
+cat + sleepy: sleepy cat asleep, blue snot bubble from its nose, closed eyes, open mouth; dozing nap tired nose bubble
+cat + drooling_face: drooling cat, blue drool dripping from its mouth, closed happy eyes, smile; hungry want it delicious mouth watering saliva liquid
+cat + last_quarter_moon_with_face: yellow crescent moon with a cat face in profile, ears, whiskers; sleepy half moon kitty night goodnight
+cat + sun_with_face: cat face as a shining sun, pointed sun rays all around its face; sunny sunshine summer bright good morning
+cat + melting_face: melting cat face dripping into a puddle, smile; hot embarrassed dying inside awkward wax
+cat + face_in_clouds: cat face hidden in white clouds, fog around its head, dot eyes; foggy dazed confused spaced out head in the clouds cloudy mist
+cat + woozy_face: woozy cat, wavy squiggly mouth, uneven droopy eyes, pink cheeks; drunk tipsy dizzy dazed
+cat + hot_face: overheated red orange cat, pink tongue hanging out, blue sweat drops; hot heat summer thirsty panting sweating sunburn
+cat + cold_face: frozen blue cat face, clenched chattering teeth, icicles, snow on its head, snowflakes; freezing cold winter shivering ice
+cat + nauseated_face: green sick cat face, puffed cheeks, wavy mouth, half closed eyes, sad eyebrows; nauseated queasy disgusted gross ill about to throw up
+cat + face_vomiting: cat throwing up, green vomit pouring from its mouth, eyes squeezed shut; puking sick gross disgusted hairball barf green liquid
+cat + face_with_bags_under_eyes: exhausted cat, dark bags under its tired half open eyes, flat mouth; tired sleepless worn out dark circles
+cat + sneezing_face: cat sneezing into a white tissue held over its nose, eyes squeezed shut; sick cold allergies achoo blowing nose handkerchief
+cat + face_with_thermometer: sick cat, red thermometer in its mouth, sad eyebrows, flushed cheek; fever ill flu unwell temperature
+cat + face_with_head_bandage: hurt cat, white bandage wrapped around its head, sad frown; injured ouch pain head injury cloth
+cat + mask: cat wearing a white medical face mask over its nose and mouth, closed eyes; sick covid doctor germs surgical
+cat + face_with_cowboy_hat: cowboy cat, brown cowboy hat, big open smile; yeehaw western howdy sheriff smiling
+cat + money_mouth_face: cat with green dollar signs for eyes, green money tongue sticking out with a dollar sign; rich greedy cash payday dollar bill
+cat + sunglasses: cool cat wearing black sunglasses, smile; shades chill confident summer smiling dark glasses
+cat + nerd_face: nerd cat, big black glasses, open smile with two buck teeth; geek smart studying dork square glasses
+cat + disguised_face: cat in disguise, blue swirly glasses, thick black eyebrows, big pink fake nose, black mustache; incognito spy groucho funny glasses
+cat + lying_face: lying cat, long pointy pinocchio nose sticking out sideways, raised eyebrow, slanted frown; liar fibbing nose growing
+cat + clown_face: clown cat, white face paint, red curly hair puffs, red ball nose, big red smile, pink cheeks; circus silly joker fool makeup
+cat + ghost: white ghost cat with ears, winking, little arms out, floating sheet shape; spooky boo halloween phantom
+cat + hankey: brown poop cat, swirl pile shape with ears, big white eyes, open smile; poo crap turd chocolate swirl soft serve
+cat + alien: grey alien cat head, huge black slanted eyes, small smile; ufo extraterrestrial space martian
+cat + space_invader: pink pixel art cat outline made of squares; retro video game arcade 8 bit pixelated magenta blocky
+cat + robot_face: grey metal robot cat, round blue eyes, red knobs for ears, antenna with a red light, square grill teeth; robocat machine bot android bolts
+cat + japanese_ogre: red oni demon cat mask, yellow horns, white fangs, angry eyes; ogre monster scary devil
+cat + jack_o_lantern: orange pumpkin with cat ears, green stem, carved triangle eyes, jagged carved mouth, black whiskers; jack o lantern halloween spooky
+cat + smiling_imp: grinning purple devil cat, horns, evil grin, angry eyebrows; evil mischievous naughty demon smile smiling
+cat + imp: angry purple devil cat, horns, frown, angry eyebrows; evil mad demon frowning
+cat + skull: white grey skull with cat ears, big black eye holes, bone; skeleton dead spooky halloween skull head
+cat + eyes: cat with big white googly eyes looking sideways to the left; staring side eye watching
+cat + eye: one eyed cyclops cat, a single giant eye in the middle of its face; staring watching one eye
+cat + biting_lip: cat biting its lower lip with one tooth, raised eyebrows; flirty nervous fang
+cat + dizzy: dizzy cat, spiral swirl eyes, wavy mouth, yellow ring of stars circling around its head; hypnotized knocked out confused seeing stars dazed
+cat + mushroom: tripping cat, spiral swirl eyes, wavy mouth, red mushroom with white dots on its head; high trippy dazed crazy toadstool stoned
+cat + exclamation: shocked cat, white eyes with black exclamation marks for pupils, mouth open; alarmed surprised gasp exclamation points
+
+# hearts and symbols
+cat + fire: small cat face inside a big orange flame, fire in its eyes; on fire burning kitty lit hot flaming flames
+cat + star: cat in a yellow star costume, star with a cat face, body and tail; star shaped
+cat + star2: cat with small yellow sparkling stars in an arc over its head; seeing stars dazzled glowing sparkles
+cat + boom: red orange explosion burst with tiny cats flying out; exploding bang blast chaos
+cat + 100: red number 100 underlined, small cat sitting in front; hundred percent perfect score agree numbers
+cat + bubbles: see through light blue bubble cat face, transparent outline; soap bubble glass kitty clear
+cat + hole: cat peeking out of a dark grey round hole in the ground; hiding popping out manhole sewer circle
+cat + confetti_ball: gold party ball opening above a cat, confetti and streamers falling; celebration congratulations party popper
+cat + hearts: heart shaped yellow cat face with ears; love
+cat + cupid: smiling cat, pink hearts floating on top of its head, closed happy eyes, pink cheeks; in love lovestruck valentine crown of hearts
+cat + gift_heart: pink heart shaped box with a yellow ribbon bow and a cat face; valentine gift present love chocolate box
+cat + sparkling_heart: happy cat, open mouth smile, closed eyes, yellow four point sparkles; sparkling shiny delighted love twinkles
+cat + heartpulse: heart shaped cat face in front of a big pale pink heart; growing heart love glow behind
+cat + heartbeat: smiling cat, closed eyes, open mouth, curved shake lines vibrating around it; heartbeat excited thump love happy vibrating shaking buzzing
+cat + revolving_hearts: two orange cats sitting cheek to cheek cuddling, red hearts above them; couple in love together best friends kittens nuzzling
+cat + two_hearts: happy cat, closed eyes, open mouth, two pink hearts floating beside it; love affection
+cat + love_letter: happy cat holding a white envelope sealed with a red heart, small hearts; love letter valentine mail message card
+cat + heavy_heart_exclamation_mark_ornament: big yellow heart above a tiny cat face, heart exclamation mark with the cat as the dot; love small cat below
+cat + mending_heart: yellow heart shaped cat face wrapped in a white bandage; healing recovering mending heart bandaged
+cat + broken_heart: sad cat, broken cracked red heart above its head, frown; heartbroken breakup hurt split heart
+cat + kiss: cat covered in red lipstick kiss marks, red lips prints on its face; kissed all over smooched loved kisses
+cat + people_hugging: orange cat and dark grey cat hugging, curled up together; two cats couple snuggling cuddle ginger
+cat + speaking_head_in_silhouette: orange silhouette of a head in profile talking, white cat outline inside, sound lines from its mouth; speaking meowing shouting person
+cat + footprints: two blue paw prints; cat tracks pawprints paw marks
+cat + microbe: green germ blob with a small cat inside; bacteria virus microbe sick
+cat + +1: orange cat paw giving a thumbs up, pink pad; like approve good job yes ok thumb pointing up
+cat + facepunch: cat with its paw in a fist in front, fist bump; punch bro knuckles
+cat + muscle: striped orange cat arm flexing its bicep; strong buff gym muscles flex
+cat + raised_hands: two orange cat paws raised in the air, pink toe beans paw pads, lines above; hooray praise high five celebrate
+cat + pray: two cat paws pressed together praying; please thank you begging namaste prayer folded
+cat + index_pointing_at_the_viewer: cat pointing its paw finger at you; chosen pointing at me
+cat + shrug: cat shrugging, both paws up, arms out, orange sweater; idk dunno whatever no idea dont know
+cat + question: big yellow question mark with a small confused cat as the dot, paw on its chin; what huh wondering thinking
+cat + interrobang: yellow exclamation mark and question mark with two small cats as the dots, one shocked, one confused; what surprised
+cat + sos: red square sos sign with a white cat outline; help emergency
+cat + hotsprings: cat in a white bathrobe surrounded by pale blue steam, see through face; hot spring sauna steamy bath spa relaxing towel
+cat + mobile_phone_off: orange square sign, white phone with a cat outline and the letters ff for off; silent do not disturb phone off
+cat + notes: yellow music notes with cat heads as the notes; singing song meow melody musical
+cat + radioactive_sign: glowing green outlined mutant cat with three eyes, a third eye on its forehead; nuclear toxic radioactive aura glow
+cat + warning: cat with a yellow warning triangle and exclamation mark above its head; caution danger alert
+cat + recycle: orange and yellow recycling arrows around a cat face; recycle reuse triangle
+cat + white_check_mark: orange clipboard checklist with three cat faces and a green check mark; done complete todo to do list tick
+cat + new: orange square sign with the word new in white letters and a cat outline; badge
+cat + free: orange square sign with the word free in white letters and a cat outline; badge
+cat + up: the word up spelled out with tiny cat faces, letters u p; text
+cat + ok: the word ok spelled out with tiny cat faces, letters o k; okay text
+cat + yin_yang: orange and white yin yang circle made of two cat faces; balance harmony symbol
+cat + infinity: infinity symbol made of tiny cat faces, sideways figure eight loop; forever endless
+cat + right_anger_bubble: cat inside a black spiky jagged speech bubble; shouting yelling mad angry
+cat + speech_balloon: cat inside a round black outlined speech bubble; talking saying meow chat message
+
+# plants and weather
+cat + parachute: small cat floating down on a yellow striped parachute; skydiving falling landing sky diving
+cat + bouquet: happy cat holding a colourful bouquet of flowers, closed eyes; giving flowers gift thank you congratulations smiling
+cat + rose: cat grinning with a red rose held in its teeth; romantic flirting tango charming smile flower in mouth
+cat + wilted_flower: sad cat next to a wilted bouquet of dead brown and red roses, closed eyes, frown; rejected heartbroken disappointed dying dried flowers
+cat + hibiscus: pink hawaiian shirt with orange and yellow flowers, green leaves and cat faces; aloha vacation tropical summer pattern
+cat + tulip: cat wearing a flower crown of pink, purple and yellow flowers on its head; pretty spring floral wreath
+cat + cherry_blossom: cat with one pink cherry blossom flower by its ear; pretty cute spring sakura
+cat + white_flower: pink scalloped flower outline stamp with a cat face drawing inside; well done good job zigzag
+cat + blossom: cat face in the middle of a white daisy flower, white petals around its face; flower
+cat + seedling: green cat face with two green leaves sprouting on top of its head; plant leaf growing sprout
+cat + cactus: green cactus cat sitting, yellow spikes; prickly spiky plant thorns succulent
+cat + evergreen_tree: cat clinging to the top of a green christmas pine tree; stuck in tree knocking over xmas hanging on
+cat + mountain: cat rock climber in a pink outfit with a rope climbing a grey cliff wall; climbing hiking mountain mountaineer hanging
+cat + wood: light brown carved wooden cat figure standing; wood carving sculpture statue toy timber
+cat + rock: grey stone cat statue on a base; sculpture carved rock monument
+cat + snowman_without_snow: white snowman cat, black top hat, stick arms, whiskers; snow winter christmas frosty
+cat + ocean: small cat surfing inside a big blue ocean wave; surfer beach water sea
+cat + wind_blowing_face: light blue cat face in profile blowing a swirl of wind, side view; windy breeze blowing air cold
+cat + cyclone: many tiny cat faces arranged in a spiral swirl circle; vortex hypnotic galaxy of cats lots
+cat + tornado: scared cat peeking from the top of a grey tornado funnel; twister storm swept away help spinning whirlwind
+cat + volcano: orange volcano with cat ears and an angry face erupting lava and smoke; furious exploding rage mountain
+cat + sunrise_over_mountains: cat face rising like the sun with rays over dark mountains, orange sky; sunrise sunset good morning landscape
+cat + partly_sunny: yellow sun cat with rays peeking from behind a white grey cloud; weather sunny cloudy
+cat + cloud: angel cat with a halo and wings standing on a white cloud; heaven rip dead passed away
+cat + rain_cloud: sad wet cat crying, sitting under a grey rain cloud with blue rain drops; rained on soaked gloomy depressed rainy
+cat + lightning: black cat skeleton x ray inside a yellow spiky lightning flash, grey cloud; struck electrocuted zapped shocked thunder bones
+cat + umbrella: orange umbrella shaped like a cat face with ears and whiskers, pink handle; rain cover brolly
+cat + rainbow: rainbow coloured cat face, red yellow green blue; pride colorful gay lgbt multicolor
+cat + milky_way: dark blue and purple galaxy cat full of white stars; space cosmic night sky nebula
+cat + earth_africa: blue cat sitting with planet earth around its head like a hood, blue and green globe; world global
+
+# animals
+cat + see_no_evil: cat covering its eyes with both paws; hiding cant look embarrassed ashamed shy paws over eyes
+cat + monkey_face: brown monkey head with round ears and a cat face with whiskers; monkey cat hybrid
+cat + lion_face: happy lion cat sitting, fluffy brown mane, closed eyes, open smile; king big cat roar smiling
+cat + tiger: cat sitting in an orange tiger suit with black stripes; tiger cub big cat striped costume
+cat + cat: cat wearing an orange cat hood; double cat inside a cat costume kitty
+cat + dog: cat wearing a cream dog hood, brown floppy ear, dog nose, tongue out; dog costume puppy disguise mask
+cat + wolf: cat in a grey wolf hood with pointy ears; wolf costume
+cat + bear: cat in a brown bear hood with round ears; bear costume teddy
+cat + koala: cat in a grey koala hood with fluffy round ears; koala costume
+cat + panda_face: black and white panda cat, white face, black eye patches, black ears; panda coloured kitty
+cat + mouse: happy cat with a little grey mouse with pink ears under its chin, closed eyes; caught mouse friends hugging smiling holding
+cat + rabbit: cat in a grey bunny hood with tall ears, pink inside; rabbit costume easter long ears
+cat + fox_face: cat in an orange fox hood with white cheeks and pointed ears; fox costume
+cat + raccoon: cat wearing a grey furry raccoon hat with a striped grey tail; coonskin cap fur hat
+cat + cow: cat in a white cow suit with black patches, horns and a bell; spotted costume moo
+cat + pig: pink pig with a cat face, pig snout nose and floppy pink ears; piggy cat hybrid
+cat + unicorn_face: unicorn cat, striped purple and blue horn on its forehead, big black sparkly eyes, white sparkles; magical caticorn rainbow
+cat + dragon: golden orange chinese dragon coiled in a circle around a small cat in a glowing blue ball; lunar new year orb
+cat + turtle: green cat with a dark green turtle shell on its back, walking; tortoise slow
+cat + snake: cat sitting with a green snake wrapped around its body; coiled scarf
+cat + frog: cat in a green frog hood with big frog eyes; frog costume hat inside frog head
+cat + poodle: cat with white fluffy poodle fur, grey pom pom puffs on its head and tail, tongue out; fancy groomed poofy fur balls haircut
+cat + racehorse: small cat riding on a brown galloping horse; jockey cowboy running
+cat + goat: cat in a brown goat hood with long curved horns and a grey beard; goat costume
+cat + deer: cat in a brown deer hood with antlers; reindeer costume christmas rudolph
+cat + llama: small orange cat sitting on top of a white fluffy llama; alpaca riding
+cat + sloth: brown sloth face with a cat nose, mouth and whiskers; sleepy slow lazy sloth cat hybrid
+cat + hedgehog: cat in a brown spiky hedgehog hood; hedgehog costume spikes
+cat + bat: orange cat sitting with brown bat wings spread; vampire halloween flying dracula
+cat + owl: cat in a brown owl costume with ear tufts and a feathered belly; owl hood wise suit feathers
+cat + bird: guilty happy cat, orange paw covering its mouth, blue feather sticking out, closed eyes; ate the bird eating canary oops eaten
+cat + chicken: cat in a white chicken hood with a red comb crest and yellow beak; rooster costume hen
+cat + goose: cat in a white goose hood with an orange beak bill; duck costume honk
+cat + dove_of_peace: winking cat with a white dove holding a green olive branch sitting on its head; bird friend peace pigeon
+cat + flamingo: pink cat standing upright with grey wings; hairless sphynx pink kitty
+cat + penguin: black and white tuxedo cat sitting, white chest, bow tie; formal fancy gentleman tux
+cat + shark: cat face inside the open jaws of a grey shark hood, white teeth, red gums; shark costume eaten mouth
+cat + whale: cat in a blue whale hood with a water spout; whale costume hat
+cat + fish: mermaid cat, cat upper body with a blue fish tail; purrmaid swimming
+cat + crab: orange crab cat with claws and crab legs; crabby pinching
+cat + octopus: cat in an orange octopus hood with tentacles arms; squid costume
+cat + scorpion: orange scorpion with a cat face, pincers claws and a curled stinger tail; bug
+cat + spider: dark grey spider with a cat face and eight legs; creepy halloween bug
+cat + snail: cat with an orange spiral snail shell on its back; slow slug
+cat + cockroach: orange cockroach bug body with a cat head, long antennae feelers, legs; insect roach cricket grasshopper gross
+cat + bee: yellow round bee cat with black stripes and two antennae; bumblebee buzz striped
+cat + ladybug: red ladybug cat face with black spots dots and antennae; ladybird bug
+cat + butterfly: standing cat with orange and black monarch butterfly wings; fairy wings
+
+# food
+cat + strawberry: red strawberry cat face with yellow seeds and a green leaf top; berry fruit leaves hat
+cat + cherries: cat sitting in a round red cherry costume with a stem and a green leaf; cherry fruit suit
+cat + watermelon: watermelon cat face, pink red inside, green rind ears; fruit summer melon
+cat + tangerine: happy messy cat eating a peeled tangerine, orange slices segments, peel, pink cheeks, closed eyes; orange fruit snack mandarin clementine
+cat + mango: mango coloured cat face fading red orange to green, green leaf and red stem on its head; fruit tropical gradient
+cat + pineapple: cat sitting inside a pineapple body, spiky green leaves crown on top; fruit tropical
+cat + banana: cat with a yellow banana peel over its head; banana cat fruit peeled hat
+cat + lemon: yellow lemon shaped cat face with ears and a green leaf; sour citrus fruit
+cat + tomato: red tomato cat face with a green star shaped stem leaf on top; vegetable
+cat + hot_pepper: drooling blushing cat, red chili peppers reflected in its big eyes, drool; craving spicy hungry want it mouth watering wants
+cat + carrot: orange carrot cat face with green bushy leaves growing from the top of its head; vegetable broccoli tree leafy top
+cat + pea_pod: two small cats tucked inside a green pea pod; kittens snuggled sleeping peas in a pod bean
+cat + avocado: green avocado half with a dark brown siamese cat sitting as the pit in the middle; avocato
+cat + bread: cat with its face poking through a slice of bread, brown loaf, cat body sitting; bread cat inbread toast meme sandwich
+cat + fried_egg: chef cat, tall white chef hat, white jacket, holding a black frying pan with a cat face egg; cook cooking breakfast frying
+cat + cheese_wedge: orange yellow cheese cat face with round holes, closed happy eyes, smile; swiss cheese cheesy
+cat + poultry_leg: cat shaped like a chicken drumstick leg on a white bone; fried chicken meat turkey
+cat + pizza: pizza cat face with red pepperoni circles toppings and cheese; pizza slice
+cat + hotdog: cat sitting in a hot dog bun costume with a yellow mustard zigzag; hotdog sausage wiener
+cat + spaghetti: cat face made of yellow spaghetti noodles with red tomato sauce and meatballs; pasta
+cat + fish_cake: white bumpy edged circle with a pink cat face outline swirl; fish cake narutomaki ramen topping stamp badge
+cat + fortune_cookie: tan folded fortune cookie with a paper slip showing a cat; lucky fortune
+cat + birthday: cat head as a birthday cake with three lit candles on top, orange frosting; happy birthday party candles on head
+cat + cupcake: cat cupcake in a blue wrapper liner, pink and white frosting, sprinkles; dessert sweet birthday muffin icing
+cat + candy: pink striped wrapped candy with twisted ends and a cat face; sweet treat wrapper
+cat + ice_cube: light blue ice sculpture figure of a cat standing; frozen statue cold icy
+cat + beverage_box: yellow juice box carton with a pink top, a straw and a cat logo; drink
+cat + coffee: cozy cat holding a steaming cup of coffee, steam, closed eyes, pink blushing cheeks; drinking tea morning relaxed warm mug latte hot drink
+cat + knife_fork_plate: hungry happy cat holding a fork and a knife, empty white plate, pink cheeks; dinner time waiting to eat feed me smiling meal
+
+# places and travel
+cat + octagonal_sign: red octagon stop sign with a white cat face outline; stop no
+cat + rotating_light: red dome siren light with a cat face inside, flashing, grey base; alarm alert emergency police
+cat + fuelpump: yellow gas pump with a cat symbol logo, black hose; fuel petrol station
+cat + vertical_traffic_light: black traffic light, red and yellow lights, a cat face in the green light; go signal
+cat + truck: pink and yellow delivery truck with a cat picture on its side; moving van shipping lorry
+cat + tractor: farmer cat, straw hat, green overalls, holding a pitchfork; farm country gardening
+cat + taxi: yellow taxi car with a cat face, ears and whiskers, taxi sign on top; cab cat car driving
+cat + steam_locomotive: railroad tracks leading up to a giant cat face rising behind mountains on the horizon; train locomotive railway tunnel
+cat + flying_saucer: grey flying saucer ufo with a green dome beaming up a small floating cat in a green light beam; alien abduction abducted spaceship
+cat + rocket: cat shaped rocket ship, yellow body with a cat face, red nose and fins, flame; astronaut space launch blast off spaceship
+cat + airplane: pilot cat, black captain cap with gold wings, dark uniform, tie; airline flight flying travel
+cat + roller_coaster: three cats riding in a blue roller coaster car on a red track, paws up; theme park ride fun friends amusement
+cat + carousel_horse: cat as a carousel horse running on a gold pole, purple saddle, blue bridle; merry go round ride
+cat + house: beige cat tree tower with platforms, a scratching post, a brown box cubby and a grey toy mouse; cat condo furniture home
+cat + city_sunrise: purple city skyline of buildings at sunset, orange sky, sun, tiny cat sitting on a roof; evening dusk sunrise
+cat + luggage: pink suitcase with wheels covered in cat stickers; travel packing vacation trip bag luggage
+cat + balloon: happy cat holding a red balloon on a string, closed eyes, open smile; birthday party celebration smiling
+cat + gift: cat sitting inside a yellow orange gift box with a big red ribbon bow; present surprise birthday christmas wearing
+cat + fireworks: cat face in the centre of a burst of yellow white fireworks sparks; celebration new year sparkle
+cat + mirror_ball: disco dancer cat in a pink suit with flared trousers pointing up, dance pose; dancing seventies saturday night fever party white suit
+
+# sport and games
+cat + first_place_medal: gold medal with a cat face, yellow ribbon; first place winner champion
+cat + second_place_medal: silver medal with a cat face, yellow ribbon; second place runner up
+cat + third_place_medal: bronze medal with a cat face, yellow ribbon; third place
+cat + trophy: proud happy cat hugging a gold trophy cup; winner champion victory won
+cat + soccer: cat lying on top of a black and white soccer ball; playing football kick
+cat + baseball: white baseball ball with red stitches seams and an orange cat face outline; ball
+cat + softball: cat lying on a yellow green softball ball with red seams; playing tennis ball
+cat + basketball: cat lying on an orange basketball ball with black lines; playing hoops
+cat + volleyball: cat lying on a white and grey volleyball ball; playing
+cat + football: cat lying on a brown oval american football ball with white laces; playing rugby
+cat + tennis: two crossed tennis rackets, gold laurel wreath of leaves, small cat face on top; emblem badge club
+cat + goal_net: cat goalkeeper sitting inside a red soccer goal frame with a white net; goalie keeper save
+cat + ski: cat sliding down a snowy slope on a blue snowboard sled; skiing snowboarding sledding winter sport hill
+cat + ice_skate: figure skater cat in a pink sparkly costume gliding on ice, arms out, orange skates; skating dancing twirl winter
+cat + ballet_shoes: ballerina cat in an orange tutu dress dancing on tiptoe, arms up; ballet dancer twirl
+cat + dart: yellow and white ring target dartboard with a cat face in the centre bullseye and an orange dart arrow; aim goal hit
+cat + fishing_pole_and_fish: fishing rod with a cat face dangling from the hook on the line; caught hooked reeled in catfish
+cat + martial_arts_uniform: karate cat in a white and pink suit gi with a belt doing a high kick; kung fu judo ninja fighting black belt taekwondo kicking
+cat + boxing_glove: cats brawling in a pink white cartoon dust cloud with orange stars; fight fighting scuffle punch catfight
+cat + bowling: orange cat shaped bowling ball knocking over white pins; strike hitting
+cat + chess_pawn: golden gold chess pawn piece with a cat sitting on top; game
+cat + jigsaw: cat face on pink jigsaw puzzle pieces; puzzle piece
+cat + game_die: white dice cube with black dots and a red cat face outline on one side; die roll luck
+cat + slot_machine: grey slot machine showing three cat faces in a row, orange top, lever; jackpot casino gambling win
+cat + black_joker: white playing card with an orange cat outline and stars in the corners; joker card wild
+cat + camera: cat with two big blue camera lenses for eyes; photographer binoculars staring watching goggles
+cat + frame_with_picture: gold picture frame with a painting of a sitting cat on a blue background; framed portrait art museum
+cat + art: cat face splattered with colourful paint blobs, blue green red yellow; painter messy artist rainbow splatter splatters
+cat + lower_left_crayon: yellow orange crayon with a black cat face on the wrapper label; drawing colouring
+cat + microphone: singer cat in a pink jacket holding a microphone, rock on hand sign with horns; singing karaoke pop star performer rockstar mic
+cat + headphones: cat wearing grey headphones over its ears; listening to music vibing dj gamer
+cat + film_frames: black film strip with a pink frame showing a cat face; movie cinema reel
+cat + clapper: black and white movie clapperboard with three cat faces; film action director clapper clapboard
+cat + admission_tickets: red ticket stub with a cat face; admit one movie concert
+
+# objects
+cat + iphone: phone showing a close up cat face on its screen; lock screen wallpaper selfie mobile cell smartphone
+cat + pager: black pager device with a green screen showing a text cat face and buttons; beeper retro message calculator gameboy
+cat + fax: yellow fax machine phone printing a paper with a cat face; office retro telephone
+cat + battery: orange battery with a white cat outline; fully charged energy power
+cat + low_battery: grey battery nearly empty, orange at the bottom, white cat outline; low energy drained tired exhausted
+cat + floppy_disk: orange floppy disk with a cat picture on the white label; save retro computer diskette
+cat + computer: cat typing behind a grey laptop, dark screen with green code lines; hacker coding programmer working busy office
+cat + printer: pink and yellow printer printing a black and white photo page of a cat; office paper printout
+cat + money_with_wings: orange dollar bill with white wings and a cat face; flying money cash spending broke
+cat + scales: judge cat in a black robe holding a wooden gavel hammer; lawyer court law justice order
+cat + bulb: cat with a glowing yellow light bulb with rays above its head; lightbulb idea eureka smart thinking
+cat + shirt: pink t shirt with a yellow collar and an orange cat outline print; tshirt clothes merch tee
+cat + mortar_board: cat wearing a black square graduation cap with a tassel; graduate student school college congratulations grad hat
+cat + crown: cat wearing a gold crown with red and pink jewels gems; king queen royal prince princess
+cat + gem: light blue faceted crystal diamond cat face; gemstone jewel shiny ice
+cat + high_heel: flamenco dancer cat in a red ruffled dress, arm up, dancing; salsa lady tango
+cat + athletic_shoe: cat running in a pink top and orange shorts; jogging runner exercise workout late
+cat + test_tube: scientist cat in a white lab coat holding a flask with blue green liquid; chemist science experiment chemistry
+cat + stethoscope: doctor cat in a white coat with a stethoscope around its neck; nurse vet medical hospital
+cat + dna: orange and red dna helix strand with a magnifying glass over lots of tiny cat faces; genetics science clones
+cat + microscope: cat sitting in a round blue glass petri dish with red liquid; lab sample science specimen
+cat + magnet: orange horseshoe u shaped magnet with a cat face and grey tips; attraction attracted
+cat + hammer_and_wrench: mechanic cat in a blue jacket overalls holding a silver wrench; repair fixing plumber engineer handyman
+cat + gear: thinking cat with a paw on its chin, blue grey gears cogs turning above its head; pondering figuring out hmm hand on chin
+cat + chains: cat face between two broken yellow chain links; breaking free escaped freedom snapped
+cat + linked_paperclips: yellow sticky note with a black cat doodle drawing held by a blue paperclip; memo reminder post it paper clip
+cat + wastebasket: cat sitting in a grey metal trash can bin with crumpled paper balls; garbage rubbish dumpster
+cat + pencil2: cat wearing a yellow pencil costume with a grey tip, red bottom; writing school drawing inside
+cat + books: cat sitting on an open book, pages; reading studying student library homework
+cat + chart_with_upwards_trend: white grid chart graph with a red line going up and a red cat outline; stocks growth stonks rising
+cat + chart_with_downwards_trend: white grid chart graph with a blue line going down and a blue cat outline; stocks crash loss falling
+cat + scissors: red handled scissors cutting, cat face split in halves across the two blades; cut snip haircut
+cat + newspaper: grey newspaper with a cat photo picture on the front page, globe; news headline
+cat + package: brown cardboard shipping box with tape and a cat face drawn on it; cat in a box delivery parcel
+cat + ballot_box_with_ballot: orange ballot box with a cat paper going into the slot; vote voting election
+cat + watch: orange wristwatch with a white face dial and tiny cat faces; time clock
+cat + alarm_clock: orange alarm clock with two bells and cat faces instead of numbers; wake up morning late time
+cat + bell: yellow gold bell shaped like a cat face with ears and whiskers; ringing notification collar
+cat + mag_right: detective cat in a grey hat and trench coat holding a magnifying glass; sherlock spy investigating searching noir
+cat + crystal_ball: purple glass crystal ball on a stand with a cat face inside, sparkles; fortune teller magic future psychic orb
+cat + amphora: orange greek vase jar with black handles and a cat face painted on it; pottery ancient pot urn
+cat + mouse_trap: cat sitting under a brown box propped up with a stick and string; trap caught bait if i fits i sits
+cat + lock: yellow padlock with a blue grey shackle and a cat outline on it; locked secure private

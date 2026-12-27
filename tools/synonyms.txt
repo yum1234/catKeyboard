@@ -1,0 +1,382 @@
+# Words that mean nearly the same thing when describing a picture. One group per line.
+# Searching for any word in a group also finds images described with the others, ranked
+# below images that use the exact word. A word may appear in several groups.
+# Keep groups tight: a loose group makes unrelated images show up. Rebuild with build_index.py.
+# Everyday dictionary words are already covered by related.txt; this file is for slang,
+# names, spellings and the cases where the dictionary picks the wrong meaning.
+
+# feelings
+happy glad joyful cheerful joy pleased delighted merry jolly chuffed
+smile smiling grin grinning beaming
+laugh laughing lol lmao lmfao rofl haha hehe giggle giggling chuckle hilarious cackle xd funny
+cry crying tear tears weep weeping sob sobbing bawl bawling teary tearful wail wailing boohoo
+sad unhappy upset gloomy miserable depressed glum dejected sorrowful bummed mournful melancholy
+heartbroken devastated crushed heartache
+angry mad furious annoyed grumpy irritated pissed rage enraged livid cranky grouchy fuming salty seething triggered outraged
+swearing cursing cussing profanity censored expletive
+scared afraid frightened terrified fear fearful spooked horrified panic panicking petrified freaked
+surprised shocked astonished amazed stunned startled gasp gasping wow omg astounded gobsmacked flabbergasted whoa shook
+speechless silent wordless
+worried anxious nervous concerned uneasy stressed tense fretting
+tired sleepy exhausted weary drowsy fatigued drained knackered pooped burnout
+sleep sleeping asleep nap napping snooze snoozing doze dozing zzz snore snoring slumber
+goodnight bedtime nighty
+bored unimpressed unamused meh
+confused puzzled unsure baffled perplexed huh wtf clueless bewildered
+embarrassed ashamed shy bashful blushing blush flustered flushed mortified
+awkward yikes eek oops cringe grimace grimacing
+love loving adore adoring crush smitten lovestruck infatuated enamored
+kiss kissing smooch smooching mwah peck xoxo
+hug hugging cuddle cuddling snuggle snuggling embrace nuzzle nuzzling
+sick ill unwell queasy nauseous nauseated poorly
+vomit vomiting puke puking barf barfing spew spewing hurl
+disgusted gross yuck eww nasty icky
+silly goofy wacky zany derpy
+crazy insane unhinged wild bonkers nuts loopy
+smug sly smirk smirking cocky
+sneaky shifty scheming plotting devious
+evil wicked devilish mischievous naughty sinister cheeky impish
+cute adorable kawaii uwu aww precious
+cool awesome rad swag badass
+excited thrilled hyped stoked pumped psyched ecstatic elated
+yay woohoo hooray hurray woo
+calm peaceful relaxed serene zen tranquil content chill chilling mellow
+sigh sighing exhale exhaling phew relief relieved
+sarcastic sarcasm eyeroll whatever
+thinking pondering wondering hmm contemplating
+yummy tasty delicious yum scrumptious
+pain painful ache aching ouch agony hurting sore
+headache migraine concussion
+sneeze sneezing achoo tissue
+pout pouting sulk sulking huff huffing
+struggling straining enduring determined
+drool drooling slobber slobbering
+hungry starving famished peckish
+celebrate celebrating celebration party partying festive rave fiesta
+congrats congratulations congratulate
+birthday bday
+thanks thank thankful grateful
+sorry apologize apology
+please pls plz
+beg begging pleading plead
+yes yep yeah agree nod nodding
+no nope nah disagree
+dead died rip deceased
+idk dunno shrug shrugging
+facepalm ashamed
+suspicious sus skeptical doubtful doubting
+judging judgmental
+drunk tipsy wasted woozy hammered plastered sloshed
+stoned high tripping trippy
+dizzy dazed woozy lightheaded
+hypnotized mesmerized entranced
+frustrated exasperated fedup ugh argh
+whining whine complaining moaning groaning
+tantrum meltdown
+proud triumphant
+shouting yelling screaming shout yell scream
+talking speaking saying talk speak chatting
+quiet silent hush shh shush shushing
+flirt flirting flirty
+hurt injured wounded
+fever temperature
+cold freezing frozen chilly icy shivering
+hot overheated boiling sweltering
+sweat sweating sweaty
+melting melted dripping
+invisible vanishing disappearing fading
+nerd nerdy geek geeky dork
+liar lying fibbing pinocchio fib
+rich wealthy loaded greedy
+cash money dollars bills dough moolah bucks
+strong buff muscular swole jacked ripped
+muscle bicep biceps flex flexing
+winner champion champ
+fancy posh classy elegant
+starstruck starry fangirl
+innocent angel angelic saint holy
+salute saluting respect yessir
+pray praying prayer amen namaste bless
+approve like thumbsup
+fist punch fistbump
+
+# looks: face and body
+mouth lips
+tooth teeth fang fangs
+nose snout
+paw paws hand hands
+footprints pawprints prints tracks
+eyebrow eyebrows brow brows
+mustache moustache stache
+tongue lick licking
+fur furry hairy
+fluffy fuzzy poofy
+fat chubby plump chonky chonk
+round circle circular oval
+orb sphere globe
+cube block square
+triangle triangular wedge
+swirl swirly spiral twirl whirl vortex
+squiggly wavy zigzag wobbly
+squinting squinted scrunched squeezed
+closed shut
+tilted sideways
+upsidedown flipped inverted
+flat squashed flattened squished
+big huge giant large enormous massive jumbo
+small little tiny mini teeny miniature
+many lots multiple bunch several
+two pair couple double
+three triple
+ring halo hoop
+spikes spiky spiked prickly thorny
+spots spotted dots dotted polka
+stripes striped stripy
+sparkle sparkles sparkly sparkling glitter glittery shiny shimmering twinkle twinkling
+glow glowing shining
+transparent clear translucent seethrough ghostly
+dashed dotted
+outline drawing sketch
+shadow silhouette
+pixel pixelated pixels 8bit
+statue sculpture figurine
+skeleton bones bone skull
+horn horns antlers
+drop droplet drip
+
+# clothes and things worn
+hat cap bonnet
+glasses spectacles eyeglasses eyeglass specs
+sunglasses shades aviators sunnies
+costume outfit suit onesie hood hoodie kigurumi cosplay pajamas pyjamas
+disguise incognito undercover groucho
+cowboy cowgirl western sheriff rodeo yeehaw howdy
+mask facemask masked
+bow ribbon
+tie bowtie
+shirt tshirt tee jersey polo
+dress gown
+robe bathrobe towel
+crown tiara
+king queen royal royalty prince princess emperor empress monarch
+gem jewel diamond gemstone jewelry bling
+bandage bandaged wrapped plaster bandaid
+tuxedo tux
+shoe shoes sneaker sneakers trainer trainers kicks footwear
+heel heels stiletto stilettos
+ballet ballerina tutu
+karate judo taekwondo dojo sensei
+graduate graduation grad diploma degree scholar
+headphones earphones headset earbuds airpods
+watch wristwatch timepiece
+
+# colours
+yellow orange gold golden amber
+red crimson scarlet
+pink magenta fuchsia
+purple violet lilac
+blue cyan teal turquoise aqua
+grey gray silver
+brown tan beige
+white pale
+rainbow colorful multicolored colourful pride spectrum
+
+# animals and creatures
+cat kitty kitten feline neko
+dog puppy doggy pup pooch hound mutt doge
+wolf werewolf husky
+rabbit bunny hare
+pig piggy hog swine piglet boar oink
+cow bull cattle ox calf moo
+goat ram billy
+deer reindeer stag moose elk fawn bambi
+horse pony stallion mare steed
+bear teddy grizzly
+raccoon racoon bandit
+sloth lazy
+hedgehog porcupine sonic
+bat vampire dracula
+owl hoot
+bird birdie tweet
+chicken rooster hen chick cluck
+goose duck swan gander honk quack
+dove pigeon seagull gull
+frog toad kermit
+turtle tortoise
+snake serpent cobra python viper
+dragon dinosaur dino lizard
+bug insect critter
+cockroach roach cricket grasshopper locust beetle
+ladybug ladybird
+bee bumblebee wasp hornet honeybee
+crab lobster crustacean
+octopus squid kraken tentacle tentacles
+spider tarantula arachnid
+snail slug
+mouse rat rodent
+llama alpaca
+monkey ape chimp gorilla
+shark jaws
+whale dolphin orca
+fish fishy goldfish
+butterfly moth
+germ microbe bacteria virus amoeba
+ghost phantom spook spirit boo
+alien extraterrestrial martian
+robot android bot cyborg droid
+devil demon imp satan lucifer
+monster ogre oni troll goblin beast
+wizard witch sorcerer magician spell
+
+# food and drink
+food snack meal grub
+pasta spaghetti noodles noodle ramen linguine macaroni
+hotdog sausage wiener frankfurter bratwurst weenie
+bread toast loaf bun baguette
+cake cupcake muffin pastry
+candy sweet sweets lollipop toffee bonbon
+cookie biscuit cracker
+coffee tea latte cocoa espresso cappuccino mocha java
+juice drink beverage smoothie soda
+egg eggs yolk omelette
+pizza pepperoni
+tangerine orange mandarin clementine satsuma
+lemon lime citrus
+pepper chili chilli jalapeno
+pea peas pod bean beans edamame
+avocado guac guacamole
+mushroom toadstool shroom fungus
+vegetable veggie veggies
+cutlery silverware utensils fork knife
+plate dish dinner
+
+# nature and weather
+flower flowers bouquet floral blossom bloom posy
+wilted withered droopy drooping limp
+plant sprout seedling sapling shoot
+tree pine fir evergreen conifer spruce
+wood log lumber timber stump
+rock stone boulder pebble
+mountain hill peak summit
+volcano lava magma eruption erupting
+ocean sea waves
+wave tsunami surf
+wind windy breeze gust
+tornado twister whirlwind cyclone hurricane typhoon
+cloud cloudy overcast fog foggy mist
+rain rainy raining drizzle downpour storm stormy
+lightning thunder bolt zapped electrocuted thunderbolt zap
+umbrella parasol brolly
+sun sunny sunshine sunlight
+moon lunar crescent
+space galaxy cosmos universe nebula milkyway
+earth planet world globe
+sunrise dawn daybreak sunset dusk
+snowman snow snowy frosty
+fire flame flames burning blaze inferno ablaze
+explosion blast boom bang exploding kaboom kapow explode
+bubbles suds foam soap lather
+steam vapor vapour
+bath sauna spa jacuzzi onsen hottub tub
+
+# things
+trash garbage rubbish waste junk litter
+bin basket wastebasket dustbin
+present gift prezzie
+package parcel delivery carton box
+phone mobile cellphone smartphone cell iphone
+laptop computer pc desktop
+printer fax scanner copier
+battery charge charging
+picture photo photograph portrait painting pic snapshot
+camera photographer paparazzi selfie
+film movie cinema video reel
+microphone mic karaoke
+music notes song tune melody
+crayon marker chalk
+pencil pen
+book books novel textbook
+newspaper news headline press
+car taxi cab uber
+truck van lorry pickup
+train locomotive railway railroad
+plane airplane aeroplane jet aircraft flight
+rocket spaceship blastoff launch
+ufo saucer spacecraft
+rollercoaster coaster
+carousel merrygoround
+house home cottage cabin hut
+city skyline skyscraper skyscrapers downtown
+luggage suitcase baggage
+fireworks firework sparkler sparklers
+disco mirrorball glitterball boogie
+medal award prize
+trophy cup
+soccer footy futbol
+basketball bball hoops
+tennis racket racquet
+ski skiing skis
+skating skate skater rink
+dart darts bullseye dartboard
+fishing rod angling angler
+boxing boxer glove gloves
+bowling skittles
+jigsaw puzzle
+dice die yahtzee
+casino jackpot gamble gambling slots vegas
+ticket tickets stub coupon voucher
+calculator pager beeper gameboy
+scales balance justice libra
+bulb lightbulb lamp
+flask beaker vial testtube
+dna helix genes genetics
+wrench spanner
+hammer gavel mallet
+mechanic repair technician
+gear cog cogwheel
+chain chains shackles
+paperclip paperclips clip clips
+scissors shears clippers snip
+ballot vote voting election poll
+bell chime ding jingle
+magnifying magnifier lens loupe
+psychic mystic oracle clairvoyant
+vase urn pot jar amphora pottery jug
+trap mousetrap
+lock padlock locked
+siren police cops emergency
+gas fuel petrol gasoline diesel
+stoplight signal
+warning caution danger hazard alert beware
+radioactive nuclear radiation toxic biohazard
+recycle recycling reuse upcycle
+check checkmark tick done
+ok okay alright
+sos help mayday
+infinity forever endless
+parachute skydive skydiving
+poop poo turd crap
+pumpkin jackolantern
+chef cook
+doctor nurse medic
+detective sherlock investigator sleuth spy
+scientist chemist
+pilot captain aviator
+judge lawyer
+dancer dancing dance
+singer singing sing
+climbing climb climber
+running run jogging jog
+flying fly
+swimming swim
+riding ride
+sitting sit seated
+lying laying
+standing stand
+holding carrying
+eating eat munching
+drinking drink sipping
+reading read
+hiding hidden hide
+peeking peek peeping peekaboo
+pointing point

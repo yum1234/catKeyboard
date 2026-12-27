@@ -21,105 +21,198 @@ struct Combo: Equatable {
 
 /// In-memory search over every combination. The index file is built by tools/build_index.py.
 /// This is a port of app/src/main/java/com/catkeyboard/EmojiIndex.kt: change both together.
+/// All the maths is on whole numbers so the two give the same order. Use from one queue.
+///
+/// A search turns each word of the query into the words the index knows that it could stand
+/// for, each with a quality from 1 to 100 (see `alternatives`), and scores every image by how
+/// well its emojis and its own description fit those words (see `scoreDescription`).
 final class EmojiIndex {
     struct BadIndex: Error {}
 
-    private struct Emoji {
-        let code: String
-        let name: String
-        let nameWords: [String]
-        let nameKey: [String]
-        let nameStems: Set<String>
-        let keywordWords: Set<String>
-        let keywordStems: Set<String>
-        let phrases: Set<String>
-
-        init(code: String, name: String, keywords: [String]) {
-            self.code = code
-            self.name = name
-            nameWords = EmojiIndex.words(name)
-            nameKey = nameWords.filter { !EmojiIndex.filler.contains($0) }
-            nameStems = Set(nameWords.map(EmojiIndex.stem))
-            keywordWords = Set(keywords.flatMap(EmojiIndex.words))
-            keywordStems = Set(keywordWords.map(EmojiIndex.stem))
-            phrases = Set(keywords.map { EmojiIndex.words($0).joined(separator: " ") })
-        }
-
-        /// How well one word describes this emoji, 0 to 80.
-        func score(_ w: String, _ stem: String) -> Int {
-            if nameWords.contains(w) { return 80 }
-            if nameStems.contains(stem) { return 70 }
-            if keywordWords.contains(w) { return 60 }
-            if keywordStems.contains(stem) { return 50 }
-            if nameWords.contains(where: { $0.hasPrefix(w) }) { return 30 }
-            if keywordWords.contains(where: { $0.hasPrefix(w) }) { return 20 }
-            return 0
-        }
+    private struct Term {
+        let word: String
+        var alts: [Int: Int]
     }
 
-    /// A hand-written line from tools/captions.txt: "what you see; extra search words".
-    private struct Caption {
-        let seen: Set<String>
-        let seenStems: Set<String>
-        let extra: Set<String>
-        let extraStems: Set<String>
+    private struct Alternatives {
+        let alts: [Int: Int]
+        let known: Bool
+    }
 
-        init(_ text: String) {
-            let parts = text.split(separator: ";", maxSplits: 1, omittingEmptySubsequences: false)
-            seen = Set(EmojiIndex.words(String(parts[0])))
-            seenStems = Set(seen.map(EmojiIndex.stem))
-            extra = parts.count > 1 ? Set(EmojiIndex.words(String(parts[1]))) : []
-            extraStems = Set(extra.map(EmojiIndex.stem))
-        }
+    /// How sure a match is, out of 100, and how much a word says about an image.
+    private enum K {
+        static let stem = 90 // another ending of the same word: "smiles" for "smile"
+        static let loose = 75 // "sleepy" for "sleep"
+        static let synonym = 60 // same group in synonyms.txt
+        static let related = [55, 45, 30, 22] // dictionary: same, kind of, looser, definition
+        static let relatedKnown = [55, 45, 0, 0] // ... for a word the index already has
+        static let typoReal = 60 // scales a spelling fix that is less certain
+        static let typo1 = 55 // one slip
+        static let typo2 = 40 // two slips
+        static let root = 40 // same beginning, a different short ending
+        static let prefix = 35 // the word being typed starts a longer word
+        static let prefixInner = 15 // ... but it is not the last word, so it was finished
 
-        /// How well one word describes this image, 0 to 100.
-        func score(_ w: String, _ stem: String) -> Int {
-            if seen.contains(w) { return 100 }
-            if seenStems.contains(stem) { return 90 }
-            if extra.contains(w) { return 70 }
-            if extraStems.contains(stem) { return 60 }
-            if w.count > 2, seen.contains(where: { $0.hasPrefix(w) })
-                || extra.contains(where: { $0.hasPrefix(w) }) { return 25 }
-            return 0
-        }
+        static let name = 80
+        static let keyword = 60
+        static let seen = 100
+        static let extra = 70
+        static let associated = 50
+
+        static let all = 300
+        static let both = 50
+        static let caption = 100
+        static let adjacent = 40
+        static let adjacentMax = 2
+        static let adjacentMin = 50
+        static let wholeName = 1300
+        static let wholePhrase = 1250
+        static let weightBase = 2
+        static let strong = 60
+
+        static let newline: UInt8 = 10
+        static let colon: UInt8 = 58
     }
 
     private let dates: [String]
-    private let emojis: [Emoji] // in Gboard's own order, so index doubles as rank
+    private let codes: [String]
+    private let names: [String] // in Gboard's own order, so index doubles as rank
     private let left: [Int]
     private let right: [Int]
     private let date: [Int]
-    private let captions: [(position: Int, caption: Caption)] // descriptions of exact images
+    private let captionRows: [Int] // rows that have their own description
+    private let related: [UInt8] // tools/related.txt: sorted "word:same;kind of;looser;definition\n"
+
+    private let nameKey: [[String]]
+    private let phrases: [Set<String>]
+    /// Every word an emoji or a description can be found by. Alternatives refer to these by position.
+    private let vocab: [[UInt8]]
+    private let vocabId: [String: Int]
+    private let emojiPost: [[Int]] // per word: emoji, weight, emoji, weight...
+    private let captionPost: [[Int]] // per word: description, weight...
+    private let captionPairs: [[Int]] // per description: neighbouring words
+    private let byKey: [String: [Int]] // shared form -> word, quality...
+    private let synonyms: [String: Set<String>] // shared form -> words meaning the same
+    private let lexicon: [String] // words a misspelling may be corrected to
+    private let lexiconBytes: [[UInt8]]
+    private let uses: [Int] // how many images each emoji is in
+    private var cache: [String: Alternatives] = [:]
 
     var size: Int { left.count }
 
     init(data: Data) throws {
         var r = Reader(bytes: [UInt8](data))
-        guard r.u32() == 0x434B_4233 else { throw BadIndex() } // "CKB3"
+        guard r.u32() == 0x434B_4234 else { throw BadIndex() } // "CKB4"
         let dateCount = r.u16()
         dates = (0..<dateCount).map { _ in r.string() }
         let emojiCount = r.u16()
-        emojis = (0..<emojiCount).map { _ in
-            let code = r.string()
-            let name = r.string()
-            let keywords = r.string().split(separator: "|").map(String.init)
-            return Emoji(code: code, name: name, keywords: keywords)
+        var codes: [String] = []
+        var names: [String] = []
+        var keywords: [[String]] = []
+        for _ in 0..<emojiCount {
+            codes.append(r.string())
+            names.append(r.string())
+            keywords.append(r.string().split(separator: "|").map(String.init))
         }
         let n = r.u32()
-        left = (0..<n).map { _ in r.u16() }
-        right = (0..<n).map { _ in r.u16() }
+        let left = (0..<n).map { _ in r.u16() }
+        let right = (0..<n).map { _ in r.u16() }
         date = (0..<n).map { _ in r.u8() }
         let captionCount = r.u32()
-        captions = (0..<captionCount).map { _ in
-            let position = r.u32()
-            return (position, Caption(r.string()))
+        var captionRows: [Int] = []
+        var captionTexts: [String] = []
+        for _ in 0..<captionCount {
+            captionRows.append(r.u32())
+            captionTexts.append(r.string())
         }
+        let groupCount = r.u16()
+        let groups = (0..<groupCount).map { _ in EmojiIndex.words(r.string()) }
+        let relatedCount = r.u32()
+        related = r.take(relatedCount)
+
+        let nameKey = names.map { EmojiIndex.words($0).filter { !EmojiIndex.filler.contains($0) } }
+        phrases = keywords.map { list in Set(list.map { EmojiIndex.words($0).joined(separator: " ") }) }
+
+        var emojiWords: [String: [Int: Int]] = [:]
+        for i in names.indices {
+            for w in nameKey[i] {
+                emojiWords[w, default: [:]][i] = K.name
+            }
+            for keyword in keywords[i] {
+                for w in EmojiIndex.words(keyword) where !EmojiIndex.filler.contains(w) {
+                    if emojiWords[w]?[i] == nil { emojiWords[w, default: [:]][i] = K.keyword }
+                }
+            }
+        }
+        var captionWords: [String: [Int: Int]] = [:]
+        var pairs: [[(String, String)]] = []
+        let weights = [K.seen, K.extra, K.associated]
+        for (k, text) in captionTexts.enumerated() {
+            var found: [(String, String)] = []
+            let parts = text.split(separator: ";", omittingEmptySubsequences: false)
+            for (part, weight) in zip(parts, weights) {
+                for phrase in part.split(separator: ",", omittingEmptySubsequences: false) {
+                    let u = EmojiIndex.words(String(phrase)).filter { !EmojiIndex.filler.contains($0) }
+                    for w in u {
+                        let now = captionWords[w]?[k] ?? 0
+                        if weight > now { captionWords[w, default: [:]][k] = weight }
+                    }
+                    if u.count > 1 {
+                        for at in 0..<(u.count - 1) { found.append((u[at], u[at + 1])) }
+                    }
+                }
+            }
+            pairs.append(found)
+        }
+        let vocab = Set(emojiWords.keys).union(captionWords.keys).sorted()
+        var vocabId: [String: Int] = [:]
+        for (i, w) in vocab.enumerated() { vocabId[w] = i }
+        emojiPost = vocab.map { w in (emojiWords[w] ?? [:]).flatMap { [$0.key, $0.value] } }
+        captionPost = vocab.map { w in (captionWords[w] ?? [:]).flatMap { [$0.key, $0.value] } }
+        captionPairs = pairs.map { list in
+            Array(Set(list.map { (vocabId[$0.0]! << 32) | vocabId[$0.1]! }))
+        }
+
+        var forms: [String: [Int]] = [:]
+        for (i, w) in vocab.enumerated() {
+            for (k, q) in EmojiIndex.keys(w) {
+                forms[k, default: []].append(i)
+                forms[k, default: []].append(q)
+            }
+        }
+        byKey = forms
+        var same: [String: Set<String>] = [:]
+        for group in groups {
+            for w in group {
+                for (k, q) in EmojiIndex.keys(w) where q >= K.stem {
+                    same[k, default: []].formUnion(group.filter { $0 != w })
+                }
+            }
+        }
+        synonyms = same
+        let lexicon = Set(vocab).union(groups.flatMap { $0 }).sorted()
+        var uses = [Int](repeating: 0, count: names.count)
+        for i in left.indices {
+            uses[left[i]] += 1
+            uses[right[i]] += 1
+        }
+
+        self.codes = codes
+        self.names = names
+        self.left = left
+        self.right = right
+        self.captionRows = captionRows
+        self.nameKey = nameKey
+        self.vocab = vocab.map { Array($0.utf8) }
+        self.vocabId = vocabId
+        self.lexicon = lexicon
+        self.lexiconBytes = lexicon.map { Array($0.utf8) }
+        self.uses = uses
     }
 
     private func combo(_ i: Int) -> Combo {
-        let l = emojis[left[i]]
-        let r = emojis[right[i]]
-        return Combo(left: l.code, right: r.code, date: dates[date[i]], label: "\(l.name) + \(r.name)")
+        Combo(left: codes[left[i]], right: codes[right[i]], date: dates[date[i]],
+              label: "\(names[left[i]]) + \(names[right[i]])")
     }
 
     func find(_ ids: [String]) -> [Combo] {
@@ -127,7 +220,7 @@ final class EmojiIndex {
         let wanted = Set(ids)
         var found: [String: Combo] = [:]
         for i in left.indices {
-            let id = "\(emojis[left[i]].code)_\(emojis[right[i]].code)"
+            let id = "\(codes[left[i]])_\(codes[right[i]])"
             if wanted.contains(id) { found[id] = combo(i) }
         }
         return ids.compactMap { found[$0] }
@@ -139,6 +232,7 @@ final class EmojiIndex {
     func search(_ query: String, limit: Int = 400) -> [Combo] {
         let sides = query.split(separator: "+").map { EmojiIndex.words(String($0)) }.filter { !$0.isEmpty }
         if sides.isEmpty { return [] }
+        if cache.count > 2000 { cache.removeAll() }
         var best = [Int](repeating: 0, count: left.count)
         if sides.count > 1 {
             scorePair(sides[0], sides[1], &best)
@@ -147,14 +241,266 @@ final class EmojiIndex {
         }
 
         // Pack (score desc, Gboard rank asc, position) into one number to sort on.
-        var keys: [Int64] = []
+        var order: [Int64] = []
         for i in best.indices where best[i] != 0 {
             let rank = Int64(left[i] + right[i])
-            keys.append(((100_000 - Int64(best[i])) << 40) | (rank << 20) | Int64(i))
+            order.append(((100_000 - Int64(best[i])) << 40) | (rank << 20) | Int64(i))
         }
-        keys.sort()
-        return keys.prefix(limit).map { combo(Int($0 & 0xFFFFF)) }
+        order.sort()
+        return order.prefix(limit).map { combo(Int($0 & 0xFFFFF)) }
     }
+
+    // MARK: - What a query word may stand for
+
+    private func add(_ list: [Int], _ q: Int, _ scale: Int, _ alts: inout [Int: Int]) {
+        var n = 0
+        while n < list.count {
+            let q2 = scale * min(q, list[n + 1]) / 100
+            if q2 > alts[list[n], default: 0] { alts[list[n]] = q2 }
+            n += 2
+        }
+    }
+
+    /// Adds the words that are forms of `w`, and of words meaning the same. False if there are none.
+    @discardableResult
+    private func family(_ w: String, _ quality: Int, _ alts: inout [Int: Int]) -> Bool {
+        var found = false
+        for (k, q) in EmojiIndex.keys(w) {
+            if let list = byKey[k] {
+                add(list, q, quality, &alts)
+                found = true
+            }
+            if q < K.stem { continue }
+            guard let others = synonyms[k] else { continue }
+            for other in others {
+                for (k2, q2) in EmojiIndex.keys(other) {
+                    if let list = byKey[k2] {
+                        add(list, q2, quality * K.synonym / 100, &alts)
+                        found = true
+                    }
+                }
+            }
+        }
+        return found
+    }
+
+    /// What the dictionary says about `word`: lists of known words, closest in meaning first.
+    private func relatedTo(_ word: String) -> [[String]]? {
+        let bytes = Array(word.utf8)
+        let at = firstLine(from: bytes)
+        if at >= related.count || compareKey(at, bytes) != 0 { return nil }
+        return tiers(at)
+    }
+
+    /// Start of the first dictionary line whose word is not before `word`.
+    private func firstLine(from word: [UInt8]) -> Int {
+        var lo = 0
+        var hi = related.count
+        while lo < hi {
+            var mid = (lo + hi) / 2
+            while mid > lo && related[mid - 1] != K.newline { mid -= 1 }
+            if compareKey(mid, word) < 0 {
+                lo = lineEnd(mid) + 1
+            } else {
+                hi = mid
+            }
+        }
+        return lo
+    }
+
+    private func lineEnd(_ start: Int) -> Int {
+        var i = start
+        while related[i] != K.newline { i += 1 }
+        return i
+    }
+
+    private func compareKey(_ start: Int, _ word: [UInt8]) -> Int {
+        var i = start
+        var k = 0
+        while true {
+            let ended = related[i] == K.colon
+            if ended || k == word.count {
+                if ended && k == word.count { return 0 }
+                return ended ? -1 : 1
+            }
+            let d = Int(related[i]) - Int(word[k])
+            if d != 0 { return d }
+            i += 1
+            k += 1
+        }
+    }
+
+    private func tiers(_ lineStart: Int) -> [[String]] {
+        var from = lineStart
+        while related[from] != K.colon { from += 1 }
+        let text = String(decoding: related[(from + 1)..<lineEnd(from)], as: UTF8.self)
+        return text.split(separator: ";", omittingEmptySubsequences: false).map { tier in
+            tier.split(separator: " ").map(String.init)
+        }
+    }
+
+    /// Dictionary entries for the words one slip away from `w`.
+    private func relatedNear(_ w: [UInt8]) -> [[[String]]] {
+        var out: [[[String]]] = []
+        var at = firstLine(from: [w[0]])
+        while at < related.count && related[at] == w[0] {
+            var colon = at
+            while related[colon] != K.colon { colon += 1 }
+            let length = colon - at
+            if length >= 5 && abs(length - w.count) <= 1
+                && EmojiIndex.distance(w, Array(related[at..<colon]), 1) <= 1 {
+                out.append(tiers(at))
+            }
+            at = lineEnd(colon) + 1
+        }
+        return out
+    }
+
+    private func addRelated(_ entry: [[String]], _ tiers: [Int], _ scale: Int, _ alts: inout [Int: Int]) {
+        for (tier, targets) in entry.enumerated() where tier < tiers.count && tiers[tier] > 0 {
+            for target in targets { family(target, tiers[tier] * scale / 100, &alts) }
+        }
+    }
+
+    /// The words of the index that `w` may stand for, each with a quality from 1 to 100: the
+    /// word itself and its other endings, words that mean the same (synonyms.txt), what the
+    /// dictionary says it is ("stallion" is a horse), a likely misspelling, and words that
+    /// start the same way. `last` says the word is the one still being typed, so it may be
+    /// only the beginning of a word.
+    private func alternatives(_ w: String, last: Bool) -> Alternatives {
+        let cacheKey = last ? w : w + " "
+        if let hit = cache[cacheKey] { return hit }
+        let bytes = Array(w.utf8)
+        var alts: [Int: Int] = [:]
+        var known = family(w, 100, &alts)
+        // The dictionary entry for the word itself, else for the word it is a form of.
+        var real = false
+        let forms = EmojiIndex.keys(w).sorted { a, b in
+            a.value != b.value ? a.value > b.value : a.key < b.key
+        }
+        for form in forms where form.value >= K.stem {
+            guard let entry = relatedTo(form.key) else { continue }
+            real = true
+            addRelated(entry, known ? K.relatedKnown : K.related, form.value, &alts)
+            break
+        }
+        if !known && bytes.count >= 4 {
+            // Not a word the index has: try it as a misspelling. A real but unlisted word
+            // ("moose") is less likely to be a slip for a listed one ("mouse").
+            let limit = bytes.count < 6 ? 1 : 2
+            var best = limit + 1
+            var closest: [String] = []
+            for (n, v) in lexiconBytes.enumerated() {
+                if v[0] != bytes[0] || v.count < 4 { continue }
+                let d = EmojiIndex.distance(bytes, v, limit)
+                if d > limit || d > best { continue }
+                if d < best { closest.removeAll() }
+                best = d
+                closest.append(lexicon[n])
+            }
+            // A slip in a word only the dictionary knows: "aligator" -> "alligator" -> reptile.
+            let near = best > 1 && !real && bytes.count >= 5 ? relatedNear(bytes) : []
+            for entry in near { addRelated(entry, K.related, K.typoReal, &alts) }
+            if near.isEmpty {
+                let q = best == 1 ? K.typo1 : K.typo2
+                for v in closest { family(v, real ? q * K.typoReal / 100 : q, &alts) }
+            }
+        }
+        known = known || real
+        if bytes.count >= 2 {
+            for (id, v) in vocab.enumerated() {
+                if v[0] != bytes[0] || alts[id] != nil { continue }
+                let c = EmojiIndex.commonPrefix(bytes, v)
+                if c == bytes.count {
+                    if bytes.count >= 4 && v.count - bytes.count <= 3 {
+                        alts[id] = K.root
+                    } else {
+                        alts[id] = last ? K.prefix : K.prefixInner
+                    }
+                } else if bytes.count >= 4 && c >= 4 && bytes.count - c <= 3 && v.count - c <= 3 {
+                    alts[id] = K.root
+                }
+            }
+        }
+        let result = Alternatives(alts: alts, known: known)
+        cache[cacheKey] = result
+        return result
+    }
+
+    /// The query as terms to look for; also splits "icecream" and joins "sun glasses".
+    private func terms(_ words: [String]) -> [Term] {
+        let useful = EmojiIndex.useful(words)
+        var out: [Term] = []
+        for (n, w) in useful.enumerated() {
+            let found = alternatives(w, last: n == useful.count - 1)
+            let bytes = Array(w.utf8)
+            if !found.known && bytes.count >= 5 && !found.alts.values.contains(where: { $0 >= K.typo2 }) {
+                var split: (String, String)?
+                var gap = Int.max
+                for k in 2..<(bytes.count - 1) {
+                    let a = String(decoding: bytes[..<k], as: UTF8.self)
+                    let b = String(decoding: bytes[k...], as: UTF8.self)
+                    if vocabId[a] == nil || vocabId[b] == nil { continue }
+                    if abs(k - (bytes.count - k)) < gap {
+                        gap = abs(k - (bytes.count - k))
+                        split = (a, b)
+                    }
+                }
+                if let split = split {
+                    out.append(Term(word: split.0, alts: alternatives(split.0, last: true).alts))
+                    out.append(Term(word: split.1, alts: alternatives(split.1, last: true).alts))
+                    continue
+                }
+            }
+            out.append(Term(word: w, alts: found.alts))
+        }
+        if out.count > 1 {
+            for k in 0..<(out.count - 1) {
+                let joined = alternatives(out[k].word + out[k + 1].word, last: true)
+                if !joined.known { continue }
+                for (v, q) in joined.alts where q >= K.strong {
+                    if q > out[k].alts[v, default: 0] { out[k].alts[v] = q }
+                    if q > out[k + 1].alts[v, default: 0] { out[k + 1].alts[v] = q }
+                }
+            }
+        }
+        return out
+    }
+
+    /// How well each emoji fits a term (0 to 80), and how well each description does (0 to 100).
+    private func termScores(_ alts: [Int: Int], least: Int = 0) -> (emoji: [Int], caption: [Int]) {
+        var e = [Int](repeating: 0, count: names.count)
+        var c = [Int](repeating: 0, count: captionRows.count)
+        for (v, q) in alts where q >= least {
+            let ep = emojiPost[v]
+            var n = 0
+            while n < ep.count {
+                e[ep[n]] = max(e[ep[n]], ep[n + 1] * q / 100)
+                n += 2
+            }
+            let cp = captionPost[v]
+            n = 0
+            while n < cp.count {
+                c[cp[n]] = max(c[cp[n]], cp[n + 1] * q / 100)
+                n += 2
+            }
+        }
+        return (e, c)
+    }
+
+    /// Rare words say more about which picture is meant than common ones.
+    private func weight(_ term: Term) -> Int {
+        if EmojiIndex.weak.contains(term.word) { return 1 }
+        let least = term.alts.values.contains(where: { $0 >= K.strong }) ? K.strong : 0
+        let scores = termScores(term.alts, least: least)
+        var found = 0
+        for score in scores.caption where score > 0 { found += 1 }
+        for i in scores.emoji.indices where scores.emoji[i] > 0 { found += uses[i] }
+        let ratio = size / max(found, 1)
+        return K.weightBase + Int.bitWidth - ratio.leadingZeroBitCount
+    }
+
+    // MARK: - Scoring
 
     private func scorePair(_ a: [String], _ b: [String], _ best: inout [Int]) {
         let sa = phraseScores(a)
@@ -171,85 +517,131 @@ final class EmojiIndex {
     private func phraseScores(_ words: [String]) -> [Int] {
         let phrase = words.joined(separator: " ")
         let useful = EmojiIndex.useful(words)
-        let stems = useful.map(EmojiIndex.stem)
-        return emojis.map { e in
-            if e.nameKey == useful { return 200 }
-            if e.phrases.contains(phrase) { return 120 }
+        let per = terms(words).map { termScores($0.alts).emoji }
+        return names.indices.map { (i: Int) -> Int in
+            if nameKey[i] == useful { return 200 }
             var total = 0
-            for n in useful.indices {
-                let s = e.score(useful[n], stems[n])
-                if s == 0 { return 0 }
-                total += s
+            for e in per {
+                if e[i] == 0 {
+                    total = 0
+                    break
+                }
+                total += e[i]
             }
-            return total / useful.count
+            let score = total / per.count
+            return phrases[i].contains(phrase) ? max(score, 120) : score
         }
     }
 
-    /// Scores: under 100 when only some words fit, 100 to 200 when every word fits one of the
-    /// two emojis, up to 250 when the image's own description has every word.
+    /// Each term counts in proportion to its weight, up to 1000 in all. On top: `all` when
+    /// every term fits, `caption` when the image's own description has them all, `adjacent`
+    /// when two neighbouring query words are neighbours in the description ("blue hat").
     private func scoreDescription(_ words: [String], _ best: inout [Int]) {
         let useful = EmojiIndex.useful(words)
-        let stems = useful.map(EmojiIndex.stem)
-        let perWord: [[Int]] = useful.indices.map { n in
-            emojis.map { $0.score(useful[n], stems[n]) }
-        }
+        let terms = self.terms(words)
+        let scores = terms.map { termScores($0.alts) }
+        let weights = terms.map { weight($0) }
+        let total = weights.reduce(0, +)
+        // Words like "on" and "behind" help the order but an image need not have them.
+        let strongCount = terms.filter { !EmojiIndex.weak.contains($0.word) }.count
+        let need = strongCount == 0 ? terms.count : strongCount
+        let counted = terms.map { !EmojiIndex.weak.contains($0.word) || need == terms.count }
         // The whole query names one emoji, e.g. "four leaf clover".
         let phrase = words.joined(separator: " ")
-        let whole: [Int] = emojis.map { e in
-            if e.nameKey == useful { return 230 }
-            if useful.count > 1 && e.phrases.contains(phrase) { return 210 }
+        let whole: [Int] = names.indices.map { (i: Int) -> Int in
+            if nameKey[i] == useful { return K.wholeName }
+            if useful.count > 1 && phrases[i].contains(phrase) { return K.wholePhrase }
             return 0
         }
 
         for i in best.indices {
             let l = left[i]
             let r = right[i]
-            var total = 0
+            var sum = 0
             var matched = 0
             var usesLeft = false
             var usesRight = false
-            for s in perWord {
-                let a = s[l]
-                let b = s[r]
+            for t in terms.indices {
+                let a = scores[t].emoji[l]
+                let b = scores[t].emoji[r]
                 if a == 0 && b == 0 { continue }
-                total += max(a, b)
-                matched += 1
+                sum += max(a, b) * weights[t]
+                if counted[t] { matched += 1 }
                 if a >= b { usesLeft = true }
                 if b >= a { usesRight = true }
             }
-            var score = total / useful.count
-            if matched == useful.count {
+            var score = sum * 10 / total
+            if matched == need {
                 // Prefer pictures where both halves are part of the description.
-                score += 100 + (usesLeft && usesRight && l != r ? 20 : 0)
+                score += K.all + (usesLeft && usesRight && l != r ? K.both : 0)
             }
             best[i] = max(score, whole[l], whole[r])
         }
 
-        for (i, caption) in captions {
-            var total = 0
+        var adjacent = [Int](repeating: 0, count: captionRows.count)
+        if terms.count > 1 {
+            let sure: [Set<Int>] = terms.map { term in
+                Set(term.alts.filter { $0.value >= K.adjacentMin }.keys)
+            }
+            for t in 0..<(terms.count - 1) {
+                let first = sure[t]
+                let second = sure[t + 1]
+                for k in adjacent.indices where adjacent[k] < K.adjacentMax {
+                    let together = captionPairs[k].contains { (pair: Int) -> Bool in
+                        let x = pair >> 32
+                        let y = pair & 0xFFFF_FFFF
+                        return (first.contains(x) && second.contains(y)) || (second.contains(x) && first.contains(y))
+                    }
+                    if together { adjacent[k] += 1 }
+                }
+            }
+        }
+        for k in captionRows.indices {
+            let i = captionRows[k]
+            var sum = 0
             var matched = 0
             var inCaption = 0
-            for n in useful.indices {
-                let c = caption.score(useful[n], stems[n])
-                let s = max(c, perWord[n][left[i]], perWord[n][right[i]])
+            for t in terms.indices {
+                let c = scores[t].caption[k]
+                let s = max(c, scores[t].emoji[left[i]], scores[t].emoji[right[i]])
                 if s == 0 { continue }
-                total += s
+                sum += s * weights[t]
+                if !counted[t] { continue }
                 matched += 1
                 if c > 0 { inCaption += 1 }
             }
-            var score = total / useful.count
-            if matched == useful.count { score += 100 + (inCaption == useful.count ? 50 : 0) }
+            var score = sum * 10 / total + adjacent[k] * K.adjacent
+            if matched == need { score += K.all + (inCaption == need ? K.caption : 0) }
             best[i] = max(best[i], score)
         }
     }
 
-    private static let filler: Set<String> = [
-        "a", "an", "the", "with", "and", "of", "in", "on", "is", "that", "its", "very",
-        "wearing", "holding", "has", "having", "made", "looks", "looking", "like", "emoji",
-    ]
+    // MARK: - Words
+
+    private static let filler = Set((
+        "a an the with and of in on is that its very wearing holding has having made looks "
+            + "looking like emoji at to for it his her their this some something thing kind sort "
+            + "you your my me i are was be as or by from but so when while who which these those "
+            + "there here just really also too than then them they he she we us am do does did "
+            + "can could would should will get gets got going being been were have had about im"
+    ).split(separator: " ").map(String.init))
+
+    /// Position words: they count a little, and an image is not marked down for lacking them.
+    private static let weak = Set((
+        "inside into onto under underneath over above behind around beside next near front "
+            + "top through out off"
+    ).split(separator: " ").map(String.init))
+
+    private static let vowels = Set("aeiou".utf8)
+    private static let noDoubling = Set("wxy".utf8)
+    private static let takesEs = Set("sxzo".utf8)
 
     private static func words(_ s: String) -> [String] {
-        s.lowercased().split { !($0.isASCII && ($0.isLetter || $0.isNumber)) }.map(String.init)
+        s.lowercased()
+            .replacingOccurrences(of: "'", with: "")
+            .replacingOccurrences(of: "\u{2019}", with: "")
+            .split { !($0.isASCII && ($0.isLetter || $0.isNumber)) }
+            .map(String.init)
     }
 
     private static func unique(_ words: [String]) -> [String] {
@@ -263,25 +655,105 @@ final class EmojiIndex {
         return kept.isEmpty ? unique(words) : kept
     }
 
-    /// Just enough to match "cries"/"crying"/"cry" and "smiles"/"smiling"/"smile".
-    static func stem(_ w: String) -> String {
-        var s = w
-        if w.count > 4 && (w.hasSuffix("ies") || w.hasSuffix("ied")) {
-            s = String(w.dropLast(3)) + "y"
-        } else if w.count > 5 && w.hasSuffix("ing") {
-            s = String(w.dropLast(3))
-        } else if w.count > 4 && (w.hasSuffix("ed") || w.hasSuffix("es")) {
-            s = String(w.dropLast(2))
-        } else if w.count > 3 && w.hasSuffix("s") && !w.hasSuffix("ss") {
-            s = String(w.dropLast(1))
-            if s.hasSuffix("e") { s.removeLast() }
-        } else if w.count > 2 && w.hasSuffix("e") {
-            s = String(w.dropLast(1))
+    private static func undouble(_ s: [UInt8]) -> [UInt8] {
+        s.count > 2 && s[s.count - 1] == s[s.count - 2] ? Array(s.dropLast()) : s
+    }
+
+    /// True for a stem like "star" or "hop", whose -ing and -ed forms double the last letter.
+    private static func doubles(_ s: [UInt8]) -> Bool {
+        let n = s.count
+        if n < 3 || vowels.contains(s[n - 1]) || noDoubling.contains(s[n - 1])
+            || !vowels.contains(s[n - 2]) || vowels.contains(s[n - 3]) {
+            return false
         }
-        // "hugging" -> "hugg" -> "hug", and "kiss" -> "kis" so it still equals "kissing".
-        let end = Array(s.suffix(2))
-        if s.count > 2 && end[0] == end[1] { s.removeLast() }
-        return s
+        return !s.dropLast(2).contains(where: { vowels.contains($0) })
+    }
+
+    /// Forms a word may share with its relatives, each with how sure the link is:
+    /// "smiling" gives smiling and smile, and "smiles" gives smiles and smile, so the two
+    /// match. Unlike cutting every word down to a stem, "staring" never becomes "star".
+    static func keys(_ word: String) -> [String: Int] {
+        let w = Array(word.utf8)
+        let n = w.count
+        var out: [String: Int] = [word: 100]
+        func add(_ k: [UInt8], _ q: Int) {
+            if k.count < 2 { return }
+            let key = String(decoding: k, as: UTF8.self)
+            if q > out[key, default: 0] { out[key] = q }
+        }
+        func cut(_ count: Int) -> [UInt8] { Array(w.dropLast(count)) }
+        let e = Array("e".utf8)
+        let y = Array("y".utf8)
+        if n > 4 && (word.hasSuffix("ies") || word.hasSuffix("ied")) { add(cut(3) + y, K.stem) }
+        if n > 5 && word.hasSuffix("ing") {
+            let base = cut(3)
+            if !doubles(base) { // "staring" is not "star" + ing, which is "starring"
+                add(base, K.stem)
+                add(undouble(base), K.stem)
+            }
+            add(base + e, K.stem)
+        }
+        if n > 4 && word.hasSuffix("ed") {
+            let base = cut(2)
+            if !doubles(base) {
+                add(base, K.stem)
+                add(undouble(base), K.stem)
+            }
+            add(cut(1), K.stem)
+        }
+        if n > 4 && word.hasSuffix("es") {
+            let before = String(decoding: w[(n - 4)..<(n - 2)], as: UTF8.self)
+            if takesEs.contains(w[n - 3]) || before == "ch" || before == "sh" { add(cut(2), K.stem) }
+        }
+        if n > 3 && word.hasSuffix("s") && !word.hasSuffix("ss") { add(cut(1), K.stem) }
+        if n > 5 && word.hasSuffix("ily") {
+            add(cut(3) + y, K.loose)
+        } else if n > 5 && word.hasSuffix("ly") {
+            add(cut(2), K.loose)
+        }
+        if n > 4 && word.hasSuffix("y") && !vowels.contains(w[n - 2]) {
+            add(cut(1), K.loose)
+            add(undouble(cut(1)), K.loose)
+            add(cut(1) + e, K.loose)
+        }
+        return out
+    }
+
+    /// Edits to turn `a` into `b`, counting a swap of neighbours as one; `limit` + 1 if more.
+    static func distance(_ a: [UInt8], _ b: [UInt8], _ limit: Int) -> Int {
+        if abs(a.count - b.count) > limit { return limit + 1 }
+        if a.isEmpty || b.isEmpty { return min(max(a.count, b.count), limit + 1) }
+        var before = [Int](repeating: 0, count: b.count + 1)
+        var prev = Array(0...b.count)
+        var cur = [Int](repeating: 0, count: b.count + 1)
+        for i in 1...a.count {
+            cur[0] = i
+            var low = i
+            for j in 1...b.count {
+                var v = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1))
+                if i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1] {
+                    v = min(v, before[j - 2] + 1)
+                }
+                cur[j] = v
+                low = min(low, v)
+            }
+            if low > limit { return limit + 1 }
+            let spare = before
+            before = prev
+            prev = cur
+            cur = spare
+        }
+        return min(prev[b.count], limit + 1)
+    }
+
+    static func distance(_ a: String, _ b: String, _ limit: Int) -> Int {
+        distance(Array(a.utf8), Array(b.utf8), limit)
+    }
+
+    private static func commonPrefix(_ a: [UInt8], _ b: [UInt8]) -> Int {
+        var n = 0
+        while n < a.count && n < b.count && a[n] == b[n] { n += 1 }
+        return n
     }
 }
 
@@ -309,5 +781,10 @@ private struct Reader {
         let n = u16()
         at += n
         return String(decoding: bytes[(at - n)..<at], as: UTF8.self)
+    }
+
+    mutating func take(_ n: Int) -> [UInt8] {
+        at += n
+        return Array(bytes[(at - n)..<at])
     }
 }

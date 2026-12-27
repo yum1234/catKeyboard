@@ -2,6 +2,7 @@ package com.catkeyboard
 
 import java.io.DataInputStream
 import java.io.InputStream
+import kotlin.math.abs
 
 /** One Emoji Kitchen image. Codes are hyphenated hex codepoints, e.g. "2764-fe0f". */
 data class Combo(val left: String, val right: String, val date: String, val label: String) {
@@ -16,67 +17,110 @@ data class Combo(val left: String, val right: String, val date: String, val labe
 
 /**
  * In-memory search over every combination. Built by tools/build_index.py.
- * ios/Search/EmojiIndex.swift is a port of this file: change both together.
+ * ios/Search/EmojiIndex.swift is a port of this file: change both together. All the maths is
+ * on whole numbers so the two give the same order. Not thread safe: use from one thread.
+ *
+ * A search turns each word of the query into the words the index knows that it could stand
+ * for, each with a quality from 1 to 100 (see [alternatives]), and scores every image by how
+ * well its emojis and its own description fit those words (see [scoreDescription]).
  */
 class EmojiIndex private constructor(
     private val dates: Array<String>,
-    private val emojis: Array<Emoji>, // in Gboard's own order, so index doubles as rank
+    private val codes: Array<String>,
+    private val names: Array<String>, // in Gboard's own order, so index doubles as rank
+    keywords: List<List<String>>,
     private val left: IntArray,
     private val right: IntArray,
     private val date: IntArray,
-    private val captions: Map<Int, Caption>, // position -> description of that exact image
+    private val captionRows: IntArray, // rows that have their own description
+    captionTexts: List<String>, // "what is seen; other words for it; what it brings to mind"
+    groups: List<List<String>>, // tools/synonyms.txt
+    private val related: ByteArray, // tools/related.txt: sorted "word:same;kind of;looser;definition\n"
 ) {
-    private class Emoji(val code: String, val name: String, keywords: List<String>) {
-        val nameWords = words(name)
-        val nameKey = nameWords.filter { it !in FILLER }
-        val nameStems = nameWords.map(::stem).toSet()
-        val keywordWords = keywords.flatMap { words(it) }.toSet()
-        val keywordStems = keywordWords.map(::stem).toSet()
-        val phrases = keywords.map { words(it).joinToString(" ") }.toSet()
+    private class Term(val word: String, val alts: HashMap<Int, Int>)
+    private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean)
 
-        /** How well one word describes this emoji, 0 to 80. */
-        fun score(w: String, stem: String) = when {
-            w in nameWords -> 80
-            stem in nameStems -> 70
-            w in keywordWords -> 60
-            stem in keywordStems -> 50
-            nameWords.any { it.startsWith(w) } -> 30
-            keywordWords.any { it.startsWith(w) } -> 20
-            else -> 0
+    private val nameKey = names.map { n -> words(n).filter { it !in FILLER } }
+    private val phrases = keywords.map { list -> list.map { words(it).joinToString(" ") }.toSet() }
+
+    /** Every word an emoji or a description can be found by, sorted. Alternatives refer to these by position. */
+    private val vocab: Array<String>
+    private val vocabId = HashMap<String, Int>()
+    private val emojiPost: Array<IntArray> // per word: emoji, weight, emoji, weight...
+    private val captionPost: Array<IntArray> // per word: description, weight...
+    private val captionPairs: Array<LongArray> // per description: neighbouring words
+    private val byKey = HashMap<String, IntArray>() // shared form -> word, quality...
+    private val synonyms = HashMap<String, Set<String>>() // shared form -> words meaning the same
+    private val lexicon: List<String> // words a misspelling may be corrected to
+    private val uses = IntArray(names.size) // how many images each emoji is in
+    private val cache = HashMap<String, Alternatives>()
+
+    init {
+        val emojiWords = HashMap<String, HashMap<Int, Int>>()
+        for (i in names.indices) {
+            for (w in nameKey[i]) emojiWords.getOrPut(w) { HashMap() }[i] = NAME
+            for (k in keywords[i]) for (w in words(k)) {
+                if (w in FILLER) continue
+                val found = emojiWords.getOrPut(w) { HashMap() }
+                if (i !in found) found[i] = KEYWORD
+            }
         }
-    }
+        val captionWords = HashMap<String, HashMap<Int, Int>>()
+        val pairs = ArrayList<List<Pair<String, String>>>()
+        val weights = intArrayOf(SEEN, EXTRA, ASSOCIATED)
+        for ((k, text) in captionTexts.withIndex()) {
+            val found = ArrayList<Pair<String, String>>()
+            for ((part, weight) in text.split(';').zip(weights.asList())) {
+                for (phrase in part.split(',')) {
+                    val u = words(phrase).filter { it !in FILLER }
+                    for (w in u) {
+                        val rows = captionWords.getOrPut(w) { HashMap() }
+                        if (weight > (rows[k] ?: 0)) rows[k] = weight
+                    }
+                    found += u.zipWithNext()
+                }
+            }
+            pairs += found
+        }
+        vocab = (emojiWords.keys + captionWords.keys).sorted().toTypedArray()
+        for ((i, w) in vocab.withIndex()) vocabId[w] = i
+        fun flat(m: Map<Int, Int>?) = IntArray(2 * (m?.size ?: 0)).also { out ->
+            var n = 0
+            m?.forEach { (k, v) -> out[n++] = k; out[n++] = v }
+        }
+        emojiPost = Array(vocab.size) { flat(emojiWords[vocab[it]]) }
+        captionPost = Array(vocab.size) { flat(captionWords[vocab[it]]) }
+        captionPairs = Array(pairs.size) { k ->
+            pairs[k].map { (a, b) -> (vocabId.getValue(a).toLong() shl 32) or vocabId.getValue(b).toLong() }
+                .distinct().toLongArray()
+        }
 
-    /** A hand-written line from tools/captions.txt: "what you see; extra search words". */
-    private class Caption(text: String) {
-        private val seen = words(text.substringBefore(';')).toSet()
-        private val seenStems = seen.map(::stem).toSet()
-        private val extra = words(text.substringAfter(';', "")).toSet()
-        private val extraStems = extra.map(::stem).toSet()
-
-        /** How well one word describes this image, 0 to 100. */
-        fun score(w: String, stem: String) = when {
-            w in seen -> 100
-            stem in seenStems -> 90
-            w in extra -> 70
-            stem in extraStems -> 60
-            w.length > 2 && (seen.any { it.startsWith(w) } || extra.any { it.startsWith(w) }) -> 25
-            else -> 0
+        val forms = HashMap<String, ArrayList<Int>>()
+        for ((i, w) in vocab.withIndex()) for ((k, q) in keys(w)) forms.getOrPut(k) { ArrayList() }.apply { add(i); add(q) }
+        for ((k, list) in forms) byKey[k] = list.toIntArray()
+        val same = HashMap<String, HashSet<String>>()
+        for (g in groups) for (w in g) for ((k, q) in keys(w)) {
+            if (q >= STEM) same.getOrPut(k) { HashSet() }.addAll(g.filter { it != w })
+        }
+        synonyms.putAll(same)
+        lexicon = (vocab.toSet() + groups.flatten()).sorted()
+        for (i in left.indices) {
+            uses[left[i]]++
+            uses[right[i]]++
         }
     }
 
     val size get() = left.size
 
-    private fun combo(i: Int) = emojis[left[i]].let { l ->
-        val r = emojis[right[i]]
-        Combo(l.code, r.code, dates[date[i]], "${l.name} + ${r.name}")
-    }
+    private fun combo(i: Int) =
+        Combo(codes[left[i]], codes[right[i]], dates[date[i]], "${names[left[i]]} + ${names[right[i]]}")
 
     fun find(ids: List<String>): List<Combo> {
         if (ids.isEmpty()) return emptyList()
         val wanted = ids.toSet()
         val found = HashMap<String, Combo>()
         for (i in left.indices) {
-            val id = "${emojis[left[i]].code}_${emojis[right[i]].code}"
+            val id = "${codes[left[i]]}_${codes[right[i]]}"
             if (id in wanted) found[id] = combo(i)
         }
         return ids.mapNotNull { found[it] }
@@ -90,20 +134,235 @@ class EmojiIndex private constructor(
     fun search(query: String, limit: Int = 400): List<Combo> {
         val sides = query.split('+').map { words(it) }.filter { it.isNotEmpty() }
         if (sides.isEmpty()) return emptyList()
+        if (cache.size > 2000) cache.clear()
         val best = IntArray(left.size)
         if (sides.size > 1) scorePair(sides[0], sides[1], best) else scoreDescription(sides[0], best)
 
         // Pack (score desc, Gboard rank asc, position) into longs to sort without boxing.
         var count = 0
-        val keys = LongArray(left.size)
+        val order = LongArray(left.size)
         for (i in best.indices) {
             if (best[i] == 0) continue
             val rank = (left[i] + right[i]).toLong()
-            keys[count++] = ((100_000L - best[i]) shl 40) or (rank shl 20) or i.toLong()
+            order[count++] = ((100_000L - best[i]) shl 40) or (rank shl 20) or i.toLong()
         }
-        keys.sort(0, count)
-        return List(minOf(count, limit)) { combo((keys[it] and 0xFFFFF).toInt()) }
+        order.sort(0, count)
+        return List(minOf(count, limit)) { combo((order[it] and 0xFFFFF).toInt()) }
     }
+
+    // ---- what a query word may stand for ----------------------------------------------------
+
+    /** Adds the words that are forms of [w], and of words meaning the same. False if there are none. */
+    private fun family(w: String, quality: Int, alts: HashMap<Int, Int>): Boolean {
+        var found = false
+        fun add(list: IntArray, q: Int, scale: Int) {
+            for (n in list.indices step 2) {
+                val q2 = scale * minOf(q, list[n + 1]) / 100
+                if (q2 > (alts[list[n]] ?: 0)) alts[list[n]] = q2
+            }
+            found = true
+        }
+        for ((k, q) in keys(w)) {
+            byKey[k]?.let { add(it, q, quality) }
+            if (q < STEM) continue
+            for (other in synonyms[k] ?: continue) {
+                for ((k2, q2) in keys(other)) byKey[k2]?.let { add(it, q2, quality * SYNONYM / 100) }
+            }
+        }
+        return found
+    }
+
+    /** What the dictionary says about [word]: lists of known words, closest in meaning first. */
+    private fun relatedTo(word: String): List<List<String>>? {
+        val at = firstLineFrom(word)
+        if (at >= related.size || compareKey(at, word) != 0) return null
+        return tiers(at)
+    }
+
+    /** Start of the first dictionary line whose word is not before [word]. */
+    private fun firstLineFrom(word: String): Int {
+        var lo = 0
+        var hi = related.size
+        while (lo < hi) {
+            var mid = (lo + hi) ushr 1
+            while (mid > lo && related[mid - 1] != NEWLINE) mid--
+            if (compareKey(mid, word) < 0) lo = lineEnd(mid) + 1 else hi = mid
+        }
+        return lo
+    }
+
+    private fun lineEnd(start: Int): Int {
+        var i = start
+        while (related[i] != NEWLINE) i++
+        return i
+    }
+
+    private fun compareKey(start: Int, word: String): Int {
+        var i = start
+        var k = 0
+        while (true) {
+            val ended = related[i] == COLON
+            if (ended || k == word.length) return if (ended && k == word.length) 0 else if (ended) -1 else 1
+            val d = related[i] - word[k].code
+            if (d != 0) return d
+            i++
+            k++
+        }
+    }
+
+    private fun tiers(lineStart: Int): List<List<String>> {
+        var from = lineStart
+        while (related[from] != COLON) from++
+        val text = String(related, from + 1, lineEnd(from) - from - 1, Charsets.US_ASCII)
+        return text.split(';').map { tier -> tier.split(' ').filter { it.isNotEmpty() } }
+    }
+
+    /** Dictionary entries for the words one slip away from [w]. */
+    private fun relatedNear(w: String): List<List<List<String>>> {
+        val out = ArrayList<List<List<String>>>()
+        var at = firstLineFrom(w.substring(0, 1))
+        while (at < related.size && related[at].toInt() == w[0].code) {
+            var colon = at
+            while (related[colon] != COLON) colon++
+            val length = colon - at
+            if (length >= 5 && abs(length - w.length) <= 1 &&
+                distance(w, String(related, at, length, Charsets.US_ASCII), 1) <= 1
+            ) {
+                out += tiers(at)
+            }
+            at = lineEnd(colon) + 1
+        }
+        return out
+    }
+
+    private fun addRelated(entry: List<List<String>>, tiers: IntArray, scale: Int, alts: HashMap<Int, Int>) {
+        for ((tier, targets) in entry.withIndex()) {
+            if (tier < tiers.size && tiers[tier] > 0) for (t in targets) family(t, tiers[tier] * scale / 100, alts)
+        }
+    }
+
+    /**
+     * The words of the index that [w] may stand for, each with a quality from 1 to 100: the
+     * word itself and its other endings, words that mean the same (synonyms.txt), what the
+     * dictionary says it is ("stallion" is a horse), a likely misspelling, and words that
+     * start the same way. [last] says the word is the one still being typed, so it may be
+     * only the beginning of a word.
+     */
+    private fun alternatives(w: String, last: Boolean): Alternatives {
+        val cacheKey = if (last) w else "$w "
+        cache[cacheKey]?.let { return it }
+        val alts = HashMap<Int, Int>()
+        var known = family(w, 100, alts)
+        // The dictionary entry for the word itself, else for the word it is a form of.
+        var real = false
+        for ((k, q) in keys(w).entries.sortedWith(compareBy({ -it.value }, { it.key }))) {
+            if (q < STEM) continue
+            val entry = relatedTo(k) ?: continue
+            real = true
+            addRelated(entry, if (known) RELATED_KNOWN else RELATED, q, alts)
+            break
+        }
+        if (!known && w.length >= 4) {
+            // Not a word the index has: try it as a misspelling. A real but unlisted word
+            // ("moose") is less likely to be a slip for a listed one ("mouse").
+            val limit = if (w.length < 6) 1 else 2
+            var best = limit + 1
+            val closest = ArrayList<String>()
+            for (v in lexicon) {
+                if (v[0] != w[0] || v.length < 4) continue
+                val d = distance(w, v, limit)
+                if (d > limit || d > best) continue
+                if (d < best) closest.clear()
+                best = d
+                closest += v
+            }
+            // A slip in a word only the dictionary knows: "aligator" -> "alligator" -> reptile.
+            val near = if (best > 1 && !real && w.length >= 5) relatedNear(w) else emptyList()
+            for (entry in near) addRelated(entry, RELATED, TYPO_REAL, alts)
+            if (near.isEmpty()) {
+                val q = if (best == 1) TYPO1 else TYPO2
+                for (v in closest) family(v, if (real) q * TYPO_REAL / 100 else q, alts)
+            }
+        }
+        known = known || real
+        if (w.length >= 2) {
+            for ((id, v) in vocab.withIndex()) {
+                if (v[0] != w[0] || alts.containsKey(id)) continue
+                if (v.startsWith(w)) {
+                    alts[id] = when {
+                        w.length >= 4 && v.length - w.length <= 3 -> ROOT
+                        last -> PREFIX
+                        else -> PREFIX_INNER
+                    }
+                } else if (w.length >= 4) {
+                    val c = commonPrefix(w, v)
+                    if (c >= 4 && w.length - c <= 3 && v.length - c <= 3) alts[id] = ROOT
+                }
+            }
+        }
+        return Alternatives(alts, known).also { cache[cacheKey] = it }
+    }
+
+    /** The query as terms to look for; also splits "icecream" and joins "sun glasses". */
+    private fun terms(words: List<String>): List<Term> {
+        val useful = useful(words)
+        val out = ArrayList<Term>()
+        for ((n, w) in useful.withIndex()) {
+            val found = alternatives(w, n == useful.size - 1)
+            if (!found.known && w.length >= 5 && found.alts.values.none { it >= TYPO2 }) {
+                var split: Pair<String, String>? = null
+                for (k in 2 until w.length - 1) {
+                    val a = w.substring(0, k)
+                    val b = w.substring(k)
+                    if (a !in vocabId || b !in vocabId) continue
+                    val now = split
+                    if (now == null || abs(a.length - b.length) < abs(now.first.length - now.second.length)) split = a to b
+                }
+                if (split != null) {
+                    out += Term(split.first, HashMap(alternatives(split.first, true).alts))
+                    out += Term(split.second, HashMap(alternatives(split.second, true).alts))
+                    continue
+                }
+            }
+            out += Term(w, HashMap(found.alts))
+        }
+        for (k in 0 until out.size - 1) {
+            val joined = alternatives(out[k].word + out[k + 1].word, true)
+            if (!joined.known) continue
+            for ((v, q) in joined.alts) {
+                if (q < STRONG) continue
+                for (t in listOf(out[k], out[k + 1])) if (q > (t.alts[v] ?: 0)) t.alts[v] = q
+            }
+        }
+        return out
+    }
+
+    /** How well each emoji fits a term (0 to 80), and how well each description does (0 to 100). */
+    private fun termScores(alts: Map<Int, Int>, least: Int = 0): Pair<IntArray, IntArray> {
+        val e = IntArray(names.size)
+        val c = IntArray(captionRows.size)
+        for ((v, q) in alts) {
+            if (q < least) continue
+            val ep = emojiPost[v]
+            for (n in ep.indices step 2) e[ep[n]] = maxOf(e[ep[n]], ep[n + 1] * q / 100)
+            val cp = captionPost[v]
+            for (n in cp.indices step 2) c[cp[n]] = maxOf(c[cp[n]], cp[n + 1] * q / 100)
+        }
+        return e to c
+    }
+
+    /** Rare words say more about which picture is meant than common ones. */
+    private fun weight(term: Term): Int {
+        if (term.word in WEAK) return 1
+        val least = if (term.alts.values.any { it >= STRONG }) STRONG else 0
+        val (e, c) = termScores(term.alts, least)
+        var found = c.count { it > 0 }
+        for (i in e.indices) if (e[i] > 0) found += uses[i]
+        val ratio = size / maxOf(found, 1)
+        return WEIGHT_BASE + 32 - Integer.numberOfLeadingZeros(ratio)
+    }
+
+    // ---- scoring ----------------------------------------------------------------------------
 
     private fun scorePair(a: List<String>, b: List<String>, best: IntArray) {
         val sa = phraseScores(a)
@@ -120,41 +379,42 @@ class EmojiIndex private constructor(
     private fun phraseScores(words: List<String>): IntArray {
         val phrase = words.joinToString(" ")
         val useful = useful(words)
-        val stems = useful.map(::stem)
-        return IntArray(emojis.size) { i ->
-            val e = emojis[i]
-            when {
-                e.nameKey == useful -> 200
-                phrase in e.phrases -> 120
-                else -> {
-                    var total = 0
-                    for (n in useful.indices) {
-                        val s = e.score(useful[n], stems[n])
-                        if (s == 0) return@IntArray 0
-                        total += s
-                    }
-                    total / useful.size
+        val per = terms(words).map { termScores(it.alts).first }
+        return IntArray(names.size) { i ->
+            if (nameKey[i] == useful) return@IntArray 200
+            var total = 0
+            for (e in per) {
+                if (e[i] == 0) {
+                    total = 0
+                    break
                 }
+                total += e[i]
             }
+            val score = total / per.size
+            if (phrase in phrases[i]) maxOf(score, 120) else score
         }
     }
 
     /**
-     * Scores: under 100 when only some words fit, 100 to 200 when every word fits one of the
-     * two emojis, up to 250 when the image's own description has every word.
+     * Each term counts in proportion to its weight, up to 1000 in all. On top: [ALL] when
+     * every term fits, [CAPTION] when the image's own description has them all, [ADJACENT]
+     * when two neighbouring query words are neighbours in the description ("blue hat").
      */
     private fun scoreDescription(words: List<String>, best: IntArray) {
         val useful = useful(words)
-        val stems = useful.map(::stem)
-        val perWord = useful.indices.map { n ->
-            IntArray(emojis.size) { emojis[it].score(useful[n], stems[n]) }
-        }
+        val terms = terms(words)
+        val scores = terms.map { termScores(it.alts) }
+        val weights = IntArray(terms.size) { weight(terms[it]) }
+        val total = weights.sum()
+        // Words like "on" and "behind" help the order but an image need not have them.
+        val need = terms.count { it.word !in WEAK }.let { if (it == 0) terms.size else it }
+        val counted = BooleanArray(terms.size) { terms[it].word !in WEAK || need == terms.size }
         // The whole query names one emoji, e.g. "four leaf clover".
         val phrase = words.joinToString(" ")
-        val whole = IntArray(emojis.size) {
+        val whole = IntArray(names.size) {
             when {
-                emojis[it].nameKey == useful -> 230
-                useful.size > 1 && phrase in emojis[it].phrases -> 210
+                nameKey[it] == useful -> WHOLE_NAME
+                useful.size > 1 && phrase in phrases[it] -> WHOLE_PHRASE
                 else -> 0
             }
         }
@@ -162,86 +422,236 @@ class EmojiIndex private constructor(
         for (i in best.indices) {
             val l = left[i]
             val r = right[i]
-            var total = 0
+            var sum = 0
             var matched = 0
             var usesLeft = false
             var usesRight = false
-            for (s in perWord) {
-                val a = s[l]
-                val b = s[r]
+            for (t in terms.indices) {
+                val e = scores[t].first
+                val a = e[l]
+                val b = e[r]
                 if (a == 0 && b == 0) continue
-                total += maxOf(a, b)
-                matched++
+                sum += maxOf(a, b) * weights[t]
+                if (counted[t]) matched++
                 if (a >= b) usesLeft = true
                 if (b >= a) usesRight = true
             }
-            var score = total / useful.size
-            if (matched == useful.size) {
+            var score = sum * 10 / total
+            if (matched == need) {
                 // Prefer pictures where both halves are part of the description.
-                score += 100 + if (usesLeft && usesRight && l != r) 20 else 0
+                score += ALL + if (usesLeft && usesRight && l != r) BOTH else 0
             }
             best[i] = maxOf(score, whole[l], whole[r])
         }
 
-        for ((i, caption) in captions) {
-            var total = 0
+        val adjacent = IntArray(captionRows.size)
+        if (terms.size > 1) {
+            val sure = terms.map { t -> t.alts.filterValues { it >= ADJACENT_MIN }.keys }
+            for (t in 0 until terms.size - 1) {
+                val first = sure[t]
+                val second = sure[t + 1]
+                for (k in adjacent.indices) {
+                    if (adjacent[k] < ADJACENT_MAX && captionPairs[k].any { pair ->
+                            val x = (pair ushr 32).toInt()
+                            val y = pair.toInt()
+                            (x in first && y in second) || (x in second && y in first)
+                        }
+                    ) {
+                        adjacent[k]++
+                    }
+                }
+            }
+        }
+        for (k in captionRows.indices) {
+            val i = captionRows[k]
+            var sum = 0
             var matched = 0
             var inCaption = 0
-            for (n in useful.indices) {
-                val c = caption.score(useful[n], stems[n])
-                val s = maxOf(c, perWord[n][left[i]], perWord[n][right[i]])
+            for (t in terms.indices) {
+                val c = scores[t].second[k]
+                val s = maxOf(c, scores[t].first[left[i]], scores[t].first[right[i]])
                 if (s == 0) continue
-                total += s
+                sum += s * weights[t]
+                if (!counted[t]) continue
                 matched++
                 if (c > 0) inCaption++
             }
-            var score = total / useful.size
-            if (matched == useful.size) score += 100 + if (inCaption == useful.size) 50 else 0
+            var score = sum * 10 / total + adjacent[k] * ADJACENT
+            if (matched == need) score += ALL + if (inCaption == need) CAPTION else 0
             best[i] = maxOf(best[i], score)
         }
     }
 
     companion object {
-        private val SEPARATORS = Regex("[^a-z0-9]+")
-        private val FILLER = setOf(
-            "a", "an", "the", "with", "and", "of", "in", "on", "is", "that", "its", "very",
-            "wearing", "holding", "has", "having", "made", "looks", "looking", "like", "emoji",
-        )
+        // How sure a match is, out of 100.
+        private const val STEM = 90 // another ending of the same word: "smiles" for "smile"
+        private const val LOOSE = 75 // "sleepy" for "sleep"
+        private const val SYNONYM = 60 // same group in synonyms.txt
+        private val RELATED = intArrayOf(55, 45, 30, 22) // dictionary: same, kind of, looser, definition
+        private val RELATED_KNOWN = intArrayOf(55, 45, 0, 0) // ... for a word the index already has
+        private const val TYPO_REAL = 60 // scales a spelling fix that is less certain
+        private const val TYPO1 = 55 // one slip
+        private const val TYPO2 = 40 // two slips
+        private const val ROOT = 40 // same beginning, a different short ending
+        private const val PREFIX = 35 // the word being typed starts a longer word
+        private const val PREFIX_INNER = 15 // ... but it is not the last word, so it was finished
 
-        private fun words(s: String) = s.lowercase().split(SEPARATORS).filter { it.isNotEmpty() }
+        // How much a word says about an image, by where it was found.
+        private const val NAME = 80
+        private const val KEYWORD = 60
+        private const val SEEN = 100
+        private const val EXTRA = 70
+        private const val ASSOCIATED = 50
+
+        private const val ALL = 300
+        private const val BOTH = 50
+        private const val CAPTION = 100
+        private const val ADJACENT = 40
+        private const val ADJACENT_MAX = 2
+        private const val ADJACENT_MIN = 50
+        private const val WHOLE_NAME = 1300
+        private const val WHOLE_PHRASE = 1250
+        private const val WEIGHT_BASE = 2
+        private const val STRONG = 60
+
+        private const val NEWLINE: Byte = 10
+        private const val COLON: Byte = 58
+        private const val VOWELS = "aeiou"
+        private val SEPARATORS = Regex("[^a-z0-9]+")
+        private val FILLER = (
+            "a an the with and of in on is that its very wearing holding has having made looks " +
+                "looking like emoji at to for it his her their this some something thing kind sort " +
+                "you your my me i are was be as or by from but so when while who which these those " +
+                "there here just really also too than then them they he she we us am do does did " +
+                "can could would should will get gets got going being been were have had about im"
+            ).split(' ').toSet()
+
+        /** Position words: they count a little, and an image is not marked down for lacking them. */
+        private val WEAK = (
+            "inside into onto under underneath over above behind around beside next near front " +
+                "top through out off"
+            ).split(' ').toSet()
+
+        private fun words(s: String) =
+            s.lowercase().replace("'", "").replace("\u2019", "").split(SEPARATORS).filter { it.isNotEmpty() }
 
         /** The words that carry meaning, or all of them if none do. */
         private fun useful(words: List<String>) =
             words.filter { it !in FILLER }.distinct().ifEmpty { words.distinct() }
 
-        /** Just enough to match "cries"/"crying"/"cry" and "smiles"/"smiling"/"smile". */
-        internal fun stem(w: String): String {
-            val s = when {
-                w.length > 4 && (w.endsWith("ies") || w.endsWith("ied")) -> w.dropLast(3) + "y"
-                w.length > 5 && w.endsWith("ing") -> w.dropLast(3)
-                w.length > 4 && (w.endsWith("ed") || w.endsWith("es")) -> w.dropLast(2)
-                w.length > 3 && w.endsWith("s") && !w.endsWith("ss") -> w.dropLast(1).removeSuffix("e")
-                w.length > 2 && w.endsWith("e") -> w.dropLast(1)
-                else -> w
+        private fun undouble(s: String) =
+            if (s.length > 2 && s[s.length - 1] == s[s.length - 2]) s.dropLast(1) else s
+
+        /** True for a stem like "star" or "hop", whose -ing and -ed forms double the last letter. */
+        private fun doubles(s: String): Boolean {
+            val n = s.length
+            if (n < 3 || s[n - 1] in VOWELS || s[n - 1] in "wxy" || s[n - 2] !in VOWELS || s[n - 3] in VOWELS) return false
+            return s.dropLast(2).none { it in VOWELS }
+        }
+
+        /**
+         * Forms a word may share with its relatives, each with how sure the link is:
+         * "smiling" gives smiling and smile, and "smiles" gives smiles and smile, so the two
+         * match. Unlike cutting every word down to a stem, "staring" never becomes "star".
+         */
+        internal fun keys(w: String): Map<String, Int> {
+            val out = LinkedHashMap<String, Int>()
+            out[w] = 100
+            fun add(k: String, q: Int) {
+                if (k.length > 1 && q > (out[k] ?: 0)) out[k] = q
             }
-            // "hugging" -> "hugg" -> "hug", and "kiss" -> "kis" so it still equals "kissing".
-            return if (s.length > 2 && s[s.length - 1] == s[s.length - 2]) s.dropLast(1) else s
+            val n = w.length
+            if (n > 4 && (w.endsWith("ies") || w.endsWith("ied"))) add(w.dropLast(3) + "y", STEM)
+            if (n > 5 && w.endsWith("ing")) {
+                val base = w.dropLast(3)
+                if (!doubles(base)) { // "staring" is not "star" + ing, which is "starring"
+                    add(base, STEM)
+                    add(undouble(base), STEM)
+                }
+                add(base + "e", STEM)
+            }
+            if (n > 4 && w.endsWith("ed")) {
+                val base = w.dropLast(2)
+                if (!doubles(base)) {
+                    add(base, STEM)
+                    add(undouble(base), STEM)
+                }
+                add(w.dropLast(1), STEM)
+            }
+            if (n > 4 && w.endsWith("es") && (w[n - 3] in "sxzo" || w.substring(n - 4, n - 2).let { it == "ch" || it == "sh" })) {
+                add(w.dropLast(2), STEM)
+            }
+            if (n > 3 && w.endsWith("s") && !w.endsWith("ss")) add(w.dropLast(1), STEM)
+            if (n > 5 && w.endsWith("ily")) {
+                add(w.dropLast(3) + "y", LOOSE)
+            } else if (n > 5 && w.endsWith("ly")) {
+                add(w.dropLast(2), LOOSE)
+            }
+            if (n > 4 && w.endsWith("y") && w[n - 2] !in VOWELS) {
+                add(w.dropLast(1), LOOSE)
+                add(undouble(w.dropLast(1)), LOOSE)
+                add(w.dropLast(1) + "e", LOOSE)
+            }
+            return out
+        }
+
+        /** Edits to turn [a] into [b], counting a swap of neighbours as one; [limit] + 1 if more. */
+        internal fun distance(a: String, b: String, limit: Int): Int {
+            if (abs(a.length - b.length) > limit) return limit + 1
+            var before = IntArray(b.length + 1)
+            var prev = IntArray(b.length + 1) { it }
+            var cur = IntArray(b.length + 1)
+            for (i in 1..a.length) {
+                cur[0] = i
+                var low = i
+                for (j in 1..b.length) {
+                    var v = minOf(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+                    if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) v = minOf(v, before[j - 2] + 1)
+                    cur[j] = v
+                    low = minOf(low, v)
+                }
+                if (low > limit) return limit + 1
+                val spare = before
+                before = prev
+                prev = cur
+                cur = spare
+            }
+            return minOf(prev[b.length], limit + 1)
+        }
+
+        private fun commonPrefix(a: String, b: String): Int {
+            var n = 0
+            while (n < a.length && n < b.length && a[n] == b[n]) n++
+            return n
         }
 
         fun load(input: InputStream): EmojiIndex = DataInputStream(input.buffered()).use { d ->
-            check(d.readInt() == 0x434B4233) { "Not a catKeyboard index" } // "CKB3"
+            check(d.readInt() == 0x434B4234) { "Not a catKeyboard index" } // "CKB4"
             val dates = Array(d.readUnsignedShort()) { d.readUTF() }
-            val emojis = Array(d.readUnsignedShort()) {
-                Emoji(d.readUTF(), d.readUTF(), d.readUTF().split('|'))
+            val count = d.readUnsignedShort()
+            val codes = ArrayList<String>(count)
+            val names = ArrayList<String>(count)
+            val keywords = ArrayList<List<String>>(count)
+            repeat(count) {
+                codes += d.readUTF()
+                names += d.readUTF()
+                keywords += d.readUTF().split('|')
             }
             val n = d.readInt()
+            val left = IntArray(n) { d.readUnsignedShort() }
+            val right = IntArray(n) { d.readUnsignedShort() }
+            val date = IntArray(n) { d.readUnsignedByte() }
+            val captionRows = IntArray(d.readInt())
+            val captionTexts = ArrayList<String>(captionRows.size)
+            for (k in captionRows.indices) {
+                captionRows[k] = d.readInt()
+                captionTexts += d.readUTF()
+            }
+            val groups = List(d.readUnsignedShort()) { words(d.readUTF()) }
+            val related = ByteArray(d.readInt()).also { d.readFully(it) }
             EmojiIndex(
-                dates,
-                emojis,
-                IntArray(n) { d.readUnsignedShort() },
-                IntArray(n) { d.readUnsignedShort() },
-                IntArray(n) { d.readUnsignedByte() },
-                List(d.readInt()) { d.readInt() to Caption(d.readUTF()) }.toMap(),
+                dates, codes.toTypedArray(), names.toTypedArray(), keywords, left, right, date,
+                captionRows, captionTexts, groups, related,
             )
         }
     }

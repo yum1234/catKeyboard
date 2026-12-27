@@ -1,0 +1,379 @@
+# Written by image_colors.py from the pixels of each image: main colours; smaller areas.
+# Do not edit by hand. build_index.py adds these words to the descriptions in captions.txt.
+cat + magic_wand: yellow; 
+cat + grinning: yellow; 
+cat + smiley: yellow; 
+cat + smile: yellow; 
+cat + grin: yellow; 
+cat + laughing: yellow; 
+cat + sweat_smile: yellow; 
+cat + joy: yellow; blue
+cat + rolling_on_the_floor_laughing: yellow; 
+cat + sob: yellow; blue
+cat + wink: yellow; 
+cat + kissing: yellow; 
+cat + kissing_smiling_eyes: yellow; 
+cat + kissing_closed_eyes: yellow; orange
+cat + kissing_heart: yellow; red
+cat + smiling_face_with_3_hearts: yellow; red
+cat + heart_eyes: ; yellow red orange
+cat + star_struck: yellow; red
+cat + partying_face: yellow; orange pink
+cat + head_shaking_vertically: yellow; 
+cat + upside_down_face: yellow; 
+cat + slightly_smiling_face: yellow; 
+cat + smiling_face_with_tear: yellow; 
+cat + face_holding_back_tears: yellow; 
+cat + yum: yellow; pink
+cat + stuck_out_tongue: yellow; pink
+cat + stuck_out_tongue_closed_eyes: yellow; pink
+cat + stuck_out_tongue_winking_eye: yellow; pink
+cat + zany_face: yellow; pink white
+cat + innocent: yellow; blue
+cat + blush: yellow; orange
+cat + relaxed: yellow; orange
+cat + smirk: yellow; 
+cat + relieved: yellow; 
+cat + pensive: yellow; 
+cat + expressionless: yellow; 
+cat + neutral_face: yellow; 
+cat + no_mouth: yellow; 
+cat + saluting_face: yellow; 
+cat + thinking_face: yellow; orange
+cat + shushing_face: yellow; orange
+cat + face_with_open_eyes_and_hand_over_mouth: yellow; orange
+cat + face_with_hand_over_mouth: yellow; orange
+cat + yawning_face: yellow; orange
+cat + hugging_face: yellow; orange pink
+cat + face_with_peeking_eye: yellow; 
+cat + scream: ; orange blue yellow
+cat + face_with_raised_eyebrow: yellow; 
+cat + face_with_monocle: yellow; brown
+cat + unamused: yellow; 
+cat + face_with_rolling_eyes: yellow; white
+cat + face_exhaling: yellow; 
+cat + triumph: yellow; white
+cat + angry: yellow; 
+cat + rage: orange; yellow red
+cat + face_with_symbols_on_mouth: ; orange black red
+cat + pleading_face: yellow; 
+cat + worried: yellow; 
+cat + disappointed_relieved: yellow; blue
+cat + cry: yellow; 
+cat + white_frowning_face: yellow; 
+cat + slightly_frowning_face: yellow; 
+cat + face_with_diagonal_mouth: yellow; 
+cat + confused: yellow; 
+cat + zipper_mouth_face: yellow; grey
+cat + cold_sweat: ; blue yellow
+cat + fearful: ; yellow blue
+cat + anguished: yellow; 
+cat + frowning: yellow; 
+cat + open_mouth: yellow; 
+cat + hushed: yellow; 
+cat + astonished: yellow; 
+cat + flushed: yellow; white orange
+cat + exploding_head: ; blue yellow white red
+cat + grimacing: yellow; 
+cat + sweat: yellow; blue
+cat + disappointed: yellow; 
+cat + confounded: yellow; 
+cat + persevere: yellow; 
+cat + weary: yellow; 
+cat + tired_face: yellow; 
+cat + dizzy_face: yellow; black
+cat + dotted_line_face: cream; 
+cat + sleeping: yellow; 
+cat + sleepy: yellow; blue
+cat + drooling_face: yellow; 
+cat + last_quarter_moon_with_face: yellow; orange
+cat + sun_with_face: yellow; 
+cat + melting_face: yellow; 
+cat + face_in_clouds: yellow; white blue
+cat + woozy_face: yellow; orange
+cat + hot_face: ; orange red blue yellow pink
+cat + cold_face: blue; white
+cat + nauseated_face: green; yellow
+cat + face_vomiting: yellow; green
+cat + face_with_bags_under_eyes: yellow; 
+cat + sneezing_face: yellow; white
+cat + face_with_thermometer: yellow; orange
+cat + face_with_head_bandage: yellow; white grey
+cat + mask: yellow; white
+cat + face_with_cowboy_hat: yellow; brown black
+cat + money_mouth_face: yellow; black green
+cat + sunglasses: yellow black; 
+cat + nerd_face: yellow; black
+cat + disguised_face: ; yellow black pink
+cat + lying_face: yellow; 
+cat + clown_face: white; red pink
+cat + ghost: white; grey
+cat + hankey: brown; 
+cat + alien: grey; black
+cat + space_invader: pink; 
+cat + robot_face: grey; white blue red
+cat + japanese_ogre: red; 
+cat + jack_o_lantern: orange; 
+cat + smiling_imp: purple; 
+cat + imp: purple; 
+cat + fire: ; yellow orange red
+cat + dizzy: yellow; 
+cat + star: yellow; 
+cat + star2: yellow; 
+cat + boom: yellow; orange red
+cat + 100: red; yellow
+cat + bubbles: blue; 
+cat + hole: yellow; grey
+cat + confetti_ball: yellow; red
+cat + hearts: yellow; 
+cat + cupid: yellow; pink
+cat + gift_heart: pink; yellow
+cat + sparkling_heart: yellow; 
+cat + heartpulse: yellow white; 
+cat + heartbeat: yellow; orange
+cat + revolving_hearts: orange; red yellow
+cat + two_hearts: yellow; pink
+cat + love_letter: yellow; white red
+cat + heavy_heart_exclamation_mark_ornament: yellow; orange
+cat + mending_heart: yellow; white grey
+cat + broken_heart: yellow; red
+cat + kiss: yellow; red
+cat + people_hugging: grey yellow; 
+cat + speaking_head_in_silhouette: orange; 
+cat + footprints: blue; 
+cat + microbe: green; yellow
+cat + skull: white; black
+cat + eyes: yellow; white grey
+cat + eye: yellow; 
+cat + biting_lip: yellow; 
+cat + +1: yellow; orange
+cat + facepunch: yellow; 
+cat + muscle: yellow orange; 
+cat + raised_hands: ; yellow orange pink cream
+cat + pray: yellow; orange
+cat + index_pointing_at_the_viewer: yellow; 
+cat + shrug: yellow; orange
+cat + parachute: yellow; orange
+cat + bouquet: yellow; 
+cat + rose: yellow; 
+cat + wilted_flower: ; yellow brown green
+cat + hibiscus: yellow; pink orange
+cat + tulip: yellow; pink
+cat + cherry_blossom: yellow; pink
+cat + white_flower: white; pink
+cat + blossom: white; yellow grey
+cat + mushroom: yellow; red
+cat + seedling: green; 
+cat + cactus: green; yellow
+cat + evergreen_tree: green; yellow
+cat + mountain: grey; yellow
+cat + wood: brown; cream
+cat + rock: grey; brown
+cat + snowman_without_snow: white; black
+cat + ocean: blue; white
+cat + wind_blowing_face: blue; 
+cat + cyclone: yellow; 
+cat + tornado: white; blue yellow
+cat + volcano: ; red orange yellow white
+cat + sunrise_over_mountains: ; pink yellow orange brown red
+cat + partly_sunny: white; yellow grey
+cat + cloud: ; white yellow grey
+cat + rain_cloud: ; yellow white grey
+cat + lightning: yellow; black cream
+cat + umbrella: yellow; pink
+cat + rainbow: ; blue yellow green
+cat + milky_way: blue; purple
+cat + earth_africa: blue; green yellow
+cat + see_no_evil: yellow; 
+cat + monkey_face: brown yellow; 
+cat + lion_face: yellow; brown
+cat + tiger: orange; yellow black
+cat + cat: yellow; orange
+cat + dog: ; cream orange brown
+cat + wolf: grey; yellow
+cat + bear: brown; yellow
+cat + koala: grey; yellow
+cat + panda_face: black white; 
+cat + mouse: yellow; grey pink
+cat + rabbit: grey; yellow pink
+cat + fox_face: ; yellow orange white
+cat + raccoon: yellow; grey
+cat + cow: ; black yellow white grey
+cat + pig: ; yellow cream pink
+cat + unicorn_face: yellow; 
+cat + dragon: ; yellow orange white cream
+cat + turtle: green; yellow
+cat + snake: yellow; green
+cat + frog: green; yellow
+cat + poodle: white; yellow grey
+cat + racehorse: orange; brown yellow
+cat + goat: brown; yellow
+cat + deer: brown; yellow
+cat + llama: white; yellow
+cat + sloth: brown; cream
+cat + hedgehog: brown; yellow cream
+cat + bat: yellow; black brown
+cat + owl: brown; yellow cream
+cat + bird: yellow; orange
+cat + chicken: ; yellow white grey red
+cat + goose: ; white yellow grey orange
+cat + dove_of_peace: yellow; white
+cat + flamingo: pink; blue
+cat + penguin: black; white
+cat + shark: ; white grey yellow
+cat + whale: blue; yellow
+cat + fish: yellow blue; 
+cat + crab: yellow; orange
+cat + octopus: red; yellow
+cat + scorpion: orange; brown
+cat + spider: grey; 
+cat + snail: yellow orange; 
+cat + cockroach: yellow; orange
+cat + bee: yellow; black grey
+cat + ladybug: red; black
+cat + butterfly: yellow; orange
+cat + strawberry: red; green
+cat + cherries: red; yellow green
+cat + watermelon: red; green yellow
+cat + tangerine: yellow; orange
+cat + mango: orange; green yellow red
+cat + pineapple: ; yellow green orange
+cat + banana: yellow; orange
+cat + lemon: yellow; green orange
+cat + tomato: red; green
+cat + hot_pepper: yellow; orange
+cat + carrot: orange; green
+cat + pea_pod: green; yellow
+cat + avocado: yellow; brown green
+cat + bread: orange; yellow cream
+cat + fried_egg: ; yellow white grey
+cat + cheese_wedge: yellow; orange red
+cat + poultry_leg: yellow; cream orange
+cat + pizza: cream; red orange
+cat + hotdog: ; orange cream yellow red
+cat + spaghetti: ; cream orange red
+cat + fish_cake: white; grey
+cat + fortune_cookie: orange; yellow white
+cat + birthday: yellow; orange pink
+cat + cupcake: ; blue cream yellow
+cat + candy: white; red pink
+cat + ice_cube: blue; 
+cat + beverage_box: yellow; orange white
+cat + coffee: yellow; white orange
+cat + knife_fork_plate: yellow; white orange
+cat + octagonal_sign: red; white
+cat + rotating_light: red; blue pink
+cat + fuelpump: yellow; white grey
+cat + vertical_traffic_light: black; 
+cat + truck: ; yellow white pink
+cat + tractor: yellow; blue green orange
+cat + taxi: ; yellow orange blue
+cat + steam_locomotive: yellow; brown grey
+cat + flying_saucer: grey blue; 
+cat + rocket: red; yellow orange
+cat + airplane: black yellow; 
+cat + roller_coaster: ; red green yellow blue
+cat + carousel_horse: yellow; orange blue
+cat + house: brown; cream
+cat + city_sunrise: red; brown orange yellow
+cat + luggage: pink; orange grey
+cat + balloon: yellow; red
+cat + gift: ; yellow red orange
+cat + fireworks: yellow; cream pink
+cat + mirror_ball: pink; yellow orange
+cat + first_place_medal: yellow; orange
+cat + second_place_medal: grey; yellow orange
+cat + third_place_medal: orange; yellow
+cat + trophy: yellow; orange
+cat + soccer: yellow; black white
+cat + baseball: white; orange grey
+cat + softball: yellow; green
+cat + basketball: yellow; red orange
+cat + volleyball: yellow; white grey
+cat + football: yellow; brown
+cat + tennis: yellow; orange blue
+cat + goal_net: ; red grey yellow blue
+cat + ski: ; white blue yellow
+cat + ice_skate: pink; yellow blue
+cat + ballet_shoes: yellow orange; red
+cat + dart: yellow; white
+cat + fishing_pole_and_fish: yellow; blue
+cat + martial_arts_uniform: white; red yellow
+cat + boxing_glove: white; yellow orange
+cat + bowling: white; yellow orange
+cat + chess_pawn: yellow; orange
+cat + jigsaw: pink; yellow grey
+cat + game_die: white; grey
+cat + slot_machine: grey; yellow white orange
+cat + black_joker: white; 
+cat + camera: yellow; 
+cat + frame_with_picture: ; yellow blue orange
+cat + art: yellow; blue
+cat + lower_left_crayon: yellow; black
+cat + microphone: yellow; pink
+cat + headphones: yellow; grey
+cat + film_frames: ; pink cream black blue
+cat + clapper: black; white grey
+cat + admission_tickets: red; brown
+cat + iphone: yellow; black orange cream
+cat + pager: black; green
+cat + fax: yellow; white
+cat + battery: orange; white yellow
+cat + low_battery: blue; white orange
+cat + floppy_disk: ; yellow white orange blue
+cat + computer: ; yellow grey black
+cat + printer: ; yellow white orange grey pink
+cat + money_with_wings: orange; white cream
+cat + scales: yellow; black orange
+cat + bulb: yellow; 
+cat + shirt: pink; 
+cat + mortar_board: yellow black; 
+cat + crown: yellow; 
+cat + gem: blue; white
+cat + high_heel: red; yellow brown
+cat + athletic_shoe: ; yellow orange pink
+cat + test_tube: yellow; white blue
+cat + stethoscope: yellow; white grey
+cat + dna: ; blue yellow grey
+cat + microscope: ; yellow blue red
+cat + magnet: yellow; orange white
+cat + hammer_and_wrench: yellow; blue
+cat + gear: yellow; blue orange
+cat + chains: yellow; pink
+cat + linked_paperclips: yellow; white blue
+cat + wastebasket: blue; yellow orange
+cat + pencil2: ; yellow red cream orange
+cat + books: ; yellow white blue
+cat + chart_with_upwards_trend: white; grey red
+cat + chart_with_downwards_trend: white; grey blue
+cat + scissors: yellow; blue red
+cat + newspaper: white grey; 
+cat + package: brown; cream
+cat + ballot_box_with_ballot: orange; yellow white
+cat + watch: white; grey yellow
+cat + alarm_clock: ; white yellow orange
+cat + bell: yellow; black
+cat + mag_right: grey; yellow black
+cat + crystal_ball: ; brown blue purple
+cat + amphora: red; brown
+cat + mouse_trap: brown; yellow
+cat + lock: yellow; blue cream
+cat + exclamation: yellow; white
+cat + question: yellow; orange
+cat + interrobang: yellow; orange
+cat + sos: red; white
+cat + hotsprings: ; blue yellow white
+cat + mobile_phone_off: orange; white
+cat + notes: yellow; 
+cat + radioactive_sign: yellow; green
+cat + warning: yellow; 
+cat + recycle: yellow; orange
+cat + white_check_mark: ; white yellow green
+cat + new: orange; white
+cat + free: orange; white
+cat + up: yellow; 
+cat + ok: yellow; 
+cat + yin_yang: orange; white
+cat + infinity: yellow; 
+cat + right_anger_bubble: white; black yellow
+cat + speech_balloon: white; black yellow
