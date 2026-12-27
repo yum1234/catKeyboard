@@ -10,3 +10,4 @@ ios/*.xcodeproj/
 ios/**/Info.plist
 ios/.build/
 ios/build/
+__pycache__/
