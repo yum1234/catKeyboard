@@ -1,0 +1,33 @@
+# Checks the iOS code on one of GitHub's Macs and saves an unsigned app to sideload.
+name: iOS
+on:
+  push:
+    paths:
+      - ios/**
+      - app/src/main/assets/kitchen.bin
+      - .github/workflows/ios.yml
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test search
+        working-directory: ios
+        run: swift test
+      - name: Generate Xcode project
+        working-directory: ios
+        run: brew install xcodegen && xcodegen generate
+      - name: Build unsigned app
+        working-directory: ios
+        run: |
+          xcodebuild -project catKeyboard.xcodeproj -scheme catKeyboard -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/catKeyboard.app Payload/
+          zip -qry catKeyboard-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catKeyboard-unsigned-ipa
+          path: ios/catKeyboard-unsigned.ipa

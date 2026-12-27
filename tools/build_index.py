@@ -55,7 +55,7 @@ rows = sorted(combos.values())
 dates = sorted({r[2] for r in rows})
 date_index = {d: i for i, d in enumerate(dates)}
 
-out = bytearray(b"CKB2")
+out = bytearray(b"CKB3")
 out += struct.pack(">H", len(dates)) + b"".join(text(d) for d in dates)
 out += struct.pack(">H", len(emojis))
 for e in emojis:

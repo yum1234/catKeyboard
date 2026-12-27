@@ -1,0 +1,57 @@
+# Turned into catKeyboard.xcodeproj by XcodeGen: brew install xcodegen && xcodegen generate
+name: catKeyboard
+options:
+  bundleIdPrefix: com.catkeyboard
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  catKeyboard:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: catKeyboard
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.catkeyboard.app
+    dependencies:
+      - target: Keyboard
+  Keyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Keyboard
+      - Search
+      # The same index file the Android app ships.
+      - path: ../app/src/main/assets/kitchen.bin
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: catKeyboard
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: true # needed for downloads and the clipboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.catkeyboard.app.keyboard
+schemes:
+  catKeyboard:
+    build:
+      targets:
+        catKeyboard: all
