@@ -61,6 +61,17 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(ids, index.find(ids).map(\.id))
     }
 
+    func testDescribingAnImageFindsItAndOthersLikeIt() throws {
+        let angel = try XCTUnwrap(index.search("cat halo").first { uses($0, "1f607") })
+        XCTAssertEqual(index.describe(angel), "angel cat")
+        let found = Array(index.search(index.describe(angel)).prefix(5))
+        XCTAssertTrue(found.contains(angel))
+        XCTAssertTrue(found.contains { $0 != angel && uses($0, cat) }) // the cat on a cloud is an angel too
+        // An image with no description of its own is described by its two emojis.
+        let plain = try XCTUnwrap(index.search("lion + fire").first)
+        XCTAssertEqual(index.search(index.describe(plain)).first, plain)
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",

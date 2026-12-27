@@ -8,6 +8,7 @@ import android.inputmethodservice.InputMethodService
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.text.TextUtils
 import android.util.Log
 import android.view.Gravity
 import android.view.View
@@ -103,6 +104,15 @@ class CatKeyboardService : InputMethodService() {
         }
     }
 
+    /** Puts the words that describe an image in the search box, to find others like it. */
+    private fun showSimilar(combo: Combo) = searcher.execute {
+        val words = index?.describe(combo) ?: return@execute
+        main.post {
+            keysView?.visibility = View.VISIBLE
+            setQuery(words)
+        }
+    }
+
     private fun showStatus(message: Int?) {
         statusView?.text = message?.let { getString(it) }.orEmpty()
     }
@@ -195,6 +205,9 @@ class CatKeyboardService : InputMethodService() {
             setHintTextColor(getColor(R.color.hint))
             gravity = Gravity.CENTER_VERTICAL or Gravity.START
             textSize = 16f
+            // A long description stays on one line and keeps its end, where the typing is, in view.
+            setSingleLine()
+            ellipsize = TextUtils.TruncateAt.START
             setPadding(dp(12), 0, dp(12), 0)
         }
         addKey(top, "✕", 0.8f, R.string.clear) { setQuery("") }
@@ -205,6 +218,10 @@ class CatKeyboardService : InputMethodService() {
             stretchMode = GridView.STRETCH_COLUMN_WIDTH
             adapter = this@CatKeyboardService.adapter
             setOnItemClickListener { _, _, position, _ -> results.getOrNull(position)?.let(::send) }
+            setOnItemLongClickListener { _, _, position, _ ->
+                results.getOrNull(position)?.let(::showSimilar)
+                true
+            }
             setOnScrollListener(object : AbsListView.OnScrollListener {
                 // Browsing: give the letters' space to the results. Tap the search box to undo.
                 override fun onScrollStateChanged(view: AbsListView, state: Int) {

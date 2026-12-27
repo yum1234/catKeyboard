@@ -85,6 +85,8 @@ final class EmojiIndex {
     private let related: [UInt8] // sorted "word:same;kind of;looser;definition;goes with\n"
 
     private let nameKey: [[String]]
+    private let captionLead: [String] // the first phrase of each description
+    private let codeId: [String: Int]
     private let phrases: [Set<String>]
     /// Every word an emoji or a description can be found by. Alternatives refer to these by position.
     private let vocab: [[UInt8]]
@@ -198,6 +200,14 @@ final class EmojiIndex {
             uses[right[i]] += 1
         }
 
+        captionLead = captionTexts.map { text in
+            let seen = text.split(separator: ";", omittingEmptySubsequences: false)[0]
+            let lead = seen.split(separator: ",", omittingEmptySubsequences: false)[0]
+            return lead.trimmingCharacters(in: .whitespaces)
+        }
+        var codeId: [String: Int] = [:]
+        for (i, code) in codes.enumerated() { codeId[code] = i }
+        self.codeId = codeId
         self.codes = codes
         self.names = names
         self.left = left
@@ -225,6 +235,17 @@ final class EmojiIndex {
             if wanted.contains(id) { found[id] = combo(i) }
         }
         return ids.compactMap { found[$0] }
+    }
+
+    /// Words that describe `combo`, to show how it is found and to search for others like it:
+    /// the start of its own description if it has one, otherwise the names of its two emojis.
+    func describe(_ combo: Combo) -> String {
+        if let l = codeId[combo.left], let r = codeId[combo.right] {
+            for k in captionRows.indices where left[captionRows[k]] == l && right[captionRows[k]] == r {
+                return captionLead[k]
+            }
+        }
+        return combo.label.replacingOccurrences(of: " + ", with: " ").replacingOccurrences(of: "_", with: " ")
     }
 
     /// "cat + fire" needs one emoji matching each side. Anything else is read as a description

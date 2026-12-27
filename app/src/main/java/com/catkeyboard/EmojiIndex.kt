@@ -41,6 +41,8 @@ class EmojiIndex private constructor(
     private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean)
 
     private val nameKey = names.map { n -> words(n).filter { it !in FILLER } }
+    private val captionLead = captionTexts.map { it.substringBefore(';').substringBefore(',').trim() }
+    private val codeId = codes.withIndex().associate { it.value to it.index }
     private val phrases = keywords.map { list -> list.map { words(it).joinToString(" ") }.toSet() }
 
     /** Every word an emoji or a description can be found by, sorted. Alternatives refer to these by position. */
@@ -124,6 +126,20 @@ class EmojiIndex private constructor(
             if (id in wanted) found[id] = combo(i)
         }
         return ids.mapNotNull { found[it] }
+    }
+
+    /**
+     * Words that describe [combo], to show how it is found and to search for others like it:
+     * the start of its own description if it has one, otherwise the names of its two emojis.
+     */
+    fun describe(combo: Combo): String {
+        val l = codeId[combo.left]
+        val r = codeId[combo.right]
+        for (k in captionRows.indices) {
+            val i = captionRows[k]
+            if (left[i] == l && right[i] == r) return captionLead[k]
+        }
+        return combo.label.replace(" + ", " ").replace('_', ' ')
     }
 
     /**

@@ -25,6 +25,9 @@ description of what it looks like, so these all work:
 - what it reminds you of: `cat hive` (the bee), `cat church` (the bell), `cat barista`
 - a slip of the thumb: `cat ballon`, `cat sun glasses`, `cat tarantla`
 
+Close but not the one you wanted? Long-press an image: its description goes into the search
+box, which shows the words that find it and brings up the images most like it.
+
 Rare words count for more than common ones, so `cat halo` is about the halo. Other images
 are matched on words for the two emojis they are made from. Search runs on the phone; only
 the images are downloaded, from Google's server.

@@ -160,6 +160,21 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         send(results[indexPath.item])
     }
 
+    /// A long press puts the words that describe an image in the search box, to find others like it.
+    @objc private func showSimilar(_ press: UILongPressGestureRecognizer) {
+        guard press.state == .began,
+              let at = grid.indexPathForItem(at: press.location(in: grid)),
+              at.item < results.count else { return }
+        let combo = results[at.item]
+        searchQueue.async { [weak self] in
+            guard let self, let words = self.index?.describe(combo) else { return }
+            DispatchQueue.main.async {
+                self.keys.isHidden = false
+                self.setQuery(words)
+            }
+        }
+    }
+
     /// Browsing: give the letters' space to the results. Tap the search box to undo.
     func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
         keys.isHidden = true
@@ -180,6 +195,9 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         style(globe)
 
         queryLabel.font = .systemFont(ofSize: 16)
+        // A long description keeps its end, where the typing is, in view.
+        queryLabel.lineBreakMode = .byTruncatingHead
+        grid.addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(showSimilar(_:))))
         let queryBox = UIView()
         queryBox.backgroundColor = .systemBackground
         queryBox.layer.cornerRadius = 6

@@ -50,6 +50,17 @@ class EmojiIndexTest {
         assertEquals(ids, index.find(ids).map { it.id })
     }
 
+    @Test fun describingAnImageFindsItAndOthersLikeIt() {
+        val angel = index.search("cat halo").first { it.uses("1f607") }
+        assertEquals("angel cat", index.describe(angel))
+        val found = index.search(index.describe(angel)).take(5)
+        assertTrue(angel in found)
+        assertTrue(found.any { it != angel && it.uses(cat) }) // the cat on a cloud is an angel too
+        // An image with no description of its own is described by its two emojis.
+        val plain = index.search("lion + fire").first()
+        assertEquals(plain, index.search(index.describe(plain)).first())
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
