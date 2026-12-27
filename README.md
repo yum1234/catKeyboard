@@ -3,6 +3,13 @@
 A keyboard for Android and iOS that searches Google's Emoji Kitchen images. It works alongside your normal
 keyboard: switch to it, search, tap an image, and it inserts it and switches back.
 
+## Install on Android
+
+Download [catKeyboard.apk](https://github.com/yum1234/catKeyboard/releases/latest/download/catKeyboard.apk)
+on your phone and open it. Android asks you to allow installs from your browser or file
+manager the first time. Then open the catKeyboard app and follow its three steps to turn
+the keyboard on. Needs Android 9 or newer.
+
 ## Searching
 
 - `cat`: everything made with a cat
