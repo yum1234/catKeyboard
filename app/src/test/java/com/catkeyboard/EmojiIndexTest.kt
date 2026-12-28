@@ -239,6 +239,28 @@ class EmojiIndexTest {
         assertEquals(0, place("cat isnt hot", coldFace))
     }
 
+    @Test fun whatIsStillBeingTypedIsCompleted() {
+        val (starStruck, wood, whale, shrug) = listOf("1f929", "1fab5", "1f433", "1f937")
+        // A saying shows its image before its last word is finished.
+        for (typed in listOf("cant wa", "cant wai", "cant wait", "couldnt wai")) {
+            assertEquals(typed, 0, place("cat $typed", starStruck))
+        }
+        for (typed in listOf("knock on wo", "knock on woo", "knock on wood")) {
+            assertEquals(typed, 0, place("cat $typed", wood))
+        }
+        assertEquals(0, place("cat moby di", whale))
+        // "not su" is on the way to "not sure": it is not every cat that is not something.
+        assertEquals(0, place("cat not su", shrug))
+        assertTrue(place("cat not impresse", "1f612") in 0..2)
+        // A last word that is a word is left as it is: "cat pal" is not "cat palace" unfinished.
+        assertTrue(place("cat pal", "1f3e0") !in 0..9)
+        // All but a letter of a name is that name, not another word misspelt.
+        assertEquals(0, place("cat rocke", "1f680"))
+        assertEquals(0, place("cat tracto", "1f69c"))
+        // A word only the dictionary has: a stallion is a horse.
+        assertTrue(place("cat stallio", "1f40e") in 0..2)
+    }
+
     @Test fun aSayingSaidAnotherWay() {
         val (shrug, bags, neutral, zipper) = listOf("1f937", "1fae9", "1f610", "1f910")
         // "dont care", "cant sleep" and "not smiling" are the sayings listed.
@@ -341,7 +363,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 33)
+        assertTrue(expected.size >= 34)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

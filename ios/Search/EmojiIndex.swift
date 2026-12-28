@@ -73,6 +73,13 @@ final class EmojiIndex {
         static let root = 40 // same beginning, a different short ending
         static let prefix = 35 // the word being typed starts a longer word
         static let prefixInner = 15 // ... but it is not the last word, so it was finished
+        static let nearly = 70 // the word being typed, not yet a word, is all but nearlyLeft letters of one
+        static let nearlyLeft = 2
+        static let complete = 90 // a saying whose last word is still being typed
+        static let completeFrom = 2 // ... once it has this many letters
+        static let completeMost = 99 // ... however many are still to come
+        static let completeWord = 80 // a dictionary word still being typed
+        static let completeWordMost = 3 // ... with at most this many letters to come
 
         static let name = 80
         static let keyword = 60
@@ -95,6 +102,10 @@ final class EmojiIndex {
 
         static let newline: UInt8 = 10
         static let colon: UInt8 = 58
+        static let underscore: UInt8 = 95
+        static let semicolon: UInt8 = 59
+        static let oppositeMark: UInt8 = 33 // "!", see opposite
+        static let unnamed = 1000 // how much later a completion comes that no saying names images for
     }
 
     private let dates: [String]
@@ -510,6 +521,46 @@ final class EmojiIndex {
         }
     }
 
+    /// Start of the dictionary line for what `prefix` is the beginning of: a word or saying
+    /// that at most `most` more letters finish, with no further word ("cant_wai" is
+    /// "cant_wait"). One that a saying names images for comes before any other ("not awa" is
+    /// "not awake", not "not away"), then the shortest. -1 if there is none.
+    private func completed(_ prefix: [UInt8], _ most: Int) -> Int {
+        var at = firstLine(from: prefix)
+        var best = -1
+        var least = Int.max
+        while at < related.count {
+            var i = at
+            var k = 0
+            while k < prefix.count && related[i] == prefix[k] {
+                i += 1
+                k += 1
+            }
+            if k < prefix.count { break } // the lines that begin with it have ended
+            var more = 0
+            var oneWord = true
+            while related[i] != K.colon {
+                if related[i] == K.underscore { oneWord = false }
+                i += 1
+                more += 1
+            }
+            let end = lineEnd(i)
+            var parts = 0
+            while i < end && parts < K.images {
+                if related[i] == K.semicolon { parts += 1 }
+                i += 1
+            }
+            let named = parts == K.images && i < end && related[i] != K.oppositeMark
+            let rank = named ? more : more + K.unnamed
+            if oneWord && more <= most && rank < least {
+                best = at
+                least = rank
+            }
+            at = end + 1
+        }
+        return best
+    }
+
     private func tiers(_ lineStart: Int) -> [[String]] {
         var from = lineStart
         while related[from] != K.colon { from += 1 }
@@ -663,6 +714,15 @@ final class EmojiIndex {
                 addRelated(entry, K.phrase, 100, &alts)
             }
         }
+        if last && !known && !real && !plain && bytes.count >= 4 {
+            // Still being typed, and how a word of the dictionary begins: "stallio" is a horse.
+            let at = completed(bytes, K.completeWordMost)
+            if at >= 0 {
+                var entry = tiers(at)
+                if entry[0] == K.plainWord { entry[0] = [] }
+                addRelated(entry, K.related, K.completeWord, &alts)
+            }
+        }
         if plain {
             real = true
             listed = true
@@ -737,16 +797,24 @@ final class EmojiIndex {
         }
         known = known || real
         if bytes.count >= 2 {
+            // A word still being typed that is no word yet: one it is most of is likelier than
+            // one it would be a slip for ("rocke" is the rocket, not a rock misspelt).
+            let nearly = last && !known && !plain && bytes.count >= 4
             for (id, v) in vocab.enumerated() {
-                if v[0] != bytes[0] || alts[id] != nil { continue }
+                if v[0] != bytes[0] { continue }
+                let has = alts[id]
                 let c = EmojiIndex.commonPrefix(bytes, v)
                 if c == bytes.count {
-                    if bytes.count >= 4 && v.count - bytes.count <= 3 {
-                        alts[id] = K.root
-                    } else {
-                        alts[id] = last ? K.prefix : K.prefixInner
+                    if nearly && v.count - bytes.count <= K.nearlyLeft {
+                        if (has ?? 0) < K.nearly { alts[id] = K.nearly }
+                    } else if has == nil {
+                        if bytes.count >= 4 && v.count - bytes.count <= 3 {
+                            alts[id] = K.root
+                        } else {
+                            alts[id] = last ? K.prefix : K.prefixInner
+                        }
                     }
-                } else if bytes.count >= 4 && c >= 4 && bytes.count - c <= 3 && v.count - c <= 3 {
+                } else if has == nil && bytes.count >= 4 && c >= 4 && bytes.count - c <= 3 && v.count - c <= 3 {
                     alts[id] = K.root
                 }
             }
@@ -809,7 +877,7 @@ final class EmojiIndex {
             for i in 0..<(words.count - 1) {
                 var n = min(K.phraseWords, words.count - i)
                 while n >= 2 {
-                    if let hit = knownPhrase(Array(words[i..<(i + n)])) {
+                    if let hit = knownPhrase(Array(words[i..<(i + n)]), typing: i + n == words.count) {
                         found.append((i, n, hit.entry, hit.scale))
                         break
                     }
@@ -875,10 +943,12 @@ final class EmojiIndex {
     }
 
     /// The dictionary entry for a run of words, allowing other endings on the first and last.
-    private func knownPhrase(_ span: [String]) -> (entry: [[String]], scale: Int)? {
+    /// With `typing`, the last word may be unfinished: the saying is then the one it begins, so
+    /// that "cant wai" already shows what "cant wait" will.
+    private func knownPhrase(_ span: [String], typing: Bool = false) -> (entry: [[String]], scale: Int)? {
         // "does not care" is "doesnt care".
         if span.count > 2, span[1] == "not", let joined = EmojiIndex.spelt[span[0]],
-           let hit = knownPhrase([joined] + Array(span[2...])) {
+           let hit = knownPhrase([joined] + Array(span[2...]), typing: typing) {
             return hit
         }
         let middle = Array(span[1..<(span.count - 1)])
@@ -893,7 +963,25 @@ final class EmojiIndex {
                 }
             }
         }
+        // Not when it is two words and the last is a word already: "red car" is not "red card"
+        // unfinished. After "not" it may be: "not coo" is on the way to "not cool".
+        let done = span.count == 2 && span[0] != "not" && EmojiIndex.begunAs[span[0]] == nil && whole(span[1])
+        if typing && !done && span[span.count - 1].utf8.count >= K.completeFrom {
+            for a in firsts {
+                let prefix = ([a.word] + span.dropFirst()).joined(separator: "_")
+                let at = completed(Array(prefix.utf8), K.completeMost)
+                if at >= 0 { return (entry: tiers(at), scale: a.quality * K.complete / 100) }
+            }
+        }
         return nil
+    }
+
+    /// True for a word that the index or the dictionary has just as it is typed. One that only
+    /// the word vectors have may be anything: "wai" is no word.
+    private func whole(_ w: String) -> Bool {
+        if lexiconSet.contains(w) { return true }
+        guard let entry = relatedTo(w) else { return false }
+        return entry.prefix(4).contains { !$0.isEmpty } || (entry.count > K.images && !entry[K.images].isEmpty)
     }
 
     /// Where a description turns to what the image is not: "hat not cowboy or party" wants a
@@ -911,7 +999,7 @@ final class EmojiIndex {
             for i in max(0, n - K.phraseWords + 1)..<n where !within {
                 let most = min(K.phraseWords, words.count - i)
                 if n - i + 1 > most { continue }
-                for k in (n - i + 1)...most where knownPhrase(Array(words[i..<(i + k)])) != nil {
+                for k in (n - i + 1)...most where knownPhrase(Array(words[i..<(i + k)]), typing: i + k == words.count) != nil {
                     within = true
                     break
                 }
@@ -921,7 +1009,7 @@ final class EmojiIndex {
             var starts = false
             let most = min(K.phraseWords, words.count - n)
             if most >= 2 {
-                for k in 2...most where knownPhrase(Array(words[n..<(n + k)])) != nil {
+                for k in 2...most where knownPhrase(Array(words[n..<(n + k)]), typing: n + k == words.count) != nil {
                     starts = true
                     break
                 }

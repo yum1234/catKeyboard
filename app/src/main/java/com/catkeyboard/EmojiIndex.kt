@@ -341,6 +341,45 @@ class EmojiIndex private constructor(
         }
     }
 
+    /**
+     * Start of the dictionary line for what [prefix] is the beginning of: a word or saying
+     * that at most [most] more letters finish, with no further word ("cant_wai" is
+     * "cant_wait"). One that a saying names images for comes before any other ("not awa" is
+     * "not awake", not "not away"), then the shortest. -1 if there is none.
+     */
+    private fun completed(prefix: String, most: Int): Int {
+        var at = firstLineFrom(prefix)
+        var best = -1
+        var least = Int.MAX_VALUE
+        while (at < related.size) {
+            var i = at
+            var k = 0
+            while (k < prefix.length && related[i].toInt() == prefix[k].code) {
+                i++
+                k++
+            }
+            if (k < prefix.length) break // the lines that begin with it have ended
+            var more = 0
+            var oneWord = true
+            while (related[i] != COLON) {
+                if (related[i] == UNDERSCORE) oneWord = false
+                i++
+                more++
+            }
+            val end = lineEnd(i)
+            var parts = 0
+            while (i < end && parts < IMAGES) if (related[i++] == SEMICOLON) parts++
+            val named = parts == IMAGES && i < end && related[i] != OPPOSITE_MARK
+            val rank = if (named) more else more + UNNAMED
+            if (oneWord && more <= most && rank < least) {
+                best = at
+                least = rank
+            }
+            at = end + 1
+        }
+        return best
+    }
+
     private fun tiers(lineStart: Int): List<List<String>> {
         var from = lineStart
         while (related[from] != COLON) from++
@@ -467,6 +506,15 @@ class EmojiIndex private constructor(
                 addRelated(entry, PHRASE, 100, alts)
             }
         }
+        if (last && !known && !real && !plain && w.length >= 4) {
+            // Still being typed, and how a word of the dictionary begins: "stallio" is a horse.
+            val at = completed(w, COMPLETE_WORD_MOST)
+            if (at >= 0) {
+                val entry = tiers(at)
+                val said = if (entry[0] == PLAIN_WORD) listOf(emptyList<String>()) + entry.drop(1) else entry
+                addRelated(said, RELATED, COMPLETE_WORD, alts)
+            }
+        }
         if (plain) {
             real = true
             listed = true
@@ -539,15 +587,23 @@ class EmojiIndex private constructor(
         }
         known = known || real
         if (w.length >= 2) {
+            // A word still being typed that is no word yet: one it is most of is likelier than
+            // one it would be a slip for ("rocke" is the rocket, not a rock misspelt).
+            val nearly = last && !known && !plain && w.length >= 4
             for ((id, v) in vocab.withIndex()) {
-                if (v[0] != w[0] || alts.containsKey(id)) continue
+                if (v[0] != w[0]) continue
+                val has = alts[id]
                 if (v.startsWith(w)) {
-                    alts[id] = when {
-                        w.length >= 4 && v.length - w.length <= 3 -> ROOT
-                        last -> PREFIX
-                        else -> PREFIX_INNER
+                    if (nearly && v.length - w.length <= NEARLY_LEFT) {
+                        if ((has ?: 0) < NEARLY) alts[id] = NEARLY
+                    } else if (has == null) {
+                        alts[id] = when {
+                            w.length >= 4 && v.length - w.length <= 3 -> ROOT
+                            last -> PREFIX
+                            else -> PREFIX_INNER
+                        }
                     }
-                } else if (w.length >= 4) {
+                } else if (has == null && w.length >= 4) {
                     val c = commonPrefix(w, v)
                     if (c >= 4 && w.length - c <= 3 && v.length - c <= 3) alts[id] = ROOT
                 }
@@ -602,7 +658,7 @@ class EmojiIndex private constructor(
         val found = ArrayList<Phrase>()
         for (i in 0 until words.size - 1) {
             for (n in minOf(PHRASE_WORDS, words.size - i) downTo 2) {
-                val (entry, scale) = knownPhrase(words.subList(i, i + n)) ?: continue
+                val (entry, scale) = knownPhrase(words.subList(i, i + n), i + n == words.size) ?: continue
                 found += Phrase(i, n, entry, scale)
                 break
             }
@@ -680,13 +736,17 @@ class EmojiIndex private constructor(
             if ((w !in NOTS && w != "no" && (w to words[n + 1]) !in NOT_PAIRS) || words[n + 1] in NOT_APART) continue
             // Part of a saying or a name that began before it: "sorry not sorry", "see no evil".
             if ((maxOf(0, n - PHRASE_WORDS + 1) until n).any { i ->
-                    (n - i + 1..minOf(PHRASE_WORDS, words.size - i)).any { knownPhrase(words.subList(i, i + it)) != null }
+                    (n - i + 1..minOf(PHRASE_WORDS, words.size - i)).any {
+                        knownPhrase(words.subList(i, i + it), i + it == words.size) != null
+                    }
                 }
             ) {
                 continue
             }
             if (ownPhrases.any { " $w " in it && it in text }) continue
-            val starts = (2..minOf(PHRASE_WORDS, words.size - n)).any { knownPhrase(words.subList(n, n + it)) != null }
+            val starts = (2..minOf(PHRASE_WORDS, words.size - n)).any {
+                knownPhrase(words.subList(n, n + it), n + it == words.size) != null
+            }
             val described = terms(words.subList(0, n)).any { !it.small && it.word !in CATS && it.word !in WEAK }
             if (starts && (w == "no" || !described)) continue // a saying: "no way", "cat not happy"
             if (w == "no" && !described) continue // "cat with no face": the one that has none, not all the others
@@ -766,11 +826,15 @@ class EmojiIndex private constructor(
         return fit
     }
 
-    /** The dictionary entry for a run of words, allowing other endings on the first and last. */
-    private fun knownPhrase(span: List<String>): Pair<List<List<String>>, Int>? {
+    /**
+     * The dictionary entry for a run of words, allowing other endings on the first and last.
+     * With [typing], the last word may be unfinished: the saying is then the one it begins,
+     * so that "cant wai" already shows what "cant wait" will.
+     */
+    private fun knownPhrase(span: List<String>, typing: Boolean = false): Pair<List<List<String>>, Int>? {
         // "does not care" is "doesnt care".
         val joined = if (span.size > 2 && span[1] == "not") SPELT[span[0]] else null
-        if (joined != null) knownPhrase(listOf(joined) + span.subList(2, span.size))?.let { return it }
+        if (joined != null) knownPhrase(listOf(joined) + span.subList(2, span.size), typing)?.let { return it }
         val middle = span.subList(1, span.size - 1)
         // "isnt happy", "never smiling": the saying is listed as "not happy", "not smiling".
         val firsts = endings(span.first()) + (BEGUN_AS[span.first()] ?: emptyList()).map { it to 100 }
@@ -778,7 +842,26 @@ class EmojiIndex private constructor(
             val entry = relatedTo((listOf(a) + middle + b).joinToString("_")) ?: continue
             return entry to minOf(qa, qb)
         }
+        // Not when it is two words and the last is a word already: "red car" is not "red card"
+        // unfinished. After "not" it may be: "not coo" is on the way to "not cool".
+        val done = span.size == 2 && span[0] != "not" && span[0] !in BEGUN_AS && whole(span[1])
+        if (typing && !done && span.last().length >= COMPLETE_FROM) {
+            for ((a, qa) in firsts) {
+                val at = completed((listOf(a) + span.subList(1, span.size)).joinToString("_"), COMPLETE_MOST)
+                if (at >= 0) return tiers(at) to qa * COMPLETE / 100
+            }
+        }
         return null
+    }
+
+    /**
+     * True for a word that the index or the dictionary has just as it is typed. One that only
+     * the word vectors have may be anything: "wai" is no word.
+     */
+    private fun whole(w: String): Boolean {
+        if (w in lexiconSet) return true
+        val entry = relatedTo(w) ?: return false
+        return entry.take(4).any { it.isNotEmpty() } || !entry.getOrNull(IMAGES).isNullOrEmpty()
     }
 
     /** A word, then the words it may be a form of: "blowing" -> blowing, blow, blowe. */
@@ -979,6 +1062,13 @@ class EmojiIndex private constructor(
         private const val ROOT = 40 // same beginning, a different short ending
         private const val PREFIX = 35 // the word being typed starts a longer word
         private const val PREFIX_INNER = 15 // ... but it is not the last word, so it was finished
+        private const val NEARLY = 70 // the word being typed, not yet a word, is all but NEARLY_LEFT letters of one
+        private const val NEARLY_LEFT = 2
+        private const val COMPLETE = 90 // a saying whose last word is still being typed
+        private const val COMPLETE_FROM = 2 // ... once it has this many letters
+        private const val COMPLETE_MOST = 99 // ... however many are still to come
+        private const val COMPLETE_WORD = 80 // a dictionary word still being typed
+        private const val COMPLETE_WORD_MOST = 3 // ... with at most this many letters to come
 
         // How much a word says about an image, by where it was found.
         private const val NAME = 80
@@ -1002,6 +1092,10 @@ class EmojiIndex private constructor(
 
         private const val NEWLINE: Byte = 10
         private const val COLON: Byte = 58
+        private const val UNDERSCORE: Byte = 95
+        private const val SEMICOLON: Byte = 59
+        private const val OPPOSITE_MARK: Byte = 33 // "!", see OPPOSITE
+        private const val UNNAMED = 1000 // how much later a completion comes that no saying names images for
         private const val VOWELS = "aeiou"
         private val SEPARATORS = Regex("[^a-z0-9]+")
         private val STRETCH = Regex("([a-z])\\1{2,}") // a letter three or more times over

@@ -48,6 +48,9 @@ description of what it looks like, so these all work:
 - a word it has nothing for: `cat less angry` shows the angry cats and `cat using a phone` the
   phones. A common word that says nothing about any image is left out, where it used to be
   taken for another word misspelt ("legs", "sing")
+- what you have not finished typing: the keyboard searches at every letter, and `cat cant wai`
+  already shows the cat that cannot wait, `cat knock on woo` the wood, `cat rocke` the rocket
+  and `cat stallio` the horse. A finished word is left alone: `cat pal` is not `cat palace`
 - either spelling: `cat colour` or `cat color`, `cat jewellery`, `cat maths`
 - one word for a whole kind of thing: `cat farm`, `cat spooky`, `cat retro`, `cat fast`,
   `cat brave`
@@ -142,7 +145,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 4,900 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 5,000 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -183,7 +186,15 @@ sends such images to the end (`unwanted`). "Not" and a word with an opposite ("n
 "not fast", "isnt sure") found a fitting image in 37 of 95 tries, in 63 once the dictionary's
 opposites were read, and in 93 after sayings were listed for those it still missed
 (`opposites`). A saying said another way ("doesnt care", "did not know", "couldnt sleep")
-went from 30 of 85 to all of them (`said`). Of the 15,700 common words, 5,200 are ones no
+went from 30 of 85 to all of them (`said`). While a saying was still being typed it was
+mostly not found: with its last word one letter short, the image the whole saying puts first
+was among the first ten for 34% of 161 sayings, and is for 87% now that the saying is
+completed from what is there (31% to 93% two letters short, 33% to 88% three). For sayings of
+one word ("zoomies", "bamboozled") it went from 68% to 89% one letter short and from 32% to
+67% two short, and for the name of an emoji from 97.7% to 98.3% and from 90.7% to 92.4%.
+Four or more letters short, a name is found a little less often (65%, was 68%), because the
+letters there are then also read as the start of other words; for the same reason 3 of 1,477
+real misspellings that were put right no longer are. Of the 15,700 common words, 5,200 are ones no
 list has anything for, and 381 of those used to be taken for another word misspelt ("less"
 for "legs", "skin" for "skis"). The cost: 27 of 6,800 real misspellings are common words
 themselves ("thing" for "think") and are no longer put right. With one of 190 little words

@@ -258,6 +258,28 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat isnt hot", coldFace), 0)
     }
 
+    func testWhatIsStillBeingTypedIsCompleted() {
+        let (starStruck, wood, whale, shrug) = ("1f929", "1fab5", "1f433", "1f937")
+        // A saying shows its image before its last word is finished.
+        for typed in ["cant wa", "cant wai", "cant wait", "couldnt wai"] {
+            XCTAssertEqual(place("cat \(typed)", starStruck), 0, typed)
+        }
+        for typed in ["knock on wo", "knock on woo", "knock on wood"] {
+            XCTAssertEqual(place("cat \(typed)", wood), 0, typed)
+        }
+        XCTAssertEqual(place("cat moby di", whale), 0)
+        // "not su" is on the way to "not sure": it is not every cat that is not something.
+        XCTAssertEqual(place("cat not su", shrug), 0)
+        XCTAssertTrue((0...2).contains(place("cat not impresse", "1f612")))
+        // A last word that is a word is left as it is: "cat pal" is not "cat palace" unfinished.
+        XCTAssertFalse((0...9).contains(place("cat pal", "1f3e0")))
+        // All but a letter of a name is that name, not another word misspelt.
+        XCTAssertEqual(place("cat rocke", "1f680"), 0)
+        XCTAssertEqual(place("cat tracto", "1f69c"), 0)
+        // A word only the dictionary has: a stallion is a horse.
+        XCTAssertTrue((0...2).contains(place("cat stallio", "1f40e")))
+    }
+
     func testASayingSaidAnotherWay() {
         let (shrug, bags, neutral, zipper) = ("1f937", "1fae9", "1f610", "1f910")
         // "dont care", "cant sleep" and "not smiling" are the sayings listed.
@@ -364,7 +386,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 33)
+        XCTAssertGreaterThanOrEqual(expected.count, 34)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

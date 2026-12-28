@@ -5110,3 +5110,96 @@ cat medal other than gold => none: first_place_medal
 cat that doesnt have a hat => none: face_with_cowboy_hat, partying_face
 cat face that didnt have a mouth => no_mouth
 cat ball apart from football => none: football
+
+## typing = 80
+# What a search shows while its last word is still being typed: the keyboard searches at
+# every letter. A saying used to show its image only once its last letter was there ("cant
+# wai" found the cats that wail), and all but a letter of a name could be taken for another
+# word misspelt ("rocke" for a rock). 38 of these 82 passed before sayings and dictionary
+# words were completed. The targets of the sayings were read from sayings.txt, and a few of
+# the lines had been tried while the rule was written; the measure that was not picked by
+# hand is in the README. Two still fail: "drop dea" stays two words because "dea" is a word
+# of the dictionary, and the mushroom cloud comes before the mushroom for "mushroo". The
+# last line is a word that is finished: "cat pal" is not "cat palace" half typed.
+cat cant wai => star_struck, partying_face, alarm_clock
+cat cant wa => star_struck, partying_face, alarm_clock
+cat couldnt wai => star_struck, partying_face, alarm_clock
+cat knock on woo => wood
+cat knock on wo => wood
+cat moby di => whale
+cat moby dic => whale
+cat on the hou => free
+cat on the hous => free
+cat not impresse => unamused, expressionless, neutral_face
+cat not impres => unamused, expressionless, neutral_face
+cat isnt impress => unamused, expressionless, neutral_face
+cat not su => shrug
+cat no ide => shrug
+cat dont kno => shrug
+cat doesnt kno => shrug
+cat cant slee => face_with_bags_under_eyes
+cat couldnt sle => face_with_bags_under_eyes
+cat drop dea => dizzy_face
+cat frost bi => cold_face
+cat bloody ma => tomato
+cat grand openi => scissors
+cat caps lo => exclamation
+cat until next ti => kissing_heart
+cat hope you feel bett => face_with_thermometer
+cat hope you feel be => face_with_thermometer
+cat i apologi => pleading_face
+cat dead serio => 100
+cat built differe => sunglasses
+cat away from keybo => watch
+cat so tr => head_shaking_vertically
+cat you only live on => roller_coaster
+cat know what i me => wink
+cat got a cru => heart_eyes
+cat horse sh => magnet
+cat heckin bamboozl => dizzy_face
+cat happy purrthd => birthday
+cat cute overlo => smiling_face_with_3_hearts
+cat not awa => sleeping, sleepy
+cat not interes => unamused, face_with_rolling_eyes, yawning_face
+cat never smil => neutral_face, expressionless, slightly_frowning_face
+cat see no ev => see_no_evil
+cat rocke => first: rocket
+cat hanke => first: hankey
+cat tracto => first: tractor
+cat parachu => first: parachute
+cat watermel => first: watermelon
+cat pineapp => first: pineapple
+cat strawber => first: strawberry
+cat butterf => first: butterfly
+cat hedgeh => first: hedgehog
+cat volcan => first: volcano
+cat pengui => first: penguin
+cat scorpi => first: scorpion
+cat mushroo => first: mushroom
+cat spaghett => first: spaghetti
+cat cupcak => first: cupcake
+cat avocad => first: avocado
+cat headphon => first: headphones
+cat microsco => first: microscope
+cat stethosc => first: stethoscope
+cat sunglass => first: sunglasses
+cat firewor => first: fireworks
+cat rainbo => first: rainbow
+cat tornad => first: tornado
+cat unicor => first: unicorn_face
+cat thermomet => first: face_with_thermometer
+cat nauseat => first: nauseated_face
+cat stallio => racehorse, carousel_horse
+cat physicia => stethoscope
+cat barist => coffee
+cat detectiv => mag_right, face_with_monocle, disguised_face
+cat astronau => rocket, flying_saucer, milky_way
+cat lumberja => wood, evergreen_tree
+cat magicia => magic_wand, crystal_ball, rabbit
+cat hurrican => cyclone, tornado
+cat blizzar => cold_face, wind_blowing_face, snowman_without_snow
+cat graduati => mortar_board
+cat champio => trophy, first_place_medal
+cat exhauste => weary, tired_face, face_exhaling
+cat terrifie => fearful, scream
+cat pal => people_hugging, facepunch, two_hearts, revolving_hearts
