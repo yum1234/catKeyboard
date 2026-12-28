@@ -692,3 +692,6 @@ first day of school, first day back, school starts, school run: =books =pencil2 
 last day of school, schools out, school is out, end of term, last day of term: =partying_face =mortar_board =sunglasses
 power cut, power outage, black out, no power, no electricity, lights went out: =bulb =low_battery =battery
 stargazing, star gazing, stargazer, look at the stars, looking at the stars, night sky: =milky_way =star2 =star
+
+# ---- how it looks to be ----
+falling apart, falling to pieces, in pieces, coming apart, crumbling, breaking down: =melting_face =dotted_line_face =sob

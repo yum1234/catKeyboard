@@ -873,10 +873,13 @@ class EmojiIndex private constructor(
         /** Words that may sit between the names of two emojis. */
         private val GLUE = setOf("a", "an", "the", "with", "and")
 
-        /** Position words: they count a little, and an image is not marked down for lacking them. */
+        /**
+         * Position words, and words that say little by themselves ("shaped like a loaf"): they
+         * count a little, and an image is not marked down for lacking them.
+         */
         private val WEAK = (
             "inside into onto under underneath over above behind around beside next near front " +
-                "top through out off"
+                "top through out off shaped shape themed theme style styled version"
             ).split(' ').toSet()
 
         private fun words(s: String) =

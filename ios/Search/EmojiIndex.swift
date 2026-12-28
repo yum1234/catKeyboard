@@ -1017,9 +1017,11 @@ final class EmojiIndex {
     /// Words that may sit between the names of two emojis.
     private static let glue: Set<String> = ["a", "an", "the", "with", "and"]
 
+    /// Position words, and words that say little by themselves ("shaped like a loaf"): they
+    /// count a little, and an image is not marked down for lacking them.
     private static let weak = Set((
         "inside into onto under underneath over above behind around beside next near front "
-            + "top through out off"
+            + "top through out off shaped shape themed theme style styled version"
     ).split(separator: " ").map(String.init))
 
     private static let vowels = Set("aeiou".utf8)
