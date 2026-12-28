@@ -29,6 +29,8 @@ description of what it looks like, so these all work:
 - the kind of image, or its feel: `cat animal`, `cat food`, `cat two cats`, `cat wholesome`
 - a slip of the thumb: `cat ballon`, `cat nalloon`, `cat mbrella`, `cat sun glasses`,
   `cat brrrr`
+- a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
+  `cat delishus`
 
 Close but not the one you wanted? Long-press an image: its description goes into the search
 box, which shows the words that find it and brings up the images most like it.
@@ -94,13 +96,18 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds 2,700 searches and the image each should find, with the
+`tools/search_checks.txt` holds 2,800 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
 written, which its comment records: 97% for descriptions of what an image looks like
 (`glimpse`), and about seven in ten for sayings and names that nobody had listed (`fresh3`).
 Unicode's keywords were a test nobody here wrote: 78% of them found the cat image made with
-their emoji before they were added to the index.
+their emoji before they were added to the index. So were the misspellings people really
+make: of 1,500 tried from the
+[Birkbeck spelling error lists](https://www.dcs.bbk.ac.uk/~ROGER/corpora.html), 70% find the
+image the right word finds: 89% of the typing slips collected from Wikipedia, 60% of the
+attempts by children and poor spellers. It was 60% of them all before words were also
+matched by how they sound.
 
 The images are Google's artwork; this project has no license to redistribute them.

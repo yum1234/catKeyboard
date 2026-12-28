@@ -58,6 +58,21 @@ class EmojiIndex private constructor(
     private val uses = IntArray(names.size) // how many images each emoji is in
     private val cache = HashMap<String, Alternatives>()
 
+    /** The words a misspelling may be corrected to, by how they sound; made when first needed. */
+    private val bySound: Map<String, List<String>> by lazy {
+        val out = HashMap<String, ArrayList<String>>()
+        fun add(key: String, v: String) {
+            val list = out.getOrPut(key) { ArrayList() }
+            if (v !in list) list += v
+        }
+        for (v in lexicon) {
+            if (v.length < 4 || !v.all { it in 'a'..'z' }) continue
+            add(sound(v), v)
+            if ("ch" in v) add(sound(v.replace("ch", "k")), v) // "ch" may be said "k": anchor, stomach
+        }
+        out
+    }
+
     init {
         val emojiWords = HashMap<String, HashMap<Int, Int>>()
         for (i in names.indices) {
@@ -281,9 +296,11 @@ class EmojiIndex private constructor(
         var known = family(w, 100, alts)
         // The dictionary entry for the word itself, else for the word it is a form of.
         var real = false
+        var listed = false // some list has the word, if only the word vectors
         for ((k, q) in keys(w).entries.sortedWith(compareBy({ -it.value }, { it.key }))) {
             if (q < STEM) continue
             val entry = relatedTo(k) ?: continue
+            listed = true
             // A word the dictionary or a saying has is a real word; one that only the word
             // vectors have may be a misspelling they picked up.
             real = entry.take(4).any { it.isNotEmpty() } || entry.size > 5 && entry[5].isNotEmpty()
@@ -295,6 +312,7 @@ class EmojiIndex private constructor(
             for (k in 2 until w.length - 1) {
                 val entry = relatedTo(w.substring(0, k) + "_" + w.substring(k)) ?: continue
                 real = true
+                listed = true
                 addRelated(entry, PHRASE, 100, alts)
             }
         }
@@ -321,13 +339,47 @@ class EmojiIndex private constructor(
                     closest += slips
                 }
             }
+            // A word spelt the way it sounds: "sercus", "kristal". Not for a word that some
+            // list has, which was more likely meant as it is.
+            val sounds = ArrayList<Pair<String, Int>>()
+            var key = ""
+            if (!listed && w.all { it in 'a'..'z' }) {
+                key = sound(w)
+                if (key.length >= 2) {
+                    // Those spelt nearly the same, else all of them unless the word is short,
+                    // where many sound the same.
+                    val same = bySound[key] ?: emptyList()
+                    val close = same.filter { distance(w, it, 2) <= 2 }
+                    if (close.isNotEmpty()) {
+                        for (v in close) sounds += v to if (best > 1) SOUND_NEAR else SOUND_FAR
+                    } else if (key.length >= SOUND_LONG) {
+                        for (v in same) sounds += v to SOUND_FAR
+                    }
+                }
+            }
             // A slip in a word only the dictionary knows: "aligator" -> "alligator" -> reptile.
-            val near = if (best > 1 && !real && w.length >= 5) relatedNear(w) else emptyList()
+            val near = if (best > 1 && !real && w.length >= 5 && sounds.isEmpty()) relatedNear(w) else emptyList()
             for (entry in near) addRelated(entry, RELATED, TYPO_REAL, alts)
+            if (key.length >= SOUND_ALMOST_LONG && sounds.isEmpty() && near.isEmpty() && best > limit) {
+                // ... or nearly the way it sounds, one sound out in a long word: "anaversy".
+                var low = 4
+                for ((k, same) in bySound) {
+                    if (k.length < SOUND_ALMOST_LONG || distance(key, k, 1) > 1) continue
+                    for (v in same) {
+                        val d = distance(w, v, 3)
+                        if (d < low) {
+                            sounds.clear()
+                            low = d
+                        }
+                        if (d == low && d < 4) sounds += v to SOUND_ALMOST
+                    }
+                }
+            }
             if (near.isEmpty()) {
                 val q = if (best == 1) TYPO1 else TYPO2
                 for (v in closest) family(v, if (real) q * TYPO_REAL / 100 else q, alts)
             }
+            for ((v, q) in sounds) family(v, q, alts)
         }
         known = known || real
         if (w.length >= 2) {
@@ -599,6 +651,11 @@ class EmojiIndex private constructor(
         private const val TYPO_REAL = 60 // scales a spelling fix that is less certain
         private const val TYPO1 = 55 // one slip
         private const val TYPO2 = 40 // two slips
+        private const val SOUND_NEAR = 50 // sounds the same and is spelt nearly the same
+        private const val SOUND_FAR = 40 // sounds the same
+        private const val SOUND_ALMOST = 35 // sounds nearly the same
+        private const val SOUND_LONG = 3 // sounds in a word before sounding the same is enough
+        private const val SOUND_ALMOST_LONG = 4
         private const val ROOT = 40 // same beginning, a different short ending
         private const val PREFIX = 35 // the word being typed starts a longer word
         private const val PREFIX_INNER = 15 // ... but it is not the last word, so it was finished
@@ -654,6 +711,40 @@ class EmojiIndex private constructor(
             if (w[0] == 'f') out += "ph$rest"
             return out
         }
+
+        /**
+         * How letters are said. Each "a>b" is applied in turn to "^word$"; what is left is read
+         * a letter at a time by [sound]. X is "sh" or "ch", 0 is "th".
+         */
+        private val SAID = (
+            "^kn>^n ^wr>^r ^ps>^s ^pn>^n ^pt>^t ^x>^s ^gh>^g " +
+                "mb\$>m\$ mn\$>m\$ gn>n stle>sl stling>sling sten\$>sn\$ bt>t pb>b alk>ak alm>am ocean>oXan soccer>soker " +
+                "laugh>laf through>0ru thorough>0ro rough>ruf tough>tuf enough>enuf cough>cof ght>t gh> " +
+                "tch>X sch>sk ch>X sh>X ph>f th>0 dg>g ck>k x>ks " +
+                "cia>Xa cio>Xo tio>Xo tia>Xa sio>Xo sX>X ce>se ci>si cy>sy"
+            ).split(' ').map { it.substringBefore('>') to it.substringAfter('>') }
+        private const val SAID_FROM = "bpfvckqgjszdtlmnrX0"
+        private const val SAID_AS = "bpffkkkjjssttlmnrX0"
+
+        /**
+         * Roughly how a word is said, so that "sercus" and "circus" come out the same: letters
+         * that sound alike become one, and vowels and silent letters are left out.
+         */
+        internal fun sound(w: String): String {
+            var s = "^$w\$"
+            for ((a, b) in SAID) if (a in s) s = s.replace(a, b)
+            val out = StringBuilder()
+            var before = ' '
+            for (n in 1 until s.length - 1) {
+                val at = SAID_FROM.indexOf(s[n])
+                var c = if (at >= 0) SAID_AS[at] else ' '
+                if (n == 1 && c == ' ') c = if (s[n] in "hwy") s[n] else 'a'
+                if (c != before && c != ' ') out.append(c) // a doubled letter is said once
+                before = c
+            }
+            return out.toString()
+        }
+
         private val FILLER = (
             "a an the with and of in on is that its very wearing holding has having made looks " +
                 "looking like emoji at to for it his her their this some something thing kind sort " +

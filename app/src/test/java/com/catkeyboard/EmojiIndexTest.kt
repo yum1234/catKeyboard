@@ -130,6 +130,20 @@ class EmojiIndexTest {
         assertEquals(3, EmojiIndex.distance("cat", "balloon", 2)) // more than the limit
     }
 
+    @Test fun wordsSpeltAsTheySoundComeOutTheSame() {
+        val said = mapOf(
+            "circus" to "srks", "sercus" to "srks", "accident" to "akstnt", "axedent" to "akstnt",
+            "laughing" to "lfnj", "lafing" to "lfnj", "champagne" to "Xmpn", "shampane" to "Xmpn",
+            "whistle" to "wsl", "knight" to "nt", "xylophone" to "slfn", "conscious" to "knXs",
+            "eyes" to "as", "squirrel" to "skrl", "skwirl" to "skrl", "ghost" to "jst",
+            "anchor" to "anXr", "psychic" to "sXk", "thumb" to "0m", "autumn" to "atm",
+            "doubt" to "tt", "ocean" to "aXn", "soccer" to "skr", "through" to "0r",
+            "tough" to "tf", "special" to "spXl", "nation" to "nXn", "scissors" to "ssrs",
+            "wrong" to "rnj", "queen" to "kn", "happy" to "hp", "yellow" to "yl",
+        )
+        for ((word, sound) in said) assertEquals(word, sound, EmojiIndex.sound(word))
+    }
+
     @Test fun wordsNobodyWroteDownStillFindThePicture() {
         val expected = mapOf(
             "cat ballon" to "1f388", // a slip
@@ -182,7 +196,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 12)
+        assertTrue(expected.size >= 13)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

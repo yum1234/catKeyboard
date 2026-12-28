@@ -147,6 +147,19 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(EmojiIndex.distance("cat", "balloon", 2), 3) // more than the limit
     }
 
+    func testWordsSpeltAsTheySoundComeOutTheSame() {
+        let said = [
+            "circus": "srks", "sercus": "srks", "accident": "akstnt", "axedent": "akstnt",
+            "laughing": "lfnj", "lafing": "lfnj", "champagne": "Xmpn", "shampane": "Xmpn",
+            "whistle": "wsl", "knight": "nt", "xylophone": "slfn", "conscious": "knXs",
+            "eyes": "as", "squirrel": "skrl", "skwirl": "skrl", "ghost": "jst", "anchor": "anXr",
+            "psychic": "sXk", "thumb": "0m", "autumn": "atm", "doubt": "tt", "ocean": "aXn",
+            "soccer": "skr", "through": "0r", "tough": "tf", "special": "spXl", "nation": "nXn",
+            "scissors": "ssrs", "wrong": "rnj", "queen": "kn", "happy": "hp", "yellow": "yl",
+        ]
+        for (word, sound) in said { XCTAssertEqual(EmojiIndex.sound(word), sound, word) }
+    }
+
     func testWordsNobodyWroteDownStillFindThePicture() {
         let expected = [
             "cat ballon": "1f388", // a slip
@@ -203,7 +216,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 12)
+        XCTAssertGreaterThanOrEqual(expected.count, 13)
         XCTAssertEqual(passed, expected)
     }
 }

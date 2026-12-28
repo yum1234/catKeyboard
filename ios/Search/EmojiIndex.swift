@@ -55,6 +55,11 @@ final class EmojiIndex {
         static let typoReal = 60 // scales a spelling fix that is less certain
         static let typo1 = 55 // one slip
         static let typo2 = 40 // two slips
+        static let soundNear = 50 // sounds the same and is spelt nearly the same
+        static let soundFar = 40 // sounds the same
+        static let soundAlmost = 35 // sounds nearly the same
+        static let soundLong = 3 // sounds in a word before sounding the same is enough
+        static let soundAlmostLong = 4
         static let root = 40 // same beginning, a different short ending
         static let prefix = 35 // the word being typed starts a longer word
         static let prefixInner = 15 // ... but it is not the last word, so it was finished
@@ -107,6 +112,22 @@ final class EmojiIndex {
     private let lexiconSet: Set<String>
     private let uses: [Int] // how many images each emoji is in
     private var cache: [String: Alternatives] = [:]
+
+    /// The words a misspelling may be corrected to, by how they sound; made when first needed.
+    private lazy var bySound: [String: [String]] = {
+        var out: [String: [String]] = [:]
+        func add(_ key: String, _ v: String) {
+            if out[key]?.contains(v) != true { out[key, default: []].append(v) }
+        }
+        for (n, v) in self.lexicon.enumerated() {
+            let bytes = self.lexiconBytes[n]
+            if bytes.count < 4 || !bytes.allSatisfy({ $0 >= 97 && $0 <= 122 }) { continue }
+            add(EmojiIndex.sound(v), v)
+            // "ch" may be said "k": anchor, stomach
+            if v.contains("ch") { add(EmojiIndex.sound(v.replacingOccurrences(of: "ch", with: "k")), v) }
+        }
+        return out
+    }()
 
     var size: Int { left.count }
 
@@ -428,11 +449,13 @@ final class EmojiIndex {
         var known = family(w, 100, &alts)
         // The dictionary entry for the word itself, else for the word it is a form of.
         var real = false
+        var listed = false // some list has the word, if only the word vectors
         let forms = EmojiIndex.keys(w).sorted { a, b in
             a.value != b.value ? a.value > b.value : a.key < b.key
         }
         for form in forms where form.value >= K.stem {
             guard let entry = relatedTo(form.key) else { continue }
+            listed = true
             // A word the dictionary or a saying has is a real word; one that only the word
             // vectors have may be a misspelling they picked up.
             real = entry.prefix(4).contains { !$0.isEmpty } || (entry.count > 5 && !entry[5].isEmpty)
@@ -445,6 +468,7 @@ final class EmojiIndex {
                 let joined = String(decoding: bytes[..<k], as: UTF8.self) + "_" + String(decoding: bytes[k...], as: UTF8.self)
                 guard let entry = relatedTo(joined) else { continue }
                 real = true
+                listed = true
                 addRelated(entry, K.phrase, 100, &alts)
             }
         }
@@ -471,13 +495,49 @@ final class EmojiIndex {
                     closest.append(contentsOf: slips)
                 }
             }
+            // A word spelt the way it sounds: "sercus", "kristal". Not for a word that some
+            // list has, which was more likely meant as it is.
+            var sounds: [(String, Int)] = []
+            var key: [UInt8] = []
+            if !listed && bytes.allSatisfy({ $0 >= 97 && $0 <= 122 }) {
+                let said = EmojiIndex.sound(w)
+                key = Array(said.utf8)
+                if key.count >= 2 {
+                    // Those spelt nearly the same, else all of them unless the word is short,
+                    // where many sound the same.
+                    let same = bySound[said] ?? []
+                    let close = same.filter { EmojiIndex.distance(w, $0, 2) <= 2 }
+                    if !close.isEmpty {
+                        for v in close { sounds.append((v, best > 1 ? K.soundNear : K.soundFar)) }
+                    } else if key.count >= K.soundLong {
+                        for v in same { sounds.append((v, K.soundFar)) }
+                    }
+                }
+            }
             // A slip in a word only the dictionary knows: "aligator" -> "alligator" -> reptile.
-            let near = best > 1 && !real && bytes.count >= 5 ? relatedNear(bytes) : []
+            let near = best > 1 && !real && bytes.count >= 5 && sounds.isEmpty ? relatedNear(bytes) : []
             for entry in near { addRelated(entry, K.related, K.typoReal, &alts) }
+            if key.count >= K.soundAlmostLong && sounds.isEmpty && near.isEmpty && best > limit {
+                // ... or nearly the way it sounds, one sound out in a long word: "anaversy".
+                var low = 4
+                for (k, same) in bySound {
+                    let other = Array(k.utf8)
+                    if other.count < K.soundAlmostLong || EmojiIndex.distance(key, other, 1) > 1 { continue }
+                    for v in same {
+                        let d = EmojiIndex.distance(w, v, 3)
+                        if d < low {
+                            sounds.removeAll()
+                            low = d
+                        }
+                        if d == low && d < 4 { sounds.append((v, K.soundAlmost)) }
+                    }
+                }
+            }
             if near.isEmpty {
                 let q = best == 1 ? K.typo1 : K.typo2
                 for v in closest { family(v, real ? q * K.typoReal / 100 : q, &alts) }
             }
+            for (v, q) in sounds { family(v, q, &alts) }
         }
         known = known || real
         if bytes.count >= 2 {
@@ -763,6 +823,40 @@ final class EmojiIndex {
     }
 
     // MARK: - Words
+
+    /// How letters are said. Each "a>b" is applied in turn to "^word$"; what is left is read a
+    /// letter at a time by `sound`. X is "sh" or "ch", 0 is "th".
+    private static let said: [(String, String)] = (
+        "^kn>^n ^wr>^r ^ps>^s ^pn>^n ^pt>^t ^x>^s ^gh>^g "
+            + "mb$>m$ mn$>m$ gn>n stle>sl stling>sling sten$>sn$ bt>t pb>b alk>ak alm>am ocean>oXan soccer>soker "
+            + "laugh>laf through>0ru thorough>0ro rough>ruf tough>tuf enough>enuf cough>cof ght>t gh> "
+            + "tch>X sch>sk ch>X sh>X ph>f th>0 dg>g ck>k x>ks "
+            + "cia>Xa cio>Xo tio>Xo tia>Xa sio>Xo sX>X ce>se ci>si cy>sy"
+    ).split(separator: " ").map { rule -> (String, String) in
+        let parts = rule.split(separator: ">", maxSplits: 1, omittingEmptySubsequences: false)
+        return (String(parts[0]), String(parts[1]))
+    }
+    private static let saidAs: [UInt8: UInt8] = Dictionary(
+        uniqueKeysWithValues: zip(Array("bpfvckqgjszdtlmnrX0".utf8), Array("bpffkkkjjssttlmnrX0".utf8))
+    )
+
+    /// Roughly how a word is said, so that "sercus" and "circus" come out the same: letters that
+    /// sound alike become one, and vowels and silent letters are left out.
+    static func sound(_ w: String) -> String {
+        var s = "^" + w + "$"
+        for (a, b) in said where s.contains(a) { s = s.replacingOccurrences(of: a, with: b) }
+        let letters = Array(s.utf8)
+        var out: [UInt8] = []
+        var before: UInt8 = 0
+        for n in 1..<(letters.count - 1) {
+            let ch = letters[n]
+            var c = saidAs[ch] ?? 0
+            if n == 1 && c == 0 { c = ch == 104 || ch == 119 || ch == 121 ? ch : 97 } // h, w and y stay
+            if c != before && c != 0 { out.append(c) } // a doubled letter is said once
+            before = c
+        }
+        return String(decoding: out, as: UTF8.self)
+    }
 
     private static let filler = Set((
         "a an the with and of in on is that its very wearing holding has having made looks "
