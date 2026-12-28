@@ -632,6 +632,203 @@ xs for eyes, x for eyes, xes for eyes, exes for eyes, x shaped eyes, x x eyes, c
 up arrow, upward arrow, upwards arrow, arrow pointing up, arrow going up: =chart_with_upwards_trend =up
 down arrow, arrow down, downward arrow, downwards arrow, arrow pointing down, arrow going down: =chart_with_downwards_trend
 
+# ---- words from other languages, as chat borrows them (no accents: the keys have none) ----
+# Left out on purpose: a word that is an English word too, or one slip from one that means
+# something else. "hallo" is a halo misspelt, "poisson" poison, "balon" a balloon,
+# "bello" hello, "mago" a mango, "salut" a salute not yet finished, and with "spinne" in
+# the list "spinnig" was no longer put right to "spinning".
+# love and feelings
+amor, mi amor, amorcito, mi vida, mi cielo, carino, te amo, te quiero, te adoro, te quiero mucho, mi corazon, amour, mon amour, je taime, je t aime, mon cheri, ma cherie, cheri, cherie, mon coeur, liebe, ich liebe dich, hab dich lieb, schatz, schatzi, liebling, amore, amore mio, ti amo, tesoro, daisuki, suki, suki da, aishiteru, saranghae, saranghaeyo, sarang, habibi, habibti, hayati, wo ai ni, lyublyu, ya tebya lyublyu: love
+ojos: eyes
+novio, novia, mi novio, mi novia, petit ami, petite amie, fidanzato, fidanzata, namorado, namorada: love
+corazon, corazones, coeur, herz, cuore, kokoro: heart
+beso, besos, besito, besitos, un beso, bisou, bisous, bises, kuss, bussi, bacio, baci, bacione, beijo, beijos, beijinho, chuu: kiss
+abrazo, abrazos, calin, calins, umarmung, abbraccio: hug
+felicidad, felicidade, bonheur, feliz, contento, contenta, alegre, heureux, heureuse, joyeux, glucklich, felice, ureshii, tanoshii, joie de vivre: happy
+triste, tristeza, traurig, kanashii: sad
+enojado, enojada, enfadado, enfadada, fache, colere, en colere, wutend, sauer, arrabbiato, okotta: angry
+llorar, llorando, pleurer: cry
+mdrr, mdrrr, risa, jajajaja, mdr, ptdr, rsrs: laugh
+loco, loca, locos, folle, dingue, verruckt, pazzo, matto: crazy
+cansado, cansada, stanco, tsukareta: tired
+sueno, tengo sueno, dormir, durmiendo, schlafen, nemui: sleep
+siesta: nap sleeping
+enfermo, enferma, malade, krank: sick
+miedo, asustado, kowai: scared
+sorpresa, sorprendido: surprised
+kiyowo, kiyomi, aegyo, mignon, lindo, linda, carina: cute
+baka, tonto, tonta: fool
+nani, omo, omona: =astonished =interrobang =question =face_with_raised_eyebrow
+sugoi, sugee, subarashii, daebak, magnifique, formidable, superbe, incroyable, wunderbar, wunderschon, bellissima, bravissimo, maravilloso, increible: =star_struck =heart_eyes =astonished
+sacre bleu, zut, zut alors, mon dieu, mamma mia, mama mia, oddio, ay caramba, caramba, dios mio, ay dios mio, madre mia, mein gott, oh mein gott: =astonished =scream =open_mouth =exploding_head
+oy vey, oy vey iz mir, aigoo, aigo, aiya, aiyah, aiyo, uff da, ay ay ay: =weary =tired_face =face_exhaling =face_with_rolling_eyes
+yabai: =cold_sweat =fearful =grimacing
+schadenfreude: =smirk =smiling_imp
+sonrisa, sorriso, sourire, sonrie: smile
+hambre, tengo hambre, jai faim, hunger, hungrig: hungry
+dolor, me duele, douleur, schmerz: pain hurt
+te odio, la haine: hate
+fuerte, forte: strong
+suerte, buena suerte, bonne chance, viel gluck, buona fortuna, boa sorte: luck
+silencio, silence svp, ruhe, callate, tais toi: =shushing_face =zipper_mouth_face
+ayuda, ayudame, socorro, au secours, hilfe, aiuto: =sos
+mierda, merde, scheisse, caca, kacke: =hankey
+joder, carajo, putain, verdammt, cazzo, puta madre: =face_with_symbols_on_mouth =rage
+guapo, guapa, hubsch: beautiful
+kaput, kaputt: =dizzy_face =low_battery =skull =broken_heart
+hygge, hyggelig, koselig, gezellig, gemutlich: =coffee =relieved =house
+fika: =coffee
+saudade, saudades, bogoshipo, te extrano, tu me manques: =pleading_face =pensive =cry
+c est la vie, asi es la vida: =shrug
+hakuna matata: =relieved =sunglasses =lion_face
+# manners
+gracias, muchas gracias, mil gracias, merci, merci beaucoup, danke, danke schon, dankeschon, vielen dank, grazie, grazie mille, arigato, arigatou, arigato gozaimasu, domo arigato, obrigado, obrigada, gomawo, kamsahamnida, gamsahamnida, shukran, spasibo, xie xie, xiexie, mahalo, dhanyavad, shukriya: =pray =bouquet =people_hugging =hugging_face
+por favor, porfa, porfis, sil vous plait, s il vous plait, svp, bitte, bitte schon, per favore, per piacere, onegai, onegaishimasu, kudasai, jebal: =pleading_face =pray
+lo siento, perdon, perdoname, disculpa, desole, excusez moi, entschuldigung, tut mir leid, scusa, scusi, mi dispiace, gomen, gomen ne, gomenasai, gomennasai, sumimasen, mianhae, mianhe: =pensive =pleading_face =face_holding_back_tears
+hola, coucou, guten tag, moin, servus, konnichiwa, konbanwa, annyeong, annyeonghaseyo, ni hao, nihao: =grinning =smiley =people_hugging
+buenos dias, buen dia, guten morgen, buongiorno, bom dia, ohayo, ohayou: =sun_with_face =sunrise_over_mountains =coffee =alarm_clock
+noche, noches, la noche, noite, nuit, la nuit, nacht, notte: =last_quarter_moon_with_face =milky_way =sleeping
+buenas noches, bonne nuit, gute nacht, buonanotte, boa noite, oyasumi, oyasuminasai: =sleeping =last_quarter_moon_with_face =milky_way =sleepy
+hasta luego, hasta la vista, nos vemos, a bientot, tschuss, auf wiedersehen, bis bald, arrivederci, tchau, ja ne, mata ne: =kissing_heart =saluting_face =people_hugging
+muy bien, bien, bueno, que bueno, excelente, tres bien, bien sur, daccord, d accord, sehr gut, molto bene, benissimo, va bene, tudo bem, daijoubu, daijobu, gwenchana, accha: =ok =white_check_mark thumbs approve
+no bueno, malo, muy mal: bad
+basta, verboten: =octagonal_sign
+achtung, cuidado: =warning
+vamos, vamonos, andale, arriba, allez, allons y, on y va, los gehts, auf gehts, andiamo, forza, yalla, yallah, ganbatte, ganbare, hwaiting, jiayou, jia you: =muscle =fire =rocket
+felicidades, felicitaciones, felicitations, parabens, omedetou, omedeto, auguri: congratulations
+feliz cumpleanos, cumpleanos, cumple, joyeux anniversaire, bon anniversaire, alles gute zum geburtstag, geburtstag, buon compleanno, compleanno: birthday
+feliz navidad, navidad, joyeux noel, noel, frohe weihnachten, weihnachten, buon natale, natale: christmas
+feliz ano nuevo, bonne annee, frohes neues jahr, guten rutsch, gong xi fa cai, kung hei fat choy: =fireworks =partying_face =dragon
+buen provecho, buon appetito, guten appetit, itadakimasu, mukbang: =knife_fork_plate =yum
+delicioso, que rico, delicieux, lecker, delizioso, buonissimo, squisito, oishii, oishi, umai: delicious
+bella, che bello, hermoso, hermosa, bonito, bonita, belle: beautiful
+inshallah, insha allah, alhamdulillah, mashallah: =pray =relieved =star_struck
+salam, salaam, assalamu alaikum, salam alaikum, shalom, shabbat shalom, paz: =dove_of_peace =pray
+banzai: =raised_hands =partying_face
+voila, et voila: =magic_wand
+veni vidi vici: =trophy =first_place_medal
+creme de la creme: =first_place_medal =crown =trophy
+chic, tres chic, haute couture: =sunglasses =high_heel
+karma, bad karma, good karma, instant karma: =yin_yang =recycle
+ohana, familia, famille: family
+# animals
+perro, perrito, cachorro, chien, chiot, toutou, hund, hundchen, inu, wanko, sobaka, kangaji, kutta: dog
+gata, gatito, gatita, gatos, gatinho, gatinha, chaton, minou, minet, minette, le chat, un chat, petit chat, mon chat, katze, katzchen, kater, mieze, gatto, gattino, micio, koshka, kotik, goyangi: cat
+chat noir, le chat noir, gato negro, schwarze katze, gatto nero, kuroneko: black cat
+pajaro, oiseau, vogel, uccello: bird
+pollo, poulet, huhn: chicken
+pescado, fisch, pesce, sakana: fish
+caballo, cheval, pferd, cavallo: horse
+vache, mucca: cow
+cerdo, puerco, cochon, schwein, maiale, buta: pig
+conejo, lapin, kaninchen, coniglio, usagi: rabbit
+orso, kuma: bear
+lobo, lupo: wolf
+leon, leone: lion
+tigre: tiger
+scimmia, saru: monkey
+rana, grenouille, frosch, kaeru: frog
+tortuga, tortue, schildkrote, kame: turtle
+serpiente, schlange, hebi: snake
+mariposa, papillon, schmetterling, farfalla: butterfly
+abeja, abeille, biene: bee
+arana, araignee: spider
+raton, souris, maus, nezumi: mouse
+renard, fuchs, volpe, kitsune: fox
+buho, hibou, chouette, eule, gufo: owl
+pinguino: penguin
+tiburon, requin, squalo: shark
+ballena, baleine, kujira: whale
+pulpo, pieuvre, poulpe, polpo, tako: octopus
+cangrejo, kani: crab
+caracol, schnecke, lumaca: snail
+cucaracha: cockroach
+unicornio, licorne, einhorn: unicorn
+murcielago, chauve souris, fledermaus: bat
+drache, ryu, ryuu: dragon
+tanuki: raccoon
+# things to eat
+comida, nourriture, essen, cibo: food
+queso, fromage, kaese, formaggio: cheese
+baguette, croissant, brot: bread
+huevo, oeuf: egg
+fresa, fraise, erdbeere: strawberry
+platano, banane: banana
+limon, citron, zitrone: lemon
+sandia, pasteque: watermelon
+pina, ananas: pineapple
+aguacate: avocado
+zanahoria, carotte: carrot
+tomate: tomato
+chile, picante: spicy pepper
+torta, gateau, kuchen: cake
+dulces, caramelo, bonbon, bonbons: candy
+cafecito, kaffee, kohi: coffee
+ocha, matcha: tea
+espagueti: spaghetti
+sushi: =fish_cake =fish
+# the world
+fuego, feuer, fuoco: fire
+caliente, calor, chaud, heiss, atsui: hot
+frio, froid, freddo, samui: cold
+hielo, ghiaccio: ice
+agua, wasser, acqua, mizu: water
+lluvia, pluie, regen: rain
+nieve, neige, schnee, yuki: snow
+sol, el sol, soleil, sonne, taiyou: sun
+luna, la luna, lune, tsuki: moon
+estrella, estrellas, etoile, etoiles, stella, stelle, hoshi: star
+cielo, ciel, himmel: sky
+nube, nuage, wolke: cloud
+oceano, umi: ocean
+montana, montagne, berg, yama: mountain
+arbol, arbre, baum: tree
+flor, flores, fleur, fleurs, blume, blumen, fiore, fiori: flower
+hanabi: fireworks
+kaze: wind
+kaminari, blitz: lightning thunder
+# things and people
+verano, sommer: summer
+sonho, sonhos, traum, sogno: dream
+examen, examenes, prufung, esame: exam
+fotos: photo
+celular, movil, telefono, cellulare: phone
+casa, maison, haus: house
+dinheiro, dinero, geld, soldi, okane: money
+trabajo, travail, boulot, arbeit, lavoro, shigoto: work
+escola, escuela, ecole, schule, scuola, gakko: school
+libro, libros, livre, buch: book
+regalo, cadeau, geschenk: gift
+globo: balloon
+couronne, krone: crown
+coche, carro, voiture, macchina, kuruma: car
+avion, flugzeug, hikouki: airplane
+tren, densha: train
+cohete, fusee, rakete: rocket
+pelota: ball
+futbol, fussball, calcio: soccer
+musica, musique, musik, ongaku: music
+fantasma, fantome, geist, gespenst, yurei, obake: ghost
+yokai, youkai: =japanese_ogre =ghost
+diablo, el diablo, diablito, diable, teufel, diavolo, akuma: devil
+calavera, muerte, muerto, morte, shinigami: skull dead
+bruja, sorciere, hexe, strega: witch
+payaso: clown
+engel: angel
+reina, reine, konig, konigin, regina, tsar: king queen crown
+extraterrestre: alien
+# colours
+rojo, rouge, rosso: red
+azul, bleu, blau: blue
+verde: green
+amarillo, jaune, gelb, giallo: yellow
+negro, noir, schwarz, kuro: black
+blanco, blanc, weiss, bianco, shiro: white
+morado, lila: purple
+rosado: pink
+grande: big
+pequeno, chiquito, petit, petite, klein, chibi: small
+
 # ---- saying no, not, can't and don't ----
 not a happy cat, not a happy bunny, not pleased, not best pleased, not thrilled, displeased: =unamused =white_frowning_face =disappointed
 not funny, thats not funny, not laughing, not a joke, too soon: =unamused =expressionless =neutral_face

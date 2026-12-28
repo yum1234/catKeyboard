@@ -349,6 +349,22 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat paws together", "1f64f"), 0)
     }
 
+    func testWordsBorrowedFromOtherLanguages() {
+        // What chat borrows: the word means what its English word does.
+        XCTAssertEqual(place("cat perro", "1f436"), 0)
+        XCTAssertEqual(place("cat mariposa", "1f98b"), 0)
+        XCTAssertEqual(place("cat te amo", "1f48c"), 0)
+        XCTAssertEqual(place("cat bisous", "1f48b"), 0)
+        XCTAssertEqual(place("cat gracias", "1f64f"), 0)
+        XCTAssertEqual(place("cat merci", "1f64f"), 0)
+        XCTAssertEqual(place("cat kaput", "1f635"), 0)
+        XCTAssertEqual(place("cat oy vey", "1f629"), 0)
+        XCTAssertEqual(place("cat mamma mia", "1f632"), 0)
+        // One slip from an English word is still that word: a halo, and poison.
+        XCTAssertEqual(place("cat hallo", "1f607"), 0)
+        XCTAssertEqual(place("cat poisson", "1f480"), 0)
+    }
+
     func testASayingSaidAnotherWay() {
         let (shrug, bags, neutral, zipper) = ("1f937", "1fae9", "1f610", "1f910")
         // "dont care", "cant sleep" and "not smiling" are the sayings listed.
@@ -455,7 +471,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 40)
+        XCTAssertGreaterThanOrEqual(expected.count, 42)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

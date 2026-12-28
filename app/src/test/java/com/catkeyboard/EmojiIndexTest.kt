@@ -330,6 +330,22 @@ class EmojiIndexTest {
         assertEquals(0, place("cat paws together", "1f64f"))
     }
 
+    @Test fun wordsBorrowedFromOtherLanguages() {
+        // What chat borrows: the word means what its English word does.
+        assertEquals(0, place("cat perro", "1f436"))
+        assertEquals(0, place("cat mariposa", "1f98b"))
+        assertEquals(0, place("cat te amo", "1f48c"))
+        assertEquals(0, place("cat bisous", "1f48b"))
+        assertEquals(0, place("cat gracias", "1f64f"))
+        assertEquals(0, place("cat merci", "1f64f"))
+        assertEquals(0, place("cat kaput", "1f635"))
+        assertEquals(0, place("cat oy vey", "1f629"))
+        assertEquals(0, place("cat mamma mia", "1f632"))
+        // One slip from an English word is still that word: a halo, and poison.
+        assertEquals(0, place("cat hallo", "1f607"))
+        assertEquals(0, place("cat poisson", "1f480"))
+    }
+
     @Test fun aSayingSaidAnotherWay() {
         val (shrug, bags, neutral, zipper) = listOf("1f937", "1fae9", "1f610", "1f910")
         // "dont care", "cant sleep" and "not smiling" are the sayings listed.
@@ -432,7 +448,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 40)
+        assertTrue(expected.size >= 42)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }
