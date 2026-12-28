@@ -148,6 +148,14 @@ class EmojiIndexTest {
         assertTrue(index.search("the eyed cat") != index.search("the one eyed cat"))
     }
 
+    @Test fun anAmountOfSomethingElseIsNotAnAmountOfCats() {
+        assertEquals(index.search("cat tears"), index.search("cat lots of tears"))
+        assertEquals(index.search("cat stars"), index.search("cat with so many stars"))
+        // Lots of cats are still lots of cats.
+        assertTrue(index.search("cat cats") != index.search("cat lots of cats"))
+        assertTrue(index.search("cat") != index.search("cat lots"))
+    }
+
     @Test fun howMuchIsHeard() {
         val (angry, rage, sob, tear) = listOf("1f620", "1f621", "1f62d", "1f622")
         // The red, raging face for "very angry"; the plain frown before it for "a bit angry".
@@ -231,7 +239,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 22)
+        assertTrue(expected.size >= 24)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

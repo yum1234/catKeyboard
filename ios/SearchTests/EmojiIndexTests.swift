@@ -166,6 +166,14 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertNotEqual(index.search("the eyed cat"), index.search("the one eyed cat"))
     }
 
+    func testAnAmountOfSomethingElseIsNotAnAmountOfCats() {
+        XCTAssertEqual(index.search("cat tears"), index.search("cat lots of tears"))
+        XCTAssertEqual(index.search("cat stars"), index.search("cat with so many stars"))
+        // Lots of cats are still lots of cats.
+        XCTAssertNotEqual(index.search("cat cats"), index.search("cat lots of cats"))
+        XCTAssertNotEqual(index.search("cat"), index.search("cat lots"))
+    }
+
     func testHowMuchIsHeard() {
         let (angry, rage, sob, tear) = ("1f620", "1f621", "1f62d", "1f622")
         // The red, raging face for "very angry"; the plain frown before it for "a bit angry".
@@ -255,7 +263,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 22)
+        XCTAssertGreaterThanOrEqual(expected.count, 24)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

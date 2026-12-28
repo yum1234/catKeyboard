@@ -362,7 +362,7 @@ free hugs, free kittens, free to a good home, free stuff, free gift, free sample
 going up, on the up, way up, up up and away, up above, up high, up there, level up, power up, cheer up, chin up, whats up, wassup, upward, word made of cats, made of cats, cat letters, cat font, cat alphabet, spelled out, spell it out, arrow up, top floor: up letters
 okay then, okey dokey, okie dokie, a ok, its ok, im ok, are you ok, alright, all right, alrighty then, sure thing, no problem, no worries, got it, roger that, copy that, you got it, will do, fine by me, fair enough, if you say so, hunky dory, word made of cats, made of cats, cat letters, cat font, spelled out, spell it out: ok letters
 yin and yang, ying yang, in balance, work life balance, inner peace, peace of mind, opposites attract, two sides, two halves, light and dark, good and evil, day and night, zen cat, tai chi, feng shui, head to tail, top and tail, curled up together, sleeping cats, cat swirl, perfect match, you complete me, two of a kind, give and take: yin yang balance
-infinity sign, infinity symbol, to infinity, to infinity and beyond, forever and ever, for all time, never ending, never ending story, endless love, on and on, goes on forever, infinite loop, infinite cats, no limits, figure eight, figure of eight, sideways eight, lazy eight, loop the loop, chain of cats, cat chain, conga line, line of cats, best friends forever, together forever, so many, too many: infinity loop
+infinity sign, infinity symbol, to infinity, to infinity and beyond, forever and ever, for all time, never ending, never ending story, endless love, on and on, goes on forever, infinite loop, infinite cats, no limits, figure eight, figure of eight, sideways eight, lazy eight, loop the loop, chain of cats, cat chain, conga line, line of cats, best friends forever, together forever, so many cats, too many cats: infinity loop
 angry speech bubble, told off, telling off, ticked off, got an earful, piece of my mind, speak my mind, strong words, harsh words, raised voice, top of my lungs, scream and shout, kicking off, went off on one, bite your head off, comic book, spiky bubble, jagged bubble, star burst, listen up, speak to the manager, angry tweet, angry text, strongly worded, hot take, read the riot act, shots fired: angry bubble shouting
 speech bubble, talk bubble, word bubble, chat bubble, text bubble, thought bubble, comic bubble, something to say, have your say, just saying, tell me more, speak up, we need to talk, small talk, chit chat, quick word, last word, leave a comment, no comment, slide into my dms, direct message, is typing, cat says, talking cat, what does the cat say, caption this, comic strip, profile picture, in a bubble: speech bubble talking
 # ---- names and sounds on their own ----
@@ -658,3 +658,15 @@ one tear, a tear, a single tear, little tear, tiny tear: =cry =smiling_face_with
 laugh * hard, so hard, a lot, too hard, so much, out loud, loudly, like crazy: =joy =rolling_on_the_floor_laughing
 laugh, giggle * a little, a bit, softly, quietly, politely: =laughing =face_with_hand_over_mouth =smile
 little laugh, small laugh, quiet laugh, little giggle: =laughing =face_with_hand_over_mouth =smile
+
+# ---- noises ----
+eek, eeek: =scream =fearful
+sniff, sniffle, sniffles, sniffling: =cry =sneezing_face
+hic, hiccup, hiccups, hic hic: =woozy_face
+mmm, mmmm, mm mm, yummo, nomnom: =yum =drooling_face
+slurp, slurping, slurpy: =yum =drooling_face
+pfft, pff, psh, pshh, pshaw: =face_with_rolling_eyes =unamused
+tsk, tsk tsk, tut, tut tut: =unamused =face_with_rolling_eyes
+vroom, vroom vroom, brum brum: =taxi =truck
+bravo, encore, kudos, props to you, mad props, hats off: =raised_hands =trophy =1
+ooh la la: =smirk =heart_eyes =kissing_heart

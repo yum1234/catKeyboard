@@ -3330,14 +3330,15 @@ white line going down grid => chart_with_downwards_trend
 pink clay vase handles => amphora
 clipboard list black tick => white_check_mark
 
-## slang = 251
+## slang = 252
 # Chat shorthand, internet slang and the words people use for cats online. Not a fair measure
 # any more: 117 of the first 182 lines passed before any word was added for them; then the
 # misses were read and their words listed in sayings.txt and synonyms.txt. The last 72 lines
 # were written after that, from slang that had not been listed, and 35 of them passed as they
 # were: about half is the fair figure for slang nobody has listed. Their words were then
-# listed too. The three lines that still fail expect something other than a meaning the
-# saying already had, which was left alone.
+# listed too. The two lines that still fail expect something other than a meaning the
+# saying already had, which was left alone. A third, "ooh la la", was the poodle only, and
+# was given its other meaning when the noises section below missed it as well.
 cat blep => stuck_out_tongue, stuck_out_tongue_closed_eyes, stuck_out_tongue_winking_eye
 cat mlem => stuck_out_tongue, yum, stuck_out_tongue_closed_eyes
 cat loaf => bread
@@ -4016,3 +4017,143 @@ cat crying a bit => first: cry
 cat one tear => first: cry
 cat laughing a little => first: laughing, face_with_hand_over_mouth, smile
 cat laughing a bit => first: laughing, face_with_hand_over_mouth, smile
+
+## noises = 87
+# What is typed for a sound or a feeling: "ugh", "phew", "achoo", "mwah", "woof". Written
+# before looking: 77 of these 87 passed on the first run. The ten that missed ("hic", "pfft",
+# "vroom", "slurp", "tsk tsk", "bravo" and others) were then added to sayings.txt.
+cat zzz => sleeping, sleepy
+cat mwah => kissing_heart, kissing, kissing_closed_eyes
+cat grr => angry, rage, triumph
+cat boo => ghost
+cat achoo => sneezing_face
+cat brr => cold_face
+cat hmm => thinking_face
+cat ugh => face_with_rolling_eyes, unamused, weary, tired_face, confounded
+cat ew => nauseated_face, face_vomiting
+cat yay => partying_face, grin, star_struck, raised_hands, confetti_ball
+cat woohoo => partying_face, star_struck, raised_hands, confetti_ball
+cat aww => smiling_face_with_3_hearts, pleading_face, face_holding_back_tears, heart_eyes, blush
+cat shh => shushing_face
+cat haha => joy, laughing, rolling_on_the_floor_laughing
+cat hehe => laughing, face_with_hand_over_mouth, grin, smirk
+cat omg => scream, astonished, exploding_head, open_mouth, face_with_open_eyes_and_hand_over_mouth
+cat wow => astonished, open_mouth, star_struck, exploding_head
+cat whoa => astonished, open_mouth, exploding_head
+cat yikes => grimacing
+cat oops => face_with_hand_over_mouth, sweat_smile, grimacing
+cat uh oh => worried, grimacing, cold_sweat
+cat phew => sweat_smile, relieved, disappointed_relieved, face_exhaling
+cat meh => face_with_diagonal_mouth, neutral_face, expressionless, unamused
+cat yep => head_shaking_vertically, +1, ok, white_check_mark
+cat argh => rage, confounded, tired_face, weary, scream
+cat eek => scream, fearful
+cat sigh => face_exhaling, pensive, relieved
+cat yawn => yawning_face
+cat sniff => cry, sneezing_face
+cat gulp => cold_sweat, grimacing, worried
+cat hic => woozy_face
+cat nom nom => yum
+cat mmm => yum
+cat slurp => yum, drooling_face
+cat huh => confused, thinking_face, face_with_raised_eyebrow, question
+cat duh => face_with_rolling_eyes
+cat pfft => face_with_rolling_eyes, unamused
+cat tsk tsk => unamused, face_with_rolling_eyes
+cat ahh => scream
+cat ooh => open_mouth, star_struck, astonished
+cat hmph => triumph, unamused
+cat bleh => stuck_out_tongue, nauseated_face, stuck_out_tongue_closed_eyes
+cat wah => sob
+cat boohoo => sob, cry
+cat tee hee => face_with_hand_over_mouth, laughing
+cat mwahaha => smiling_imp
+cat muahaha => smiling_imp
+cat psst => shushing_face
+cat ta da => magic_wand, confetti_ball, partying_face
+cat cha ching => money_mouth_face, money_with_wings
+cat ding dong => bell
+cat tick tock => alarm_clock, watch
+cat choo choo => steam_locomotive
+cat vroom => taxi, truck, tractor
+cat kaboom => boom, volcano, fireworks
+cat pow => boom
+cat woof => dog
+cat moo => cow
+cat oink => pig
+cat ribbit => frog
+cat roar => lion_face, tiger, dragon
+cat hiss => snake
+cat buzz => bee
+cat squeak => mouse
+cat neigh => racehorse, carousel_horse, unicorn_face
+cat hoot => owl
+cat tweet => bird
+cat baa => goat
+cat howl => wolf
+cat honk => goose, taxi, truck
+cat ahem => face_with_hand_over_mouth, face_with_raised_eyebrow
+cat gasp => astonished, open_mouth, face_with_open_eyes_and_hand_over_mouth
+cat groan => weary, tired_face, confounded
+cat giggle => face_with_hand_over_mouth, laughing
+cat snore => sleeping
+cat sob sob => sob
+cat hurray => partying_face, raised_hands, confetti_ball
+cat bravo => raised_hands, trophy, +1
+cat ouch => face_with_head_bandage, confounded, persevere
+cat yuck => nauseated_face, face_vomiting
+cat yum => yum
+cat ooh la la => smirk, heart_eyes, kissing_heart
+cat la la la => notes, microphone
+cat blah blah => speech_balloon
+cat shrug => shrug
+cat cluck => chicken
+cat eye roll => face_with_rolling_eyes
+
+## amounts = 40
+# How many and how big: "lots of hearts", "many tears", "big eyes". 34 of these 41 passed on
+# the first run: "lots of tears" found the images of lots of cats, and now an amount of
+# something that is not a cat is left out of the search. Seven more lines were dropped
+# because they guessed wrong about what an image shows ("giant cat" is the cat behind the
+# railway, as the search said). "covered in hearts" still finds the cat covered in kisses.
+cat lots of hearts => smiling_face_with_3_hearts, revolving_hearts, two_hearts
+cat many hearts => smiling_face_with_3_hearts, revolving_hearts, two_hearts
+cat hearts everywhere => smiling_face_with_3_hearts, revolving_hearts, two_hearts
+cat surrounded by hearts => smiling_face_with_3_hearts, revolving_hearts, two_hearts
+cat covered in hearts => smiling_face_with_3_hearts, revolving_hearts, two_hearts
+cat three hearts => first: smiling_face_with_3_hearts
+cat two hearts => first: two_hearts
+cat a couple of hearts => two_hearts, revolving_hearts
+cat big heart => heartpulse, sparkling_heart, heavy_heart_exclamation_mark_ornament
+cat lots of stars => star_struck, milky_way, dizzy, magic_wand
+cat many stars => star_struck, milky_way, dizzy, magic_wand
+cat stars everywhere => star_struck, milky_way, dizzy, magic_wand
+cat one star => star, star2
+cat big eyes => pleading_face, face_holding_back_tears, alien
+cat huge eyes => pleading_face, face_holding_back_tears, alien
+cat giant eyes => pleading_face, face_holding_back_tears, alien
+cat one eye => eye, wink
+cat lots of tears => first: sob
+cat many tears => first: sob
+cat lots of sweat => hot_face, cold_sweat, sweat
+cat lots of sparkles => magic_wand, fireworks, sparkling_heart
+cat lots of money => money_mouth_face, money_with_wings, slot_machine
+cat lots of bubbles => bubbles
+cat lots of flowers => bouquet
+cat many flowers => bouquet
+cat bunch of flowers => bouquet
+cat one flower => rose, tulip, hibiscus, cherry_blossom, blossom, white_flower
+cat lots of balloons => balloon
+cat lots of books => books
+cat pile of books => books
+cat two cats => people_hugging, revolving_hearts, two_hearts
+cat three cats => clapper, notes
+cat lots of teeth => grin, grimacing, shark
+cat big mouth => open_mouth, scream, astonished, speaking_head_in_silhouette
+cat long nose => lying_face
+cat lots of legs => spider, octopus, scorpion
+cat many legs => spider, octopus, scorpion
+cat eight legs => spider, octopus
+cat lots of colours => rainbow, art
+cat many colours => rainbow, art
+cat all the colours => rainbow, art

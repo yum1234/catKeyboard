@@ -38,6 +38,8 @@ description of what it looks like, so these all work:
 - the way you would say it: `the one with the blue halo`, `cat kinda looked sad`
 - how much: `cat very angry` puts the red, raging face first and `cat a bit angry` the plain
   frown; `cat huge smile`, `cat little smile`, `cat crying a lot`, `cat laughing a little`
+- how many: `cat lots of hearts`, `cat so many stars`, `cat lots of cats`
+- the noise it makes: `cat ugh`, `cat phew`, `cat achoo`, `cat mwah`, `cat pfft`, `cat vroom`
 
 Close but not the one you wanted? Long-press an image: its description goes into the search
 box, which shows the words that find it and brings up the images most like it.
@@ -110,7 +112,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 3,870 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 4,000 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -132,5 +134,8 @@ and another word the dictionary gives for it ("brow" for forehead) 99% of the ti
 Words for how much ("very angry", "a bit sad", "huge smile") put a face of that strength
 first in 28 of 118 tries before they were listed in `sayings.txt`, and in all of them now
 (`degrees`), which shows that the lists work and nothing about phrases they leave out.
+Noises typed for a feeling ("ugh", "phew", "achoo") found a fitting image 77 times in 87 on
+the first try (`noises`), and amounts and sizes ("lots of hearts", "big eyes") 34 in 41
+(`amounts`).
 
 The images are Google's artwork; this project has no license to redistribute them.

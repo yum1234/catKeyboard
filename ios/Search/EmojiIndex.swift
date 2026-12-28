@@ -1006,6 +1006,10 @@ final class EmojiIndex {
     /// Words that point at an image: "the one with a hat".
     private static let pointing: Set<String> = ["the", "that", "this", "which"]
 
+    /// Words for how many there are of something, and the words for a cat.
+    private static let amount = Set("lots lot many several multiple loads tons plenty numerous countless".split(separator: " ").map(String.init))
+    private static let cats: Set<String> = ["cat", "cats", "kitten", "kittens", "kitty", "kitties"]
+
     /// Position words: they count a little, and an image is not marked down for lacking them.
     /// Colours: they count in full, but an image is not marked down for lacking them.
     private static let hues = Set("red orange yellow green blue purple pink brown black white grey gray".split(separator: " ").map(String.init))
@@ -1071,7 +1075,8 @@ final class EmojiIndex {
 
     /// The words that carry meaning, or all of them if none do.
     private static func useful(_ words: [String]) -> [String] {
-        let kept = unique(words.indices.filter { !filler.contains(words[$0]) && !standsIn(words, $0) }
+        let kept = unique(words.indices
+            .filter { !filler.contains(words[$0]) && !standsIn(words, $0) && !ofOthers(words, $0) }
             .map { words[$0] })
         return kept.isEmpty ? unique(words) : kept
     }
@@ -1080,6 +1085,15 @@ final class EmojiIndex {
     private static func standsIn(_ words: [String], _ n: Int) -> Bool {
         words[n] == "one" && n > 0 && pointing.contains(words[n - 1])
             && (n == words.count - 1 || filler.contains(words[n + 1]))
+    }
+
+    /// "lots of tears": how many there are of something else says nothing of how many cats.
+    private static func ofOthers(_ words: [String], _ n: Int) -> Bool {
+        guard amount.contains(words[n]) else { return false }
+        for w in words[(n + 1)...] where !filler.contains(w) && !amount.contains(w) {
+            return !cats.contains(w)
+        }
+        return false
     }
 
     private static func undouble(_ s: [UInt8]) -> [UInt8] {

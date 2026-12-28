@@ -863,6 +863,10 @@ class EmojiIndex private constructor(
         /** Words that point at an image: "the one with a hat". */
         private val POINTING = setOf("the", "that", "this", "which")
 
+        /** Words for how many there are of something, and the words for a cat. */
+        private val AMOUNT = "lots lot many several multiple loads tons plenty numerous countless".split(' ').toSet()
+        private val CATS = "cat cats kitten kittens kitty kitties".split(' ').toSet()
+
         /** Colours: they count in full, but an image is not marked down for lacking them. */
         private val HUES = "red orange yellow green blue purple pink brown black white grey gray".split(' ').toSet()
 
@@ -880,12 +884,22 @@ class EmojiIndex private constructor(
 
         /** The words that carry meaning, or all of them if none do. */
         private fun useful(words: List<String>) =
-            words.filterIndexed { n, w -> w !in FILLER && !standsIn(words, n) }.distinct()
+            words.filterIndexed { n, w -> w !in FILLER && !standsIn(words, n) && !ofOthers(words, n) }.distinct()
                 .ifEmpty { words.distinct() }
 
         /** "the one with a hat": "one" stands for the image, it is not a number. */
         private fun standsIn(words: List<String>, n: Int) = words[n] == "one" && n > 0 &&
             words[n - 1] in POINTING && (n == words.size - 1 || words[n + 1] in FILLER)
+
+        /** "lots of tears": how many there are of something else says nothing of how many cats. */
+        private fun ofOthers(words: List<String>, n: Int): Boolean {
+            if (words[n] !in AMOUNT) return false
+            for (k in n + 1 until words.size) {
+                val w = words[k]
+                if (w !in FILLER && w !in AMOUNT) return w !in CATS
+            }
+            return false
+        }
 
         private fun undouble(s: String) =
             if (s.length > 2 && s[s.length - 1] == s[s.length - 2]) s.dropLast(1) else s
