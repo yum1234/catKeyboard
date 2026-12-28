@@ -138,8 +138,12 @@ class EmojiIndex private constructor(
     fun find(ids: List<String>): List<Combo> {
         if (ids.isEmpty()) return emptyList()
         val wanted = ids.toSet()
+        // Only rows whose first emoji is the first of one that is wanted are worth an id.
+        val firsts = BooleanArray(codes.size)
+        for (id in ids) codeId[id.substringBefore('_')]?.let { firsts[it] = true }
         val found = HashMap<String, Combo>()
         for (i in left.indices) {
+            if (!firsts[left[i]]) continue
             val id = "${codes[left[i]]}_${codes[right[i]]}"
             if (id in wanted) found[id] = combo(i)
         }
@@ -197,7 +201,7 @@ class EmojiIndex private constructor(
 
     /** A word typed without its spaces, as the words it was: "bluehalo" is "blue halo". */
     private fun apart(w: String): List<String> {
-        if (w.length < 5 || !w.all { it in 'a'..'z' } || own(w) || starts(w)) return listOf(w)
+        if (w.length < 5 || !w.all { it in 'a'..'z' } || own(w) || starts(w) || begins(w)) return listOf(w)
         for (k in 2 until w.length - 1) { // a phrase that a list has: "crystalball"
             val (a, b) = w.substring(0, k) to w.substring(k)
             if (relatedTo(a + "_" + b) != null) return listOf(a, b)
@@ -220,6 +224,14 @@ class EmojiIndex private constructor(
             if (lexicon[mid] < w) lo = mid + 1 else hi = mid
         }
         return lo < lexicon.size && lexicon[lo].startsWith(w)
+    }
+
+    /** True if [w] is how a word or phrase of the dictionary begins: "carpen" is not "car pen". */
+    private fun begins(w: String): Boolean {
+        val at = firstLineFrom(w) // the first line not before w: the one that begins with it, if any does
+        if (at >= related.size) return false
+        for (k in w.indices) if (related[at + k] != w[k].code.toByte()) return false
+        return true
     }
 
     private fun word(s: String) = s.length >= 3 && (s in FILLER || s in lexiconSet)
@@ -465,7 +477,8 @@ class EmojiIndex private constructor(
         val typed = ArrayList<String>() // the word as typed that each term came from
         for ((n, w) in useful.withIndex()) {
             val found = alternatives(w, n == useful.size - 1)
-            if (!found.known && w.length >= 5 && found.alts.values.none { it >= TYPO2 }) {
+            // Not while it is the start of a word the dictionary has: "carpen" is not "car pen".
+            if (!found.known && w.length >= 5 && found.alts.values.none { it >= TYPO2 } && !begins(w)) {
                 var split: Pair<String, String>? = null
                 for (k in 2 until w.length - 1) {
                     val a = w.substring(0, k)
@@ -719,7 +732,7 @@ class EmojiIndex private constructor(
         private val RELATED_KNOWN = intArrayOf(38, 30, 0, 0, 0, 100)
         private val PHRASE = intArrayOf(60, 45, 30, 22, 0, 100) // ... for a phrase, which has fewer meanings
         private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
-        private const val PHRASE_WORDS = 4
+        private const val PHRASE_WORDS = 8 // the longest saying looked for; build_index.py allows no longer
         private const val TYPO_REAL = 60 // scales a spelling fix that is less certain
         private const val TYPO1 = 55 // one slip
         private const val TYPO2 = 40 // two slips

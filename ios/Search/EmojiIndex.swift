@@ -51,7 +51,7 @@ final class EmojiIndex {
         static let relatedKnown = [38, 30, 0, 0, 0, 100]
         static let phrase = [60, 45, 30, 22, 0, 100] // ... for a phrase, which has fewer meanings
         static let literal = 60 // scales the plain meaning of words typed as a saying
-        static let phraseWords = 4
+        static let phraseWords = 8 // the longest saying looked for; build_index.py allows no longer
         static let typoReal = 60 // scales a spelling fix that is less certain
         static let typo1 = 55 // one slip
         static let typo2 = 40 // two slips
@@ -145,7 +145,7 @@ final class EmojiIndex {
         for _ in 0..<emojiCount {
             codes.append(r.string())
             names.append(r.string())
-            keywords.append(r.string().split(separator: "|").map(String.init))
+            keywords.append(r.string().split(separator: "|", omittingEmptySubsequences: false).map(String.init))
         }
         let n = r.u32()
         let left = (0..<n).map { _ in r.u16() }
@@ -162,6 +162,7 @@ final class EmojiIndex {
         let groups = (0..<groupCount).map { _ in EmojiIndex.words(r.string()) }
         let relatedCount = r.u32()
         related = r.take(relatedCount)
+        if r.short { throw BadIndex() } // the file ends before what it says it has
 
         let nameKey = names.map { EmojiIndex.words($0).filter { !EmojiIndex.filler.contains($0) } }
         let nameWords = names.map { Set(EmojiIndex.words($0).filter { !EmojiIndex.glue.contains($0) }) }
@@ -262,8 +263,13 @@ final class EmojiIndex {
     func find(_ ids: [String]) -> [Combo] {
         if ids.isEmpty { return [] }
         let wanted = Set(ids)
+        // Only rows whose first emoji is the first of one that is wanted are worth an id.
+        var firsts = [Bool](repeating: false, count: codes.count)
+        for id in ids {
+            if let l = codeId[String(id.prefix(while: { $0 != "_" }))] { firsts[l] = true }
+        }
         var found: [String: Combo] = [:]
-        for i in left.indices {
+        for i in left.indices where firsts[left[i]] {
             let id = "\(codes[left[i]])_\(codes[right[i]])"
             if wanted.contains(id) { found[id] = combo(i) }
         }
@@ -286,8 +292,10 @@ final class EmojiIndex {
     /// first, followed by images that fit only some of the words.
     func search(_ query: String, limit: Int = 400) -> [Combo] {
         if cache.count > 2000 { cache.removeAll() }
-        let sides = query.split(separator: "+")
-            .map { EmojiIndex.words(String($0)).flatMap { apart(settle($0)) } }.filter { !$0.isEmpty }
+        // By code point, as the Kotlin does: a "+" stays a "+" whatever mark follows it.
+        let sides = query.unicodeScalars.split(separator: "+")
+            .map { EmojiIndex.words(String(String.UnicodeScalarView($0))).flatMap { apart(settle($0)) } }
+            .filter { !$0.isEmpty }
         if sides.isEmpty { return [] }
         var best = [Int](repeating: 0, count: left.count)
         if sides.count > 1 {
@@ -320,7 +328,8 @@ final class EmojiIndex {
     /// A word typed without its spaces, as the words it was: "bluehalo" is "blue halo".
     private func apart(_ w: String) -> [String] {
         let letters = Array(w.utf8)
-        if letters.count < 5 || !letters.allSatisfy({ $0 >= 97 && $0 <= 122 }) || own(w) || starts(w) {
+        if letters.count < 5 || !letters.allSatisfy({ $0 >= 97 && $0 <= 122 }) || own(w) || starts(w)
+            || begins(letters) {
             return [w]
         }
         for k in stride(from: 2, to: letters.count - 1, by: 1) { // a phrase that a list has: "crystalball"
@@ -349,6 +358,14 @@ final class EmojiIndex {
             if lexicon[mid] < w { lo = mid + 1 } else { hi = mid }
         }
         return lo < lexicon.count && lexicon[lo].hasPrefix(w)
+    }
+
+    /// True if `w` is how a word or phrase of the dictionary begins: "carpen" is not "car pen".
+    private func begins(_ w: [UInt8]) -> Bool {
+        let at = firstLine(from: w) // the first line not before w: the one that begins with it, if any does
+        if at >= related.count { return false }
+        for k in w.indices where related[at + k] != w[k] { return false }
+        return true
     }
 
     private func isWord(_ s: String) -> Bool {
@@ -649,7 +666,9 @@ final class EmojiIndex {
         for (n, w) in useful.enumerated() {
             let found = alternatives(w, last: n == useful.count - 1)
             let bytes = Array(w.utf8)
-            if !found.known && bytes.count >= 5 && !found.alts.values.contains(where: { $0 >= K.typo2 }) {
+            // Not while it is the start of a word the dictionary has: "carpen" is not "car pen".
+            if !found.known && bytes.count >= 5 && !found.alts.values.contains(where: { $0 >= K.typo2 })
+                && !begins(bytes) {
                 var split: (String, String)?
                 var gap = Int.max
                 for k in 2..<(bytes.count - 1) {
@@ -977,12 +996,22 @@ final class EmojiIndex {
     private static let noDoubling = Set("wxy".utf8)
     private static let takesEs = Set("sxzo".utf8)
 
+    /// Runs of a-z and 0-9, by code point as the Kotlin does: a letter with an accent typed
+    /// after it is still that letter.
     private static func words(_ s: String) -> [String] {
-        s.lowercased()
-            .replacingOccurrences(of: "'", with: "")
-            .replacingOccurrences(of: "\u{2019}", with: "")
-            .split { !($0.isASCII && ($0.isLetter || $0.isNumber)) }
-            .map(String.init)
+        var out: [String] = []
+        var word = ""
+        for u in s.lowercased().unicodeScalars {
+            if u == "'" || u == "\u{2019}" { continue }
+            if (u >= "a" && u <= "z") || (u >= "0" && u <= "9") {
+                word.unicodeScalars.append(u)
+            } else if !word.isEmpty {
+                out.append(word)
+                word = ""
+            }
+        }
+        if !word.isEmpty { out.append(word) }
+        return out
     }
 
     private static func unique(_ words: [String]) -> [String] {
@@ -1126,8 +1155,13 @@ final class EmojiIndex {
 private struct Reader {
     let bytes: [UInt8]
     var at = 0
+    var short = false // something was asked for past the end of the file
 
     mutating func u8() -> Int {
+        guard at < bytes.count else {
+            short = true
+            return 0
+        }
         at += 1
         return Int(bytes[at - 1])
     }
@@ -1144,11 +1178,15 @@ private struct Reader {
 
     mutating func string() -> String {
         let n = u16()
-        at += n
-        return String(decoding: bytes[(at - n)..<at], as: UTF8.self)
+        return String(decoding: take(n), as: UTF8.self)
     }
 
     mutating func take(_ n: Int) -> [UInt8] {
+        guard n <= bytes.count - at else {
+            short = true
+            at = bytes.count
+            return []
+        }
         at += n
         return Array(bytes[(at - n)..<at])
     }

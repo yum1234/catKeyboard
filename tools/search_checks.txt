@@ -1626,15 +1626,16 @@ cat fortune teller => crystal_ball
 cat ancient greece => amphora
 cat keyhole => lock
 
-## fresh2 = 273
+## fresh2 = 274
 # A second batch, written after associations.txt: harder words, sayings and names. 174
 # passed before word vectors (nearby.txt), 199 after, 206 with the dictionary's phrases and
 # 210 with group words (kinds.txt): up to there no word was added anywhere to make a line
 # here pass. Its misses were then read before sayings.txt was written, which is why it
 # jumps to 264, so it no longer measures words nobody planned for. The 9 after that came
 # from changing the word vectors behind nearby.txt (GloVe to ConceptNet Numberbatch), with
-# no word added for any line. Do not fix a failure here by adding that one word somewhere;
-# fix the kind of failure, then write a new batch.
+# no word added for any line, and one more from no longer splitting a word that is the start
+# of a dictionary phrase ("buttercream"). Do not fix a failure here by adding that one word
+# somewhere; fix the kind of failure, then write a new batch.
 cat conjurer => magic_wand
 cat jubilant => grinning, smiley, smile, grin, laughing, partying_face
 cat guffaw => joy, rolling_on_the_floor_laughing, laughing
@@ -3731,3 +3732,115 @@ catphoto coming out of machine => printer
 pink teewith cat => shirt
 catphoto in the paper => newspaper
 padlockwith cat => lock
+
+## long = 60
+# Sayings of five to eight words. The search only looked for sayings of up to four words, so
+# the 88 longer ones in sayings.txt did nothing, which a review of the lists found: 34 of
+# these 60 passed then. Each line said what it should find before it was run, and 59 did;
+# "on top of the world" was expected to show the earth, and the saying means happy.
+cat three sheets to the wind => woozy_face
+cat take me to your leader => alien, flying_saucer, space_invader
+cat your guess is as good as mine => shrug
+cat i want to suck your blood => bat
+cat got out of bed the wrong side => angry, rage, triumph
+cat bull in a china shop => amphora
+cat what goes around comes around => recycle
+cat burn a hole in my pocket => money_with_wings, money_mouth_face
+cat if i fits i sits => package
+cat houston we have a problem => rocket
+cat when life gives you lemons => lemon
+cat two peas in a pod => pea_pod
+cat best thing since sliced bread => bread
+cat wake up and smell the coffee => coffee
+cat shine bright like a diamond => gem
+cat trust me im a doctor => stethoscope
+cat till the cows come home => cow
+cat come out of your shell => turtle, snail
+cat baby you are a firework => fireworks
+cat the one that got away => fishing_pole_and_fish, fish
+cat pic or it did not happen => camera
+cat this is not a drill => warning, rotating_light
+cat who let the dogs out => dog
+cat once in a blue moon => last_quarter_moon_with_face
+cat kid in a candy store => candy
+cat new kid on the block => new
+cat light at the end of the tunnel => steam_locomotive
+cat butter wouldnt melt in my mouth => innocent
+cat putting on a brave face => smiling_face_with_tear
+cat everybody was kung fu fighting => martial_arts_uniform
+cat what does the fox say => fox_face
+cat take me out to the ball game => baseball
+cat i want to break free => chains
+cat the truth is out there => alien, flying_saucer
+cat scream if you want to go faster => roller_coaster
+cat the moon is made of cheese => cheese_wedge, last_quarter_moon_with_face
+cat do not forget to save => floppy_disk
+cat how to catch a cat => mouse_trap
+cat a bit of a lemon => lemon
+cat when the moon hits your eye => pizza
+cat all cats go to heaven => innocent
+cat its not easy being green => frog
+cat what is in the box => package, gift
+cat on top of the world => smile, joy, star_struck
+cat barking up the wrong tree => evergreen_tree, dog
+cat wake me up before you go go => alarm_clock
+cat it belongs in a museum => amphora
+cat fly me to the moon => rocket, airplane
+cat catch me if you can => airplane, mouse_trap
+cat stop in the name of love => octagonal_sign
+cat e i e i o => tractor, cow
+cat three and a half inch => floppy_disk
+cat it looks like you are writing a letter => linked_paperclips
+cat i tawt i taw a puddy tat => bird
+cat sold to the highest bidder => scales, hammer_and_wrench
+cat free to a good home => free, house
+cat cloudy with a chance of meatballs => spaghetti, rain_cloud
+cat what does the future hold => crystal_ball
+cat everybody wants to be a cat => microphone, headphones
+cat ready for my close up => camera, clapper
+
+## mended = 38
+# Slang and sayings that put the wrong image first, found by the same review. "hammered",
+# "plastered" and "wasted" were listed as other words for drunk, which made hammer, plaster
+# and waste other words for it too: "cat waste" showed the drunk cat before the bin. "cat
+# magnifying glass" showed the DNA, "cat clip" the scissors, "cat aa" a scream before the
+# battery. 21 of these 38 passed before. "carpen" is a word half typed: it was searched as
+# "car pen". Three lines were set after looking at the results: shocking, absolute unit, carpen.
+cat waste => first: wastebasket
+cat plaster => first: face_with_head_bandage
+cat hammer => hammer_and_wrench
+cat hammered => first: woozy_face
+cat plastered => first: woozy_face
+cat wasted => first: woozy_face
+cat stoned => mushroom, woozy_face, face_in_clouds
+cat stone => first: rock
+cat poop => first: hankey
+cat pooped => tired_face, weary, sleepy
+cat crushed => first: broken_heart
+cat crush => first: heart_eyes
+cat ripped => first: muscle
+cat jacked => first: muscle
+cat pleased => blush, relieved, smile
+cat please => first: pleading_face
+cat pumped => star_struck, grinning, partying_face
+cat pump => first: fuelpump
+cat puzzled => confused, thinking_face, jigsaw
+cat puzzle => first: jigsaw
+cat aviators => first: sunglasses
+cat sunnies => first: sunglasses
+cat aviator => first: airplane
+cat doodle => lower_left_crayon, pencil2
+cat magnifying glass => first: mag_right
+cat clip => first: linked_paperclips
+cat censored => first: face_with_symbols_on_mouth
+cat aa => first: battery
+cat yellow pencil => first: pencil2
+cat on a plate => first: knife_fork_plate
+cat on the rock => rock, mountain
+cat white suit => martial_arts_uniform, mirror_ball
+cat shocking => astonished, open_mouth, exclamation
+cat deadly => skull
+cat disco => mirror_ball
+cat the rock eyebrow => face_with_raised_eyebrow
+cat absolute unit => magic_wand
+cat carpen => wood

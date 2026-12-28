@@ -6,23 +6,23 @@
 # names, spellings and the cases where the dictionary picks the wrong meaning.
 
 # feelings
-happy glad joyful cheerful joy pleased delighted merry jolly chuffed
+happy glad joyful cheerful joy delighted merry jolly chuffed
 smile smiling grin grinning beaming
 laugh laughing lol lmao lmfao rofl haha hehe giggle giggling chuckle hilarious cackle xd funny
 cry crying tear tears weep weeping sob sobbing bawl bawling teary tearful wail wailing boohoo
 sad unhappy upset gloomy miserable depressed glum dejected sorrowful bummed mournful melancholy
-heartbroken devastated crushed heartache
+heartbroken devastated heartache
 angry mad furious annoyed grumpy irritated pissed rage enraged livid cranky grouchy fuming salty seething triggered outraged
 swearing cursing cussing profanity censored expletive
 scared afraid frightened terrified fear fearful spooked horrified panic panicking petrified freaked
 surprised shocked astonished amazed stunned startled gasp gasping wow omg astounded gobsmacked flabbergasted whoa shook
 speechless silent wordless
 worried anxious nervous concerned uneasy stressed tense fretting
-tired sleepy exhausted weary drowsy fatigued drained knackered pooped burnout eepy
+tired sleepy exhausted weary drowsy fatigued drained knackered burnout eepy
 sleep sleeping asleep nap napping snooze snoozing doze dozing zzz snore snoring slumber
 goodnight bedtime nighty
 bored unimpressed unamused meh
-confused puzzled unsure baffled perplexed huh wtf clueless bewildered
+confused unsure baffled perplexed huh wtf clueless bewildered
 embarrassed ashamed shy bashful blushing blush flustered flushed mortified
 awkward yikes eek oops cringe grimace grimacing
 love loving adore adoring crush smitten lovestruck infatuated enamored
@@ -38,7 +38,7 @@ sneaky shifty scheming plotting devious
 evil wicked devilish mischievous naughty sinister cheeky impish
 cute adorable kawaii uwu aww precious
 cool awesome rad swag badass
-excited thrilled hyped stoked pumped psyched ecstatic elated
+excited thrilled hyped stoked psyched ecstatic elated
 yay woohoo hooray hurray woo whoop yippee wahoo
 calm peaceful relaxed serene zen tranquil content chill chilling mellow
 sigh sighing exhale exhaling phew relief relieved
@@ -66,8 +66,8 @@ idk dunno shrug shrugging
 facepalm ashamed
 suspicious sus skeptical doubtful doubting
 judging judgmental
-drunk tipsy wasted woozy hammered plastered sloshed
-stoned high tripping trippy
+drunk tipsy woozy sloshed
+high tripping trippy
 dizzy dazed woozy lightheaded
 hypnotized mesmerized entranced
 frustrated exasperated fedup ugh argh
@@ -89,7 +89,7 @@ nerd nerdy geek geeky dork
 liar lying fibbing pinocchio fib
 rich wealthy loaded greedy
 cash money dollars bills dough moolah bucks
-strong buff muscular swole jacked ripped
+strong buff muscular swole
 muscle bicep biceps flex flexing
 winner champion champ
 fancy posh classy elegant
@@ -97,7 +97,7 @@ starstruck starry fangirl
 innocent angel angelic saint holy
 salute saluting respect yessir
 pray praying prayer amen namaste bless
-approve like thumbsup
+approve thumbsup
 fist punch fistbump
 
 # looks: face and body
@@ -147,7 +147,7 @@ drop droplet drip
 # clothes and things worn
 hat cap bonnet
 glasses spectacles eyeglasses eyeglass specs
-sunglasses shades aviators sunnies
+sunglasses shades
 costume outfit suit onesie hood hoodie kigurumi cosplay pajamas pyjamas
 disguise incognito undercover groucho
 cowboy cowgirl western sheriff rodeo yeehaw howdy
@@ -373,7 +373,6 @@ riding ride
 sitting sit seated
 lying laying
 standing stand
-holding carrying
 eating eat munching
 drinking drink sipping
 reading read

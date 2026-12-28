@@ -1,7 +1,8 @@
 # Words for whole groups of cat images: what kind of thing is in the picture, and how the cat
 # appears in it. For when all you remember is "it was dressed as some animal" or "the one
 # that was only a drawing". One line per group: the words, a colon, then the images (their
-# names without "cat + "). Every word is added to each image's extra search words.
+# names without "cat + "). The words become a part of their own in each image's
+# description, which counts for least.
 # Written by looking at the images. Rebuild with build_index.py.
 
 # ---- how the cat appears ----

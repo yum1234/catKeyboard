@@ -10,6 +10,7 @@ import json
 import re
 import struct
 import sys
+import unicodedata
 from pathlib import Path
 
 LOOKS = Path(__file__).with_name("looks.txt")
@@ -21,6 +22,7 @@ ASSOCIATIONS = Path(__file__).with_name("associations.txt")
 SYNONYMS = Path(__file__).with_name("synonyms.txt")
 SAYINGS = Path(__file__).with_name("sayings.txt")
 MEANT = 6  # a saying that fits more images than this is about a kind of image, not one
+PHRASE_WORDS = 8  # the longest saying the apps look for: PHRASE_WORDS in EmojiIndex.kt and .swift
 COMMON = 40  # a word in more descriptions than this ("cat", "eyes") leads nowhere in particular
 RELATED = Path(__file__).with_name("related.txt")
 NEARBY = Path(__file__).with_name("nearby.txt")
@@ -39,7 +41,8 @@ def split(s):
 
 
 def text(s):
-    b = s.encode("ascii", "ignore")
+    # An accented letter is kept as the letter: "crêpe" is "crepe", not "crpe".
+    b = unicodedata.normalize("NFKD", s).encode("ascii", "ignore")
     return struct.pack(">H", len(b)) + b
 
 
@@ -51,6 +54,8 @@ looks = {}
 for line in LOOKS.read_text(encoding="utf-8").splitlines():
     if line and not line.startswith("#"):
         name, words = line.split(":", 1)
+        if name in looks:
+            sys.exit(f"looks.txt has {name} twice")
         looks[name] = words.split()
 unknown = looks.keys() - {e["alt"] for e in emojis}
 if unknown:
@@ -61,8 +66,9 @@ if KEYWORDS.exists():
     for line in KEYWORDS.read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             name, _, more = line.partition(":")
-            if name in keywords:
-                keywords[name] += [k.strip() for k in more.split(",")]
+            if name not in keywords:
+                sys.exit(f"keywords.txt names an emoji that doesn't exist: {name}")
+            keywords[name] += [k.strip() for k in more.split(",")]
 
 combos = {}
 for e in emojis:
@@ -162,6 +168,8 @@ for path, first in ((RELATED, 0), (NEARBY, 4)):
         if line and not line.startswith("#"):
             word, _, rest = line.partition(": ")
             tiers = related.setdefault(word, [""] * 6)
+            if first + rest.count(";") > 4:
+                sys.exit(f"{path.name} has too many parts for {word}")
             for n, tier in enumerate(rest.split(";")):
                 tiers[first + n] = tier.strip()
 # Sayings and names go in front of what the dictionary has for the same phrase.
@@ -173,6 +181,12 @@ for i, words in captions.items():
 sayings = skipped = 0
 lines = [line.partition(":") for line in SAYINGS.read_text(encoding="utf-8").splitlines()
          if line and not line.startswith("#")]
+for said, _, targets in lines:
+    if not targets.split():
+        sys.exit(f"sayings.txt has a line that points at nothing: {said[:60]}")
+    for saying in said.split(","):
+        if len(split(saying)) > PHRASE_WORDS:  # the apps would never look for it
+            sys.exit(f"sayings.txt has a saying of more than {PHRASE_WORDS} words: {saying.strip()}")
 unknown = sorted({t for _, _, targets in lines for t in targets.split() if t[0] != "="} - vocabulary)
 if unknown:
     sys.exit(f"sayings.txt points at words the index does not have: {' '.join(unknown)}")
@@ -199,6 +213,8 @@ for said, _, targets in lines:
     targets = [t for t in targets.split() if t[0] != "="]
     if set(exact) - image.keys():
         sys.exit(f"sayings.txt names images that are not described: {' '.join(set(exact) - image.keys())}")
+    if len(exact) > MEANT:
+        sys.exit(f"sayings.txt names more than {MEANT} images for: {said[:60]}")
     meant = ([image[name] for name in exact] or [i for i in has if named[i] == targets]
              or [i for i in has if set(named[i]).issuperset(targets)]
              or [i for i in has if has[i].issuperset(targets)])
@@ -217,6 +233,8 @@ for said, _, targets in lines:
         plain = "_" not in key and key in described
         if not key or (plain and not exact):
             skipped += 1  # one word that descriptions already have needs no help
+            if "--loose" in sys.argv and key:
+                loose.append(f"left out, a description has the word: {key}: {' '.join(targets)}")
             continue
         if "--loose" in sys.argv and "_" not in key and key in vocabulary:
             loose.append(f"known word: {key}: {' '.join(targets)}")
@@ -233,4 +251,5 @@ out += struct.pack(">I", len(blob)) + blob
 OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(groups)} synonym groups, "
-      f"{sayings} sayings, {len(related)} related words and phrases, {len(out) / 1024:.0f} KB")
+      f"{sayings} sayings ({skipped} more left out: one word that a description already has), "
+      f"{len(related)} related words and phrases, {len(out) / 1024:.0f} KB")

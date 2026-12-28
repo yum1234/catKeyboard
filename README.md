@@ -88,8 +88,9 @@ Everything the search knows is in text files in `tools/`:
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
   "line drawing"; counts for least
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 5,600 sayings, names and titles and the image each one means ("pooh" is
-  the bear). The image a saying means comes first, ahead of images that only fit its words
+- `sayings.txt`: 7,100 sayings, names and titles and the image each one means ("pooh" is
+  the bear). The image a saying means comes first, ahead of images that only fit its words.
+  A saying can be up to eight words long
 - `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
   that mean the same or name the kind of thing it is. Written by `wordnet_related.py` from
   [WordNet](https://wordnet.princeton.edu/), whose licence is in
@@ -106,7 +107,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 3,600 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 3,700 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first

@@ -191,18 +191,23 @@ final class EmojiIndexTests: XCTestCase {
         let file = Self.root.appendingPathComponent("tools/search_checks.txt")
         var expected: [String: Int] = [:]
         var passed: [String: Int] = [:]
+        var failed: [String] = []
         var section = ""
         for raw in try String(contentsOf: file, encoding: .utf8).components(separatedBy: .newlines) {
             let line = raw.trimmingCharacters(in: .whitespaces)
             if line.hasPrefix("## ") {
                 let header = line.dropFirst(3).components(separatedBy: "=")
                 section = header[0].trimmingCharacters(in: .whitespaces)
-                expected[section] = Int(header[1].trimmingCharacters(in: .whitespaces))
+                expected[section] = header.count > 1 ? Int(header[1].trimmingCharacters(in: .whitespaces)) : nil
+                XCTAssertNotNil(expected[section], "no count in: \(line)")
             }
             if line.isEmpty || line.hasPrefix("#") { continue }
-            let halves = line.components(separatedBy: "=>")
-            let query = halves[0].trimmingCharacters(in: .whitespaces)
-            var wanted = halves[1].trimmingCharacters(in: .whitespaces)
+            guard let arrow = line.range(of: "=>") else {
+                failed.append("\(section): \(line)") // not a check: counted as a miss, as on Android
+                continue
+            }
+            let query = line[..<arrow.lowerBound].trimmingCharacters(in: .whitespaces)
+            var wanted = line[arrow.upperBound...].trimmingCharacters(in: .whitespaces)
             let every = wanted.hasPrefix("all:") // the whole group has to be near the top
             if every { wanted = String(wanted.dropFirst(4)) }
             let first = wanted.hasPrefix("first:") // nothing may come before it
@@ -225,9 +230,10 @@ final class EmojiIndexTests: XCTestCase {
                 let place = results.firstIndex { labels.contains($0.label) } ?? -1
                 ok = place >= 0 && place < (first ? 1 : names.count == 1 ? 10 : 3)
             }
-            if ok { passed[section, default: 0] += 1 }
+            if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 18)
-        XCTAssertEqual(passed, expected)
+        XCTAssertGreaterThanOrEqual(expected.count, 20)
+        // The lines that miss are listed, so a count that differs here can be traced without a Mac.
+        XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }
 }
