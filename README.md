@@ -27,7 +27,10 @@ description of what it looks like, so these all work:
   `cat as if` (rolling its eyes), `cat chernobyl`
 - what you would send it for: `cat good luck`, `cat on my way`, `cat get well soon`
 - chat shorthand, slang and cat talk: `cat brb`, `cat idk`, `cat no cap`, `cat zoomies`,
-  `cat toe beans`, `cat purrfect`
+  `cat toe beans`, `cat purrfect`, `cat honk shoo`
+- the words of chat that no dictionary has: `cat vacay`, `cat brekkie`, `cat delish`,
+  `cat doggo`, `cat owie`, `cat hubby`, `cat nosy`
+- another word for the cat: `kitteh pizza`, `puss rocket`, `el gato robot`, `tomcat ghost`
 - saying no: `cat not ok` (not the OK sign), `cat not talking`, `cat cant wait`,
   `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiles`,
   `cat doesnt care`, `cat did not know`, `cat couldnt sleep`
@@ -115,7 +118,7 @@ Everything the search knows is in text files in `tools/`:
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
   "line drawing"; counts for least
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 9,500 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 9,700 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long.
   Its last lines list 185 words and phrases of small talk ("right now", "i think",
@@ -129,11 +132,16 @@ Everything the search knows is in text files in `tools/`:
   is ("awake: asleep"), which is what "not" in front of the word then means. Written by
   `wordnet_opposites.py`. A line in `sayings.txt` for the same words comes first, where the
   dictionary's opposite is not what anyone means ("not first" is second and third place)
-- `nearby.txt`: for 64,000 words the index lacks, the words above that go with them (coffee
+- `nearby.txt`: for 71,000 words the index lacks, the words above that go with them (coffee
   for "barista", a cowboy for "lasso"). Written by `vector_related.py` from
   [ConceptNet Numberbatch](https://github.com/commonsense/conceptnet-numberbatch) word
   vectors, which are under CC BY-SA 4.0, so this file and the part of the index made from it
-  are too: `app/src/main/assets/NUMBERBATCH-LICENSE.txt`
+  are too: `app/src/main/assets/NUMBERBATCH-LICENSE.txt`. The words given a line are the
+  150,000 commonest of an encyclopedia and newspapers and the 250,000 commonest of Twitter
+  (both from the word order of GloVe vectors, which are in the public domain), since chat
+  has words the first list lacks ("vacay", "delish", "dorks"). A word the vectors put very
+  close ("brekkie" and "breakfast", "wierd" and "weird") counts as nearly the same word,
+  the others as loosely going with it
 - `common.txt`: 15,700 common English words, so that one the other lists have nothing for
   ("less", "using", "skin") is known to be a word and not a misspelling of one. Written by
   `common_words.py` from the word order of the GloVe vectors, which are in the public
@@ -145,7 +153,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 5,000 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 5,200 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -200,5 +208,18 @@ for "legs", "skin" for "skis"). The cost: 27 of 6,800 real misspellings are comm
 themselves ("thing" for "think") and are no longer put right. With one of 190 little words
 ("still", "only", "again") put into a description, the image is still first 92.3% of the
 time; it was 85.3% before small talk was left out, and is 95.6% without the word.
+Words that chat has and a dictionary does not were tried in three batches written before
+looking: clipped words, pet names and who it is for ("vacay", "doggo", "hubby") found a
+fitting image 67 times in 90, other words for the cat and cat talk ("puss rocket", "loaf
+mode") 74 in 88, baby talk and "-y" words ("owie", "nosy", "tummy ache") 48 in 75. The word
+vectors knew many of the missing ones all along, but only the commonest words of an
+encyclopedia and newspapers had been given a line; adding the commonest words of Twitter
+gave 7,000 more, and brought the three batches to 70, 75 and 51. The rest was written by
+hand, and 19 of the guesses were wrong or had no answer; with those put right the batches
+went from 71 of 88, 75 of 89 and 55 of 75 to 88, 88 and 73 (`clipped`, `catspeak`,
+`babytalk`). The same 1,695 real misspellings find their image as often as before (1,133;
+it was 1,131). Plain `cat happy` used to show six cats that are happy about something they
+hold before any of the smiling faces, because their descriptions begin "happy cat"; the
+smiling faces now say so too and come first.
 
 The images are Google's artwork; this project has no license to redistribute them.

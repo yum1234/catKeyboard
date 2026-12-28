@@ -8,9 +8,9 @@
 
 # faces
 cat + magic_wand: plain simple cat face, wide chubby blob head, dot eyes, little w mouth, whiskers; basic normal regular default ordinary classic old android blob style retro round fat loaf kitty head
-cat + grinning: grinning cat, round open eyes, big open mouth smile, pink tongue; happy cheerful glad excited smiling
-cat + smiley: smiling cat, tall oval eyes, big open mouth smile; happy cheerful excited glad grinning
-cat + smile: smiling cat, happy closed curved eyes, open mouth laughing; joyful glad laugh haha eyes closed
+cat + grinning: happy cat grinning, round open eyes, big open mouth smile, pink tongue; cheerful glad excited smiling
+cat + smiley: happy cat smiling, tall oval eyes, big open mouth smile; cheerful excited glad grinning
+cat + smile: happy cat smiling, closed curved eyes, open mouth laughing; joyful glad laugh haha eyes closed
 cat + grin: beaming cat, closed curved eyes, wide toothy grin showing all its white teeth; cheesy grinning smile eee teeth showing
 cat + laughing: laughing cat, eyes squeezed shut like an x, open mouth; haha lol xd hilarious squinting scrunched smiling
 cat + sweat_smile: cat smiling nervously, closed eyes, open mouth laugh, blue sweat drop on its forehead; awkward laugh relieved phew oops embarrassed nervous close call

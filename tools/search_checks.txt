@@ -1627,7 +1627,7 @@ cat fortune teller => crystal_ball
 cat ancient greece => amphora
 cat keyhole => lock
 
-## fresh2 = 275
+## fresh2 = 276
 # A second batch, written after associations.txt: harder words, sayings and names. 174
 # passed before word vectors (nearby.txt), 199 after, 206 with the dictionary's phrases and
 # 210 with group words (kinds.txt): up to there no word was added anywhere to make a line
@@ -5203,3 +5203,288 @@ cat champio => trophy, first_place_medal
 cat exhauste => weary, tired_face, face_exhaling
 cat terrifie => fearful, scream
 cat pal => people_hugging, facepunch, two_hearts, revolving_hearts
+
+## clipped = 88
+# Words chat has and a dictionary does not: clipped words ("vacay", "brekkie", "fave"), pet
+# names for animals and the noises they make ("doggo", "birb", "ribbit"), and who it is for
+# ("hubby", "mum"). Written before any of them was tried: 67 of 90 passed. The word vectors
+# already knew most of the rest ("brekkie" is closer to "breakfast" than to anything else),
+# but only words common in an encyclopedia and newspapers had been given a line. With the
+# commonest words of Twitter added, and the very closest words counted as nearly the same
+# word instead of as loosely going with it, 70; the rest by hand.
+# Guesses that were wrong, put right: a snort is the face blowing steam and a growl the angry
+# faces, not the pig and the bear; "ginormous" is "huge", which here is the huge eyes;
+# "teeny", "lil" and "ickle" have no one image (everything tiny ties), so they only ask for
+# the first screen; "ciggy" had been guessed as the log; "info" and "bub" mean no image and
+# were dropped. With those: 71 of 88 before, 88 now.
+cat mic => microphone
+cat doc => stethoscope
+cat champ => trophy, first_place_medal
+cat grad => mortar_board
+cat bday => birthday
+cat prezzie => gift
+cat pressie => gift
+cat brolly => umbrella
+cat footy => football, soccer
+cat specs => nerd_face, face_with_monocle
+cat shades => sunglasses
+cat lab => test_tube, microscope, dna
+cat exam => pencil2, mortar_board, books
+cat pic => frame_with_picture, camera
+cat cam => camera
+cat pup => dog, poodle
+cat veg => carrot, pea_pod, avocado, tomato
+cat veggies => carrot, pea_pod, avocado, tomato
+cat comfy => relaxed, relieved, sleeping
+cat congrats => confetti_ball, partying_face, trophy
+cat xmas => evergreen_tree, gift
+cat photo => camera, frame_with_picture
+cat gym => muscle, athletic_shoe
+cat dino => dragon
+cat uni => mortar_board, books
+cat vid => clapper, film_frames, camera
+cat fave => star, star2, heart_eyes, sparkling_heart
+cat delish => yum, drooling_face
+cat gorg => heart_eyes, star_struck
+cat obvs => face_with_rolling_eyes
+cat adorbs => smiling_face_with_3_hearts, heart_eyes, pleading_face
+cat cray => zany_face, woozy_face
+cat whatevs => face_with_rolling_eyes, shrug
+cat defo => 100, +1, white_check_mark
+cat soz => pleading_face, pensive, disappointed_relieved
+cat thx => pray
+cat pls => pleading_face, pray
+cat nite => sleeping, sleepy, last_quarter_moon_with_face
+cat hols => luggage, airplane
+cat vacay => luggage, airplane
+cat brekkie => fried_egg, bread, coffee
+cat avo => avocado
+cat guac => avocado
+cat nana => banana
+cat shroom => mushroom
+cat doggo => dog, poodle
+cat pupper => dog, poodle
+cat birb => bird
+cat snek => snake
+cat bun => rabbit, bread
+cat froggo => frog
+cat piggy => pig
+cat horsey => racehorse, carousel_horse
+cat birdie => bird
+cat fishy => fish
+cat spidey => spider
+cat bunny => rabbit
+cat moo => cow
+cat oink => pig
+cat quack => goose, bird
+cat hoot => owl
+cat ribbit => frog
+cat neigh => racehorse, carousel_horse
+cat baa => goat, llama
+cat hiss => snake
+cat buzz => bee
+cat woof => dog, poodle
+cat squeak => mouse
+cat roar => lion_face, tiger, dragon
+cat howl => wolf
+cat chirp => bird
+cat cluck => chicken
+cat honk => goose
+cat growl => angry, rage
+cat snort => triumph
+cat ciggy => face_exhaling
+cat biz => chart_with_upwards_trend, money_mouth_face
+cat sis => people_hugging, two_hearts
+cat fam => people_hugging, house, two_hearts
+cat bestie => people_hugging, two_hearts, revolving_hearts
+cat hubby => two_hearts, kiss, heart_eyes
+cat mum => bouquet, people_hugging, heart_eyes
+cat granny => people_hugging
+cat lil => microbe
+cat teeny => microbe
+cat ginormous => pleading_face, alien
+cat humongous => pleading_face, alien
+cat ickle => microbe
+
+## catspeak = 88
+# Other words for the cat itself ("kitteh pizza", "el gato robot", "moggy sleeping") and the
+# way cat pictures are talked about ("loaf", "blep", "danger noodle", "honk shoo"). A word for
+# "cat" that the search does not know is taken for something else: "puss rocket" found a
+# flying saucer. 74 of 88 on the first run, 75 of 89 once "cat jam" was put right (jam is the
+# strawberry; "jamming" is the music) and now 88. "floof pizza" still finds the fluffy
+# animals with pizza before the cat.
+kitteh pizza => pizza
+kitteh with sunglasses => sunglasses
+catto pizza => pizza
+catto cowboy => face_with_cowboy_hat
+neko pizza => pizza
+neko ghost => ghost
+gato pizza => pizza
+gato cowboy => face_with_cowboy_hat
+el gato robot => robot_face
+moggy sleeping => sleeping
+moggy ghost => ghost
+pussycat pizza => pizza
+pussycat crying => sob, cry
+kittycat rocket => rocket
+kitty cat rocket => rocket
+kittie pizza => pizza
+kittah robot => robot_face
+kitten pizza => pizza
+kitten in a box => package
+kittens ghost => ghost
+tabby pizza => pizza
+tabby robot => robot_face
+tomcat ghost => ghost
+feline rocket => rocket
+furball pizza => pizza
+fur baby ghost => ghost
+floof pizza => pizza
+meow meow pizza => pizza
+kitter pizza => pizza
+puss rocket => rocket
+chonk pizza => pizza
+chonky cat pizza => pizza
+smol cat pizza => pizza
+smol kitty ghost => ghost
+kitteh crying => sob, cry
+catto crying => sob, cry
+neko crying => sob, cry
+gato crying => sob, cry
+kitty ghost => ghost
+kitty emoji robot => robot_face
+cat face rocket => rocket
+meower pizza => pizza
+kitkat ghost => ghost
+kittycat sunglasses => sunglasses
+mr whiskers pizza => pizza
+whiskers ghost => ghost
+catloaf => bread
+cat loaf => bread
+cat loaf mode => bread
+cat blep => stuck_out_tongue, stuck_out_tongue_winking_eye, stuck_out_tongue_closed_eyes
+cat mlem => stuck_out_tongue, stuck_out_tongue_winking_eye, stuck_out_tongue_closed_eyes, yum
+cat toe beans => footprints
+cat zoomies => rocket, athletic_shoe
+cat heckin angry => angry, rage
+cat bork => dog, poodle
+cat derp => zany_face, woozy_face
+cat derpy => zany_face, woozy_face
+cat nom => yum
+cat nomnom => yum
+cat nom nom => yum
+cat om nom nom => yum
+cat screm => scream
+cat angery => angry, rage
+cat cri => cry, sob
+cat eepy => sleeping, sleepy
+cat sleepy boi => sleeping, sleepy
+cat honk shoo => sleeping, sleepy
+cat mimimi => sleeping, sleepy
+cat danger noodle => snake
+cat nope rope => snake
+cat trash panda => raccoon
+cat awoo => wolf
+cat rawr => dragon, lion_face, tiger
+cat nyan => rainbow
+cat nyan cat => rainbow
+cat bonk => hammer_and_wrench
+cat doge => dog
+cat grumpy => unamused, angry, rage
+cat grumpy cat => unamused, angry, rage
+cat if i fits i sits => package
+cat judging you => unamused, face_with_raised_eyebrow, face_with_monocle
+cat judgy => unamused, face_with_raised_eyebrow, face_with_monocle
+crying cat thumbs up => +1
+cat vibing => headphones, notes
+cat jam => strawberry
+cat jamming => headphones, notes
+cat purring => relieved, relaxed, smiling_face_with_3_hearts
+cat hissing => angry, rage, snake
+cat making biscuits => bread
+
+## babytalk = 73
+# Baby talk and the "-y" words of chat: "owie", "booboo", "tummy ache", "spoopy", "nosy",
+# "gobsmacked", "chatterbox". 100 were written and 25 were already in this file; of the 75
+# left, 48 passed on the first run and 51 with the wider word list alone. Eight guesses were
+# wrong and are put right here: "snotty" is the sleepy cat, which has the snot bubble;
+# "sniffly" the crying ones; "miffed" the huffing face; "zonked", "psyched" and "glam" had
+# good answers the guess did not list; "brainfart" and "cutiepie" already had sayings that
+# say otherwise. With those, 55 of 75 before and 73 now. "derpface" and "grumpface" are
+# still not read as "derp face" and "grump face": a joined word is only taken apart into
+# words the descriptions use.
+cat nommy => yum
+cat scrummy => yum, drooling_face
+cat yucky => nauseated_face, face_vomiting
+cat icky => nauseated_face, face_vomiting
+cat stinky => hankey, nauseated_face
+cat poopy => hankey
+cat snotty => sleepy, sneezing_face
+cat sniffly => cry, sob, sneezing_face
+cat achy => face_with_thermometer, face_with_head_bandage
+cat owie => face_with_head_bandage
+cat ouchie => face_with_head_bandage
+cat booboo => face_with_head_bandage
+cat boo boo => face_with_head_bandage
+cat sicky => face_with_thermometer, nauseated_face, mask
+cat snuggly => hugging_face, people_hugging
+cat cuddly => hugging_face, people_hugging, koala
+cat huggable => hugging_face, people_hugging
+cat smoochy => kissing_heart, kiss, kissing
+cat kissy => kissing_heart, kiss, kissing
+cat cranky => angry, unamused, rage
+cat pissy => angry, unamused, rage
+cat moody => unamused, angry, pensive
+cat mopey => pensive, disappointed, cry
+cat weepy => cry, sob, face_holding_back_tears
+cat teary => cry, sob, face_holding_back_tears
+cat giggly => face_with_hand_over_mouth, laughing, joy
+cat goofy => zany_face, stuck_out_tongue_winking_eye
+cat dorky => nerd_face
+cat geeky => nerd_face
+cat spoopy => ghost, jack_o_lantern, skull
+cat scaredy => fearful, scream
+cat snoozy => sleeping, sleepy
+cat dozy => sleeping, sleepy
+cat zonked => sleepy, sleeping, tired_face, woozy_face
+cat stoked => star_struck, partying_face, grinning
+cat hyped => star_struck, partying_face
+cat psyched => grinning, smiley, star_struck
+cat miffed => triumph, unamused, angry
+cat gobsmacked => astonished, exploding_head, open_mouth
+cat flabbergasted => astonished, exploding_head, open_mouth
+cat shooketh => astonished, fearful, scream
+cat boujee => crown, gem, money_mouth_face
+cat swanky => gem, crown, face_with_monocle
+cat blingy => gem
+cat glittery => star2, gem, mirror_ball
+cat glam => star_struck, sunglasses, crown, high_heel
+cat flirty => wink, kissing_heart, smirk
+cat snarky => smirk, face_with_rolling_eyes, unamused
+cat nosy => eyes, face_with_monocle, mag_right
+cat nosey => eyes, face_with_monocle, mag_right
+cat sneaky => face_with_peeking_eye, smirk, disguised_face
+cat whoopsie => grimacing, face_with_hand_over_mouth, sweat_smile
+cat yummers => yum
+cat tummy ache => nauseated_face, face_with_thermometer
+cat brainfart => grimacing, sweat_smile, confounded
+cat derpface => zany_face, woozy_face
+cat sadface => frowning, white_frowning_face, slightly_frowning_face, cry, pensive, disappointed
+cat happyface => smiley, smile, grinning, slightly_smiling_face
+cat grumpface => unamused, angry, rage
+cat sleepface => sleeping, sleepy
+cat lovebug => ladybug, heart_eyes, two_hearts
+cat cutiepie => cupcake, pleading_face
+cat sweetie => kissing_heart, smiling_face_with_3_hearts, candy, heart_eyes
+cat smartypants => nerd_face
+cat crybaby => sob, cry
+cat scaredycat => fearful, scream
+cat copycat => cat
+cat party pooper => hankey, unamused, partying_face
+cat partypooper => hankey, unamused, partying_face
+cat chatterbox => speech_balloon, speaking_head_in_silhouette
+cat blabbermouth => speaking_head_in_silhouette, speech_balloon
+cat bigmouth => open_mouth, speaking_head_in_silhouette, scream
+cat sleepover => sleeping, sleepy
+cat zoned out => face_in_clouds, dotted_line_face, neutral_face, expressionless
+cat spaced out => face_in_clouds, dotted_line_face, flying_saucer, neutral_face

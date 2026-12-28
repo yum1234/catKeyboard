@@ -12,10 +12,15 @@ common first:
 https://github.com/RaRe-Technologies/gensim-data/releases/download/glove-wiki-gigaword-300/glove-wiki-gigaword-300.gz
 Given that file alone, the vectors in it are used instead, as before: they are in the public
 domain, and find about one word in thirty fewer.
+A third file, if given, says which words are common where people chat, which a list made
+from an encyclopedia and newspapers does not know ("delish", "vacay", "dorks"). It too is
+only read for its order (GloVe's Twitter vectors, 105 MB, public domain):
+https://github.com/RaRe-Technologies/gensim-data/releases/download/glove-twitter-25/glove-twitter-25.gz
 Run build_index.py first (this reads the vocabulary from kitchen.bin), then run it again
 afterwards to pack nearby.txt into the index. Needs numpy.
 """
 import gzip
+import re
 import sys
 from pathlib import Path
 
@@ -25,25 +30,30 @@ from wordnet_related import GENERIC, INDEX, STOP, forms, read_index
 
 OUT = Path(__file__).with_name("nearby.txt")
 WORDS = 150_000  # how many of the most common words to give an entry
+CHAT = 250_000  # and how many of the words most common in chat
 CLOSE = 0.36  # least likeness (cosine) for a known word to count as going with a word
+ALIKE = 0.75  # from here the two are as good as the same word: "brekkie" and "breakfast"
 MOST = 4  # known words kept per word
 COMMON = 15  # a known word in this many descriptions says too little to be worth pointing at
+STRETCHED = re.compile(r"(.)\1\1")
 
 
 def main():
     vocab, specific, used = read_index(INDEX)
     common = None  # None: the vectors themselves list words most common first
     if len(sys.argv) > 2:
-        common = set()
-        with gzip.open(sys.argv[2], "rt", encoding="utf-8") as f:
-            next(f)
-            for line in f:
-                word = line.partition(" ")[0]
-                if word.isascii() and word.isalpha() and len(word) > 2:
-                    common.add(word)
-                    if len(common) == WORDS:
-                        break
-        common |= vocab
+        common = set(vocab)
+        for path, most in zip(sys.argv[2:], (WORDS, CHAT)):
+            listed = 0
+            with gzip.open(path, "rt", encoding="utf-8", errors="replace") as f:
+                next(f)
+                for line in f:
+                    word = line.partition(" ")[0]
+                    if word.isascii() and word.isalpha() and len(word) > 2:
+                        common.add(word)
+                        listed += 1
+                        if listed == most:
+                            break
     words, rows = [], []
     with gzip.open(sys.argv[1], "rt", encoding="utf-8") as f:
         next(f)  # "400000 300"
@@ -68,15 +78,19 @@ def main():
         for n, word in enumerate(chunk):
             if word in STOP or word in GENERIC or not forms(word).isdisjoint(vocab):
                 continue  # the search already finds a word it knows
+            if STRETCHED.search(word):
+                continue  # "aaargh": the apps read it as the word it was before it was drawn out
             found = []
             for t in best[n]:
                 target = targets[t]
                 if likeness[n, t] < CLOSE or len(found) == MOST:
                     break
                 if target not in forms(word) and word not in forms(target):
-                    found.append(target)
+                    found.append((target, likeness[n, t] >= ALIKE))
             if found:
-                lines.append(f"{word}: {' '.join(found)}")
+                alike = " ".join(target for target, same in found if same)
+                near = " ".join(target for target, same in found if not same)
+                lines.append(f"{word}: {alike}; {near}".rstrip() if alike else f"{word}: {near}")
     header = [
         "# Written by vector_related.py from GloVe word vectors (Pennington, Socher and Manning,",
         "# 2014; Wikipedia 2014 + Gigaword 5), which are in the public domain (PDDL 1.0).",
@@ -86,6 +100,7 @@ def main():
         "# Inc. (Speer, Chin and Havasi, 2017), and so under CC BY-SA 4.0 as that is:",
         "# https://creativecommons.org/licenses/by-sa/4.0/",
         "# word: known words that go with it, closest first. Do not edit by hand.",
+        "# Before a \";\" are the ones so close that they are as good as the same word.",
     ]
     OUT.write_text("\n".join(header + sorted(lines)) + "\n", encoding="utf-8")
     print(f"{len(lines)} words -> {OUT} ({OUT.stat().st_size / 1024:.0f} KB)")

@@ -28,6 +28,7 @@ PHRASE_WORDS = 8  # the longest saying the apps look for: PHRASE_WORDS in EmojiI
 COMMON = 40  # a word in more descriptions than this ("cat", "eyes") leads nowhere in particular
 RELATED = Path(__file__).with_name("related.txt")
 NEARBY = Path(__file__).with_name("nearby.txt")
+ALIKE = 1  # the vectors' closest words go with the "kind of" words
 COMMON_WORDS = Path(__file__).with_name("common.txt")
 OPPOSITES = Path(__file__).with_name("opposites.txt")
 OUT = Path(__file__).resolve().parent.parent / "app/src/main/assets/kitchen.bin"
@@ -176,6 +177,7 @@ out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 # sayings have nothing for gets "+" as what it means the same as, which tells the apps that
 # it is a word: "less" and "skin" are then not taken for "legs" and "skis" misspelt.
 related = {}
+unsure = set()
 for path, first in ((RELATED, 0), (NEARBY, 4)):
     if not path.exists():
         continue
@@ -183,6 +185,12 @@ for path, first in ((RELATED, 0), (NEARBY, 4)):
         if line and not line.startswith("#"):
             word, _, rest = line.partition(": ")
             tiers = related.setdefault(word, [""] * 6)
+            if path == NEARBY and ";" in rest:
+                # the vectors' closest words are as good as the dictionary's: "brekkie; lunch"
+                alike, _, rest = rest.partition(";")
+                if not any(tiers[:4]):
+                    unsure.add(word)  # still a word that only the vectors have
+                tiers[ALIKE] = " ".join(dict.fromkeys(tiers[ALIKE].split() + alike.split()))
             if first + rest.count(";") > 4:
                 sys.exit(f"{path.name} has too many parts for {word}")
             for n, tier in enumerate(rest.split(";")):
@@ -302,7 +310,7 @@ for line in OPPOSITES.read_text(encoding="utf-8").splitlines() if OPPOSITES.exis
 plain = 0
 for word in sorted(common - vocabulary):
     tiers = related.setdefault(word, [""] * 6)
-    if not any(tiers[:4]) and not tiers[5]:
+    if (word in unsure or not any(tiers[:4])) and not tiers[5]:
         tiers[0] = "+"
         plain += 1
 if "--loose" in sys.argv:

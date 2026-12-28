@@ -261,6 +261,28 @@ class EmojiIndexTest {
         assertTrue(place("cat stallio", "1f40e") in 0..2)
     }
 
+    @Test fun theWordsOfChatAreKnown() {
+        val (luggage, rocket, sleeping, kissingHeart) = listOf("1f9f3", "1f680", "1f634", "1f618")
+        // Clipped words that only the word vectors know: their closest word is nearly the word itself.
+        assertEquals(0, place("cat vacay", luggage))
+        assertEquals(0, place("cat brekkie", "1f373"))
+        assertEquals(0, place("cat doggo", "1f436"))
+        // ... and ones that are written down: "hols" is not a hole misspelt.
+        assertEquals(0, place("cat hols", luggage))
+        assertEquals(0, place("cat honk shoo", sleeping))
+        assertEquals(0, place("cat hubby", kissingHeart))
+        assertEquals(0, place("cat nosy", "1f440"))
+        // Another word for the cat is the cat: "puss" used to find a flying saucer.
+        for (cat in listOf("kittycat", "puss", "pussycat", "tomcat")) {
+            assertEquals(cat, 0, place("$cat rocket", rocket))
+        }
+        // A happy cat is first a smiling face, then a cat that is happy with its flowers.
+        assertEquals(0, place("cat happy", "1f600"))
+        assertEquals(1, place("cat happy", "1f603"))
+        // A drawn-out word is still the word it was, whatever the word vectors list.
+        assertTrue(place("cat aaargh", "1f631") in 0..9)
+    }
+
     @Test fun aSayingSaidAnotherWay() {
         val (shrug, bags, neutral, zipper) = listOf("1f937", "1fae9", "1f610", "1f910")
         // "dont care", "cant sleep" and "not smiling" are the sayings listed.
@@ -363,7 +385,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 34)
+        assertTrue(expected.size >= 37)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

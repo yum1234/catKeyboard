@@ -9,13 +9,13 @@
 happy glad joyful cheerful joy delighted merry jolly chuffed
 smile smiling grin grinning beaming
 laugh laughing lol lmao lmfao rofl haha hehe giggle giggling chuckle hilarious cackle xd funny
-cry crying tear tears weep weeping sob sobbing bawl bawling teary tearful wail wailing boohoo
-sad unhappy upset gloomy miserable depressed glum dejected sorrowful bummed mournful melancholy
+cry crying tear tears weep weeping sob sobbing bawl bawling teary tearful wail wailing boohoo cri
+sad unhappy upset gloomy miserable depressed glum dejected sorrowful bummed mournful melancholy mopey
 heartbroken devastated heartache
-angry mad furious annoyed grumpy irritated pissed rage enraged livid cranky grouchy fuming salty seething triggered outraged
+angry mad furious annoyed grumpy irritated pissed rage enraged livid cranky grouchy fuming salty seething triggered outraged angery
 swearing cursing cussing profanity censored expletive
 scared afraid frightened terrified fear fearful spooked horrified panic panicking petrified freaked
-surprised shocked astonished amazed stunned startled gasp gasping wow omg astounded gobsmacked flabbergasted whoa shook
+surprised shocked astonished amazed stunned startled gasp gasping wow omg astounded gobsmacked flabbergasted whoa shook shooketh
 speechless silent wordless
 worried anxious nervous concerned uneasy stressed tense fretting
 tired sleepy exhausted weary drowsy fatigued drained knackered burnout eepy
@@ -123,8 +123,9 @@ closed shut
 tilted sideways
 upsidedown flipped inverted
 flat squashed flattened squished
-big huge giant large enormous massive jumbo
-small little tiny mini teeny miniature smol teensy
+big huge giant large enormous massive jumbo ginormous humongous
+small little tiny mini teeny miniature smol teensy lil ickle itty
+night nite tonight tonite
 many lots multiple bunch several
 two 2 pair couple double
 three 3 triple
@@ -182,9 +183,9 @@ white pale
 rainbow colorful multicolored colourful pride spectrum
 
 # animals and creatures
-cat kitty kitten feline neko catto kitteh kittie moggy moggie gato
-dog puppy doggy pup pooch hound mutt doge pupper woofer
-wolf werewolf husky
+cat kitty kitten feline neko catto kitteh kittie moggy moggie gato kittycat pussycat puss kitter kittah tomcat tabby meower
+dog puppy doggy pup pooch hound mutt doge pupper woofer doggo pupperino bork
+wolf werewolf husky awoo
 rabbit bunny hare
 pig piggy hog swine piglet boar oink
 cow bull cattle ox calf moo
@@ -197,13 +198,13 @@ sloth lazy
 hedgehog porcupine sonic
 bat vampire dracula
 owl hoot
-bird birdie tweet
+bird birdie tweet birb borb
 chicken rooster hen chick cluck
 goose duck swan gander honk quack
 dove pigeon seagull gull
 frog toad kermit
 turtle tortoise
-snake serpent cobra python viper
+snake serpent cobra python viper snek
 dragon dinosaur dino lizard
 bug insect critter
 cockroach roach cricket grasshopper locust beetle

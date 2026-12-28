@@ -280,6 +280,28 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue((0...2).contains(place("cat stallio", "1f40e")))
     }
 
+    func testTheWordsOfChatAreKnown() {
+        let (luggage, rocket, sleeping, kissingHeart) = ("1f9f3", "1f680", "1f634", "1f618")
+        // Clipped words that only the word vectors know: their closest word is nearly the word itself.
+        XCTAssertEqual(place("cat vacay", luggage), 0)
+        XCTAssertEqual(place("cat brekkie", "1f373"), 0)
+        XCTAssertEqual(place("cat doggo", "1f436"), 0)
+        // ... and ones that are written down: "hols" is not a hole misspelt.
+        XCTAssertEqual(place("cat hols", luggage), 0)
+        XCTAssertEqual(place("cat honk shoo", sleeping), 0)
+        XCTAssertEqual(place("cat hubby", kissingHeart), 0)
+        XCTAssertEqual(place("cat nosy", "1f440"), 0)
+        // Another word for the cat is the cat: "puss" used to find a flying saucer.
+        for cat in ["kittycat", "puss", "pussycat", "tomcat"] {
+            XCTAssertEqual(place("\(cat) rocket", rocket), 0, cat)
+        }
+        // A happy cat is first a smiling face, then a cat that is happy with its flowers.
+        XCTAssertEqual(place("cat happy", "1f600"), 0)
+        XCTAssertEqual(place("cat happy", "1f603"), 1)
+        // A drawn-out word is still the word it was, whatever the word vectors list.
+        XCTAssertTrue((0...9).contains(place("cat aaargh", "1f631")))
+    }
+
     func testASayingSaidAnotherWay() {
         let (shrug, bags, neutral, zipper) = ("1f937", "1fae9", "1f610", "1f910")
         // "dont care", "cant sleep" and "not smiling" are the sayings listed.
@@ -386,7 +408,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 34)
+        XCTAssertGreaterThanOrEqual(expected.count, 37)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

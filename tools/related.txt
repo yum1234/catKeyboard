@@ -7150,7 +7150,7 @@ bang_up: cracking swell;;solid
 bangalore_torpedo: ;;;metal clear path through
 banger: ;sausage;meat serpent sparkler bratwurst firework;pork
 bangiaceae: ;family
-banging: ;;event fight fighting struggle;loud
+banging: humongous;;event fight fighting struggle;loud
 bangla_desh: ;country;;bengal
 bangladeshi: ;asian;country
 bangle: ;jewelry jewellery;decoration ornament bling jewel bead pin;worn wrist
@@ -11757,9 +11757,9 @@ brim_over: ;spill;geyser flow
 brimful: ;full;stuffed loaded
 brimfull: ;full;stuffed loaded
 brimming: ;full;stuffed loaded
-brinded: ;;;pattern
-brindle: ;;;pattern
-brindled: ;;;pattern
+brinded: tabby;;;pattern
+brindle: tabby;;;pattern
+brindled: tabby;;;pattern
 brine: ;;liquid;salt
 brine_cured: ;;canned dried potted tinned;meat salt
 brine_shrimp: ;crustacean;;lake
@@ -37629,6 +37629,7 @@ giant_tortoise: ;;;island
 giant_willowherb: ;;;tall american spikes flowers great recent
 giantess: ;;cyclops ogre;giant
 giardiasis: ;infection;health problem
+gib: ;;tomcat
 gibber: ;;message content communication abracadabra;talking
 gibberellin: ;;;fungus
 gibberish: ;;message content communication abracadabra;talking
@@ -41796,7 +41797,7 @@ herd: ;;gam;cattle domestic
 herder: ;;jack groom;drive
 herds_grass: ;;;spikes europe
 herdsman: ;;jack groom;drive
-here_and_now: ;present
+here_and_now: ;present;tonight
 hereafter: ;future;period;death document
 hereby: ;;;formal
 hereditament: ;holding;;mixed
@@ -45032,6 +45033,7 @@ in_good_order: ;;correct
 in_great_confusion: ;;turvy
 in_haste: ;;flying rush rushed
 in_height: ;tall
+in_hiding: doggo
 in_high_spirits: ;elated;triumphant;happy excited
 in_league: ;;agreed;effort
 in_line: ;;following next;bee behind
@@ -48869,7 +48871,7 @@ kittenish: ;playful;mischievous mocking teasing quizzical devilish impish;kitten
 kittiwake: ;gull seagull;bird cob
 kittul: ;palm;tree
 kitty: ;bet jackpot;gamble poker;better
-kitty_cat: puss;;;domestic
+kitty_cat: puss pussycat;;;domestic
 kitty_corner: ;;sideways diagonal corner;slanted across
 kitty_cornered: ;;sideways diagonal corner;slanted across
 kitty_litter: ;clay;litter dirt
@@ -60257,7 +60259,7 @@ nonbelligerent: ;peaceful
 nonbiodegradable_pollution: ;;;environment chain
 noncallable_bond: ;;;holder
 noncandidate: ;leader
-nonce: ;present;;occasion
+nonce: ;present;tonight;occasion
 nonce_word: ;;;special occasion
 noncellular: ;free
 nonchalance: ;;;calm
@@ -60688,7 +60690,7 @@ novillada: ;;display spectacle;four year
 novillero: ;;;fight four year
 novitiate: ;period;religion;order
 novobiocin: ;;medicine;treat infection bacteria
-nowadays: present
+nowadays: present;;tonight
 nowhere: ;;standing
 nowness: ;;order;bee present
 nowrooz: ;;;year holiday
@@ -62747,7 +62749,7 @@ out_of_play: ;dead;sport;ball play
 out_of_pocket: ;;cod;call spending cash
 out_of_print: ;;;books
 out_of_school: ;free;escaped
-out_of_sight: hidden;invisible;camouflaged
+out_of_sight: hidden;invisible doggo;camouflaged
 out_of_the_blue: ;;upset
 out_of_the_way: ;;odd;ordinary
 out_of_town: ;;;bee town city
@@ -69497,9 +69499,9 @@ preseason: ;season;period;regular train
 presence: ;;eternity woods animation;bee present
 presence_chamber: ;;;monarch great
 presence_of_mind: ;power;nerves
-present: ;;gift
+present: ;;gift tonight
 present_day: ;;latest;present
-present_moment: ;present
+present_moment: ;present;tonight
 present_participle: ;;;present
 present_perfect: ;;;complete present
 present_perfect_tense: ;;;complete present
@@ -71328,10 +71330,10 @@ pusillanimity: ;;spirit
 pusillanimous: ;fearful;chicken
 pusillanimously: ;;fearful
 pusillanimousness: ;;spirit
-puss: ;organ;feline
+puss: ;organ pussycat;feline
 pussley: ;;herb;trail bright flowers eaten cook greek
 pussly: ;;herb;trail bright flowers eaten cook greek
-pussy: puss;organ;feline
+pussy: puss;organ pussycat;feline
 pussy_paw: ;flower;;pack flowers stems upturned pads feet
 pussy_paws: ;flower;;pack flowers stems upturned pads feet
 pussycat: ;puss;feline
@@ -88088,7 +88090,7 @@ tabasco_plant: ;;;bear peppers
 tabasco_sauce: ;;;spicy fully peppers
 tabbouleh: ;salad;dish;tomato
 tabby: ;cat;feline;coat pattern
-tabby_cat: ;;;coat
+tabby_cat: tabby;;;coat
 tabernacle: ;;worship prayer building church
 tabernacles: ;festival;holiday period;shelter year
 tabernaemontana: ;;;evergreen tropical tree milky
@@ -90187,8 +90189,8 @@ thirty_third: ;;;order
 thirty_three: ;;;bee
 thirty_two: ;;;bee
 thirty_years_war: ;;;spread holy
-this_evening: ;;evening night;present
-this_night: ;;evening night;present
+this_evening: tonight;;evening night;present
+this_night: tonight;;evening night;present
 thistle: ;weed;;prickly edged
 thistledown: ;;coil curl;attach
 thistlelike: ;;prickly spiny thorny
@@ -90462,7 +90464,7 @@ thumbscrew: ;;fixing;crush thumb
 thumbstall: ;cover;;injured thumb
 thumbtack: ;;fixing pin;attach paper board
 thump: ;;event blow motion;heavy sound impact
-thumping: ;;event;heavy sound impact
+thumping: humongous;;event;heavy sound impact
 thunbergia: ;;;herb vine
 thunder: boom roar;;event;deep loud
 thunder_bay: ;city metropolis;;lake
@@ -90729,7 +90731,7 @@ timbrel: ;drum;snare
 time_and_a_half: ;rate pay;charge;regular
 time_and_motion_study: ;;study investigating;effort fin
 time_ball: ;;;fix
-time_being: ;present;;occasion
+time_being: ;present;tonight;occasion
 time_bill: ;payment;document check;future
 time_bomb: ;;arms bomb;dangerous
 time_capsule: ;;;future
@@ -91046,7 +91048,7 @@ tocopherol: ;vitamin;;fat normal
 tocsin: ;alarm alert signal;bell sign communication horn siren;sound
 tod: ;;alone lonely
 toda: ;;tongue indian asian;hill
-today: ;present;hours period date
+today: ;present;tonight hours period date
 toddle: waddle;walk;travel
 toddler: ;kid fry
 toddy: ;drink;beverage punch alcohol cocktail flip;mixed sugar serve
@@ -91151,7 +91153,7 @@ tolu: ;;;tree
 tolu_balsam: ;;;tree
 tolu_balsam_tree: ;;;tropical american hard wood grade furniture
 tolu_tree: ;;;tropical american hard wood grade furniture
-tom: ;;feline spade
+tom: ;tomcat;feline spade
 tom_and_jerry: ;;drink beverage alcohol;egg
 tom_collins: ;;drink beverage alcohol;tall ice juice
 tom_sawyer: ;;;mark
@@ -97204,7 +97206,7 @@ walloon: ;;european french romance;speaking
 walloons: ;;;speaking french
 wallop: impact;;blow motion
 walloper: ;;winner;hard
-walloping: ;licking;event skunk failure heartbreaker;sound
+walloping: humongous;licking;event skunk failure heartbreaker;sound
 wallow: ;puddle;motion roll
 wallpaper: ;paper;stuff;wall
 wallpaperer: ;worker;;paper wall
@@ -98698,6 +98700,7 @@ whooping_crane: ;;;american plumage trumpet
 whoosh: ;;event;gas
 whop: ;hit sock;touch;hard
 whopper: ;lie;fib tale horror;gross
+whopping: humongous
 whore: tart;;girl;money
 whoredom: ;;breaking
 whorehouse: ;building
