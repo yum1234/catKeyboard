@@ -41,6 +41,8 @@ description of what it looks like, so these all work:
 - how many: `cat lots of hearts`, `cat so many stars`, `cat lots of cats`
 - what it has been made into: `cat made of bread`, `cat inside a bubble`, `cat as a pumpkin`,
   `cat shaped like a star`
+- what it is doing: `cat that just woke up`, `cat seeing a ghost`, `cat saying thank you`,
+  `cat trying not to laugh`
 - the noise it makes: `cat ugh`, `cat phew`, `cat achoo`, `cat mwah`, `cat pfft`, `cat vroom`
 
 Close but not the one you wanted? Long-press an image: its description goes into the search
@@ -95,7 +97,7 @@ Everything the search knows is in text files in `tools/`:
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
   "line drawing"; counts for least
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 9,150 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 9,200 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long
 - `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
@@ -114,7 +116,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 4,300 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 4,400 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -140,7 +142,8 @@ Noises typed for a feeling ("ugh", "phew", "achoo") found a fitting image 77 tim
 the first try (`noises`), amounts and sizes ("lots of hearts", "big eyes") 34 in 41
 (`amounts`), everyday words from Britain and America ("petrol", "sneakers", "ladybird",
 "cuppa") 97 in 105 (`dialect`), what an image might be sent for ("running late",
-"jet lag", "pay rise") 74 in 92 (`occasions`), and what the cat has been made into ("made
-of bread", "inside a bubble", "as a pumpkin") 103 in 108 (`forms`).
+"jet lag", "pay rise") 74 in 92 (`occasions`), what the cat has been made into ("made of
+bread", "inside a bubble", "as a pumpkin") 103 in 108 (`forms`), and what it is doing ("cat
+that just woke up", "cat seeing a ghost", "cat skydiving") 105 in 117 (`scenes`).
 
 The images are Google's artwork; this project has no license to redistribute them.

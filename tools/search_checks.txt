@@ -3594,11 +3594,12 @@ cat hubba hubba => heart_eyes, drooling_face
 cat bling => gem
 cat moolah => money_mouth_face, money_with_wings
 
-## negatives = 65
+## negatives = 66
 # Saying no, not, can't and don't. "cat not ok" used to show the OK sign and "cat not talking"
 # the talking head. Written after looking at how 49 such searches did, so not a fair measure:
-# 30 of these 70 passed before the sayings were listed. The five that still fail expect
-# something other than a meaning the saying already had.
+# 30 of these 70 passed before the sayings were listed. The four that still fail expect
+# something other than a meaning the saying already had. A fifth, "cant believe it", was
+# listed only with "i" in front, and was mended when the scenes section missed it too.
 cat not happy => unamused, white_frowning_face, disappointed
 cat not amused => unamused, expressionless, neutral_face
 cat not impressed => unamused, expressionless, neutral_face
@@ -4486,3 +4487,127 @@ cat glowing => radioactive_sign, bulb, star2
 cat floating => balloon, parachute, ghost, flying_saucer
 cat flying => rocket, airplane, money_with_wings, dove_of_peace, bat, flying_saucer, boom
 cat upside down => upside_down_face
+
+## scenes = 117
+# What the cat is doing or has been through: "cat that just woke up", "cat seeing a ghost",
+# "cat taking a photo", "cat skydiving". Written before looking: 105 of these 117 passed on
+# the first run. Four of the misses were a verb that says little ("seeing", "saying",
+# "taking") outweighing the rest; those verbs now count for little. The other eight ("ate
+# too much", "won the lottery", "showing off", "working out" and others) were listed.
+cat that just woke up => yawning_face, face_with_bags_under_eyes, sleepy, alarm_clock
+cat who ate too much => nauseated_face, yum, face_vomiting
+cat that lost the game => sob, disappointed, pensive, cry, weary
+cat seeing a ghost => scream, fearful, ghost
+cat waiting for food => drooling_face, knife_fork_plate, yum, hot_pepper
+cat that won the lottery => money_mouth_face, slot_machine, money_with_wings
+cat that stayed up all night => face_with_bags_under_eyes, tired_face, coffee
+cat that got caught => flushed, face_with_peeking_eye, grimacing, sweat_smile, mouse_trap
+cat hiding something => shushing_face, zipper_mouth_face, face_with_peeking_eye, lying_face
+cat that knows something => smirk, face_with_raised_eyebrow, shushing_face
+cat who doesnt care => unamused, shrug, face_with_rolling_eyes, expressionless
+cat trying not to laugh => face_with_hand_over_mouth, laughing, joy
+cat pretending to be fine => smiling_face_with_tear, slightly_smiling_face, upside_down_face, fire
+cat about to cry => face_holding_back_tears, pleading_face
+cat that cant believe it => astonished, open_mouth, exploding_head
+cat seeing its crush => heart_eyes, flushed, blush, smiling_face_with_3_hearts
+cat that smells something bad => nauseated_face, face_vomiting, hankey
+cat that ate something sour => lemon, confounded, persevere
+cat that had too much to drink => woozy_face, dizzy_face, face_vomiting
+cat with a cold => sneezing_face, face_with_thermometer, mask
+cat with a fever => face_with_thermometer, hot_face
+cat with a headache => face_with_head_bandage, confounded, persevere, exploding_head
+cat that hurt itself => face_with_head_bandage, mending_heart
+cat blowing a kiss => kissing_heart
+cat begging for food => pleading_face, drooling_face, pray
+cat asking for forgiveness => pleading_face, pray, pensive
+cat saying thank you => pray, bouquet, hugging_face
+cat saying goodbye => kissing_heart, saluting_face, people_hugging
+cat saying goodnight => sleeping, last_quarter_moon_with_face, kissing_heart
+cat cheering => raised_hands, partying_face, confetti_ball, trophy
+cat celebrating => partying_face, confetti_ball, raised_hands, fireworks
+cat showing off => sunglasses, muscle, smirk, crown
+cat feeling proud => trophy, first_place_medal, smirk, sunglasses, muscle, triumph
+cat being sneaky => smirk, face_with_peeking_eye, smiling_imp, raccoon
+cat plotting something => smiling_imp, smirk, imp
+cat thinking hard => thinking_face, face_with_monocle
+cat studying => books, nerd_face, pencil2
+cat working out => muscle, athletic_shoe
+cat playing games => space_invader, game_die, jigsaw, chess_pawn, black_joker, slot_machine
+cat listening to music => headphones
+cat singing => microphone, notes
+cat dancing => ballet_shoes, mirror_ball
+cat taking a photo => camera
+cat watching a movie => clapper, film_frames, admission_tickets
+cat reading => books, newspaper
+cat drawing => art, lower_left_crayon, pencil2
+cat cooking => fried_egg, knife_fork_plate, spaghetti
+cat eating => yum, knife_fork_plate, spaghetti, pizza
+cat drinking coffee => coffee
+cat dreaming => sleeping, face_in_clouds, cloud, milky_way
+cat running => athletic_shoe, racehorse
+cat driving => taxi, truck, tractor
+cat flying a plane => airplane
+cat fishing => fishing_pole_and_fish
+cat skiing => ski
+cat skating => ice_skate
+cat boxing => boxing_glove
+cat playing football => soccer, football, goal_net
+cat playing tennis => tennis
+cat playing basketball => basketball
+cat bowling => bowling
+cat gambling => slot_machine, game_die, black_joker
+cat shopping => money_with_wings, high_heel, shirt, package, gift
+cat travelling => luggage, airplane, earth_africa, taxi
+cat surfing => ocean
+cat skydiving => parachute
+cat doing science => test_tube, microscope, dna
+cat at the doctor => stethoscope, mask, face_with_thermometer
+cat fixing something => hammer_and_wrench, gear
+cat voting => ballot_box_with_ballot
+cat graduating => mortar_board
+cat typing => computer
+cat calling => iphone, pager, speaking_head_in_silhouette
+cat shouting => speaking_head_in_silhouette, rage, face_with_symbols_on_mouth, scream
+cat whispering => shushing_face
+cat staring => eyes, eye
+cat spying => face_with_monocle, mag_right, eyes, disguised_face, face_with_peeking_eye
+cat searching => mag_right
+cat praying => pray
+cat hugging => hugging_face, people_hugging
+cat kissing => kissing, kissing_heart, kiss, kissing_closed_eyes
+cat fighting => boxing_glove, facepunch, martial_arts_uniform
+cat winning => trophy, first_place_medal
+cat losing => disappointed, sob, chart_with_downwards_trend, third_place_medal
+cat falling => parachute, chart_with_downwards_trend
+cat hiding => face_with_peeking_eye, see_no_evil, hole
+cat escaping => chains, athletic_shoe, rocket
+cat getting abducted => flying_saucer
+cat riding a horse => racehorse, carousel_horse
+cat riding a train => steam_locomotive
+cat on a rollercoaster => roller_coaster
+cat stuck in a tree => evergreen_tree
+cat caught in a trap => mouse_trap
+cat locked up => lock, chains
+cat throwing up => face_vomiting
+cat sneezing => sneezing_face
+cat yawning => yawning_face
+cat shivering => cold_face
+cat sweating => hot_face, sweat, cold_sweat
+cat drooling => drooling_face
+cat blushing => blush, flushed, relaxed
+cat winking => wink
+cat nodding => head_shaking_vertically
+cat shrugging => shrug
+cat saluting => saluting_face
+cat pointing => index_pointing_at_the_viewer
+cat flexing => muscle
+cat punching => facepunch, boxing_glove
+cat growing => seedling, heartpulse, chart_with_upwards_trend
+cat wilting => wilted_flower
+cat recycling => recycle
+cat weighing => scales
+cat printing => printer
+cat faxing => fax
+cat saving => floppy_disk
+cat charging => battery, low_battery
+cat linking => linked_paperclips, chains

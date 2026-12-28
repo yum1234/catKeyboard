@@ -581,7 +581,7 @@ cant breathe, i cant breathe, dying laughing, crying laughing, in hysterics: =ro
 cant hear, what did you say, sorry what: =question =confused =headphones
 cant remember, i forgot, i forget, cant recall, dont remember, slipped my mind, memory like a sieve: =thinking_face =dotted_line_face =sweat_smile
 cant decide, undecided, in two minds, torn between: =thinking_face =shrug =confused
-i cant believe it, cant believe my eyes, unbelievable, are you for real: =astonished =open_mouth =exploding_head
+i cant believe it, cant believe it, couldnt believe it, cant believe my eyes, unbelievable, are you for real: =astonished =open_mouth =exploding_head
 cant cope, cant deal, cant do this, cant handle it, its too much, im overwhelmed, at my limit: =weary =confounded =exploding_head
 cant stop, cant stop wont stop, unstoppable, no stopping me: =fire =rocket =muscle
 no more please, enough already, stop that, knock it off, give it a rest: =octagonal_sign =face_exhaling =weary
@@ -695,3 +695,15 @@ stargazing, star gazing, stargazer, look at the stars, looking at the stars, nig
 
 # ---- how it looks to be ----
 falling apart, falling to pieces, in pieces, coming apart, crumbling, breaking down: =melting_face =dotted_line_face =sob
+
+# ---- what the cat is doing ----
+ate too much, eaten too much, overate, too full, so full, im stuffed, food baby: =nauseated_face =yum =sleeping
+seeing a ghost, saw a ghost, see a ghost: =scream =fearful =ghost
+won the lottery, win the lottery, lottery winner, lottery, lotto: =slot_machine =money_mouth_face =money_with_wings
+doesnt care, does not care, didnt care, dont really care, not that i care: =shrug =unamused =face_with_rolling_eyes
+my crush, his crush, her crush, its crush, has a crush, got a crush, secret crush: =heart_eyes =flushed =blush
+too much to drink, drank too much, one drink too many, a few too many: =woozy_face =dizzy_face =face_vomiting
+showing off, show off, showoff, show boat, showboating, look at me: =sunglasses =muscle =smirk =crown
+sneaky, sneaking, being sneaky, sneaky sneaky, up to no good: =smirk =face_with_peeking_eye =smiling_imp =raccoon
+working out, work out, at the gym, gym time, hit the gym, leg day, pumping iron: =muscle =athletic_shoe =sweat
+taking a photo, take a photo, taking a picture, take a picture, taking photos, taking pictures, snap a pic: =camera

@@ -874,12 +874,14 @@ class EmojiIndex private constructor(
         private val GLUE = setOf("a", "an", "the", "with", "and")
 
         /**
-         * Position words, and words that say little by themselves ("shaped like a loaf"): they
-         * count a little, and an image is not marked down for lacking them.
+         * Position words, and words that say little by themselves ("shaped like a loaf",
+         * "saying thank you", "taking a photo"): they count a little, and an image is not
+         * marked down for lacking them.
          */
         private val WEAK = (
             "inside into onto under underneath over above behind around beside next near front " +
-                "top through out off shaped shape themed theme style styled version"
+                "top through out off shaped shape themed theme style styled version " +
+                "saying says said taking doing getting feeling feels making seeing"
             ).split(' ').toSet()
 
         private fun words(s: String) =
