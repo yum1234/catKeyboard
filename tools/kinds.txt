@@ -1,0 +1,105 @@
+# Words for whole groups of cat images: what kind of thing is in the picture, and how the cat
+# appears in it. For when all you remember is "it was dressed as some animal" or "the one
+# that was only a drawing". One line per group: the words, a colon, then the images (their
+# names without "cat + "). Every word is added to each image's extra search words.
+# Written by looking at the images. Rebuild with build_index.py.
+
+# ---- how the cat appears ----
+whole body, full body, entire cat, body legs and tail, full length, not just the face: star 100 revolving_hearts heavy_heart_exclamation_mark_ornament people_hugging microbe parachute cactus evergreen_tree mountain wood rock snowman_without_snow ocean cloud rain_cloud lightning earth_africa lion_face tiger cow dragon turtle snake poodle racehorse llama bat owl flamingo penguin fish crab scorpion spider snail cockroach butterfly cherries pineapple avocado bread hotdog ice_cube flying_saucer rocket carousel_horse gift mirror_ball trophy soccer softball basketball volleyball football goal_net ski ice_skate ballet_shoes martial_arts_uniform frame_with_picture high_heel athletic_shoe microscope pencil2 books mouse_trap
+human body, person, standing upright, dressed, wearing clothes, shoulders, cat person, humanoid: shrug mountain fried_egg tractor airplane mirror_ball ice_skate ballet_shoes martial_arts_uniform microphone scales mortar_board high_heel athletic_shoe test_tube stethoscope hammer_and_wrench mag_right hotsprings computer
+job, profession, occupation, career, worker, working, uniform, work clothes, grown up: fried_egg tractor airplane scales test_tube stethoscope hammer_and_wrench mag_right microphone mortar_board martial_arts_uniform mountain mirror_ball ballet_shoes ice_skate high_heel athletic_shoe computer
+paws only, just a paw, no face, no head, arm, hand: +1 muscle raised_hands pray
+no cat face, pattern, print: footprints hibiscus
+line drawing, outline, drawn, sketch, doodle, picture of a cat, printed on it, logo, icon, stamp, not a real cat, flat: space_invader speaking_head_in_silhouette white_flower fish_cake fortune_cookie octagonal_sign rotating_light fuelpump vertical_traffic_light baseball dart game_die black_joker lower_left_crayon film_frames clapper admission_tickets pager fax battery low_battery floppy_disk printer money_with_wings shirt linked_paperclips chart_with_upwards_trend chart_with_downwards_trend newspaper package ballot_box_with_ballot amphora lock sos mobile_phone_off new free yin_yang first_place_medal second_place_medal third_place_medal beverage_box truck
+tiny cat, small cat, little cat, miniature, mini, far away: boom 100 heavy_heart_exclamation_mark_ornament microbe parachute evergreen_tree mountain ocean cyclone dragon racehorse llama beverage_box fuelpump flying_saucer roller_coaster city_sunrise tennis bulb dna watch alarm_clock question interrobang notes up ok infinity slot_machine
+many cats, lots of cats, several cats, multiple cats, group of cats, crowd, bunch, more than one: boom hibiscus cyclone roller_coaster boxing_glove slot_machine clapper dna watch alarm_clock notes white_check_mark up ok infinity interrobang pea_pod revolving_hearts people_hugging yin_yang
+two cats, pair, couple, both, duo, twins: revolving_hearts people_hugging pea_pod interrobang yin_yang
+three cats, trio, triple: roller_coaster slot_machine clapper notes white_check_mark
+four cats: watch alarm_clock
+costume, dressed up as, dressed as, suit, onesie, hood, hoodie, outfit, disguise, cosplay, pretending to be: tiger cat dog wolf bear koala rabbit fox_face cow pig frog goat deer hedgehog owl chicken goose shark whale octopus bee ladybug monkey_face lion_face star pencil2 cherries pineapple hotdog bread raccoon
+thing with a cat face, object with cat ears, shaped like a cat, turned into, cat version of, made into: last_quarter_moon_with_face sun_with_face ghost hankey alien robot_face jack_o_lantern bubbles hearts gift_heart mending_heart skull seedling wood rock snowman_without_snow wind_blowing_face volcano umbrella strawberry watermelon mango banana lemon tomato carrot cheese_wedge poultry_leg pizza spaghetti birthday cupcake candy ice_cube taxi jigsaw camera gem magnet bell rocket snail turtle crab scorpion spider
+statue, sculpture, figurine, carving, carved, model, ornament: wood rock ice_cube chess_pawn
+on its head, on top of its head, headwear, headgear, something on head: partying_face face_with_cowboy_hat snowman_without_snow fried_egg tractor airplane mortar_board crown mag_right raccoon mushroom birthday tulip cupid innocent seedling tomato carrot face_with_head_bandage exploding_head dove_of_peace unicorn_face deer goat headphones cherry_blossom
+hat, cap: partying_face face_with_cowboy_hat snowman_without_snow fried_egg tractor airplane mortar_board crown mag_right raccoon
+holding, carrying, in its paw, has a: bouquet mouse coffee knife_fork_plate balloon trophy microphone scales test_tube hammer_and_wrench mag_right fried_egg tractor
+in its mouth, biting, between teeth: rose bird love_letter face_with_thermometer
+inside, sitting in, peeking out, popping out, stuck in: hole microbe tornado cherries pea_pod avocado microscope wastebasket crystal_ball mouse_trap shark fire right_anger_bubble speech_balloon vertical_traffic_light gift
+riding, on top, sitting on, lying on, on the back of: racehorse llama roller_coaster carousel_horse soccer softball basketball volleyball football ski chess_pawn books evergreen_tree cloud
+
+# ---- animals ----
+animal, animals, creature, critter, beast, wildlife, zoo, fauna: monkey_face lion_face tiger cat dog wolf bear koala panda_face mouse rabbit fox_face raccoon cow pig unicorn_face dragon turtle snake frog poodle racehorse goat deer llama sloth hedgehog bat owl bird chicken goose dove_of_peace flamingo penguin shark whale fish crab octopus scorpion spider snail cockroach bee ladybug butterfly
+wild animal, jungle, safari, forest animal, woodland: monkey_face lion_face tiger wolf bear koala panda_face fox_face raccoon deer sloth hedgehog bat owl snake frog turtle
+farm animal, farm, barn, livestock, countryside: cow pig goat chicken goose racehorse llama tractor
+pet, pets, domestic: dog cat poodle rabbit mouse turtle fish bird
+furry, fur, fluffy animal, mammal: monkey_face lion_face tiger dog wolf bear koala panda_face mouse rabbit fox_face raccoon cow pig goat deer llama sloth hedgehog bat poodle
+bird, birds, feathers, beak, winged animal: owl bird chicken goose dove_of_peace flamingo penguin
+bug, bugs, insect, insects, creepy crawly, pest, critter with many legs: scorpion spider snail cockroach bee ladybug butterfly microbe
+sea creature, sea animal, ocean animal, marine, underwater, aquatic, sea life, water animal, swims: shark whale fish crab octopus turtle penguin
+reptile, cold blooded, scaly, scales: turtle snake dragon frog
+mythical, fantasy, magical creature, legend, fairy tale, make believe, imaginary: unicorn_face dragon japanese_ogre smiling_imp imp ghost fish crystal_ball alien
+monster, scary creature, spooky, creepy, horror, halloween: japanese_ogre smiling_imp imp ghost skull jack_o_lantern alien bat spider lightning space_invader
+ears, big ears, animal ears: rabbit koala mouse monkey_face bear deer fox_face wolf pig cow goat
+horns, antlers, horned: japanese_ogre smiling_imp imp cow goat deer unicorn_face
+wings, winged, flying: flamingo bat butterfly cloud money_with_wings bee dragon dove_of_peace
+
+# ---- food ----
+food, eat, eating, edible, snack, meal, hungry, tasty, yummy, delicious: strawberry cherries watermelon tangerine mango pineapple banana lemon tomato hot_pepper carrot pea_pod avocado bread fried_egg cheese_wedge poultry_leg pizza hotdog spaghetti fish_cake fortune_cookie birthday cupcake candy knife_fork_plate mushroom
+fruit, fruits, fruity, juicy: strawberry cherries watermelon tangerine mango pineapple banana lemon tomato avocado
+vegetable, vegetables, veggie, veg, greens, healthy food: tomato hot_pepper carrot pea_pod avocado mushroom
+dessert, sweet, sweets, treat, sugary, pudding, baked: fortune_cookie birthday cupcake candy
+drink, beverage, thirsty, sip, cup: beverage_box coffee
+fast food, junk food, takeaway, dinner, lunch, savoury: pizza hotdog spaghetti poultry_leg cheese_wedge fried_egg bread
+breakfast, morning food: bread fried_egg coffee beverage_box
+cooking, kitchen, cook, chef: fried_egg knife_fork_plate
+
+# ---- nature ----
+flower, flowers, floral, bloom, petals, blossoms: bouquet rose wilted_flower hibiscus tulip cherry_blossom white_flower blossom
+plant, plants, greenery, garden, growing, leaves, leafy, botanical: mushroom seedling cactus evergreen_tree bouquet rose wilted_flower tulip cherry_blossom blossom
+weather, forecast, climate: sun_with_face face_in_clouds wind_blowing_face cyclone tornado partly_sunny cloud rain_cloud lightning umbrella rainbow snowman_without_snow
+nature, landscape, scenery, outdoors, view, scene, background: mountain ocean volcano sunrise_over_mountains city_sunrise steam_locomotive earth_africa
+sky, in the sky, up in the air, above: last_quarter_moon_with_face sun_with_face partly_sunny cloud rain_cloud rainbow milky_way star star2 parachute balloon fireworks flying_saucer rocket
+space, outer space, cosmic, sci fi, science fiction, astronomy, planet, universe: alien space_invader milky_way earth_africa flying_saucer rocket last_quarter_moon_with_face sun_with_face star star2
+disaster, natural disaster, danger, destruction, dangerous, catastrophe: tornado cyclone volcano lightning boom fire radioactive_sign warning
+water, wet, liquid: ocean rain_cloud bubbles whale fish hotsprings sweat cold_sweat drooling_face
+cold, snow, ice, winter, frozen, freezing: snowman_without_snow cold_face ice_cube ski ice_skate penguin
+hot, heat, burning, warm, summer: fire hot_face volcano sun_with_face hot_pepper hotsprings
+
+# ---- activities ----
+sport, sports, athletic, athlete, playing, match, exercise, fitness: soccer baseball softball basketball volleyball football tennis goal_net ski ice_skate bowling martial_arts_uniform boxing_glove athletic_shoe dart
+ball, balls, ball game: soccer baseball softball basketball volleyball football bowling crystal_ball confetti_ball
+dance, dancing, dancer, moves: mirror_ball ballet_shoes high_heel ice_skate
+music, musical, song, audio, sound, tune, listening: microphone headphones notes mirror_ball bell
+game, games, gaming, play, pastime, hobby, fun: chess_pawn jigsaw game_die slot_machine black_joker dart bowling space_invader
+toy, toys, plaything, kids, childhood: jigsaw game_die chess_pawn balloon carousel_horse candy lower_left_crayon
+gambling, casino, luck, chance, bet, lucky: game_die slot_machine black_joker
+amusement park, fairground, funfair, theme park, carnival, fair, ride: roller_coaster carousel_horse balloon clown_face
+award, prize, winner, win, winning, champion, competition, reward, achievement: first_place_medal second_place_medal third_place_medal trophy
+art, artistic, creative, craft, painting, drawing, colouring: frame_with_picture art lower_left_crayon pencil2
+movie, movies, film, cinema, show, entertainment, hollywood, theatre: film_frames clapper admission_tickets camera
+party, celebration, celebrate, festive, festival, special occasion: partying_face confetti_ball birthday balloon gift fireworks mirror_ball cupcake
+
+# ---- things ----
+vehicle, vehicles, transport, transportation, travel, drive, driving, journey, trip: truck tractor taxi steam_locomotive flying_saucer rocket airplane luggage
+road, street, traffic, motoring: octagonal_sign rotating_light fuelpump vertical_traffic_light truck taxi
+tool, tools, hardware, workshop, fix, repair, equipment, diy: hammer_and_wrench gear magnet scissors chains lock mouse_trap
+machine, gadget, device, electronic, electronics, tech, technology, appliance, digital: robot_face slot_machine camera headphones iphone pager fax battery low_battery floppy_disk computer printer mobile_phone_off fuelpump watch alarm_clock
+old fashioned, retro, vintage, obsolete, outdated, nineties: pager fax floppy_disk steam_locomotive amphora space_invader
+office, work, desk, stationery, paperwork, business, supplies: fax floppy_disk computer printer linked_paperclips pencil2 books chart_with_upwards_trend chart_with_downwards_trend scissors newspaper white_check_mark
+school, education, study, student, learning, classroom, homework: mortar_board pencil2 books lower_left_crayon scissors test_tube microscope nerd_face
+science, scientific, lab, laboratory, experiment, research: test_tube dna microscope microbe magnet radioactive_sign
+medical, health, hospital, medicine, unwell, illness: stethoscope sneezing_face face_with_thermometer face_with_head_bandage mask nauseated_face face_vomiting microbe
+money, cash, finance, rich, wealth, wealthy, financial, economy: money_mouth_face money_with_wings slot_machine chart_with_upwards_trend chart_with_downwards_trend
+clothes, clothing, fashion, garment, apparel, wear, dressed: shirt hibiscus high_heel athletic_shoe mortar_board crown face_with_cowboy_hat sunglasses ballet_shoes
+glasses, eyewear, spectacles, specs, lenses: face_with_monocle sunglasses nerd_face disguised_face
+jewelry, jewellery, jewel, precious, treasure, bling, luxury, valuable, expensive: crown gem first_place_medal second_place_medal third_place_medal trophy watch
+container, box, holder, vessel, storage: package ballot_box_with_ballot wastebasket amphora beverage_box gift mouse_trap luggage
+sign, symbol, signage, badge, label, notice: octagonal_sign sos new free up ok mobile_phone_off radioactive_sign warning recycle yin_yang infinity exclamation question interrobang 100 face_with_symbols_on_mouth white_check_mark
+text, letters, word, words, writing, written, lettering, says: sos new free up ok mobile_phone_off 100 face_with_symbols_on_mouth
+punctuation, mark, marks: exclamation question interrobang
+square, tile, button, block, rounded square: sos mobile_phone_off new free sunrise_over_mountains city_sunrise floppy_disk
+round, circle, circular, disc: soccer baseball softball basketball volleyball crystal_ball yin_yang dart pizza watch alarm_clock fish_cake
+time, clock, hour, timer: watch alarm_clock
+communication, message, messaging, chat, talk, call, contact: iphone pager fax mobile_phone_off right_anger_bubble speech_balloon speaking_head_in_silhouette love_letter newspaper
+building, buildings, place, location, town, architecture: house city_sunrise
+home, household, indoors, furniture: house wastebasket alarm_clock
+body part, hand sign, gesture, hand gesture: +1 facepunch muscle raised_hands pray index_pointing_at_the_viewer shrug saluting_face shushing_face eyes eye kiss footprints skull

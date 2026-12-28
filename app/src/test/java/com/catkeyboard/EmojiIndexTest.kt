@@ -162,16 +162,27 @@ class EmojiIndexTest {
             }
             if (line.isEmpty() || line.startsWith("#")) continue
             val query = line.substringBefore("=>").trim()
-            val names = line.substringAfter("=>").split(',').map { it.trim() }
+            val wanted = line.substringAfter("=>").trim()
+            val names = wanted.removePrefix("all:").split(',').map { it.trim() }
             val labels = names.flatMap { listOf("cat + $it", "$it + cat") }.toSet()
-            val place = index.search(query).indexOfFirst { it.label in labels }
-            if (place in 0 until if (names.size == 1) 10 else 3) {
+            val results = index.search(query)
+            val place: Int
+            val ok: Boolean
+            if (wanted.startsWith("all:")) { // the whole group has to be near the top
+                place = names.maxOf { name -> results.indexOfFirst { it.label == "cat + $name" || it.label == "$name + cat" } }
+                val first = results.take(names.size + 10).map { it.label }.toSet()
+                ok = names.all { "cat + $it" in first || "$it + cat" in first }
+            } else {
+                place = results.indexOfFirst { it.label in labels }
+                ok = place in 0 until if (names.size == 1) 10 else 3
+            }
+            if (ok) {
                 passed[section] = (passed[section] ?: 0) + 1
             } else {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 7)
+        assertTrue(expected.size >= 10)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

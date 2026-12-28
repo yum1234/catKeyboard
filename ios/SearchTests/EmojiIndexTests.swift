@@ -180,16 +180,30 @@ final class EmojiIndexTests: XCTestCase {
             if line.isEmpty || line.hasPrefix("#") { continue }
             let halves = line.components(separatedBy: "=>")
             let query = halves[0].trimmingCharacters(in: .whitespaces)
-            let names = halves[1].components(separatedBy: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+            var wanted = halves[1].trimmingCharacters(in: .whitespaces)
+            let every = wanted.hasPrefix("all:") // the whole group has to be near the top
+            if every { wanted = String(wanted.dropFirst(4)) }
+            let names = wanted.components(separatedBy: ",").map { $0.trimmingCharacters(in: .whitespaces) }
             var labels = Set<String>()
             for name in names {
                 labels.insert("cat + \(name)")
                 labels.insert("\(name) + cat")
             }
-            let place = index.search(query).firstIndex { labels.contains($0.label) } ?? -1
-            if place >= 0 && place < (names.count == 1 ? 10 : 3) { passed[section, default: 0] += 1 }
+            let results = index.search(query)
+            var ok = false
+            if every {
+                let first = Set(results.prefix(names.count + 10).map { $0.label })
+                ok = true
+                for name in names where !first.contains("cat + \(name)") && !first.contains("\(name) + cat") {
+                    ok = false
+                }
+            } else {
+                let place = results.firstIndex { labels.contains($0.label) } ?? -1
+                ok = place >= 0 && place < (names.count == 1 ? 10 : 3)
+            }
+            if ok { passed[section, default: 0] += 1 }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 7)
+        XCTAssertGreaterThanOrEqual(expected.count, 10)
         XCTAssertEqual(passed, expected)
     }
 }

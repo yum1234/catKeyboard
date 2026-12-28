@@ -182,7 +182,7 @@ cat + bouquet: florist flowers wedding anniversary romance gift bride
 cat + rose: petals romance valentine thorns love flower red garden
 cat + wilted_flower: decaying dying dead withered sad drooping neglected
 cat + hibiscus: tropical petals hawaii island flower aloha
-cat + tulip: petals spring holland dutch flower garden
+cat + tulip: petals spring holland dutch flower garden hippie boho festival
 cat + cherry_blossom: sakura petals spring japan flower tree bloom
 cat + white_flower: petals stamp well done flower daisy
 cat + blossom: petals spring flower bloom garden daisy

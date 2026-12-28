@@ -69,7 +69,7 @@ class EmojiIndex private constructor(
         }
         val captionWords = HashMap<String, HashMap<Int, Int>>()
         val pairs = ArrayList<List<Pair<String, String>>>()
-        val weights = intArrayOf(SEEN, EXTRA, ASSOCIATED)
+        val weights = intArrayOf(SEEN, EXTRA, ASSOCIATED, GROUP)
         for ((k, text) in captionTexts.withIndex()) {
             val found = ArrayList<Pair<String, String>>()
             for ((part, weight) in text.split(';').zip(weights.asList())) {
@@ -148,9 +148,9 @@ class EmojiIndex private constructor(
      * first, followed by images that fit only some of the words.
      */
     fun search(query: String, limit: Int = 400): List<Combo> {
-        val sides = query.split('+').map { words(it) }.filter { it.isNotEmpty() }
-        if (sides.isEmpty()) return emptyList()
         if (cache.size > 2000) cache.clear()
+        val sides = query.split('+').map { side -> words(side).map { settle(it) } }.filter { it.isNotEmpty() }
+        if (sides.isEmpty()) return emptyList()
         val best = IntArray(left.size)
         if (sides.size > 1) scorePair(sides[0], sides[1], best) else scoreDescription(sides[0], best)
 
@@ -167,6 +167,14 @@ class EmojiIndex private constructor(
     }
 
     // ---- what a query word may stand for ----------------------------------------------------
+
+    /** A stretched word as the word it was: "brrr" is "brr", "nooo" is "no". */
+    private fun settle(w: String): String {
+        if (!STRETCH.containsMatchIn(w) || alternatives(w, true).known) return w
+        val two = STRETCH.replace(w) { it.groupValues[1].repeat(2) }
+        val one = STRETCH.replace(w) { it.groupValues[1] }
+        return listOf(two, one).firstOrNull { alternatives(it, true).known } ?: two
+    }
 
     /** Adds the words that are forms of [w], and of words meaning the same. False if there are none. */
     private fun family(w: String, quality: Int, alts: HashMap<Int, Int>): Boolean {
@@ -278,6 +286,14 @@ class EmojiIndex private constructor(
             addRelated(entry, if (known) RELATED_KNOWN else RELATED, q, alts)
             break
         }
+        if (!known) {
+            // A saying typed without its space: "slowcoach" is "slow coach".
+            for (k in 2 until w.length - 1) {
+                val entry = relatedTo(w.substring(0, k) + "_" + w.substring(k)) ?: continue
+                real = true
+                addRelated(entry, PHRASE, 100, alts)
+            }
+        }
         if (!known && w.length >= 4) {
             // Not a word the index has: try it as a misspelling. A real but unlisted word
             // ("moose") is less likely to be a slip for a listed one ("mouse").
@@ -323,6 +339,7 @@ class EmojiIndex private constructor(
     private fun terms(words: List<String>): List<Term> {
         val useful = useful(words)
         val out = ArrayList<Term>()
+        val typed = ArrayList<String>() // the word as typed that each term came from
         for ((n, w) in useful.withIndex()) {
             val found = alternatives(w, n == useful.size - 1)
             if (!found.known && w.length >= 5 && found.alts.values.none { it >= TYPO2 }) {
@@ -337,10 +354,13 @@ class EmojiIndex private constructor(
                 if (split != null) {
                     out += Term(split.first, HashMap(alternatives(split.first, true).alts))
                     out += Term(split.second, HashMap(alternatives(split.second, true).alts))
+                    typed += w
+                    typed += w
                     continue
                 }
             }
             out += Term(w, HashMap(found.alts))
+            typed += w
         }
         for (k in 0 until out.size - 1) {
             val joined = alternatives(out[k].word + out[k + 1].word, true)
@@ -350,8 +370,60 @@ class EmojiIndex private constructor(
                 for (t in listOf(out[k], out[k + 1])) if (q > (t.alts[v] ?: 0)) t.alts[v] = q
             }
         }
+        // "first aid", "snake eyes", "moby dick": a phrase the dictionary knows says more than
+        // its words do. The longest phrases are taken first, each word going to one at most.
+        val found = ArrayList<Phrase>()
+        for (i in 0 until words.size - 1) {
+            for (n in minOf(PHRASE_WORDS, words.size - i) downTo 2) {
+                val (entry, scale) = knownPhrase(words.subList(i, i + n)) ?: continue
+                found += Phrase(i, n, entry, scale)
+                break
+            }
+        }
+        found.sortWith(compareBy({ -it.size }, { it.at }))
+        val taken = BooleanArray(words.size)
+        for (f in found) {
+            val places = f.at until f.at + f.size
+            if (places.any { taken[it] }) continue
+            for (k in places) taken[k] = true
+            val span = words.subList(f.at, f.at + f.size)
+            val alts = HashMap<Int, Int>()
+            addRelated(f.entry, PHRASE, f.scale, alts)
+            // A saying that means certain images: those fit each of its words fully, and
+            // images that only fit the words as they stand fit them less.
+            val means = f.entry.size > 5 && f.entry[5].isNotEmpty()
+            var used = false
+            for ((k, t) in out.withIndex()) {
+                if (typed[k] !in span) continue
+                used = true
+                if (means) for (e in t.alts.entries) e.setValue(e.value * LITERAL / 100)
+                for ((v, q) in alts) if (q > (t.alts[v] ?: 0)) t.alts[v] = q
+            }
+            if (means && !used) { // "as if": no word of it counts on its own
+                val key = span.joinToString("_")
+                out += Term(key, alts)
+                typed += key
+            }
+        }
         return out
     }
+
+    private class Phrase(val at: Int, val size: Int, val entry: List<List<String>>, val scale: Int)
+
+    /** The dictionary entry for a run of words, allowing other endings on the first and last. */
+    private fun knownPhrase(span: List<String>): Pair<List<List<String>>, Int>? {
+        val middle = span.subList(1, span.size - 1)
+        for ((a, qa) in endings(span.first())) for ((b, qb) in endings(span.last())) {
+            val entry = relatedTo((listOf(a) + middle + b).joinToString("_")) ?: continue
+            return entry to minOf(qa, qb)
+        }
+        return null
+    }
+
+    /** A word, then the words it may be a form of: "blowing" -> blowing, blow, blowe. */
+    private fun endings(w: String): List<Pair<String, Int>> = listOf(w to 100) +
+        keys(w).entries.filter { it.key != w && it.value >= STEM }
+            .sortedWith(compareBy({ -it.value }, { it.key })).map { it.key to it.value }
 
     /** How well each emoji fits a term (0 to 80), and how well each description does (0 to 100). */
     private fun termScores(alts: Map<Int, Int>, least: Int = 0): Pair<IntArray, IntArray> {
@@ -503,9 +575,13 @@ class EmojiIndex private constructor(
         private const val STEM = 90 // another ending of the same word: "smiles" for "smile"
         private const val LOOSE = 75 // "sleepy" for "sleep"
         private const val SYNONYM = 60 // same group in synonyms.txt
-        // related.txt: means the same, a kind of, looser, in its definition; nearby.txt: goes with.
-        private val RELATED = intArrayOf(55, 45, 30, 22, 30)
+        // related.txt: means the same, a kind of, looser, in its definition; nearby.txt: goes with;
+        // sayings.txt: the images a saying means.
+        private val RELATED = intArrayOf(55, 45, 30, 22, 30, 100)
         private val RELATED_KNOWN = intArrayOf(55, 45, 0, 0, 0) // ... for a word the index already has
+        private val PHRASE = intArrayOf(60, 45, 30, 22, 0, 100) // ... for a phrase, which has fewer meanings
+        private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
+        private const val PHRASE_WORDS = 4
         private const val TYPO_REAL = 60 // scales a spelling fix that is less certain
         private const val TYPO1 = 55 // one slip
         private const val TYPO2 = 40 // two slips
@@ -519,6 +595,7 @@ class EmojiIndex private constructor(
         private const val SEEN = 100
         private const val EXTRA = 70
         private const val ASSOCIATED = 50
+        private const val GROUP = 40
 
         private const val ALL = 300
         private const val BOTH = 50
@@ -535,6 +612,7 @@ class EmojiIndex private constructor(
         private const val COLON: Byte = 58
         private const val VOWELS = "aeiou"
         private val SEPARATORS = Regex("[^a-z0-9]+")
+        private val STRETCH = Regex("([a-z])\\1{2,}") // a letter three or more times over
         private val FILLER = (
             "a an the with and of in on is that its very wearing holding has having made looks " +
                 "looking like emoji at to for it his her their this some something thing kind sort " +
@@ -643,7 +721,7 @@ class EmojiIndex private constructor(
         }
 
         fun load(input: InputStream): EmojiIndex = DataInputStream(input.buffered()).use { d ->
-            check(d.readInt() == 0x434B4234) { "Not a catKeyboard index" } // "CKB4"
+            check(d.readInt() == 0x434B4235) { "Not a catKeyboard index" } // "CKB5"
             val dates = Array(d.readUnsignedShort()) { d.readUTF() }
             val count = d.readUnsignedShort()
             val codes = ArrayList<String>(count)

@@ -3,10 +3,11 @@
 Usage: python tools/build_index.py path/to/metadata.json
 Source: https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json
 The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings are u16 length
-+ ASCII). Also packs looks.txt, captions.txt, colors.txt, associations.txt, synonyms.txt,
-related.txt and nearby.txt from this folder.
++ ASCII). Also packs looks.txt, captions.txt, colors.txt, kinds.txt, associations.txt,
+synonyms.txt, sayings.txt, related.txt and nearby.txt from this folder.
 """
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -14,8 +15,12 @@ from pathlib import Path
 LOOKS = Path(__file__).with_name("looks.txt")
 CAPTIONS = Path(__file__).with_name("captions.txt")
 COLORS = Path(__file__).with_name("colors.txt")
+KINDS = Path(__file__).with_name("kinds.txt")
 ASSOCIATIONS = Path(__file__).with_name("associations.txt")
 SYNONYMS = Path(__file__).with_name("synonyms.txt")
+SAYINGS = Path(__file__).with_name("sayings.txt")
+MEANT = 6  # a saying that fits more images than this is about a kind of image, not one
+COMMON = 40  # a word in more descriptions than this ("cat", "eyes") leads nowhere in particular
 RELATED = Path(__file__).with_name("related.txt")
 NEARBY = Path(__file__).with_name("nearby.txt")
 OUT = Path(__file__).resolve().parent.parent / "app/src/main/assets/kitchen.bin"
@@ -25,6 +30,11 @@ BASE = "https://www.gstatic.com/android/keyboard/emojikitchen"
 def url(date, left, right):
     l, r = ("u" + c.replace("-", "-u") for c in (left, right))
     return f"{BASE}/{date}/{l}/{l}_{r}.png"
+
+
+def split(s):
+    """The words of a text, as the apps split a search."""
+    return [w for w in re.split(r"[^a-z0-9]+", s.lower().replace("'", "").replace("\u2019", "")) if w]
 
 
 def text(s):
@@ -62,7 +72,7 @@ rows = sorted(combos.values())
 dates = sorted({r[2] for r in rows})
 date_index = {d: i for i, d in enumerate(dates)}
 
-out = bytearray(b"CKB4")
+out = bytearray(b"CKB5")
 out += struct.pack(">H", len(dates)) + b"".join(text(d) for d in dates)
 out += struct.pack(">H", len(emojis))
 for e in emojis:
@@ -103,21 +113,38 @@ for row, colours in entries(COLORS).items():
     # "blue cat" as its own phrase, so a search for it prefers images that are mostly blue.
     seen = ", ".join([seen.strip()] + [f"{c} cat" for c in main.split()])
     captions[row] = f"{seen}; {extra.strip()} {some.strip()}".strip()
-# Each description becomes "what is seen; other words for it; what it brings to mind".
+# Words shared by a whole group of cat images: "animal", "whole body", "line drawing".
+kinds = {}
+for line in KINDS.read_text(encoding="utf-8").splitlines():
+    if line and not line.startswith("#"):
+        words, names = line.split(":")
+        for name in names.split():
+            row = row_index[frozenset((by_name["cat"], by_name[name]))]
+            kinds[row] = f"{kinds[row]}, {words.strip()}" if row in kinds else words.strip()
+if kinds.keys() - captions.keys():
+    sys.exit("kinds.txt names an image that captions.txt does not describe")
+# Each description becomes "what is seen; other words for it; what it brings to mind; its groups".
 associations = entries(ASSOCIATIONS)
 if associations.keys() - captions.keys():
     sys.exit("associations.txt names an image that captions.txt does not describe")
+# Each described image also gets a word of its own that nobody types ("0catrocket0"), for the
+# sayings that mean that one image to point at. The digits keep it from having other forms.
+own_word = {i: "0" + "".join(split(emojis[rows[i][0]]["alt"]) + split(emojis[rows[i][1]]["alt"])) + "0"
+            for i in captions}
 out += struct.pack(">I", len(captions))
 for i, words in captions.items():
-    out += struct.pack(">I", i) + text(f"{words}; {associations.get(i, '').replace(';', ' ')}".strip())
+    seen, _, extra = words.partition(";")
+    out += struct.pack(">I", i) + text(f"{seen.strip()}, {own_word[i]}; {extra.strip()}; "
+                                       f"{associations.get(i, '').replace(';', ' ')}; {kinds.get(i, '')}".strip())
 
 groups = [" ".join(line.split()) for line in SYNONYMS.read_text(encoding="utf-8").splitlines()
           if line.strip() and not line.startswith("#")]
 out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 
-# Words related to words the index does not know, as sorted lines the apps search in place:
-# "word:same;kind of;looser;definition;goes with". The first four come from the dictionary
-# (related.txt), the last from word vectors (nearby.txt).
+# Words related to words and phrases the index does not know, as sorted lines the apps search
+# in place: "word:same;kind of;looser;definition;goes with;images". A phrase has "_" between
+# its words. The first four come from the dictionary (related.txt), the fifth from word vectors
+# (nearby.txt), the last from sayings.txt: the own words of the images a saying means.
 related = {}
 for path, first in ((RELATED, 0), (NEARBY, 4)):
     if not path.exists():
@@ -125,12 +152,72 @@ for path, first in ((RELATED, 0), (NEARBY, 4)):
     for line in path.read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             word, _, rest = line.partition(": ")
-            tiers = related.setdefault(word, [""] * 5)
+            tiers = related.setdefault(word, [""] * 6)
             for n, tier in enumerate(rest.split(";")):
                 tiers[first + n] = tier.strip()
+# Sayings and names go in front of what the dictionary has for the same phrase.
+vocabulary = set(split(" ".join(groups)))
+for e in emojis:
+    vocabulary.update(split(e["alt"]), split(" ".join(e["keywords"] + looks.get(e["alt"], []))))
+for i, words in captions.items():
+    vocabulary.update(split(f"{words} {associations.get(i, '')} {kinds.get(i, '')}"))
+sayings = skipped = 0
+lines = [line.partition(":") for line in SAYINGS.read_text(encoding="utf-8").splitlines()
+         if line and not line.startswith("#")]
+unknown = sorted({t for _, _, targets in lines for t in targets.split() if t[0] != "="} - vocabulary)
+if unknown:
+    sys.exit(f"sayings.txt points at words the index does not have: {' '.join(unknown)}")
+# A saying means the images it names ("=cold_face"); or the images named by the words it points
+# at ("bear"); or else the images whose descriptions have every one of those words. With a few
+# such images, it points at them by their own words, then at the words for images like them.
+# If there are none or many, the word fewest descriptions have counts most.
+has = {}  # row -> every word that describes it
+named = {}  # row -> the words of its name, leaving out "cat"
+for i, words in captions.items():
+    has[i] = set(split(f"{words} {associations.get(i, '')} {kinds.get(i, '')}"))
+    pair = [emojis[n] for n in rows[i][:2]]
+    for e in pair:
+        has[i].update(split(e["alt"]), split(" ".join(e["keywords"] + looks.get(e["alt"], []))))
+    named[i] = [w for e in pair if e["alt"] != "cat" for w in split(e["alt"])] or ["cat"]
+image = {"_".join(words): i for i, words in named.items()}
+described = {}  # word -> how many descriptions have it
+for words in has.values():
+    for w in words:
+        described[w] = described.get(w, 0) + 1
+loose = []
+for said, _, targets in lines:
+    exact = [t[1:] for t in targets.split() if t[0] == "="]
+    targets = [t for t in targets.split() if t[0] != "="]
+    if set(exact) - image.keys():
+        sys.exit(f"sayings.txt names images that are not described: {' '.join(set(exact) - image.keys())}")
+    meant = ([image[name] for name in exact] or [i for i in has if named[i] == targets]
+             or [i for i in has if set(named[i]).issuperset(targets)]
+             or [i for i in has if has[i].issuperset(targets)])
+    if len(meant) != 1 and not exact:  # listed by --loose, to check the words say what was meant
+        names = " ".join("_".join(named[i]) for i in meant[:MEANT + 1])
+        loose.append(f"{len(meant)} images ({names}): {said[:40]}: {' '.join(targets)}")
+    if 1 <= len(meant) <= MEANT:
+        first, rest, images = [], targets, [own_word[i] for i in meant]
+    else:
+        images = []
+        targets = sorted(targets, key=lambda t: described.get(t, 0))
+        first, rest = targets[:1], targets[1:]
+    rest = [t for t in rest if described.get(t, 0) <= COMMON]
+    for saying in said.split(","):
+        key = "_".join(split(saying))
+        if not key or ("_" not in key and key in vocabulary):
+            skipped += 1  # one word the index already has needs no help
+            continue
+        tiers = related.setdefault(key, [""] * 6)
+        tiers[0] = " ".join(dict.fromkeys(first + tiers[0].split()))
+        tiers[1] = " ".join(dict.fromkeys(rest + tiers[1].split()))
+        tiers[5] = " ".join(dict.fromkeys(images + tiers[5].split()))
+        sayings += 1
+if "--loose" in sys.argv:
+    print("\n".join(loose))
 blob = "".join(f"{word}:{';'.join(related[word]).rstrip(';')}\n" for word in sorted(related)).encode("ascii")
 out += struct.pack(">I", len(blob)) + blob
 OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(groups)} synonym groups, "
-      f"{len(related)} related words, {len(out) / 1024:.0f} KB")
+      f"{sayings} sayings, {len(related)} related words and phrases, {len(out) / 1024:.0f} KB")

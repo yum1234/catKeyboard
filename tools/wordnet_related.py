@@ -8,6 +8,7 @@ afterwards to pack related.txt into the index.
 
 Each line is "word: same meaning; kind of / similar; looser; from its definition".
 "stallion: ; horse; ..." lets a search for "cat stallion" find the cat riding a horse.
+Phrases are kept with "_" between their words: "first_aid", "grim_reaper", "snake_eyes".
 """
 import re
 import struct
@@ -21,6 +22,7 @@ OUT = HERE / "related.txt"
 SENSES = 2  # how many of a word's meanings to use, most common first
 PROMINENT = 3  # a target must have the shared meaning among this many of its own
 MOST = 6  # targets kept per group
+PHRASE = 4  # longest phrase kept, in words
 COMMON_LOOSE = 40  # a word in this many descriptions says too little to be a looser match
 COMMON_DEFINITION = 10  # ... or to be picked out of a definition
 COMMON_DESCRIBING = 30  # ... unless it defines a describing word: "inconsolable: sad beyond comforting"
@@ -36,6 +38,9 @@ small large big little long short old new young good bad high low up down out of
 bottom left right first last other same different many much more most some any all each every no not very
 head face hand foot leg arm eye mouth nose ear hair skin air water land ground earth world life home house
 """.split())
+TAXON = set("""genus family order class suborder subclass subfamily phylum division tribe superfamily kingdom
+subkingdom superorder subphylum subdivision superclass""".split())
+PERSON = ("n", "00007846")  # WordNet's meaning "a human being"
 STOP = set("""
 you your they them their he she his her we our what if but out up off down per via
 a an the of or and in on at to for from with without by as is are was were be been being that which who whom
@@ -50,8 +55,8 @@ after over under again further once here there when where why how all few own sa
 def read_index(path):
     """Vocabulary of the search: emoji names and keywords, caption words, synonym words."""
     b = path.read_bytes()
-    if b[:4] != b"CKB4":
-        sys.exit("kitchen.bin is not a CKB4 index: run build_index.py first")
+    if b[:4] != b"CKB5":
+        sys.exit("kitchen.bin is not a CKB5 index: run build_index.py first")
     pos = 4
 
     def u16():
@@ -185,12 +190,33 @@ def main():
                 return w if used[w] < common else None
         return None
 
-    lines = []
+    people = {}
+
+    def person(pos, offset):
+        """Is this meaning a real person? Nobody looks for a cat by a senator's name."""
+        if (pos, offset) not in people:
+            people[(pos, offset)] = False  # also stops a loop
+            people[(pos, offset)] = (pos, offset) == PERSON or any(person(p, o) for p, o in linked(pos, offset, ("@", "@i")))
+        return people[(pos, offset)]
+
+    entries = {}  # word, or phrase with "_" between its words -> {target: tier}
+    plain = set()  # phrases that only say which kind of their last word it is: "canyon_oak"
     lemmas = sorted({l for by in senses.values() for l in by})
     for lemma in lemmas:
-        if not lemma.isalpha() or len(lemma) < 3 or lemma in GENERIC or lemma in STOP:
+        # "first_aid", "red-faced" and "valentine's_day" are looked up as the words typed.
+        parts = lemma.replace("-", "_").split("_")
+        phrase = len(parts) > 1
+        if phrase:
+            parts = [p.replace("'", "") for p in parts]
+            # No scientific names: "genus_felis", "felis_catus".
+            if len(parts) > PHRASE or parts[0] in TAXON or f"genus_{parts[0]}" in senses["n"]:
+                continue
+        elif len(lemma) < 3 or lemma in GENERIC or lemma in STOP:
             continue
-        best = {}
+        if not all(p.isalpha() for p in parts):
+            continue
+        key = "_".join(parts)
+        best = entries.setdefault(key, {})
 
         def add(tier, found):
             for w in found:
@@ -200,13 +226,19 @@ def main():
         # A word that can be a thing is searched as that thing, not as the verb.
         kinds_of_word = [p for p in "nar" if lemma in senses[p]] or ["v"]
         for pos in kinds_of_word:
-            meanings = [o for o in senses[pos][lemma] if (pos, o) not in named][:SENSES]
+            # One word can be somebody's name by accident ("garland"); a phrase rarely is,
+            # so "sherlock_holmes" and "big_ben" stay.
+            meanings = [o for o in senses[pos][lemma]
+                        if (pos, o) not in named or (phrase and not person(pos, o))][:SENSES]
             for rank, offset in enumerate(meanings):
                 add(rank, single(pos, offset))
                 add(2, phrases(pos, offset))
                 ups = linked(pos, offset, ("@", "@i", "&", "\\"))
                 for p, o in ups:
                     add(1 + rank, heads(p, o))
+                    if phrase and rank == 0 and any(l.replace("-", "_").split("_")[-1] == parts[-1]
+                                                    for l in synsets[(p, o)][0]):
+                        plain.add(key)
                     # "petrified" is a way of being afraid, and so are "scared" and "fearful".
                     alike = linked(p, o, ("&",))
                     if len(alike) <= 40:
@@ -226,11 +258,15 @@ def main():
                     common = COMMON_DEFINITION if pos == "n" else COMMON_DESCRIBING
                     add(3, filter(None, (described(w, common)
                                          for w in re.split(r"[^a-z]+", synsets[(pos, offset)][2].lower()))))
+    lines = []
+    for lemma, best in sorted(entries.items()):
         # Forms of the word itself are found without help; common words say too little.
         best = {w: t for w, t in best.items() if w not in forms(lemma) and lemma not in forms(w)
                 and not (t == 2 and used[w] >= COMMON_LOOSE)}
         tiers = [sorted((w for w, t in best.items() if t == k), key=lambda w: w not in specific)[:MOST]
                  for k in range(4)]
+        if lemma in plain:  # "polar_bear" is found as a bear anyway; keep what else is said of it
+            tiers[1] = tiers[2] = []
         if any(tiers):
             lines.append(f"{lemma}: " + ";".join(" ".join(t) for t in tiers).rstrip(";"))
 

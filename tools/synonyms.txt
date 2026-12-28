@@ -26,7 +26,7 @@ confused puzzled unsure baffled perplexed huh wtf clueless bewildered
 embarrassed ashamed shy bashful blushing blush flustered flushed mortified
 awkward yikes eek oops cringe grimace grimacing
 love loving adore adoring crush smitten lovestruck infatuated enamored
-kiss kissing smooch smooching mwah peck xoxo
+kiss kissing smooch smooches smooching mwah peck xoxo
 hug hugging cuddle cuddling snuggle snuggling embrace nuzzle nuzzling
 sick ill unwell queasy nauseous nauseated poorly
 vomit vomiting puke puking barf barfing spew spewing hurl
@@ -39,7 +39,7 @@ evil wicked devilish mischievous naughty sinister cheeky impish
 cute adorable kawaii uwu aww precious
 cool awesome rad swag badass
 excited thrilled hyped stoked pumped psyched ecstatic elated
-yay woohoo hooray hurray woo
+yay woohoo hooray hurray woo whoop yippee wahoo
 calm peaceful relaxed serene zen tranquil content chill chilling mellow
 sigh sighing exhale exhaling phew relief relieved
 sarcastic sarcasm eyeroll whatever
@@ -48,7 +48,7 @@ yummy tasty delicious yum scrumptious
 pain painful ache aching ouch agony hurting sore
 headache migraine concussion
 sneeze sneezing achoo tissue
-pout pouting sulk sulking huff huffing
+pout pouting sulk sulking huff huffing hmph humph harrumph
 struggling straining enduring determined
 drool drooling slobber slobbering
 hungry starving famished peckish
@@ -80,7 +80,7 @@ quiet silent hush shh shush shushing
 flirt flirting flirty
 hurt injured wounded
 fever temperature
-cold freezing frozen chilly icy shivering
+cold freezing frozen chilly icy shivering brr
 hot overheated boiling sweltering
 sweat sweating sweaty
 melting melted dripping
@@ -380,3 +380,5 @@ reading read
 hiding hidden hide
 peeking peek peeping peekaboo
 pointing point
+grr growl growling snarl snarling angry
+friends friend besties bestie bff buddies pals

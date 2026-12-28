@@ -23,7 +23,10 @@ description of what it looks like, so these all work:
 - what you see: `cat blue halo`, `cat big wet eyes`, `orange cat inside a box`
 - another word for it: `cat furious`, `cat stallion` (a horse), `cat brolly` (the umbrella)
 - what it reminds you of: `cat hive` (the bee), `cat church` (the bell), `cat barista`
-- a slip of the thumb: `cat ballon`, `cat sun glasses`, `cat tarantla`
+- a saying or a name: `cat moby dick` (the whale), `cat on the house` (the "free" sign),
+  `cat as if` (rolling its eyes), `cat chernobyl`
+- the kind of image: `cat animal`, `cat food`, `cat sport`, `cat two cats`
+- a slip of the thumb: `cat ballon`, `cat sun glasses`, `cat tarantla`, `cat brrrr`
 
 Close but not the one you wanted? Long-press an image: its description goes into the search
 box, which shows the words that find it and brings up the images most like it.
@@ -64,9 +67,13 @@ Everything the search knows is in text files in `tools/`:
 - `captions.txt`: what one specific image shows, then other words for it
 - `associations.txt`: what that image brings to mind (a hive for the bee); counts for less
 - `colors.txt`: the colours of each cat image, measured by `image_colors.py`
+- `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
+  "line drawing"; counts for least
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `related.txt`: for 59,000 dictionary words, the words above that mean the same or name
-  the kind of thing it is. Written by `wordnet_related.py` from
+- `sayings.txt`: 5,600 sayings, names and titles and the image each one means ("pooh" is
+  the bear). The image a saying means comes first, ahead of images that only fit its words
+- `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
+  that mean the same or name the kind of thing it is. Written by `wordnet_related.py` from
   [WordNet](https://wordnet.princeton.edu/), whose licence is in
   `app/src/main/assets/WORDNET-LICENSE.txt`
 - `nearby.txt`: for 36,000 words the index lacks, the words above that turn up in the same
@@ -79,10 +86,11 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds 1,900 searches and the image each should find, with the
+`tools/search_checks.txt` holds 2,600 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
-worse fails the build. The `fresh2` section is the honest one: hard words, sayings and names
-chosen after the descriptions were written, none of which has been added anywhere to make
-it pass. About six in ten of those find their image.
+worse fails the build. Most sections pass in full only because their misses were then used
+to improve the search. The honest numbers are how each batch scored when it was first
+written, which its comment records: 97% for descriptions of what an image looks like
+(`glimpse`), and about seven in ten for sayings and names that nobody had listed (`fresh3`).
 
 The images are Google's artwork; this project has no license to redistribute them.

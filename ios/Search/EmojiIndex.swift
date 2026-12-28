@@ -44,9 +44,13 @@ final class EmojiIndex {
         static let stem = 90 // another ending of the same word: "smiles" for "smile"
         static let loose = 75 // "sleepy" for "sleep"
         static let synonym = 60 // same group in synonyms.txt
-        // related.txt: means the same, a kind of, looser, in its definition; nearby.txt: goes with.
-        static let related = [55, 45, 30, 22, 30]
+        // related.txt: means the same, a kind of, looser, in its definition; nearby.txt: goes with;
+        // sayings.txt: the images a saying means.
+        static let related = [55, 45, 30, 22, 30, 100]
         static let relatedKnown = [55, 45, 0, 0, 0] // ... for a word the index already has
+        static let phrase = [60, 45, 30, 22, 0, 100] // ... for a phrase, which has fewer meanings
+        static let literal = 60 // scales the plain meaning of words typed as a saying
+        static let phraseWords = 4
         static let typoReal = 60 // scales a spelling fix that is less certain
         static let typo1 = 55 // one slip
         static let typo2 = 40 // two slips
@@ -59,6 +63,7 @@ final class EmojiIndex {
         static let seen = 100
         static let extra = 70
         static let associated = 50
+        static let group = 40
 
         static let all = 300
         static let both = 50
@@ -105,7 +110,7 @@ final class EmojiIndex {
 
     init(data: Data) throws {
         var r = Reader(bytes: [UInt8](data))
-        guard r.u32() == 0x434B_4234 else { throw BadIndex() } // "CKB4"
+        guard r.u32() == 0x434B_4235 else { throw BadIndex() } // "CKB5"
         let dateCount = r.u16()
         dates = (0..<dateCount).map { _ in r.string() }
         let emojiCount = r.u16()
@@ -149,7 +154,7 @@ final class EmojiIndex {
         }
         var captionWords: [String: [Int: Int]] = [:]
         var pairs: [[(String, String)]] = []
-        let weights = [K.seen, K.extra, K.associated]
+        let weights = [K.seen, K.extra, K.associated, K.group]
         for (k, text) in captionTexts.enumerated() {
             var found: [(String, String)] = []
             let parts = text.split(separator: ";", omittingEmptySubsequences: false)
@@ -252,9 +257,10 @@ final class EmojiIndex {
     /// of the picture ("cat with a smile"): images that fit every word come first, closest fit
     /// first, followed by images that fit only some of the words.
     func search(_ query: String, limit: Int = 400) -> [Combo] {
-        let sides = query.split(separator: "+").map { EmojiIndex.words(String($0)) }.filter { !$0.isEmpty }
-        if sides.isEmpty { return [] }
         if cache.count > 2000 { cache.removeAll() }
+        let sides = query.split(separator: "+")
+            .map { EmojiIndex.words(String($0)).map { settle($0) } }.filter { !$0.isEmpty }
+        if sides.isEmpty { return [] }
         var best = [Int](repeating: 0, count: left.count)
         if sides.count > 1 {
             scorePair(sides[0], sides[1], &best)
@@ -389,6 +395,28 @@ final class EmojiIndex {
     /// dictionary says it is ("stallion" is a horse), what it goes with ("barista" and coffee),
     /// a likely misspelling, and words that start the same way. `last` says the word is the
     /// one still being typed, so it may be only the beginning of a word.
+    /// A stretched word as the word it was: "brrr" is "brr", "nooo" is "no".
+    private func settle(_ w: String) -> String {
+        let letters = Array(w.utf8)
+        // The word with each letter that comes three or more times over cut to `most`.
+        func cut(_ most: Int) -> String {
+            var out: [UInt8] = []
+            var i = 0
+            while i < letters.count {
+                var j = i
+                while j < letters.count && letters[j] == letters[i] { j += 1 }
+                let stretched = j - i >= 3 && letters[i] >= 97 && letters[i] <= 122
+                out.append(contentsOf: repeatElement(letters[i], count: stretched ? most : j - i))
+                i = j
+            }
+            return String(decoding: out, as: UTF8.self)
+        }
+        let two = cut(2)
+        if two == w || alternatives(w, last: true).known { return w }
+        for c in [two, cut(1)] where alternatives(c, last: true).known { return c }
+        return two
+    }
+
     private func alternatives(_ w: String, last: Bool) -> Alternatives {
         let cacheKey = last ? w : w + " "
         if let hit = cache[cacheKey] { return hit }
@@ -405,6 +433,15 @@ final class EmojiIndex {
             real = true
             addRelated(entry, known ? K.relatedKnown : K.related, form.value, &alts)
             break
+        }
+        if !known && bytes.count >= 4 {
+            // A saying typed without its space: "slowcoach" is "slow coach".
+            for k in 2..<(bytes.count - 1) {
+                let joined = String(decoding: bytes[..<k], as: UTF8.self) + "_" + String(decoding: bytes[k...], as: UTF8.self)
+                guard let entry = relatedTo(joined) else { continue }
+                real = true
+                addRelated(entry, K.phrase, 100, &alts)
+            }
         }
         if !known && bytes.count >= 4 {
             // Not a word the index has: try it as a misspelling. A real but unlisted word
@@ -453,6 +490,7 @@ final class EmojiIndex {
     private func terms(_ words: [String]) -> [Term] {
         let useful = EmojiIndex.useful(words)
         var out: [Term] = []
+        var typed: [String] = [] // the word as typed that each term came from
         for (n, w) in useful.enumerated() {
             let found = alternatives(w, last: n == useful.count - 1)
             let bytes = Array(w.utf8)
@@ -471,10 +509,13 @@ final class EmojiIndex {
                 if let split = split {
                     out.append(Term(word: split.0, alts: alternatives(split.0, last: true).alts))
                     out.append(Term(word: split.1, alts: alternatives(split.1, last: true).alts))
+                    typed.append(w)
+                    typed.append(w)
                     continue
                 }
             }
             out.append(Term(word: w, alts: found.alts))
+            typed.append(w)
         }
         if out.count > 1 {
             for k in 0..<(out.count - 1) {
@@ -485,6 +526,75 @@ final class EmojiIndex {
                     if q > out[k + 1].alts[v, default: 0] { out[k + 1].alts[v] = q }
                 }
             }
+        }
+        // "first aid", "snake eyes", "moby dick": a phrase the dictionary knows says more than
+        // its words do. The longest phrases are taken first, each word going to one at most.
+        var found: [(at: Int, size: Int, entry: [[String]], scale: Int)] = []
+        if words.count > 1 {
+            for i in 0..<(words.count - 1) {
+                var n = min(K.phraseWords, words.count - i)
+                while n >= 2 {
+                    if let hit = knownPhrase(Array(words[i..<(i + n)])) {
+                        found.append((i, n, hit.entry, hit.scale))
+                        break
+                    }
+                    n -= 1
+                }
+            }
+        }
+        found.sort { a, b in a.size != b.size ? a.size > b.size : a.at < b.at }
+        var taken = [Bool](repeating: false, count: words.count)
+        for f in found {
+            let places = f.at..<(f.at + f.size)
+            if places.contains(where: { taken[$0] }) { continue }
+            for k in places { taken[k] = true }
+            let span = Array(words[places])
+            var alts: [Int: Int] = [:]
+            addRelated(f.entry, K.phrase, f.scale, &alts)
+            // A saying that means certain images: those fit each of its words fully, and
+            // images that only fit the words as they stand fit them less.
+            let means = f.entry.count > 5 && !f.entry[5].isEmpty
+            var used = false
+            for k in out.indices where span.contains(typed[k]) {
+                used = true
+                if means {
+                    for v in Array(out[k].alts.keys) { out[k].alts[v] = out[k].alts[v]! * K.literal / 100 }
+                }
+                for (v, q) in alts where q > out[k].alts[v, default: 0] {
+                    out[k].alts[v] = q
+                }
+            }
+            if means && !used { // "as if": no word of it counts on its own
+                let key = span.joined(separator: "_")
+                out.append(Term(word: key, alts: alts))
+                typed.append(key)
+            }
+        }
+        return out
+    }
+
+    /// The dictionary entry for a run of words, allowing other endings on the first and last.
+    private func knownPhrase(_ span: [String]) -> (entry: [[String]], scale: Int)? {
+        let middle = Array(span[1..<(span.count - 1)])
+        for a in endings(span[0]) {
+            for b in endings(span[span.count - 1]) {
+                let key = ([a.word] + middle + [b.word]).joined(separator: "_")
+                if let entry = relatedTo(key) {
+                    return (entry: entry, scale: min(a.quality, b.quality))
+                }
+            }
+        }
+        return nil
+    }
+
+    /// A word, then the words it may be a form of: "blowing" -> blowing, blow, blowe.
+    private func endings(_ w: String) -> [(word: String, quality: Int)] {
+        var out: [(word: String, quality: Int)] = [(word: w, quality: 100)]
+        let forms = EmojiIndex.keys(w).sorted { a, b in
+            a.value != b.value ? a.value > b.value : a.key < b.key
+        }
+        for form in forms where form.key != w && form.value >= K.stem {
+            out.append((word: form.key, quality: form.value))
         }
         return out
     }
