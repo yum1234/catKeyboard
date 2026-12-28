@@ -1,0 +1,623 @@
+# Words that Unicode lists for each emoji: CLDR annotations, Copyright Unicode, Inc., under
+# the Unicode License V3 (app/src/main/assets/UNICODE-LICENSE.txt). Written by
+# emoji_keywords.py; do not edit by hand, put your own words in looks.txt.
+# One line per emoji: its name, then the keywords.
+magic_wand: magic wand, magic, magician, wand, witch, wizard
+grinning: grinning face, cheerful, cheery, face, grin, grinning, happy, laugh, nice, smile, smiling, teeth
+smiley: grinning face with big eyes, awesome, big, eyes, face, grin, grinning, happy, mouth, open, smile, smiling, teeth, yay
+smile: grinning face with smiling eyes, eye, eyes, face, grin, grinning, happy, laugh, lol, mouth, open, smile, smiling
+grin: beaming face with smiling eyes, beaming, eye, eyes, face, grin, grinning, happy, nice, smile, smiling, teeth
+laughing: grinning squinting face, closed, eyes, face, grinning, haha, hahaha, happy, laugh, lol, mouth, open, rofl, smile, smiling, squinting
+sweat_smile: grinning face with sweat, cold, dejected, excited, face, grinning, mouth, nervous, open, smile, smiling, stress, stressed, sweat
+joy: face with tears of joy, crying, face, feels, funny, haha, happy, hehe, hilarious, joy, laugh, lmao, lol, rofl, roflmao, tear
+rolling_on_the_floor_laughing: rolling on the floor laughing, crying, face, floor, funny, haha, happy, hehe, hilarious, joy, laugh, lmao, lol, rofl, roflmao, rolling, tear
+sob: loudly crying face, bawling, cry, crying, face, loudly, sad, sob, tear, tears, unhappy
+wink: winking face, face, flirt, heartbreaker, sexy, slide, tease, wink, winking, winks
+kissing: kissing face, 143, date, dating, face, flirt, ily, kiss, love, smooch, smooches, xoxo, you
+kissing_smiling_eyes: kissing face with smiling eyes, 143, closed, date, dating, eye, eyes, face, flirt, ily, kiss, kisses, kissing, love, night, smile, smiling
+kissing_closed_eyes: kissing face with closed eyes, 143, bae, blush, closed, date, dating, eye, eyes, face, flirt, ily, kisses, kissing, smooches, xoxo
+kissing_heart: face blowing a kiss, adorbs, bae, blowing, face, flirt, heart, ily, kiss, love, lover, miss, muah, romantic, smooch, xoxo, you
+smiling_face_with_3_hearts: smiling face with hearts, adore, crush, face, heart, hearts, ily, love, romance, smile, smiling, you
+heart_eyes: smiling face with heart eyes, 143, bae, eye, face, feels, heart eyes, hearts, ily, kisses, love, romance, romantic, smile, xoxo
+star_struck: star struck, excited, eyes, face, grinning, smile, star, starry eyed, wow
+partying_face: partying face, bday, birthday, celebrate, celebration, excited, face, happy, hat, hooray, horn, party, partying
+head_shaking_vertically: head shaking vertically, head, nod, shaking, vertically, yes
+head_shaking_horizontally: head shaking horizontally, head, horizontally, no, shake, shaking
+upside_down_face: upside down face, face, hehe, smile, upside down
+slightly_smiling_face: slightly smiling face, face, happy, slightly, smile, smiling
+smiling_face_with_tear: smiling face with tear, face, glad, grateful, happy, joy, pain, proud, relieved, smile, smiley, smiling, tear, touched
+face_holding_back_tears: face holding back tears, admiration, aww, back, cry, embarrassed, face, feelings, grateful, gratitude, holding, joy, please, proud, resist, sad, tears
+yum: face savoring food, delicious, eat, face, food, full, hungry, savor, smile, smiling, tasty, um, yum, yummy
+stuck_out_tongue: face with tongue, awesome, cool, face, nice, party, stuck out, sweet, tongue
+stuck_out_tongue_closed_eyes: squinting face with tongue, closed, eye, eyes, face, gross, horrible, omg, squinting, stuck out, taste, tongue, whatever, yolo
+stuck_out_tongue_winking_eye: winking face with tongue, crazy, epic, eye, face, funny, joke, loopy, nutty, party, stuck out, tongue, wacky, weirdo, wink, winking, yolo
+zany_face: zany face, crazy, eye, eyes, face, goofy, large, small, zany
+innocent: smiling face with halo, angel, angelic, angels, blessed, face, fairy, fairytale, fantasy, halo, happy, innocent, peaceful, smile, smiling, spirit, tale
+blush: smiling face with smiling eyes, blush, eye, eyes, face, glad, satisfied, smile, smiling
+relaxed: smiling face, face, happy, outlined, relaxed, smile, smiling
+smirk: smirking face, boss, dapper, face, flirt, homie, kidding, leer, shade, slick, sly, smirk, smug, snicker, suave, suspicious, swag
+relieved: relieved face, calm, face, peace, relief, relieved, zen
+pensive: pensive face, awful, bored, dejected, died, disappointed, face, losing, lost, pensive, sad, sucks
+expressionless: expressionless face, awkward, dead, expressionless, face, fine, inexpressive, jealous, meh, not, oh, omg, straight, uh, unhappy, unimpressed, whatever
+neutral_face: neutral face, awkward, blank, deadpan, expressionless, face, fine, jealous, meh, neutral, oh, shade, straight, unamused, unhappy, unimpressed, whatever
+no_mouth: face without mouth, awkward, blank, expressionless, face, mouth, mouthless, mute, quiet, secret, silence, silent, speechless
+saluting_face: saluting face, face, good, luck, maam, ok, respect, salute, saluting, sir, troops, yes
+thinking_face: thinking face, chin, consider, face, hmm, ponder, pondering, thinking, wondering
+shushing_face: shushing face, face, quiet, shh, shush, shushing
+face_with_open_eyes_and_hand_over_mouth: face with open eyes and hand over mouth, amazement, awe, disbelief, embarrass, eyes, face, gasp, hand, mouth, omg, open, over, quiet, scared, shock, surprise
+face_with_hand_over_mouth: face with hand over mouth, face, giggle, giggling, hand, mouth, oops, realization, secret, shock, sudden, surprise, whoops
+yawning_face: yawning face, bedtime, bored, face, goodnight, nap, night, sleep, sleepy, tired, whatever, yawn, yawning, zzz
+hugging_face: smiling face with open hands, face, hands, hug, hugging, open, smiling
+face_with_peeking_eye: face with peeking eye, captivated, embarrass, eye, face, hide, hiding, peek, peeking, peep, scared, shy, stare
+scream: face screaming in fear, epic, face, fear, fearful, munch, scared, scream, screamer, screaming, shocked, surprised, woah
+face_with_raised_eyebrow: face with raised eyebrow, disapproval, disbelief, distrust, emoji, eyebrow, face, hmm, mild, raised, skeptic, skeptical, skepticism, surprise, what
+face_with_monocle: face with monocle, classy, face, fancy, monocle, rich, stuffy, wealthy
+unamused: unamused face, bored, face, fine, jealous, jel, jelly, pissed, smh, ugh, uhh, unamused, unhappy, weird, whatever
+face_with_rolling_eyes: face with rolling eyes, eyeroll, eyes, face, rolling, shade, ugh, whatever
+face_exhaling: face exhaling, blow, blowing, exhale, exhaling, exhausted, face, gasp, groan, relief, sigh, smiley, smoke, whisper, whistle
+triumph: face with steam from nose, anger, angry, face, feels, fume, fuming, furious, fury, mad, nose, steam, triumph, unhappy, won
+angry: angry face, anger, angry, blame, face, feels, frustrated, mad, maddening, rage, shade, unhappy, upset
+rage: enraged face, anger, angry, enraged, face, feels, mad, maddening, pouting, rage, red, shade, unhappy, upset
+face_with_symbols_on_mouth: face with symbols on mouth, censor, cursing, cussing, face, mad, mouth, pissed, swearing, symbols
+pleading_face: pleading face, begging, big, eyes, face, mercy, not, pleading, please, pretty, puppy, sad, why
+worried: worried face, anxious, butterflies, face, nerves, nervous, sad, stress, stressed, surprised, worried, worry
+disappointed_relieved: sad but relieved face, anxious, call, close, complicated, disappointed, face, not, relieved, sad, sweat, time, whew
+cry: crying face, awful, cry, crying, face, feels, miss, sad, tear, triste, unhappy
+white_frowning_face: frowning face, face, frown, frowning, sad
+slightly_frowning_face: slightly frowning face, face, frown, frowning, sad, slightly
+face_with_diagonal_mouth: face with diagonal mouth, confused, confusion, diagonal, disappointed, doubt, doubtful, face, frustrated, frustration, meh, mouth, skeptical, unsure, whatever, wtv
+confused: confused face, befuddled, confused, confusing, dunno, face, frown, hm, meh, not, sad, sorry, sure
+zipper_mouth_face: zipper mouth face, face, keep, mouth, quiet, secret, shut, zip, zipper, zipper mouth
+cold_sweat: anxious face with sweat, anxious, blue, cold, eek, face, mouth, nervous, open, rushed, scared, sweat, yikes
+fearful: fearful face, afraid, anxious, blame, face, fear, fearful, scared, worried
+anguished: anguished face, anguished, face, forgot, scared, scary, stressed, surprise, unhappy, what, wow
+frowning: frowning face with open mouth, caught, face, frown, frowning, guard, mouth, open, scared, scary, surprise, what, wow
+open_mouth: face with open mouth, believe, face, forgot, mouth, omg, open, shocked, surprised, sympathy, unbelievable, unreal, whoa, wow, you
+hushed: hushed face, epic, face, hushed, omg, stunned, surprised, whoa, woah
+astonished: astonished face, astonished, cost, face, no, omg, shocked, totally, way
+flushed: flushed face, amazed, awkward, crazy, dazed, dead, disbelief, embarrassed, face, flushed, geez, heat, hot, impressed, jeez, what, wow
+exploding_head: exploding head, blown, explode, exploding, head, mind, mindblown, no, shocked, way
+grimacing: grimacing face, awk, awkward, dentist, face, grimace, grimacing, grinning, smile, smiling
+sweat: downcast face with sweat, close, cold, downcast, face, feels, headache, nervous, sad, scared, sweat, yikes
+disappointed: disappointed face, awful, blame, dejected, disappointed, face, fail, losing, sad, unhappy
+confounded: confounded face, annoyed, confounded, confused, cringe, distraught, face, feels, frustrated, mad, sad
+persevere: persevering face, concentrate, concentration, face, focus, headache, persevere, persevering
+weary: weary face, crying, face, fail, feels, hungry, mad, nooo, sad, sleepy, tired, unhappy, weary
+tired_face: tired face, cost, face, feels, nap, sad, sneeze, tired
+dizzy_face: face with crossed out eyes, crossed out, dead, dizzy, eyes, face, feels, knocked, out, sick, tired
+dotted_line_face: dotted line face, depressed, disappear, dotted, face, hidden, hide, introvert, invisible, line, meh, whatever, wtv
+sleeping: sleeping face, bed, bedtime, face, good, goodnight, nap, night, sleep, sleeping, tired, whatever, yawn, zzz
+sleepy: sleepy face, crying, face, good, night, sad, sleep, sleeping, sleepy, tired
+drooling_face: drooling face, drooling, face
+last_quarter_moon_with_face: last quarter moon face, dreams, face, last, moon, quarter
+new_moon_with_face: new moon face, face, moon, new, space
+full_moon_with_face: full moon face, bright, face, full, moon
+sun_with_face: sun with face, beach, bright, day, face, heat, shine, sun, sunny, sunshine, weather
+melting_face: melting face, disappear, dissolve, embarrassed, face, haha, heat, hot, liquid, lol, melt, melting, sarcasm, sarcastic
+face_in_clouds: face in clouds, absentminded, clouds, face, fog, head
+woozy_face: woozy face, dizzy, drunk, eyes, face, intoxicated, mouth, tipsy, uneven, wavy, woozy
+hot_face: hot face, dying, face, feverish, heat, hot, panting, red faced, stroke, sweating, tongue
+cold_face: cold face, blue, blue faced, cold, face, freezing, frostbite, icicles, subzero, teeth
+nauseated_face: nauseated face, face, gross, nasty, nauseated, sick, vomit
+face_vomiting: face vomiting, barf, ew, face, gross, puke, sick, spew, throw, up, vomit, vomiting
+face_with_bags_under_eyes: face with bags under eyes, bags, bored, exhausted, eyes, face, fatigued, late, sleepy, tired, weary
+sneezing_face: sneezing face, face, fever, flu, gesundheit, sick, sneeze, sneezing
+face_with_thermometer: face with thermometer, face, ill, sick, thermometer
+face_with_head_bandage: face with head bandage, bandage, face, head bandage, hurt, injury, ouch
+mask: face with medical mask, cold, dentist, dermatologist, doctor, dr, face, germs, mask, medical, medicine, sick
+face_with_cowboy_hat: cowboy hat face, cowboy, cowgirl, face, hat
+money_mouth_face: money mouth face, face, money, money mouth, mouth, paid
+sunglasses: smiling face with sunglasses, awesome, beach, bright, bro, chilling, cool, face, rad, relaxed, shades, slay, smile, style, sunglasses, swag, win
+nerd_face: nerd face, brainy, clever, expert, face, geek, gifted, glasses, intelligent, nerd, smart
+disguised_face: disguised face, disguise, eyebrow, face, glasses, incognito, moustache, mustache, nose, person, spy, tache, tash
+lying_face: lying face, face, liar, lie, lying, pinocchio
+clown_face: clown face, clown, face
+ghost: ghost, boo, creature, excited, face, fairy, fairytale, fantasy, halloween, haunting, monster, scary, silly, tale
+hankey: pile of poo, bs, comic, doo, dung, face, fml, monster, pile, poo, poop, smelly, smh, stink, stinks, stinky, turd
+alien: alien, creature, extraterrestrial, face, fairy, fairytale, fantasy, monster, space, tale, ufo
+space_invader: alien monster, alien, creature, extraterrestrial, face, fairy, fairytale, fantasy, game, gamer, games, monster, pixelated, space, tale, ufo
+robot_face: robot, face, monster
+japanese_ogre: ogre, creature, devil, face, fairy, fairytale, fantasy, mask, monster, scary, tale
+japanese_goblin: goblin, angry, creature, face, fairy, fairytale, fantasy, mask, mean, monster, tale
+jack_o_lantern: jack o lantern, celebration, halloween, jack, lantern, pumpkin
+smiling_imp: smiling face with horns, demon, devil, evil, face, fairy, fairytale, fantasy, horns, purple, shade, smile, smiling, tale
+imp: angry face with horns, angry, demon, devil, evil, face, fairy, fairytale, fantasy, horns, imp, mischievous, purple, shade, tale
+fire: fire, af, burn, flame, hot, lit, litaf, tool
+dizzy: dizzy, comic, shining, shooting, star, stars
+star: star, astronomy, medium, stars, white
+star2: glowing star, glittery, glow, glowing, night, shining, sparkle, star, win
+boom: collision, bomb, boom, collide, comic, explode
+100: hundred points, 100, agree, clearly, definitely, faithful, fleek, full, hundred, keep, perfect, point, score, true, truth, yup
+bubbles: bubbles, bubble, burp, clean, floating, pearl, soap, underwater
+hole: hole
+confetti_ball: confetti ball, ball, celebrate, celebration, confetti, party, woohoo
+pink_heart: pink heart, 143, adorable, cute, emotion, heart, ily, like, love, pink, special, sweet
+heart: red heart, emotion, heart, love, red
+orange_heart: orange heart, 143, heart, orange
+yellow_heart: yellow heart, 143, cardiac, emotion, heart, ily, love, yellow
+green_heart: green heart, 143, emotion, green, heart, ily, love, romantic
+light_blue_heart: light blue heart, 143, blue, cute, cyan, emotion, heart, ily, light, like, love, sky, special, teal
+blue_heart: blue heart, 143, blue, emotion, heart, ily, love, romance
+purple_heart: purple heart, 143, bestest, emotion, heart, ily, love, purple
+brown_heart: brown heart, 143, brown, heart
+grey_heart: grey heart, 143, emotion, gray, grey, heart, ily, love, silver, slate, special
+black_heart: black heart, black, evil, heart, wicked
+white_heart: white heart, 143, heart, white
+hearts: heart suit, card, emotion, game, heart, hearts, suit
+cupid: heart with arrow, 143, adorbs, arrow, cupid, date, emotion, heart, ily, love, romance, valentine
+gift_heart: heart with ribbon, 143, anniversary, emotion, heart, ily, kisses, ribbon, valentine, xoxo
+sparkling_heart: sparkling heart, 143, emotion, excited, good, heart, ily, kisses, morning, night, sparkle, sparkling, xoxo
+heartpulse: growing heart, 143, emotion, excited, growing, heart, heartpulse, ily, kisses, muah, nervous, pulse, xoxo
+heartbeat: beating heart, 143, beating, cardio, emotion, heart, heartbeat, ily, love, pulsating, pulse
+revolving_hearts: revolving hearts, 143, adorbs, anniversary, emotion, heart, hearts, revolving
+two_hearts: two hearts, 143, anniversary, date, dating, emotion, heart, hearts, ily, kisses, love, loving, two, xoxo
+love_letter: love letter, heart, letter, love, mail, romance, valentine
+heavy_heart_exclamation_mark_ornament: heart exclamation, bang, exclamation, heart, heavy, mark, punctuation
+mending_heart: mending heart, healthier, heart, improving, mending, recovering, recuperating, well
+broken_heart: broken heart, break, broken, crushed, emotion, heart, heartbroken, lonely, sad
+kiss: kiss mark, dating, emotion, heart, kiss, kissing, lips, mark, romance, sexy
+people_hugging: people hugging, comfort, embrace, farewell, friendship, goodbye, hello, hug, hugging, love, people, thanks
+speaking_head_in_silhouette: speaking head, face, head, silhouette, speak, speaking
+footprints: footprints, barefoot, clothing, footprint, omw, print, walk
+brain: brain, intelligent, smart
+anatomical_heart: anatomical heart, anatomical, beat, cardiology, heart, heartbeat, organ, pulse, real, red
+lungs: lungs, breath, breathe, exhalation, inhalation, lung, organ, respiration
+drop_of_blood: drop of blood, bleed, blood, donation, drop, injury, medicine, menstruation
+microbe: microbe, amoeba, bacteria, science, virus
+tooth: tooth, dentist, pearly, teeth, white
+bone: bone, bones, dog, skeleton, wishbone
+skull: skull, body, dead, death, face, fairy, fairytale, im, lmao, monster, tale, yolo
+eyes: eyes, body, eye, face, googly, look, looking, omg, peep, see, seeing
+eye: eye, body, one
+biting_lip: biting lip, anxious, bite, biting, fear, flirt, flirting, kiss, lip, lipstick, nervous, sexy, uncomfortable, worried, worry
++1: thumbs up, good, hand, like, thumb, up, yes
+facepunch: oncoming fist, absolutely, agree, boom, bro, bruh, bump, clenched, correct, fist, hand, knuckle, oncoming, pound, punch, rock, ttyl
+muscle: flexed biceps, arm, beast, bench, biceps, bodybuilder, bro, curls, flex, gains, gym, jacked, muscle, press, ripped, strong, weightlift
+raised_hands: raising hands, celebration, gesture, hand, hands, hooray, praise, raised, raising
+pray: folded hands, appreciate, ask, beg, blessed, bow, cmon, five, folded, gesture, hand, high, please, pray, thanks, thx
+index_pointing_at_the_viewer: index pointing at the viewer, at, finger, hand, index, pointing, poke, viewer, you
+shrug: person shrugging, doubt, dunno, guess, idk, ignorance, indifference, knows, maybe, person, shrug, shrugging, whatever, who
+parachute: parachute, hang glide, parasail, skydive
+bouquet: bouquet, anniversary, birthday, date, flower, love, plant, romance
+rose: rose, beauty, elegant, flower, love, plant, red, valentine
+wilted_flower: wilted flower, dying, flower, wilted
+hibiscus: hibiscus, flower, plant
+tulip: tulip, blossom, flower, growth, plant
+cherry_blossom: cherry blossom, blossom, cherry, flower, plant, spring, springtime
+lotus: lotus, beauty, buddhism, calm, flower, hinduism, peace, purity, serenity
+white_flower: white flower, flower, white
+rosette: rosette, plant
+hyacinth: hyacinth, bloom, bluebonnet, flower, indigo, lavender, lilac, lupine, plant, purple, shrub, snapdragon, spring, violet
+sunflower: sunflower, flower, outdoors, plant, sun
+blossom: blossom, buttercup, dandelion, flower, plant
+fallen_leaf: fallen leaf, autumn, fall, fallen, falling, leaf
+maple_leaf: maple leaf, falling, leaf, maple
+mushroom: mushroom, fungus, toadstool
+ear_of_rice: sheaf of rice, ear, grain, grains, plant, rice, sheaf
+seedling: seedling, plant, sapling, sprout, young
+herb: herb, leaf, plant
+leaves: leaf fluttering in wind, blow, flutter, fluttering, leaf, wind
+four_leaf_clover: four leaf clover, clover, four, four leaf, irish, leaf, lucky, plant
+potted_plant: potted plant, decor, grow, house, nurturing, plant, pot, potted
+cactus: cactus, desert, drought, nature, plant
+palm_tree: palm tree, beach, palm, plant, tree, tropical
+deciduous_tree: deciduous tree, deciduous, forest, green, habitat, shedding, tree
+evergreen_tree: evergreen tree, christmas, evergreen, forest, pine, tree
+empty_nest: empty nest, branch, empty, home, nest, nesting
+mountain: mountain
+snow_capped_mountain: snow capped mountain, cold, mountain, snow, snow capped
+wood: wood, log, lumber, timber
+rock: rock, boulder, heavy, solid, stone, tough
+snowman_without_snow: snowman without snow, cold, man, snow, snowman
+ocean: water wave, nature, ocean, surf, surfer, surfing, water, wave
+wind_blowing_face: wind face, blow, cloud, face, wind
+cyclone: cyclone, dizzy, hurricane, twister, typhoon, weather
+tornado: tornado, cloud, weather, whirlwind
+volcano: volcano, eruption, mountain, nature
+national_park: national park, national, park
+beach_with_umbrella: beach with umbrella, beach, umbrella
+sunrise_over_mountains: sunrise over mountains, morning, mountains, over, sun, sunrise
+partly_sunny: sun behind cloud, behind, cloud, cloudy, sun, weather
+cloud: cloud, weather
+rain_cloud: cloud with rain, cloud, rain, weather
+lightning: cloud with lightning, cloud, lightning, weather
+droplet: droplet, cold, comic, drop, nature, sad, sweat, tear, water, weather
+umbrella: umbrella, clothing, rain
+zap: high voltage, danger, electric, electricity, high, lightning, nature, thunder, thunderbolt, voltage, zap
+rainbow: rainbow, gay, genderqueer, glbt, glbtq, lesbian, lgbt, lgbtq, lgbtqia, nature, pride, queer, rain, trans, transgender, weather
+comet: comet, space
+milky_way: milky way, milky, space, way
+earth_africa: globe showing europe africa, africa, earth, europe, europe africa, globe, showing, world
+ringed_planet: ringed planet, planet, ringed, saturn, saturnine
+see_no_evil: see no evil monkey, embarrassed, evil, face, forbidden, forgot, gesture, hide, monkey, no, omg, prohibited, scared, secret, smh, watch
+monkey_face: monkey face, animal, banana, face, monkey
+lion_face: lion, alpha, animal, face, leo, mane, order, rawr, roar, safari, strong, zodiac
+tiger: tiger face, animal, big, cat, face, predator, tiger
+cat: cat face, animal, cat, face, kitten, kitty, pet
+dog: dog face, adorbs, animal, dog, face, pet, puppies, puppy
+wolf: wolf, animal, face
+bear: bear, animal, face, grizzly, growl, honey
+koala: koala, animal, australia, bear, down, face, marsupial, under
+panda_face: panda, animal, bamboo, face
+mouse: mouse face, animal, face, mouse
+rabbit: rabbit face, animal, bunny, face, pet, rabbit
+fox_face: fox, animal, face
+raccoon: raccoon, animal, curious, sly
+cow: cow face, animal, cow, face, farm, milk, moo
+pig: pig face, animal, bacon, face, farm, pig, pork
+unicorn_face: unicorn, face
+dragon: dragon, animal, fairy, fairytale, knights, tale
+turtle: turtle, animal, terrapin, tortoise
+snake: snake, animal, bearer, ophiuchus, serpent, zodiac
+frog: frog, animal, face
+poodle: poodle, animal, dog, fluffy
+racehorse: horse, animal, equestrian, farm, racehorse, racing
+goat: goat, animal, capricorn, farm, milk, zodiac
+deer: deer, animal
+llama: llama, alpaca, animal, guanaco, vicuna, wool
+sloth: sloth, lazy, slow
+hedgehog: hedgehog, animal, spiny
+bat: bat, animal, vampire
+owl: owl, animal, bird, ornithology, wise
+bird: bird, animal, ornithology
+chicken: chicken, animal, bird, ornithology
+peacock: peacock, animal, bird, colorful, ornithology, ostentatious, peahen, pretty, proud
+goose: goose, animal, bird, duck, flock, fowl, gaggle, gander, geese, honk, ornithology, silly
+dove_of_peace: dove, bird, fly, ornithology, peace
+flamingo: flamingo, animal, bird, flamboyant, ornithology, tropical
+skunk: skunk, animal, stink
+penguin: penguin, animal, antarctica, bird, ornithology
+shark: shark, animal, fish
+whale: spouting whale, animal, beach, face, ocean, spouting, whale
+fish: fish, animal, dinner, fishes, fishing, pisces, zodiac
+lobster: lobster, animal, bisque, claws, seafood
+crab: crab, cancer, zodiac
+octopus: octopus, animal, creature, ocean
+oyster: oyster, diving, pearl
+coral: coral, change, climate, ocean, reef, sea
+scorpion: scorpion, scorpio, scorpius, zodiac
+spider: spider, animal, insect
+shell: spiral shell, animal, beach, conch, sea, shell, spiral
+snail: snail, animal, escargot, garden, nature, slug
+cricket: cricket, animal, bug, grasshopper, insect, orthoptera
+beetle: beetle, animal, bug, insect
+cockroach: cockroach, animal, insect, pest, roach
+bee: honeybee, animal, bee, bumblebee, honey, insect, nature, spring
+ladybug: lady beetle, animal, beetle, garden, insect, lady, ladybird, ladybug, nature
+butterfly: butterfly, insect, pretty
+feet: paw prints, feet, paw, paws, print, prints
+strawberry: strawberry, berry, fruit
+cherries: cherries, berries, cherry, fruit, red
+apple: red apple, apple, diet, food, fruit, health, red, ripe
+watermelon: watermelon, fruit
+tangerine: tangerine, citrus, fruit, nectarine, orange, vitamin
+mango: mango, food, fruit, tropical
+pineapple: pineapple, colada, fruit, pina, tropical
+banana: banana, fruit, potassium
+lemon: lemon, citrus, fruit, sour
+melon: melon, cantaloupe, fruit
+pear: pear, fruit
+kiwifruit: kiwi fruit, food, fruit, kiwi
+olive: olive, food
+blueberries: blueberries, berries, berry, bilberry, blue, blueberry, food, fruit
+grapes: grapes, dionysus, fruit, grape
+coconut: coconut, colada, palm, pina
+tomato: tomato, food, fruit, vegetable
+hot_pepper: hot pepper, hot, pepper
+ginger_root: ginger root, beer, ginger, health, herb, natural, root, spice
+carrot: carrot, food, vegetable
+sweet_potato: roasted sweet potato, food, potato, roasted, sweet
+onion: onion, flavoring
+corn: ear of corn, corn, crops, ear, farm, maize, maze
+broccoli: broccoli, cabbage, wild
+cucumber: cucumber, food, pickle, vegetable
+leafy_green: leafy green, bok, burgers, cabbage, choy, green, kale, leafy, lettuce, salad
+pea_pod: pea pod, beans, beanstalk, edamame, legume, pea, pod, soybean, vegetable, veggie
+bell_pepper: bell pepper, bell, capsicum, food, pepper, vegetable
+avocado: avocado, food, fruit
+garlic: garlic, flavoring
+potato: potato, food, vegetable
+root_vegetable: root vegetable, beet, food, garden, radish, root, salad, turnip, vegetable, vegetarian
+beans: beans, food, kidney, legume, small
+chestnut: chestnut, almond, plant
+peanuts: peanuts, food, nut, peanut, vegetable
+bread: bread, carbs, food, grain, loaf, restaurant, toast, wheat
+flatbread: flatbread, arepa, bread, food, gordita, lavash, naan, pita
+croissant: croissant, bread, breakfast, crescent, food, french, roll
+bagel: bagel, bakery, bread, breakfast, schmear
+waffle: waffle, breakfast, indecisive, iron
+pancakes: pancakes, breakfast, crepe, food, hotcake, pancake
+fried_egg: cooking, breakfast, easy, egg, fry, frying, over, pan, restaurant, side, sunny, up
+cheese_wedge: cheese wedge, cheese, wedge
+bacon: bacon, breakfast, food, meat
+cut_of_meat: cut of meat, chop, cut, lambchop, meat, porkchop, red, steak
+poultry_leg: poultry leg, bone, chicken, drumstick, hungry, leg, poultry, turkey
+meat_on_bone: meat on bone, bone, meat
+hamburger: hamburger, burger, eat, fast, food, hungry
+pizza: pizza, cheese, food, hungry, pepperoni, slice
+hotdog: hot dog, dog, frankfurter, hot, hotdog, sausage
+sandwich: sandwich, bread
+pretzel: pretzel, convoluted, twisted
+fries: french fries, fast, food, french, fries
+tamale: tamale, food, mexican, pamonha, wrapped
+taco: taco, mexican
+burrito: burrito, mexican, wrap
+stuffed_flatbread: stuffed flatbread, falafel, flatbread, food, gyro, kebab, stuffed
+falafel: falafel, chickpea, meatball
+shallow_pan_of_food: shallow pan of food, casserole, food, paella, pan, shallow
+spaghetti: spaghetti, food, meatballs, pasta, restaurant
+canned_food: canned food, can, canned, food
+fondue: fondue, cheese, chocolate, food, melted, pot, ski
+bowl_with_spoon: bowl with spoon, bowl, breakfast, cereal, congee, oatmeal, porridge, spoon
+green_salad: green salad, food, green, salad
+stew: pot of food, food, pot, soup, stew
+curry: curry rice, curry, food, rice
+ramen: steaming bowl, bowl, chopsticks, food, noodle, pho, ramen, soup, steaming
+sushi: sushi, food
+fried_shrimp: fried shrimp, fried, prawn, shrimp, tempura
+rice: cooked rice, cooked, food, rice
+bento: bento box, bento, box, food
+dumpling: dumpling, empanada, gyoza, jiaozi, pierogi, potsticker
+oden: oden, food, kebab, restaurant, seafood, skewer, stick
+rice_ball: rice ball, ball, food, japanese, rice
+rice_cracker: rice cracker, cracker, food, rice
+fish_cake: fish cake with swirl, cake, fish, food, pastry, restaurant, swirl
+dango: dango, dessert, japanese, skewer, stick, sweet
+fortune_cookie: fortune cookie, cookie, fortune, prophecy
+shaved_ice: shaved ice, dessert, ice, restaurant, shaved, sweet
+ice_cream: ice cream, cream, dessert, food, ice, restaurant, sweet
+icecream: soft ice cream, cream, dessert, food, ice, icecream, restaurant, serve, soft, sweet
+pie: pie, apple, filling, fruit, meat, pastry, pumpkin, slice
+cake: shortcake, cake, dessert, pastry, slice, sweet
+custard: custard, dessert, pudding, sweet
+birthday: birthday cake, bday, birthday, cake, celebration, dessert, happy, pastry, sweet
+cupcake: cupcake, bakery, dessert, sprinkles, sugar, sweet, treat
+lollipop: lollipop, candy, dessert, food, restaurant, sweet
+candy: candy, cavities, dessert, halloween, restaurant, sweet, tooth, wrapper
+chocolate_bar: chocolate bar, bar, candy, chocolate, dessert, halloween, sweet, tooth
+doughnut: doughnut, breakfast, dessert, donut, food, sweet
+cookie: cookie, chip, chocolate, dessert, sweet
+honey_pot: honey pot, barrel, bear, food, honey, honeypot, jar, pot, sweet
+salt: salt, condiment, flavor, mad, salty, shaker, taste, upset
+butter: butter, dairy
+popcorn: popcorn, corn, movie, pop
+ice_cube: ice, cold, cube, iceberg
+cup_with_straw: cup with straw, cup, drink, juice, malt, soda, soft, straw, water
+bubble_tea: bubble tea, boba, bubble, food, milk, pearl, tea
+beverage_box: beverage box, beverage, box, juice, straw, sweet
+glass_of_milk: glass of milk, drink, glass, milk
+baby_bottle: baby bottle, babies, baby, birth, born, bottle, drink, infant, milk, newborn
+tea: teacup without handle, beverage, cup, drink, handle, oolong, tea, teacup
+coffee: hot beverage, beverage, cafe, caffeine, chai, coffee, drink, hot, morning, steaming, tea
+teapot: teapot, brew, drink, food, pot, tea
+mate_drink: mate, drink
+clinking_glasses: clinking glasses, celebrate, clink, clinking, drink, glass, glasses
+champagne: bottle with popping cork, bar, bottle, cork, drink, popping
+wine_glass: wine glass, alcohol, bar, beverage, booze, club, drink, drinking, drinks, glass, restaurant, wine
+pouring_liquid: pouring liquid, accident, drink, empty, glass, liquid, oops, pour, pouring, spill, water
+tropical_drink: tropical drink, alcohol, bar, booze, club, cocktail, drink, drinking, drinks, drunk, mai, party, tai, tropical, tropics
+sake: sake, bar, beverage, bottle, cup, drink, restaurant
+chopsticks: chopsticks, hashi, jeotgarak, kuaizi
+knife_fork_plate: fork and knife with plate, cooking, dinner, eat, fork, knife, plate
+octagonal_sign: stop sign, octagonal, sign, stop
+construction: construction, barrier
+rotating_light: police car light, alarm, alert, beacon, car, emergency, light, police, revolving, siren
+fuelpump: fuel pump, diesel, fuel, fuelpump, gas, gasoline, pump, station
+ring_buoy: ring buoy, buoy, float, life, lifesaver, preserver, rescue, ring, safety, save, saver, swim
+anchor: anchor, ship, tool
+vertical_traffic_light: vertical traffic light, drove, intersection, light, signal, stop, stoplight, traffic, vertical
+scooter: kick scooter, kick, scooter
+bike: bicycle, bike, class, cycle, cycling, cyclist, gang, ride, spin, spinning
+racing_motorcycle: motorcycle, racing
+car: automobile, car, driving, vehicle
+truck: delivery truck, car, delivery, drive, truck, vehicle
+tractor: tractor, vehicle
+racing_car: racing car, car, racing, zoom
+taxi: taxi, cab, cabbie, car, drive, vehicle, yellow
+bus: bus, school, vehicle
+steam_locomotive: locomotive, caboose, engine, railway, steam, train, trains, travel
+canoe: canoe, boat
+flying_saucer: flying saucer, aliens, extra, flying, saucer, terrestrial, ufo
+rocket: rocket, launch, rockets, space, travel
+airplane: airplane, aeroplane, fly, flying, jet, plane, travel
+roller_coaster: roller coaster, amusement, coaster, park, roller, theme
+ferris_wheel: ferris wheel, amusement, ferris, park, theme, wheel
+carousel_horse: carousel horse, carousel, entertainment, horse
+circus_tent: circus tent, circus, tent
+tokyo_tower: tokyo tower, tokyo, tower
+moyai: moai, face, moyai, statue, stoneface, travel
+classical_building: classical building, building, classical
+european_castle: castle, building, european
+stadium: stadium
+derelict_house_building: derelict house, derelict, home, house
+house: house, building, country, heart, home, ranch, settle, simple, suburban, suburbia, where
+camping: camping
+city_sunrise: sunset, building, dusk, sun
+desert_island: desert island, desert, island
+motorway: motorway, highway, road
+luggage: luggage, bag, packing, roller, suitcase, travel
+balloon: balloon, birthday, celebrate, celebration
+ribbon: ribbon, celebration
+gift: wrapped gift, birthday, bow, box, celebration, christmas, gift, present, surprise, wrapped
+fireworks: fireworks, boom, celebration, entertainment, yolo
+diya_lamp: diya lamp, diya, lamp, light, oil
+mirror_ball: mirror ball, ball, dance, disco, glitter, mirror, party
+first_place_medal: 1st place medal, 1st, first, gold, medal, place
+second_place_medal: 2nd place medal, 2nd, medal, place, second, silver
+third_place_medal: 3rd place medal, 3rd, bronze, medal, place, third
+trophy: trophy, champion, champs, prize, slay, sport, victory, win, winning
+soccer: soccer ball, ball, football, futbol, soccer, sport
+baseball: baseball, ball, sport
+softball: softball, ball, glove, sports, underarm
+basketball: basketball, ball, hoop, sport
+volleyball: volleyball, ball, game
+football: american football, american, ball, bowl, football, sport, super
+rugby_football: rugby football, ball, football, rugby, sport
+tennis: tennis, ball, racquet, sport
+goal_net: goal net, goal, net
+badminton_racquet_and_shuttlecock: badminton, birdie, game, racquet, shuttlecock
+lacrosse: lacrosse, ball, goal, sports, stick
+cricket_bat_and_ball: cricket game, ball, bat, cricket, game
+field_hockey_stick_and_ball: field hockey, ball, field, game, hockey, stick
+ice_hockey_stick_and_puck: ice hockey, game, hockey, ice, puck, stick
+curling_stone: curling stone, curling, game, rock, stone
+sled: sled, luge, sledge, sleigh, snow, toboggan
+ski: skis, ski, snow, sport
+ice_skate: ice skate, ice, skate, skating
+roller_skate: roller skate, blades, roller, skate, skates, sport
+ballet_shoes: ballet shoes, ballet, dance, shoes
+skateboard: skateboard, board, skate, skater, wheels
+golf: flag in hole, flag, golf, hole, sport
+dart: bullseye, bull, dart, direct, entertainment, game, hit, target
+flying_disc: flying disc, disc, flying, ultimate
+boomerang: boomerang, rebound, repercussion, weapon
+kite: kite, fly, soar
+fishing_pole_and_fish: fishing pole, entertainment, fish, fishing, pole, sport
+martial_arts_uniform: martial arts uniform, arts, judo, karate, martial, taekwondo, uniform
+boxing_glove: boxing glove, boxing, glove
+8ball: pool 8 ball, 8ball, ball, billiard, eight, game, pool
+table_tennis_paddle_and_ball: ping pong, ball, bat, game, paddle, ping, pingpong, pong, table, tennis
+bowling: bowling, ball, game, sport, strike
+chess_pawn: chess pawn, chess, dupe, expendable, pawn
+yo_yo: yo yo, fluctuate, toy
+jigsaw: puzzle piece, clue, interlocking, jigsaw, piece, puzzle
+video_game: video game, controller, entertainment, game, video
+game_die: game die, dice, die, entertainment, game
+slot_machine: slot machine, casino, gamble, gambling, game, machine, slot, slots
+mahjong: mahjong red dragon, dragon, game, mahjong, red
+black_joker: joker, card, game, wildcard
+camera: camera, photo, selfie, snap, tbt, trip, video
+frame_with_picture: framed picture, art, frame, framed, museum, painting, picture
+art: artist palette, art, artist, artsy, arty, colorful, creative, entertainment, museum, painter, painting, palette
+lower_left_crayon: crayon
+sewing_needle: sewing needle, embroidery, needle, sew, sewing, stitches, sutures, tailoring, thread
+thread: thread, needle, sewing, spool, string
+yarn: yarn, ball, crochet, knit
+musical_keyboard: musical keyboard, instrument, keyboard, music, musical, piano
+saxophone: saxophone, instrument, music, sax
+trumpet: trumpet, instrument, music
+guitar: guitar, instrument, music, strat
+banjo: banjo, music, stringed
+violin: violin, instrument, music
+long_drum: long drum, beat, conga, drum, instrument, long, rhythm
+drum_with_drumsticks: drum, drumsticks, music
+maracas: maracas, cha, dance, instrument, music, party, percussion, rattle, shake, shaker
+flute: flute, band, fife, flautist, instrument, marching, music, orchestra, piccolo, pipe, recorder, woodwind
+accordion: accordion, box, concertina, instrument, music, squeeze, squeezebox
+microphone: microphone, karaoke, mic, music, sing, sound
+headphones: headphone, earbud, sound
+studio_microphone: studio microphone, mic, microphone, music, studio
+tv: television, tv, video
+film_frames: film frames, cinema, film, frames, movie
+clapper: clapper board, action, board, clapper, movie
+performing_arts: performing arts, actor, actress, art, arts, entertainment, mask, performing, theater, theatre, thespian
+admission_tickets: admission tickets, admission, ticket, tickets
+iphone: mobile phone, cell, communication, mobile, phone, telephone
+phone: telephone, phone
+pager: pager, communication
+fax: fax machine, communication, fax, machine
+electric_plug: electric plug, electric, electricity, plug
+battery: battery
+low_battery: low battery, battery, drained, electronic, energy, low, power
+floppy_disk: floppy disk, computer, disk, floppy
+cd: optical disk, blu ray, cd, computer, disk, dvd, optical
+computer: laptop, computer, office, pc, personal
+printer: printer, computer
+money_with_wings: money with wings, bank, banknote, bill, billion, cash, dollar, fly, million, money, note, pay, wings
+scales: balance scale, balance, justice, libra, scale, scales, tool, weight, zodiac
+shopping_trolley: shopping cart, cart, shopping, trolley
+shopping_bags: shopping bags, bag, bags, hotel, shopping
+bulb: light bulb, bulb, comic, electric, idea, light
+bricks: brick, bricks, clay, mortar, wall
+couch_and_lamp: couch and lamp, couch, hotel, lamp
+broom: broom, cleaning, sweeping, witch
+soap: soap, bar, bathing, clean, cleaning, lather, soapdish
+basket: basket, farming, laundry, picnic
+socks: socks, stocking
+shirt: t shirt, blue, casual, clothes, clothing, collar, dressed, shirt, shopping, tshirt, weekend
+dress: dress, clothes, clothing, dressed, fancy, shopping
+mortar_board: graduation cap, cap, celebration, clothing, education, graduation, hat, scholar
+crown: crown, clothing, family, king, medieval, queen, royal, royalty, win
+folding_hand_fan: folding hand fan, clack, clap, cool, cooling, dance, fan, flirt, flutter, folding, hand, hot, shy
+handbag: handbag, bag, clothes, clothing, dress, lady, purse, shopping
+ring: ring, diamond, engaged, engagement, married, romance, shiny, sparkling, wedding
+gem: gem stone, diamond, engagement, gem, jewel, money, romance, stone, wedding
+high_heel: high heeled shoe, clothes, clothing, dress, fashion, heel, heels, high heeled, shoe, shoes, shopping, stiletto, woman
+athletic_shoe: running shoe, athletic, clothes, clothing, fast, kick, running, shoe, shoes, shopping, sneaker, tennis
+test_tube: test tube, chemist, chemistry, experiment, lab, science, test, tube
+thermometer: thermometer, weather
+stethoscope: stethoscope, doctor, heart, medicine
+dna: dna, biologist, evolution, gene, genetics, life
+microscope: microscope, experiment, lab, science, tool
+magnet: magnet, attraction, horseshoe, magnetic, negative, positive, shape
+hammer_and_wrench: hammer and wrench, hammer, spanner, tool, wrench
+gear: gear, cog, cogwheel, tool
+chains: chains, chain
+linked_paperclips: linked paperclips, link, linked, paperclip, paperclips
+straight_ruler: straight ruler, angle, edge, math, ruler, straight, straightedge
+wastebasket: wastebasket, can, garbage, trash, waste
+black_nib: black nib, black, nib, pen
+pencil2: pencil
+books: books, book, education, fantasy, knowledge, library, novels, reading, school, study
+card_file_box: card file box, box, card, file
+bar_chart: bar chart, bar, chart, data, graph
+chart_with_upwards_trend: chart increasing, chart, data, graph, growth, increasing, right, trend, up, upward
+chart_with_downwards_trend: chart decreasing, chart, data, decreasing, down, downward, graph, negative, trend
+scissors: scissors, cut, cutting, paper, tool
+newspaper: newspaper, communication, news, paper
+package: package, box, communication, delivery, parcel, shipping
+ballot_box_with_ballot: ballot box with ballot, ballot, box
+watch: watch, clock, time
+mantelpiece_clock: mantelpiece clock, clock, mantelpiece, time
+hourglass: hourglass done, done, hourglass, sand, time, timer
+hourglass_flowing_sand: hourglass not done, done, flowing, hourglass, hours, not, sand, timer, waiting, yolo
+alarm_clock: alarm clock, alarm, clock, hours, hrs, late, time, waiting
+bell: bell, break, church, sound
+mega: megaphone, cheering, sound
+mag_right: magnifying glass tilted right, contact, glass, lab, magnifying, right, right pointing, science, search, tilted, tool
+crystal_ball: crystal ball, ball, crystal, fairy, fairytale, fantasy, fortune, future, magic, tale, tool
+nazar_amulet: nazar amulet, amulet, bead, blue, charm, evil eye, nazar, talisman
+amphora: amphora, aquarius, cooking, drink, jug, tool, weapon, zodiac
+shovel: shovel, bury, dig, garden, hole, plant, scoop, snow, spade
+mouse_trap: mouse trap, bait, cheese, lure, mouse, mousetrap, snare, trap
+old_key: old key, clue, key, lock, old
+lock: locked, closed, lock, private
+aries: aries, horoscope, ram, zodiac
+taurus: taurus, bull, horoscope, ox, zodiac
+gemini: gemini, horoscope, twins, zodiac
+cancer: cancer, crab, horoscope, zodiac
+leo: leo, horoscope, lion, zodiac
+virgo: virgo, horoscope, zodiac
+libra: libra, balance, horoscope, justice, scales, zodiac
+scorpius: scorpio, horoscope, scorpion, scorpius, zodiac
+sagittarius: sagittarius, archer, horoscope, zodiac
+capricorn: capricorn, goat, horoscope, zodiac
+aquarius: aquarius, bearer, horoscope, water, zodiac
+pisces: pisces, fish, horoscope, zodiac
+ophiuchus: ophiuchus, bearer, serpent, snake, zodiac
+exclamation: red exclamation mark, bang, exclamation, mark, punctuation, red
+question: red question mark, mark, punctuation, question, red
+interrobang: exclamation question mark, exclamation, interrobang, mark, punctuation, question
+sos: sos button, button, help, sos
+hotsprings: hot springs, hot, hotsprings, springs, steaming
+mobile_phone_off: mobile phone off, cell, mobile, off, phone, telephone
+speaker: speaker low volume, low, soft, sound, speaker, volume
+notes: musical notes, music, musical, note, notes, sound
+radioactive_sign: radioactive, sign
+biohazard_sign: biohazard, sign
+warning: warning, caution
+recycle: recycling symbol, recycle, recycling, symbol
+white_check_mark: check mark button, button, check, checked, checkmark, complete, completed, done, fixed, mark, tick
+new: new button, button, new
+free: free button, button, free
+up: button, mark, up
+ok: ok button, button, ok, okay
+cool: cool button, button, cool
+peace_symbol: peace symbol, healing, peace, peaceful, symbol
+yin_yang: yin yang, difficult, lives, religion, tao, taoist, total, yang, yin, yinyang
+infinity: infinity, forever, unbounded, universal
+copyright: copyright
+registered: registered
+spades: spade suit, card, game, spade, suit
+right_anger_bubble: right anger bubble, anger, angry, balloon, bubble, mad, right
+speech_balloon: speech balloon, balloon, bubble, comic, dialog, message, sms, speech, talk, text, typing

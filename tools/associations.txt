@@ -118,7 +118,7 @@ cat + space_invader: arcade retro game gaming pixel alien video
 cat + robot_face: automaton machine android cyborg mechanical ai bot droid
 cat + japanese_ogre: hellish demon oni monster devil angry mask scary
 cat + jack_o_lantern: halloween pumpkin spooky october carved trick treat
-cat + smiling_imp: hellish devil demon mischief evil naughty wicked horns
+cat + smiling_imp: hellish devil demon mischief evil naughty wicked horns cackle hehe mwahaha scheming
 cat + imp: hellish devil demon angry evil wicked horns grumpy
 cat + skull: cranium halloween death dead skeleton bones pirate poison danger
 cat + eyes: staring looking watching peeking shifty observing glance

@@ -1625,12 +1625,12 @@ cat fortune teller => crystal_ball
 cat ancient greece => amphora
 cat keyhole => lock
 
-## fresh2 = 263
+## fresh2 = 264
 # A second batch, written after associations.txt: harder words, sayings and names. 174
 # passed before word vectors (nearby.txt), 199 after, 206 with the dictionary's phrases and
 # 210 with group words (kinds.txt): up to there no word was added anywhere to make a line
 # here pass. Its misses were then read before sayings.txt was written, which is why it
-# jumps to 263, so it no longer measures words nobody planned for. Do not fix a failure
+# jumps to 264, so it no longer measures words nobody planned for. Do not fix a failure
 # here by adding that one word somewhere; fix the kind of failure, then write a new batch.
 cat conjurer => magic_wand
 cat jubilant => grinning, smiley, smile, grin, laughing, partying_face

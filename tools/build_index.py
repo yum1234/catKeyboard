@@ -3,8 +3,8 @@
 Usage: python tools/build_index.py path/to/metadata.json
 Source: https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json
 The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings are u16 length
-+ ASCII). Also packs looks.txt, captions.txt, colors.txt, kinds.txt, associations.txt,
-synonyms.txt, sayings.txt, related.txt and nearby.txt from this folder.
++ ASCII). Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
+associations.txt, synonyms.txt, sayings.txt, related.txt and nearby.txt from this folder.
 """
 import json
 import re
@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 LOOKS = Path(__file__).with_name("looks.txt")
+KEYWORDS = Path(__file__).with_name("keywords.txt")
 CAPTIONS = Path(__file__).with_name("captions.txt")
 COLORS = Path(__file__).with_name("colors.txt")
 KINDS = Path(__file__).with_name("kinds.txt")
@@ -54,6 +55,14 @@ for line in LOOKS.read_text(encoding="utf-8").splitlines():
 unknown = looks.keys() - {e["alt"] for e in emojis}
 if unknown:
     sys.exit(f"looks.txt names emojis that don't exist: {sorted(unknown)}")
+# Every word for an emoji: the ones it came with, ours, and the ones other projects list.
+keywords = {e["alt"]: [k.lower() for k in e["keywords"]] + looks.get(e["alt"], []) for e in emojis}
+if KEYWORDS.exists():
+    for line in KEYWORDS.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            name, _, more = line.partition(":")
+            if name in keywords:
+                keywords[name] += [k.strip() for k in more.split(",")]
 
 combos = {}
 for e in emojis:
@@ -77,7 +86,7 @@ out += struct.pack(">H", len(dates)) + b"".join(text(d) for d in dates)
 out += struct.pack(">H", len(emojis))
 for e in emojis:
     out += text(e["emojiCodepoint"]) + text(e["alt"].lower())
-    out += text("|".join(dict.fromkeys([k.lower() for k in e["keywords"]] + looks.get(e["alt"], []))))
+    out += text("|".join(dict.fromkeys(keywords[e["alt"]])))
 out += struct.pack(">I", len(rows))
 out += struct.pack(f">{len(rows)}H", *(r[0] for r in rows))
 out += struct.pack(f">{len(rows)}H", *(r[1] for r in rows))
@@ -158,7 +167,7 @@ for path, first in ((RELATED, 0), (NEARBY, 4)):
 # Sayings and names go in front of what the dictionary has for the same phrase.
 vocabulary = set(split(" ".join(groups)))
 for e in emojis:
-    vocabulary.update(split(e["alt"]), split(" ".join(e["keywords"] + looks.get(e["alt"], []))))
+    vocabulary.update(split(e["alt"]), split(" ".join(keywords[e["alt"]])))
 for i, words in captions.items():
     vocabulary.update(split(f"{words} {associations.get(i, '')} {kinds.get(i, '')}"))
 sayings = skipped = 0
@@ -177,7 +186,7 @@ for i, words in captions.items():
     has[i] = set(split(f"{words} {associations.get(i, '')} {kinds.get(i, '')}"))
     pair = [emojis[n] for n in rows[i][:2]]
     for e in pair:
-        has[i].update(split(e["alt"]), split(" ".join(e["keywords"] + looks.get(e["alt"], []))))
+        has[i].update(split(e["alt"]), split(" ".join(keywords[e["alt"]])))
     named[i] = [w for e in pair if e["alt"] != "cat" for w in split(e["alt"])] or ["cat"]
 image = {"_".join(words): i for i, words in named.items()}
 described = {}  # word -> how many descriptions have it

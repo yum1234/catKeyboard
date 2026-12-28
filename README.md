@@ -66,6 +66,10 @@ The search code exists twice, in `EmojiIndex.kt` and `EmojiIndex.swift`, with th
 Everything the search knows is in text files in `tools/`:
 
 - `looks.txt`: words for an emoji, shared by every image made from it
+- `keywords.txt`: the words Unicode lists for each emoji ("bae", "yikes", "nectarine"), which
+  are what phone keyboards search. Written by `emoji_keywords.py` from
+  [CLDR](https://cldr.unicode.org/), whose licence is in
+  `app/src/main/assets/UNICODE-LICENSE.txt`
 - `captions.txt`: what one specific image shows, then other words for it
 - `associations.txt`: what that image brings to mind (a hive for the bee); counts for less
 - `colors.txt`: the colours of each cat image, measured by `image_colors.py`
@@ -94,5 +98,7 @@ worse fails the build. Most sections pass in full only because their misses were
 to improve the search. The honest numbers are how each batch scored when it was first
 written, which its comment records: 97% for descriptions of what an image looks like
 (`glimpse`), and about seven in ten for sayings and names that nobody had listed (`fresh3`).
+Unicode's keywords were a test nobody here wrote: 78% of them found the cat image made with
+their emoji before they were added to the index.
 
 The images are Google's artwork; this project has no license to redistribute them.
