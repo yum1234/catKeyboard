@@ -177,7 +177,7 @@ class EmojiIndexTest {
             if (line.isEmpty() || line.startsWith("#")) continue
             val query = line.substringBefore("=>").trim()
             val wanted = line.substringAfter("=>").trim()
-            val names = wanted.removePrefix("all:").split(',').map { it.trim() }
+            val names = wanted.removePrefix("all:").removePrefix("first:").split(',').map { it.trim() }
             val labels = names.flatMap { listOf("cat + $it", "$it + cat") }.toSet()
             val results = index.search(query)
             val place: Int
@@ -188,7 +188,11 @@ class EmojiIndexTest {
                 ok = names.all { "cat + $it" in first || "$it + cat" in first }
             } else {
                 place = results.indexOfFirst { it.label in labels }
-                ok = place in 0 until if (names.size == 1) 10 else 3
+                ok = place in 0 until when {
+                    wanted.startsWith("first:") -> 1 // nothing may come before it
+                    names.size == 1 -> 10
+                    else -> 3
+                }
             }
             if (ok) {
                 passed[section] = (passed[section] ?: 0) + 1
@@ -196,7 +200,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 13)
+        assertTrue(expected.size >= 14)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

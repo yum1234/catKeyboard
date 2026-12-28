@@ -77,6 +77,7 @@ final class EmojiIndex {
         static let adjacent = 40
         static let adjacentMax = 2
         static let adjacentMin = 50
+        static let wholePair = 1600 // more than any description can score
         static let wholeName = 1300
         static let wholePhrase = 1250
         static let weightBase = 2
@@ -96,6 +97,7 @@ final class EmojiIndex {
     private let related: [UInt8] // sorted "word:same;kind of;looser;definition;goes with\n"
 
     private let nameKey: [[String]]
+    private let nameWords: [Set<String>]
     private let captionLead: [String] // the first phrase of each description
     private let codeId: [String: Int]
     private let phrases: [Set<String>]
@@ -162,6 +164,7 @@ final class EmojiIndex {
         related = r.take(relatedCount)
 
         let nameKey = names.map { EmojiIndex.words($0).filter { !EmojiIndex.filler.contains($0) } }
+        let nameWords = names.map { Set(EmojiIndex.words($0).filter { !EmojiIndex.glue.contains($0) }) }
         phrases = keywords.map { list in Set(list.map { EmojiIndex.words($0).joined(separator: " ") }) }
 
         var emojiWords: [String: [Int: Int]] = [:]
@@ -242,6 +245,7 @@ final class EmojiIndex {
         self.right = right
         self.captionRows = captionRows
         self.nameKey = nameKey
+        self.nameWords = nameWords
         self.vocab = vocab.map { Array($0.utf8) }
         self.vocabId = vocabId
         self.lexicon = lexicon
@@ -820,6 +824,18 @@ final class EmojiIndex {
             if matched == need { score += K.all + (inCaption == need ? K.caption : 0) }
             best[i] = max(best[i], score)
         }
+
+        // The query is the names of both halves of an image and nothing more: "cat with a
+        // crown" is cat + crown, but "cat on the house" is not cat + house.
+        let said = Set(words.filter { !EmojiIndex.glue.contains($0) })
+        let part = nameWords.map { !$0.isEmpty && $0.isSubset(of: said) }
+        for i in best.indices {
+            let l = left[i]
+            let r = right[i]
+            if part[l] && part[r] && said.isSubset(of: nameWords[l].union(nameWords[r])) {
+                best[i] = max(best[i], K.wholePair)
+            }
+        }
     }
 
     // MARK: - Words
@@ -867,6 +883,9 @@ final class EmojiIndex {
     ).split(separator: " ").map(String.init))
 
     /// Position words: they count a little, and an image is not marked down for lacking them.
+    /// Words that may sit between the names of two emojis.
+    private static let glue: Set<String> = ["a", "an", "the", "with", "and"]
+
     private static let weak = Set((
         "inside into onto under underneath over above behind around beside next near front "
             + "top through out off"

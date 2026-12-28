@@ -41,6 +41,7 @@ class EmojiIndex private constructor(
     private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean)
 
     private val nameKey = names.map { n -> words(n).filter { it !in FILLER } }
+    private val nameWords = names.map { n -> words(n).filter { it !in GLUE }.toSet() }
     private val captionLead = captionTexts.map { it.substringBefore(';').substringBefore(',').trim() }
     private val codeId = codes.withIndex().associate { it.value to it.index }
     private val phrases = keywords.map { list -> list.map { words(it).joinToString(" ") }.toSet() }
@@ -633,6 +634,18 @@ class EmojiIndex private constructor(
             if (matched == need) score += ALL + if (inCaption == need) CAPTION else 0
             best[i] = maxOf(best[i], score)
         }
+
+        // The query is the names of both halves of an image and nothing more: "cat with a
+        // crown" is cat + crown, but "cat on the house" is not cat + house.
+        val said = words.filter { it !in GLUE }.toSet()
+        val part = BooleanArray(names.size) { nameWords[it].isNotEmpty() && said.containsAll(nameWords[it]) }
+        for (i in best.indices) {
+            val l = left[i]
+            val r = right[i]
+            if (part[l] && part[r] && said.all { it in nameWords[l] || it in nameWords[r] }) {
+                best[i] = maxOf(best[i], WHOLE_PAIR)
+            }
+        }
     }
 
     companion object {
@@ -674,6 +687,7 @@ class EmojiIndex private constructor(
         private const val ADJACENT = 40
         private const val ADJACENT_MAX = 2
         private const val ADJACENT_MIN = 50
+        private const val WHOLE_PAIR = 1600 // more than any description can score
         private const val WHOLE_NAME = 1300
         private const val WHOLE_PHRASE = 1250
         private const val WEIGHT_BASE = 2
@@ -752,6 +766,9 @@ class EmojiIndex private constructor(
                 "there here just really also too than then them they he she we us am do does did " +
                 "can could would should will get gets got going being been were have had about im"
             ).split(' ').toSet()
+
+        /** Words that may sit between the names of two emojis. */
+        private val GLUE = setOf("a", "an", "the", "with", "and")
 
         /** Position words: they count a little, and an image is not marked down for lacking them. */
         private val WEAK = (

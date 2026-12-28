@@ -196,6 +196,8 @@ final class EmojiIndexTests: XCTestCase {
             var wanted = halves[1].trimmingCharacters(in: .whitespaces)
             let every = wanted.hasPrefix("all:") // the whole group has to be near the top
             if every { wanted = String(wanted.dropFirst(4)) }
+            let first = wanted.hasPrefix("first:") // nothing may come before it
+            if first { wanted = String(wanted.dropFirst(6)) }
             let names = wanted.components(separatedBy: ",").map { $0.trimmingCharacters(in: .whitespaces) }
             var labels = Set<String>()
             for name in names {
@@ -205,18 +207,18 @@ final class EmojiIndexTests: XCTestCase {
             let results = index.search(query)
             var ok = false
             if every {
-                let first = Set(results.prefix(names.count + 10).map { $0.label })
+                let top = Set(results.prefix(names.count + 10).map { $0.label })
                 ok = true
-                for name in names where !first.contains("cat + \(name)") && !first.contains("\(name) + cat") {
+                for name in names where !top.contains("cat + \(name)") && !top.contains("\(name) + cat") {
                     ok = false
                 }
             } else {
                 let place = results.firstIndex { labels.contains($0.label) } ?? -1
-                ok = place >= 0 && place < (names.count == 1 ? 10 : 3)
+                ok = place >= 0 && place < (first ? 1 : names.count == 1 ? 10 : 3)
             }
             if ok { passed[section, default: 0] += 1 }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 13)
+        XCTAssertGreaterThanOrEqual(expected.count, 14)
         XCTAssertEqual(passed, expected)
     }
 }
