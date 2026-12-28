@@ -405,3 +405,4 @@ lets go, lets do this, bring it on, game on, ready to go, im ready, born ready: 
 im in, count me in, sounds like a plan, im down, lets do it, its a deal: =1 =white_check_mark =ok
 im sorry, my bad, forgive me, i apologise, i apologize, so sorry, my mistake: =pleading_face =pensive =sweat_smile
 thank you so much, thanks a lot, much appreciated, thanks a million, thanks a bunch, many thanks: =pray =bouquet =hugging_face
+gulp: =cold_sweat =fearful =grimacing

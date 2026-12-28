@@ -1095,7 +1095,7 @@ cat forever => infinity
 cat shouting bubble => right_anger_bubble
 cat chat bubble => speech_balloon
 
-## unseen = 205
+## unseen = 207
 # Words chosen because the descriptions did NOT contain them when this list was written,
 # to see how well synonyms and spelling fixes cope with vocabulary nobody planned for.
 # 65 of 216 passed then. Its failures were read while adding the dictionary and widening
@@ -1625,13 +1625,15 @@ cat fortune teller => crystal_ball
 cat ancient greece => amphora
 cat keyhole => lock
 
-## fresh2 = 264
+## fresh2 = 273
 # A second batch, written after associations.txt: harder words, sayings and names. 174
 # passed before word vectors (nearby.txt), 199 after, 206 with the dictionary's phrases and
 # 210 with group words (kinds.txt): up to there no word was added anywhere to make a line
 # here pass. Its misses were then read before sayings.txt was written, which is why it
-# jumps to 264, so it no longer measures words nobody planned for. Do not fix a failure
-# here by adding that one word somewhere; fix the kind of failure, then write a new batch.
+# jumps to 264, so it no longer measures words nobody planned for. The 9 after that came
+# from changing the word vectors behind nearby.txt (GloVe to ConceptNet Numberbatch), with
+# no word added for any line. Do not fix a failure here by adding that one word somewhere;
+# fix the kind of failure, then write a new batch.
 cat conjurer => magic_wand
 cat jubilant => grinning, smiley, smile, grin, laughing, partying_face
 cat guffaw => joy, rolling_on_the_floor_laughing, laughing

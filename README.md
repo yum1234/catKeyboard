@@ -82,9 +82,11 @@ Everything the search knows is in text files in `tools/`:
   that mean the same or name the kind of thing it is. Written by `wordnet_related.py` from
   [WordNet](https://wordnet.princeton.edu/), whose licence is in
   `app/src/main/assets/WORDNET-LICENSE.txt`
-- `nearby.txt`: for 36,000 words the index lacks, the words above that turn up in the same
-  sentences (coffee for "barista"). Written by `vector_related.py` from the public-domain
-  [GloVe](https://nlp.stanford.edu/projects/glove/) word vectors
+- `nearby.txt`: for 64,000 words the index lacks, the words above that go with them (coffee
+  for "barista", a cowboy for "lasso"). Written by `vector_related.py` from
+  [ConceptNet Numberbatch](https://github.com/commonsense/conceptnet-numberbatch) word
+  vectors, which are under CC BY-SA 4.0, so this file and the part of the index made from it
+  are too: `app/src/main/assets/NUMBERBATCH-LICENSE.txt`
 
 After editing, download [metadata.json](https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json)
 (about 100 MB) and run `python tools/build_index.py metadata.json`. If you added words that

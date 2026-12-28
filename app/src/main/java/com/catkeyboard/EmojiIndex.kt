@@ -284,7 +284,9 @@ class EmojiIndex private constructor(
         for ((k, q) in keys(w).entries.sortedWith(compareBy({ -it.value }, { it.key }))) {
             if (q < STEM) continue
             val entry = relatedTo(k) ?: continue
-            real = true
+            // A word the dictionary or a saying has is a real word; one that only the word
+            // vectors have may be a misspelling they picked up.
+            real = entry.take(4).any { it.isNotEmpty() } || entry.size > 5 && entry[5].isNotEmpty()
             addRelated(entry, if (known) RELATED_KNOWN else RELATED, q, alts)
             break
         }

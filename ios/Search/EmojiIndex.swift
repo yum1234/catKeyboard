@@ -433,7 +433,9 @@ final class EmojiIndex {
         }
         for form in forms where form.value >= K.stem {
             guard let entry = relatedTo(form.key) else { continue }
-            real = true
+            // A word the dictionary or a saying has is a real word; one that only the word
+            // vectors have may be a misspelling they picked up.
+            real = entry.prefix(4).contains { !$0.isEmpty } || (entry.count > 5 && !entry[5].isEmpty)
             addRelated(entry, known ? K.relatedKnown : K.related, form.value, &alts)
             break
         }

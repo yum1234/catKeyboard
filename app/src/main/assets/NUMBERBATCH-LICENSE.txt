@@ -1,0 +1,18 @@
+The search index (kitchen.bin) contains a list of words that go with other words, taken
+from the semantic vectors of ConceptNet Numberbatch 19.08, by Luminoso Technologies, Inc.
+https://github.com/commonsense/conceptnet-numberbatch
+
+That list (tools/nearby.txt in the source, and the part of kitchen.bin packed from it) is an
+adaptation of ConceptNet Numberbatch and may be redistributed or modified under the terms of
+the Creative Commons Attribution-ShareAlike 4.0 International licence:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+ConceptNet Numberbatch is described in:
+Robyn Speer, Joshua Chin and Catherine Havasi (2017). "ConceptNet 5.5: An Open Multilingual
+Graph of General Knowledge." In proceedings of AAAI 2017.
+
+It includes data from ConceptNet 5 (https://conceptnet.io), which draws on Wiktionary, Open
+Mind Common Sense, WordNet, DBPedia and other sources; from GloVe by Jeffrey Pennington,
+Richard Socher and Christopher Manning; from word2vec by Tomas Mikolov and Google Research;
+and from parallel text from OpenSubtitles 2016 (http://opus.lingfil.uu.se/OpenSubtitles2016.php),
+analysed using fastText by Piotr Bojanowski, Edouard Grave, Armand Joulin and Tomas Mikolov.
