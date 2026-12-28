@@ -3,6 +3,7 @@ package com.catkeyboard
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
+import android.content.res.Configuration
 import android.graphics.Color
 import android.inputmethodservice.InputMethodService
 import android.net.Uri
@@ -28,23 +29,28 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /** Searches Emoji Kitchen, inserts the chosen image, then returns to the previous keyboard. */
 class CatKeyboardService : InputMethodService() {
     private val main = Handler(Looper.getMainLooper())
-    private val searcher = Executors.newSingleThreadExecutor()
     private val downloader = Executors.newFixedThreadPool(6)
     private val sender = Executors.newSingleThreadExecutor()
     private lateinit var images: ImageStore
     private val prefs by lazy { getSharedPreferences("recents", MODE_PRIVATE) }
     private val picks by lazy { Picks(prefs.getString("picks", "").orEmpty().split('\n')) } // main thread
 
-    private var index: EmojiIndex? = null // only touched on the searcher thread
     private var query = ""
     private var typed = "" // the last search typed by hand, not one borrowed from an image
     @Volatile private var searchId = 0
+    @Volatile private var destroyed = false
     private var inputId = 0
+    private var sending = false // an image is being fetched for the chat
+    private var leaving = false // the previous keyboard has been asked for
+    private var turning = false // the views are being built again for a turned phone
+    private var warned = false // the user has been told that images are not loading
+    private var status: Int? = null
     private var results: List<Combo> = emptyList()
 
     private var queryView: TextView? = null
@@ -59,10 +65,23 @@ class CatKeyboardService : InputMethodService() {
     }
 
     override fun onDestroy() {
-        searcher.shutdownNow()
+        destroyed = true
+        inputId++ // nothing still on its way may be delivered
+        searchId++
+        main.removeCallbacksAndMessages(null)
         downloader.shutdownNow()
         sender.shutdownNow()
         super.onDestroy()
+    }
+
+    /** Turning the phone builds the views again; the search that was typed stays. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        turning = true
+        try {
+            super.onConfigurationChanged(newConfig)
+        } finally {
+            turning = false
+        }
     }
 
     override fun onEvaluateFullscreenMode() = false
@@ -74,7 +93,10 @@ class CatKeyboardService : InputMethodService() {
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
-        if (!restarting) {
+        if (!restarting && !turning) {
+            sending = false
+            leaving = false
+            warned = false
             keysView?.visibility = View.VISIBLE
             setQuery("")
         }
@@ -83,6 +105,7 @@ class CatKeyboardService : InputMethodService() {
     // ---- Search ----
 
     private fun setQuery(text: String, byHand: Boolean = true) {
+        if (destroyed) return
         query = text
         queryView?.text = text
         if (byHand) typed = text
@@ -92,7 +115,13 @@ class CatKeyboardService : InputMethodService() {
         if (results.isEmpty()) showStatus(R.string.loading)
         searcher.execute {
             if (id != searchId) return@execute // a newer keystroke is already queued
-            val index = index ?: EmojiIndex.load(assets.open("kitchen.bin")).also { index = it }
+            val index = try {
+                index ?: EmojiIndex.load(applicationContext.assets.open("kitchen.bin")).also { index = it }
+            } catch (e: Exception) { // an install that lost its index, or has half of one
+                Log.e(TAG, "Could not read the search index", e)
+                main.post { if (id == searchId) showStatus(R.string.index_failed) }
+                return@execute
+            }
             val found = if (text.isBlank()) {
                 (index.find(recents()) + index.search("cat")).distinctBy { it.id }
             } else {
@@ -119,13 +148,17 @@ class CatKeyboardService : InputMethodService() {
     }
 
     private fun showStatus(message: Int?) {
+        status = message
         statusView?.text = message?.let { getString(it) }.orEmpty()
     }
 
     private fun recents() =
         prefs.getString("ids", "").orEmpty().split(',').filter { it.isNotEmpty() }
 
-    private fun remember(combo: Combo) {
+    private fun remember(combo: Combo, typed: String) {
+        // A field that asks keyboards not to learn from it, as a private browser tab does.
+        val options = currentInputEditorInfo?.imeOptions ?: 0
+        if (options and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0) return
         val ids = (listOf(combo.id) + recents()).distinct().take(24)
         picks.add(combo.id, typed)
         prefs.edit()
@@ -137,7 +170,10 @@ class CatKeyboardService : InputMethodService() {
     // ---- Sending ----
 
     private fun send(combo: Combo) {
+        if (sending || leaving || destroyed) return // a second tap: one image is already on its way
+        sending = true
         val id = inputId
+        val words = typed // as it is now: a slow download leaves time to type more
         val accepted = currentInputEditorInfo?.contentMimeTypes.orEmpty()
         val type = when {
             STICKER in accepted -> STICKER
@@ -149,19 +185,23 @@ class CatKeyboardService : InputMethodService() {
                 if (type == STICKER) images.sticker(combo) else images.png(combo)
             } catch (e: IOException) {
                 Log.w(TAG, "Could not fetch ${combo.url}", e)
-                main.post { toast(R.string.download_failed) }
+                main.post {
+                    sending = false
+                    if (id == inputId) toast(R.string.download_failed)
+                }
                 return@execute
             }
             main.post {
+                sending = false
                 // Don't drop the image into a different chat if the user has moved on.
-                if (id == inputId) deliver(combo, file, type)
+                if (id == inputId) deliver(combo, file, type, words)
             }
         }
     }
 
-    private fun deliver(combo: Combo, file: File, type: String?) {
+    private fun deliver(combo: Combo, file: File, type: String?, typed: String) {
         val uri = FileProvider.getUriForFile(this, "$packageName.images", file)
-        remember(combo)
+        remember(combo, typed)
         if (type == null || !commit(uri, combo.label, type)) {
             val clip = ClipData.newUri(contentResolver, combo.label, uri)
             getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
@@ -177,6 +217,10 @@ class CatKeyboardService : InputMethodService() {
     }
 
     private fun goBack() {
+        if (leaving) return // asking twice would come straight back here
+        leaving = true
+        inputId++ // an image still on its way is no longer wanted
+        main.postDelayed({ leaving = false }, 1500) // in case the other keyboard never comes
         if (!switchToPreviousInputMethod()) {
             getSystemService(InputMethodManager::class.java).showInputMethodPicker()
         }
@@ -247,6 +291,7 @@ class CatKeyboardService : InputMethodService() {
         grid = gridView
         statusView = status
         keysView = keys
+        showStatus(this.status) // what it said before the phone was turned
 
         val content = FrameLayout(this).apply {
             addView(gridView)
@@ -302,7 +347,7 @@ class CatKeyboardService : InputMethodService() {
                 setPadding(dp(5), dp(5), dp(5), dp(5))
                 setBackgroundColor(Color.TRANSPARENT)
             }
-            view.contentDescription = combo.label
+            view.contentDescription = combo.label.replace('_', ' ')
             if (view.tag == combo && view.drawable != null) return view
             view.tag = combo
             view.setImageBitmap(images.cachedThumb(combo))
@@ -317,7 +362,13 @@ class CatKeyboardService : InputMethodService() {
                 main.post { if (view.tag == combo) view.setImageBitmap(bitmap) }
             } catch (e: IOException) {
                 Log.w(TAG, "Could not load ${combo.url}", e)
-                main.post { if (view.tag == combo) view.tag = null } // retry on next bind
+                main.post {
+                    if (view.tag == combo) view.tag = null // retry on next bind
+                    if (!warned && !destroyed) { // once, or a grid of blanks explains nothing
+                        warned = true
+                        toast(R.string.download_failed)
+                    }
+                }
             }
         }
     }
@@ -327,5 +378,10 @@ class CatKeyboardService : InputMethodService() {
         const val PNG = "image/png"
         const val STICKER = "image/webp.wasticker" // WhatsApp's sticker type
         const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
+
+        // Kept for as long as Android keeps the app in memory. Every visit to the keyboard is a
+        // new service, and reading the index again each time would show "Loading…" each time.
+        val searcher: ExecutorService = Executors.newSingleThreadExecutor()
+        var index: EmojiIndex? = null // only touched on the searcher thread
     }
 }

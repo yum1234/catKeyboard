@@ -18,6 +18,8 @@ targets:
       properties:
         CFBundleDisplayName: catKeyboard
         UILaunchScreen: {}
+        UIApplicationSceneManifest: # as Xcode's own SwiftUI template has it
+          UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft

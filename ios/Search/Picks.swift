@@ -34,9 +34,17 @@ struct Picks {
     func first(_ typed: String) -> [String] {
         let all = Self.tokens(typed)
         let open = typed.lowercased().unicodeScalars.last.map(Self.isWordLetter) ?? false
-        let whole = (open ? Array(all.dropLast()) : all).filter { !Self.skip.contains($0) }
+        var whole = (open ? Array(all.dropLast()) : all).filter { !Self.skip.contains($0) }
         var start: String?
-        if open, let last = all.last, last.count >= Self.start, !Self.skip.contains(last) { start = last }
+        if open, let last = all.last, !Self.skip.contains(last) {
+            if last.count >= Self.start {
+                start = last
+            } else if whole.isEmpty {
+                // Too few letters to go by as the start of a word. After other words it is
+                // left out, as a word only just begun; alone it is taken as the whole word: "ok".
+                whole = [last]
+            }
+        }
         if whole.isEmpty && start == nil { return [] }
         var out: [String] = []
         for pick in picks {

@@ -38,8 +38,14 @@ class Picks(saved: List<String> = emptyList()) {
     fun first(typed: String): List<String> {
         val all = tokens(typed)
         val open = typed.lastOrNull()?.lowercaseChar()?.let { it in 'a'..'z' || it in '0'..'9' } == true
-        val whole = (if (open) all.dropLast(1) else all).filter { it !in SKIP }
-        val start = if (open) all.last().takeIf { it.length >= START && it !in SKIP } else null
+        var whole = (if (open) all.dropLast(1) else all).filter { it !in SKIP }
+        var start = if (open) all.last().takeIf { it !in SKIP } else null
+        if (start != null && start.length < START) {
+            // Too few letters to go by as the start of a word. After other words it is left
+            // out, as a word only just begun; alone it is taken as the whole word: "ok".
+            if (whole.isEmpty()) whole = listOf(start)
+            start = null
+        }
         if (whole.isEmpty() && start == null) return emptyList()
         return picks
             .filter { p -> whole.all { it in p.words } && (start == null || p.words.any { it.startsWith(start) }) }

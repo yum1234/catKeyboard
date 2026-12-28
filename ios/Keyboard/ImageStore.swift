@@ -7,6 +7,7 @@ final class ImageStore {
     private let dir: URL
     private let thumbs = NSCache<NSString, UIImage>()
     private let session: URLSession
+    private var waiting: [String: [(URL?) -> Void]] = [:] // downloads under way; main queue only
 
     init() {
         dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
@@ -24,19 +25,28 @@ final class ImageStore {
     }
 
     /// Calls back on the main queue with the PNG file, or nil if it couldn't be downloaded.
+    /// Call it on the main queue.
     func png(_ combo: Combo, completion: @escaping (URL?) -> Void) {
-        let file = dir.appendingPathComponent(combo.fileName)
+        let name = combo.fileName
+        let file = dir.appendingPathComponent(name)
         if FileManager.default.fileExists(atPath: file.path) {
             completion(file)
             return
         }
-        session.downloadTask(with: combo.url) { temp, response, _ in
+        if waiting[name] != nil { // typing redraws the grid: do not ask for the same image twice
+            waiting[name]?.append(completion)
+            return
+        }
+        waiting[name] = [completion]
+        session.downloadTask(with: combo.url) { [weak self] temp, response, _ in
             var saved: URL?
             if let temp, (response as? HTTPURLResponse)?.statusCode == 200 {
                 try? FileManager.default.removeItem(at: file)
                 if (try? FileManager.default.moveItem(at: temp, to: file)) != nil { saved = file }
             }
-            DispatchQueue.main.async { completion(saved) }
+            DispatchQueue.main.async {
+                for waiter in self?.waiting.removeValue(forKey: name) ?? [] { waiter(saved) }
+            }
         }.resume()
     }
 
@@ -45,6 +55,10 @@ final class ImageStore {
         png(combo) { [thumbs] file in
             guard let file else {
                 completion(nil)
+                return
+            }
+            if let made = thumbs.object(forKey: combo.fileName as NSString) {
+                completion(made) // another cell asked for it first
                 return
             }
             DispatchQueue.global(qos: .userInitiated).async {

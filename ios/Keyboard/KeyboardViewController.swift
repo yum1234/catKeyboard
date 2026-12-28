@@ -6,9 +6,14 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
     UICollectionViewDelegate {
     private static let hint = "Search: cat, cat + fire, sad"
 
-    private let images = ImageStore()
-    private let searchQueue = DispatchQueue(label: "search", qos: .userInitiated)
-    private var index: EmojiIndex? // only touched on searchQueue
+    // One of each for the whole keyboard process. iOS makes a new controller each time the
+    // keyboard comes up, and a keyboard has too little memory for a second index.
+    private static let store = ImageStore()
+    private static let searchQueue = DispatchQueue(
+        label: "search", qos: .userInitiated, autoreleaseFrequency: .workItem)
+    private static var index: EmojiIndex? // only touched on searchQueue
+    private var images: ImageStore { KeyboardViewController.store }
+    private var pending: DispatchWorkItem? // the search waiting its turn
     private var query = ""
     private var typed = "" // the last search typed by hand, not one borrowed from an image
     private lazy var picks = Picks(UserDefaults.standard.stringArray(forKey: "picks") ?? [])
@@ -45,19 +50,20 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         buildViews()
         height.priority = UILayoutPriority(999)
         height.isActive = true
-        searchQueue.async { [images] in images.trim() }
+        DispatchQueue.global(qos: .utility).async { KeyboardViewController.store.trim() }
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        keys.isHidden = false
+        showLetters(true)
         setQuery("")
     }
 
     override func viewWillLayoutSubviews() {
         let wide = traitCollection.verticalSizeClass == .compact
         height.constant = wide ? 260 : 390
-        rowHeights.forEach { $0.constant = wide ? 30 : 42 }
+        // On its side: 28 leaves the results room for one whole row.
+        rowHeights.forEach { $0.constant = wide ? 28 : 42 }
         super.viewWillLayoutSubviews()
     }
 
@@ -82,12 +88,20 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         // What was chosen for these words before goes first.
         let chosen = byHand ? picks.first(text) : []
         if results.isEmpty { statusLabel.text = "Loading…" }
-        searchQueue.async { [weak self] in
-            guard let self else { return }
-            if self.index == nil, let file = Bundle.main.url(forResource: "kitchen", withExtension: "bin") {
-                self.index = try? EmojiIndex(data: Data(contentsOf: file))
+        pending?.cancel() // a search that has not started is no longer wanted
+        let work = DispatchWorkItem { [weak self] in
+            if KeyboardViewController.index == nil,
+               let file = Bundle.main.url(forResource: "kitchen", withExtension: "bin"),
+               let data = try? Data(contentsOf: file, options: .mappedIfSafe) {
+                KeyboardViewController.index = try? EmojiIndex(data: data)
             }
-            guard let index = self.index else { return }
+            guard let index = KeyboardViewController.index else {
+                DispatchQueue.main.async {
+                    guard let self, id == self.searchID else { return }
+                    self.statusLabel.text = "The search index could not be read. Install catKeyboard again."
+                }
+                return
+            }
             var found: [Combo]
             if text.trimmingCharacters(in: .whitespaces).isEmpty {
                 var seen = Set<String>()
@@ -97,20 +111,22 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
                 found = (index.find(chosen) + index.search(text)).filter { seen.insert($0.id).inserted }
             }
             DispatchQueue.main.async {
-                guard id == self.searchID else { return } // a newer keystroke has taken over
+                guard let self, id == self.searchID else { return } // a newer keystroke has taken over
                 self.results = found
                 self.grid.reloadData()
                 self.grid.setContentOffset(.zero, animated: false)
                 self.statusLabel.text = found.isEmpty ? "No combinations found" : nil
             }
         }
+        pending = work
+        KeyboardViewController.searchQueue.async(execute: work)
     }
 
     private var recents: [String] {
         UserDefaults.standard.stringArray(forKey: "recents") ?? []
     }
 
-    private func remember(_ combo: Combo) {
+    private func remember(_ combo: Combo, typed: String) {
         let ids = [combo.id] + recents.filter { $0 != combo.id }
         UserDefaults.standard.set(Array(ids.prefix(24)), forKey: "recents")
         picks.add(combo.id, typed: typed)
@@ -120,6 +136,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
     // MARK: Copying
 
     private func send(_ combo: Combo) {
+        let words = typed // as it is now: a slow download leaves time to type more
         images.png(combo) { [weak self] file in
             guard let self else { return }
             guard let file, let data = try? Data(contentsOf: file) else {
@@ -127,7 +144,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
                 return
             }
             UIPasteboard.general.setData(data, forPasteboardType: "public.png")
-            self.remember(combo)
+            self.remember(combo, typed: words)
             self.toast("Copied. Tap the message box and choose Paste.")
         }
     }
@@ -153,7 +170,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! ImageCell
         let combo = results[indexPath.item]
         cell.combo = combo
-        cell.accessibilityLabel = combo.label
+        cell.accessibilityLabel = combo.label.replacingOccurrences(of: "_", with: " ")
         cell.imageView.image = images.cachedThumb(combo)
         if cell.imageView.image == nil {
             images.thumb(combo) { [weak cell] image in
@@ -165,6 +182,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard indexPath.item < results.count else { return } // the results changed under the finger
         send(results[indexPath.item])
     }
 
@@ -174,22 +192,28 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
               let at = grid.indexPathForItem(at: press.location(in: grid)),
               at.item < results.count else { return }
         let combo = results[at.item]
-        searchQueue.async { [weak self] in
-            guard let self, let words = self.index?.describe(combo) else { return }
+        KeyboardViewController.searchQueue.async { [weak self] in
+            guard let words = KeyboardViewController.index?.describe(combo) else { return }
             DispatchQueue.main.async {
-                self.keys.isHidden = false
-                self.setQuery(words, byHand: false)
+                self?.showLetters(true)
+                self?.setQuery(words, byHand: false)
             }
         }
     }
 
     /// Browsing: give the letters' space to the results. Tap the search box to undo.
     func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
-        keys.isHidden = true
+        showLetters(false)
     }
 
     @objc private func showKeys() {
-        keys.isHidden = false
+        showLetters(true)
+    }
+
+    /// Only when it changes: a stack view can count each time one of its rows is hidden, and
+    /// then showing it once is not enough.
+    private func showLetters(_ shown: Bool) {
+        if keys.isHidden == shown { keys.isHidden = !shown }
     }
 
     // MARK: Views
@@ -272,7 +296,9 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         plus.widthAnchor.constraint(equalToConstant: 60).isActive = true
         keys.addArrangedSubview(row([plus, space], equal: false))
         for keyRow in keys.arrangedSubviews {
-            rowHeights.append(keyRow.heightAnchor.constraint(equalToConstant: 42))
+            let tall = keyRow.heightAnchor.constraint(equalToConstant: 42)
+            tall.priority = UILayoutPriority(999) // gives way while the letters are hidden
+            rowHeights.append(tall)
         }
         NSLayoutConstraint.activate(rowHeights)
 
@@ -280,7 +306,15 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         root.axis = .vertical
         root.spacing = 6
         top.heightAnchor.constraint(equalToConstant: 40).isActive = true
-        pin(root, in: view, inset: 4)
+        root.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(root)
+        let safe = view.safeAreaLayoutGuide // keeps the keys clear of a notch when the phone is on its side
+        NSLayoutConstraint.activate([
+            root.topAnchor.constraint(equalTo: view.topAnchor, constant: 4),
+            root.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -4),
+            root.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 4),
+            root.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -4),
+        ])
     }
 
     private func type(_ letter: String) {

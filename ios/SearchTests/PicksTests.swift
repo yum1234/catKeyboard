@@ -39,6 +39,19 @@ final class PicksTests: XCTestCase {
         XCTAssertEqual(picks.first("cat spira "), none) // finished, and not a word that was typed
     }
 
+    func testAShortWordAloneIsTakenWhole() {
+        var picks = Picks()
+        picks.add("a_b", typed: "cat ok")
+        picks.add("c_d", typed: "cat okay then")
+        XCTAssertEqual(picks.first("cat ok"), ["a_b"])
+        XCTAssertEqual(picks.first("ok"), ["a_b"])
+        XCTAssertEqual(picks.first("cat ok "), ["a_b"])
+        XCTAssertEqual(picks.first("cat o"), none)
+        XCTAssertEqual(picks.first("cat oka") + picks.first("cat ok"), ["c_d", "a_b"])
+        XCTAssertEqual(picks.first("cat then ok"), ["c_d"]) // after another word it is left out
+        XCTAssertEqual(picks.first("cat a"), none)
+    }
+
     func testTheNewestPickComesFirst() {
         var picks = Picks()
         picks.add("a_b", typed: "sad rain")

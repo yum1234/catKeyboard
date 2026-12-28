@@ -41,6 +41,19 @@ class PicksTest {
         assertEquals(none, picks.first("cat spira ")) // finished, and not a word that was typed
     }
 
+    @Test fun aShortWordAloneIsTakenWhole() {
+        val picks = Picks()
+        picks.add("a_b", "cat ok")
+        picks.add("c_d", "cat okay then")
+        assertEquals(listOf("a_b"), picks.first("cat ok"))
+        assertEquals(listOf("a_b"), picks.first("ok"))
+        assertEquals(listOf("a_b"), picks.first("cat ok "))
+        assertEquals(none, picks.first("cat o"))
+        assertEquals(listOf("c_d", "a_b"), picks.first("cat oka").plus(picks.first("cat ok")))
+        assertEquals(listOf("c_d"), picks.first("cat then ok")) // after another word it is left out
+        assertEquals(none, picks.first("cat a"))
+    }
+
     @Test fun theNewestPickComesFirst() {
         val picks = Picks()
         picks.add("a_b", "sad rain")

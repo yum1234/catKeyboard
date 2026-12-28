@@ -85,16 +85,26 @@ class ImageStore(context: Context) {
         } else {
             Bitmap.CompressFormat.WEBP
         }
-        for (quality in listOf(90, 70, 50, 30)) {
-            file.outputStream().use { sticker.compress(format, quality, it) }
-            if (file.length() < 100_000) break
+        // Written elsewhere first, so a sticker cut short never looks complete.
+        val partial = File.createTempFile("sticker", ".tmp", dir)
+        try {
+            for (quality in listOf(90, 70, 50, 30)) {
+                val written = partial.outputStream().use { sticker.compress(format, quality, it) }
+                if (!written) throw IOException("Could not make a sticker of ${combo.fileName}")
+                if (partial.length() < 100_000) break
+            }
+            if (!partial.renameTo(file)) throw IOException("Could not save ${file.name}")
+        } finally {
+            partial.delete()
         }
         return file
     }
 
     /** Deletes the least recently used files once the cache passes 100 MB. */
     fun trim() {
-        val files = dir.listFiles().orEmpty().sortedByDescending { it.lastModified() }
+        // The times are read once: a download can change one while the list is being sorted.
+        val files = dir.listFiles().orEmpty().map { it to it.lastModified() }
+            .sortedByDescending { it.second }.map { it.first }
         var total = 0L
         for (f in files) {
             total += f.length()
