@@ -343,26 +343,28 @@ class EmojiIndex private constructor(
     /** Adds the word a misspelling was meant to be, and the images a saying means by it. */
     private fun mend(v: String, quality: Int, alts: HashMap<Int, Int>) {
         family(v, quality, alts)
-        if (quality < SOUND_NEAR) return // only for a close fix
-        var fit = quality
-        for (image in relatedTo(v)?.getOrNull(IMAGES) ?: emptyList()) {
-            family(image, fit, alts)
-            fit = fit * NEXT / 100
+        if (quality >= SOUND_NEAR) addImages(relatedTo(v)?.getOrNull(IMAGES) ?: emptyList(), quality, alts) // a close fix
+    }
+
+    /** Adds what a dictionary entry leads to. */
+    private fun addRelated(entry: List<List<String>>, tiers: IntArray, scale: Int, alts: HashMap<Int, Int>) {
+        for ((tier, targets) in entry.withIndex()) {
+            if (tier >= tiers.size || tiers[tier] == 0) continue
+            val quality = tiers[tier] * scale / 100
+            if (tier == IMAGES) addImages(targets, quality, alts) else for (t in targets) family(t, quality, alts)
         }
     }
 
     /**
-     * Adds what a dictionary entry leads to. The images a saying names fit in the order they
-     * are named, each a little less than the one before: "very angry" is the red face first.
+     * Adds the images a saying means, which come best first: each fits a little less than
+     * the one before ("very angry" is the red face first), unless "=" in front of it says
+     * that it fits as well.
      */
-    private fun addRelated(entry: List<List<String>>, tiers: IntArray, scale: Int, alts: HashMap<Int, Int>) {
-        for ((tier, targets) in entry.withIndex()) {
-            if (tier >= tiers.size || tiers[tier] == 0) continue
-            var fit = tiers[tier] * scale / 100
-            for (t in targets) {
-                family(t, fit, alts)
-                if (tier == IMAGES) fit = fit * NEXT / 100
-            }
+    private fun addImages(images: List<String>, quality: Int, alts: HashMap<Int, Int>) {
+        var fit = quality
+        for ((n, image) in images.withIndex()) {
+            if (n > 0 && !image.startsWith("=")) fit = fit * NEXT / 100
+            family(image.removePrefix("="), fit, alts)
         }
     }
 

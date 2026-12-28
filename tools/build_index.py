@@ -165,7 +165,8 @@ out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 # Words related to words and phrases the index does not know, as sorted lines the apps search
 # in place: "word:same;kind of;looser;definition;goes with;images". A phrase has "_" between
 # its words. The first four come from the dictionary (related.txt), the fifth from word vectors
-# (nearby.txt), the last from sayings.txt: the own words of the images a saying means.
+# (nearby.txt), the last from sayings.txt: the own words of the images a saying means, best
+# first, with "=" in front of one that is as good as the one before it.
 related = {}
 for path, first in ((RELATED, 0), (NEARBY, 4)):
     if not path.exists():
@@ -214,6 +215,7 @@ for words in has.values():
     for w in words:
         described[w] = described.get(w, 0) + 1
 loose = []
+places = {}  # saying -> the images it means, each with its place among them
 for said, _, targets in lines:
     exact = [t[1:] for t in targets.split() if t[0] == "="]
     targets = [t for t in targets.split() if t[0] != "="]
@@ -248,8 +250,18 @@ for said, _, targets in lines:
         if not plain:  # for a word in descriptions, only the images the saying names are new
             tiers[0] = " ".join(dict.fromkeys(first + tiers[0].split()))
             tiers[1] = " ".join(dict.fromkeys(rest + tiers[1].split()))
-        tiers[5] = " ".join(dict.fromkeys(images + tiers[5].split()))
+        # Images named with "=" come in the order they are named. Images found by their words
+        # are as good as each other, and as good as the first one another line names.
+        for n, word in enumerate(images):
+            place = n if exact else 0
+            places.setdefault(key, {})[word] = min(place, places.get(key, {}).get(word, place))
         sayings += 1
+for key, found in places.items():
+    last, words = None, []
+    for word, place in sorted(found.items(), key=lambda t: t[1]):
+        words.append(("=" if place == last else "") + word)
+        last = place
+    related[key][5] = " ".join(words)
 if "--loose" in sys.argv:
     print("\n".join(loose))
 blob = "".join(f"{word}:{';'.join(related[word]).rstrip(';')}\n" for word in sorted(related)).encode("ascii")

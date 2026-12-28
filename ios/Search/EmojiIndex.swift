@@ -504,23 +504,31 @@ final class EmojiIndex {
     private func mend(_ v: String, _ quality: Int, _ alts: inout [Int: Int]) {
         family(v, quality, &alts)
         if quality >= K.soundNear, let entry = relatedTo(v), entry.count > K.images { // a close fix
-            var fit = quality
-            for image in entry[K.images] {
-                family(image, fit, &alts)
-                fit = fit * K.next / 100
+            addImages(entry[K.images], quality, &alts)
+        }
+    }
+
+    /// Adds what a dictionary entry leads to.
+    private func addRelated(_ entry: [[String]], _ tiers: [Int], _ scale: Int, _ alts: inout [Int: Int]) {
+        for (tier, targets) in entry.enumerated() where tier < tiers.count && tiers[tier] > 0 {
+            let quality = tiers[tier] * scale / 100
+            if tier == K.images {
+                addImages(targets, quality, &alts)
+            } else {
+                for target in targets { family(target, quality, &alts) }
             }
         }
     }
 
-    /// Adds what a dictionary entry leads to. The images a saying names fit in the order they
-    /// are named, each a little less than the one before: "very angry" is the red face first.
-    private func addRelated(_ entry: [[String]], _ tiers: [Int], _ scale: Int, _ alts: inout [Int: Int]) {
-        for (tier, targets) in entry.enumerated() where tier < tiers.count && tiers[tier] > 0 {
-            var fit = tiers[tier] * scale / 100
-            for target in targets {
-                family(target, fit, &alts)
-                if tier == K.images { fit = fit * K.next / 100 }
-            }
+    /// Adds the images a saying means, which come best first: each fits a little less than
+    /// the one before ("very angry" is the red face first), unless "=" in front of it says
+    /// that it fits as well.
+    private func addImages(_ images: [String], _ quality: Int, _ alts: inout [Int: Int]) {
+        var fit = quality
+        for (n, image) in images.enumerated() {
+            let tied = image.hasPrefix("=")
+            if n > 0 && !tied { fit = fit * K.next / 100 }
+            family(tied ? String(image.dropFirst()) : image, fit, &alts)
         }
     }
 

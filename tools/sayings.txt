@@ -4,7 +4,9 @@
 # (build_index.py stops if it does not know one). The images whose descriptions have every
 # one of those words are the ones the saying means, and come first when it is typed; images
 # with some of the words follow. If the words fit several images and only some are meant,
-# name those with "=" and the emoji's name: "=cold_face". "build_index.py metadata.json
+# name those with "=" and the emoji's name: "=cold_face". Name the best one first: named
+# images come in the order they are named, each a little behind the one before, while
+# images found by their words are as good as each other. "build_index.py metadata.json
 # --loose" lists the lines that fit no image, or more than one, to check.
 # A saying is matched as typed, give or take the ending of its first and last word, so write
 # it plainly: "blow a fuse", not "blew a fuse". These join the dictionary's own phrases
@@ -62,7 +64,7 @@ mouth zipped, lips sealed, my lips are sealed, zip it, zip your lip, button it, 
 cold sweat, nervous wreck, panic attack, stressed out, in a panic, sweating bullets, breaking out in a sweat: cold sweat anxious
 scared stiff, shaking with fear, frightened to death, seen a ghost, white as a sheet, petrified, blood ran cold: fearful scared
 oh my, no way, get out, you dont say, well i never, good heavens, shut the front door, my goodness: astonished surprised open mouth
-red faced, caught off guard, so embarrassed, caught out, caught in the act, deer in headlights, wide eyed, awkward moment: flushed embarrassed
+red faced, caught off guard, caught out, caught in the act, deer in headlights, wide eyed, awkward moment: flushed embarrassed
 mind blown, blow my mind, brain explode, head explode, too much information, cant even, does not compute, brain overload: exploding head
 awkward smile, gritted teeth, yikes, eek, cringe, bared teeth, grin and bear it, this is awkward, oof: grimacing
 pull yourself together, cant take it, at my wits end, so frustrated, tearing my hair out, argh: =confounded =persevere confounded frustrated persevere
@@ -469,7 +471,7 @@ otw, omw now, en route, on route: =taxi =athletic_shoe =rocket
 gtg, g2g, gotta go, got to go, gotta dash, gotta bounce, must dash, got to run, gotta jet: =athletic_shoe =taxi =alarm_clock
 afk, away from keyboard, bbl, be back later, bbs, be back soon, back in a bit, back soon: =watch =alarm_clock =octagonal_sign
 talk to you later, talk later, ttys, talk soon, chat later, text you later, hmu, hit me up, lmk, let me know: =speech_balloon =iphone
-txt, txts, text msg, text message, texting, msg, msgs, dm, dms, dm me, slide into dms, pm me, inbox me: =speech_balloon =iphone
+txt, txts, text msg, text message, texting, msg, msgs, dm, dms, dm me, slide into dms, pm me, inbox me: =iphone =speech_balloon
 wyd, wya, hbu, wbu, hru, sup, wazzup, whats good, how r u, how are you: =question =speech_balloon =eyes
 ikr, i know right, same here, big mood, relatable, so true, so real, true dat, true that, real talk: =head_shaking_vertically =100 =1
 fml, f my life, my life sucks, why me, kill me now, worst day ever, having a bad day: =weary =sob =tired_face
@@ -490,7 +492,7 @@ waah, wah, wahh, waa, wah wah, sniff sniff, bawling, bawl: =sob =cry
 woah, whoah, woa, woah there, whoa there, holy smokes, wowza, wowzers, wowee, zoinks, jinkies, blimey, crikey: =astonished =open_mouth =exploding_head
 stan, stanning, we stan, i stan, fangirl, fangirling, fanboy, biggest fan, im obsessed: =heart_eyes =star_struck
 rekt, get rekt, got rekt, pwned, pwnd, get wrecked, got wrecked, got destroyed, got roasted, got clapped, got bodied: =boom =skull =dizzy_face
-salty, so salty, butthurt, butt hurt, sore loser, big mad, seething, seethe, malding, mald: =triumph =rage =unamused
+salty, so salty, butthurt, butt hurt, sore loser, big mad, seething, seethe, malding, mald: =unamused =triumph =rage
 cringey, cringy, cringing, second hand embarrassment, secondhand embarrassment, big yikes, yikes on bikes: =grimacing
 left on read, left on seen, left me on read, no reply, no text back, aired: =mobile_phone_off =pensive =ghost
 fomo, missing out, wish i was there, not invited: =pleading_face =pensive =face_holding_back_tears
@@ -596,7 +598,7 @@ nobody cares, no one cares, who asked, did i ask, nobody asked, didnt ask: =face
 # ---- slang that is another word with an ending: "hammered" is not a hammer ----
 # These were in synonyms.txt, where "cat waste" and "cat plaster" found the drunk cat first.
 hammered, plastered, wasted, trashed: =woozy_face
-stoned: =mushroom =woozy_face =face_in_clouds
+stoned: =face_in_clouds =woozy_face =mushroom
 pooped, pooped out: =tired_face =weary =sleepy
 crushed: =broken_heart
 ripped, jacked: =muscle
@@ -646,8 +648,8 @@ saddest: =sob =cry
 angriest, maddest: =rage =face_with_symbols_on_mouth
 sleepiest: =sleeping
 funniest: =joy =rolling_on_the_floor_laughing
-big, huge, wide, giant, massive, broad, great big, really big, toothy, full * smile, grin: =grin =grinning =smiley =smile =laughing
-little, small, slight, tiny, faint, subtle, weak, soft, gentle, polite * smile: =slightly_smiling_face =relaxed =blush
+big, huge, wide, giant, massive, broad, great big, really big, full * smile, grin: =grin =grinning =smiley =smile =laughing
+little, small, slight, tiny, faint, subtle, weak * smile: =slightly_smiling_face =relaxed =blush
 slight, little, small, tiny, faint * frown: =slightly_frowning_face =white_frowning_face
 big, deep, huge * frown: =white_frowning_face =angry
 cry, weep, sob * a lot, hard, so hard, so much, loudly, buckets, like a baby: =sob
