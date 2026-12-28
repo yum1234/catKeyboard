@@ -203,7 +203,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 10)
+        XCTAssertGreaterThanOrEqual(expected.count, 12)
         XCTAssertEqual(passed, expected)
     }
 }

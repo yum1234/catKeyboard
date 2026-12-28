@@ -54,6 +54,7 @@ class EmojiIndex private constructor(
     private val byKey = HashMap<String, IntArray>() // shared form -> word, quality...
     private val synonyms = HashMap<String, Set<String>>() // shared form -> words meaning the same
     private val lexicon: List<String> // words a misspelling may be corrected to
+    private val lexiconSet: Set<String>
     private val uses = IntArray(names.size) // how many images each emoji is in
     private val cache = HashMap<String, Alternatives>()
 
@@ -106,6 +107,7 @@ class EmojiIndex private constructor(
         }
         synonyms.putAll(same)
         lexicon = (vocab.toSet() + groups.flatten()).sorted()
+        lexiconSet = lexicon.toHashSet()
         for (i in left.indices) {
             uses[left[i]]++
             uses[right[i]]++
@@ -307,6 +309,15 @@ class EmojiIndex private constructor(
                 if (d < best) closest.clear()
                 best = d
                 closest += v
+            }
+            if (!real) {
+                // The one slip may be at the start of the word: "nalloon", "mbrella".
+                val slips = firstSlips(w).filter { it.length >= 4 && it in lexiconSet }
+                if (slips.isNotEmpty()) {
+                    if (best > 1) closest.clear()
+                    best = 1
+                    closest += slips
+                }
             }
             // A slip in a word only the dictionary knows: "aligator" -> "alligator" -> reptile.
             val near = if (best > 1 && !real && w.length >= 5) relatedNear(w) else emptyList()
@@ -578,7 +589,8 @@ class EmojiIndex private constructor(
         // related.txt: means the same, a kind of, looser, in its definition; nearby.txt: goes with;
         // sayings.txt: the images a saying means.
         private val RELATED = intArrayOf(55, 45, 30, 22, 30, 100)
-        private val RELATED_KNOWN = intArrayOf(55, 45, 0, 0, 0) // ... for a word the index already has
+        // ... for a word the index already has: less than any image that has the word itself
+        private val RELATED_KNOWN = intArrayOf(38, 30, 0, 0, 0, 100)
         private val PHRASE = intArrayOf(60, 45, 30, 22, 0, 100) // ... for a phrase, which has fewer meanings
         private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
         private const val PHRASE_WORDS = 4
@@ -613,6 +625,33 @@ class EmojiIndex private constructor(
         private const val VOWELS = "aeiou"
         private val SEPARATORS = Regex("[^a-z0-9]+")
         private val STRETCH = Regex("([a-z])\\1{2,}") // a letter three or more times over
+
+        /** The keys next to each key. */
+        private val BESIDE = mapOf(
+            'q' to "wa", 'w' to "qeas", 'e' to "wrsd", 'r' to "etdf", 't' to "ryfg", 'y' to "tugh",
+            'u' to "yihj", 'i' to "uojk", 'o' to "ipkl", 'p' to "ol", 'a' to "qwsz", 's' to "awedxz",
+            'd' to "serfcx", 'f' to "drtgvc", 'g' to "ftyhbv", 'h' to "gyujnb", 'j' to "huikmn",
+            'k' to "jiolm", 'l' to "kop", 'z' to "asx", 'x' to "zsdc", 'c' to "xdfv", 'v' to "cfgb",
+            'b' to "vghn", 'n' to "bhjm", 'm' to "njk",
+        )
+
+        /** Letters that sound the same at the start of a word. */
+        private val SOUNDS = mapOf('k' to "c", 'c' to "ks", 's' to "cz", 'z' to "s", 'j' to "g", 'g' to "j")
+
+        /**
+         * The words [w] would be if only its start went wrong: a key beside the right one, a
+         * letter that sounds the same, the first letter missed or doubled, the first two swapped.
+         */
+        private fun firstSlips(w: String): List<String> {
+            val rest = w.substring(1)
+            val out = ArrayList<String>()
+            for (c in (BESIDE[w[0]] ?: "") + (SOUNDS[w[0]] ?: "")) out += c + rest
+            for (c in 'a'..'z') out += c + w
+            out += rest
+            out += "" + w[1] + w[0] + w.substring(2)
+            if (w[0] == 'f') out += "ph$rest"
+            return out
+        }
         private val FILLER = (
             "a an the with and of in on is that its very wearing holding has having made looks " +
                 "looking like emoji at to for it his her their this some something thing kind sort " +

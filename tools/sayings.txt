@@ -391,3 +391,17 @@ cat got your tongue, cat got my tongue, cats got my tongue: =no_mouth =zipper_mo
 indeed, quite so, i say, good sir: =face_with_monocle monocle posh
 so done, im done, im so done, done with this, done with today, so over it: =weary =tired_face =unamused exhausted tired
 sleep deprived, sleep deprivation, no sleep, need sleep, cant sleep, didnt sleep: =face_with_bags_under_eyes sleepless tired exhausted
+# ---- what you would send it for ----
+good luck, best of luck, wish me luck, fingers crossed, break a leg, lucky charm, knock on wood, touch wood: =fortune_cookie =pray =slot_machine
+miss you, i miss you, missing you, miss u, wish you were here, come back, come home: =pleading_face =pensive =cry
+on my way, omw, be right there, be there soon, coming over, heading over, on the way, nearly there, almost there: =taxi =athletic_shoe =rocket
+goodbye, bye bye, see you later, see you soon, see ya, farewell, so long, take care, until next time, ttyl, catch you later: =kissing_heart =saluting_face =people_hugging
+hold on, hang on, one sec, just a sec, give me a minute, wait a minute, wait for me, brb, be right back, bear with me, wait: =watch =alarm_clock =octagonal_sign
+hurry up, hurry, chop chop, get a move on, move it, asap, quick quick, no time, im late: =athletic_shoe =alarm_clock =racehorse
+thinking of you, thinking about you, on my mind, always on my mind: =smiling_face_with_3_hearts =love_letter =pleading_face
+get well soon, feel better, feel better soon, speedy recovery, hope you feel better: =face_with_thermometer =bouquet =mending_heart
+im hungry, feed me, dinner time, whats for dinner, lets eat, food time, snack time, so hungry: =knife_fork_plate =drooling_face =yum
+lets go, lets do this, bring it on, game on, ready to go, im ready, born ready: =muscle =fire =rocket
+im in, count me in, sounds like a plan, im down, lets do it, its a deal: =1 =white_check_mark =ok
+im sorry, my bad, forgive me, i apologise, i apologize, so sorry, my mistake: =pleading_face =pensive =sweat_smile
+thank you so much, thanks a lot, much appreciated, thanks a million, thanks a bunch, many thanks: =pray =bouquet =hugging_face

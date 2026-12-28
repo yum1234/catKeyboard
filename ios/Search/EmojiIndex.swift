@@ -47,7 +47,8 @@ final class EmojiIndex {
         // related.txt: means the same, a kind of, looser, in its definition; nearby.txt: goes with;
         // sayings.txt: the images a saying means.
         static let related = [55, 45, 30, 22, 30, 100]
-        static let relatedKnown = [55, 45, 0, 0, 0] // ... for a word the index already has
+        // ... for a word the index already has: less than any image that has the word itself
+        static let relatedKnown = [38, 30, 0, 0, 0, 100]
         static let phrase = [60, 45, 30, 22, 0, 100] // ... for a phrase, which has fewer meanings
         static let literal = 60 // scales the plain meaning of words typed as a saying
         static let phraseWords = 4
@@ -103,6 +104,7 @@ final class EmojiIndex {
     private let synonyms: [String: Set<String>] // shared form -> words meaning the same
     private let lexicon: [String] // words a misspelling may be corrected to
     private let lexiconBytes: [[UInt8]]
+    private let lexiconSet: Set<String>
     private let uses: [Int] // how many images each emoji is in
     private var cache: [String: Alternatives] = [:]
 
@@ -223,6 +225,7 @@ final class EmojiIndex {
         self.vocabId = vocabId
         self.lexicon = lexicon
         self.lexiconBytes = lexicon.map { Array($0.utf8) }
+        self.lexiconSet = Set(lexicon)
         self.uses = uses
     }
 
@@ -456,6 +459,15 @@ final class EmojiIndex {
                 if d < best { closest.removeAll() }
                 best = d
                 closest.append(lexicon[n])
+            }
+            if !real {
+                // The one slip may be at the start of the word: "nalloon", "mbrella".
+                let slips = EmojiIndex.firstSlips(w).filter { $0.utf8.count >= 4 && lexiconSet.contains($0) }
+                if !slips.isEmpty {
+                    if best > 1 { closest.removeAll() }
+                    best = 1
+                    closest.append(contentsOf: slips)
+                }
             }
             // A slip in a word only the dictionary knows: "aligator" -> "alligator" -> reptile.
             let near = best > 1 && !real && bytes.count >= 5 ? relatedNear(bytes) : []
@@ -779,6 +791,30 @@ final class EmojiIndex {
     private static func unique(_ words: [String]) -> [String] {
         var seen = Set<String>()
         return words.filter { seen.insert($0).inserted }
+    }
+
+    /// The keys next to each key.
+    private static let beside: [Character: String] = [
+        "q": "wa", "w": "qeas", "e": "wrsd", "r": "etdf", "t": "ryfg", "y": "tugh", "u": "yihj",
+        "i": "uojk", "o": "ipkl", "p": "ol", "a": "qwsz", "s": "awedxz", "d": "serfcx", "f": "drtgvc",
+        "g": "ftyhbv", "h": "gyujnb", "j": "huikmn", "k": "jiolm", "l": "kop", "z": "asx", "x": "zsdc",
+        "c": "xdfv", "v": "cfgb", "b": "vghn", "n": "bhjm", "m": "njk",
+    ]
+
+    /// Letters that sound the same at the start of a word.
+    private static let sounds: [Character: String] = ["k": "c", "c": "ks", "s": "cz", "z": "s", "j": "g", "g": "j"]
+
+    /// The words `w` would be if only its start went wrong: a key beside the right one, a letter
+    /// that sounds the same, the first letter missed or doubled, the first two swapped.
+    private static func firstSlips(_ w: String) -> [String] {
+        guard let first = w.first, w.count > 1 else { return [] }
+        let rest = String(w.dropFirst())
+        var out = (beside[first, default: ""] + sounds[first, default: ""]).map { String($0) + rest }
+        out += "abcdefghijklmnopqrstuvwxyz".map { String($0) + w }
+        out.append(rest)
+        out.append(String(rest.first!) + String(first) + String(rest.dropFirst()))
+        if first == "f" { out.append("ph" + rest) }
+        return out
     }
 
     /// The words that carry meaning, or all of them if none do.

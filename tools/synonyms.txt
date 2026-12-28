@@ -126,8 +126,8 @@ flat squashed flattened squished
 big huge giant large enormous massive jumbo
 small little tiny mini teeny miniature
 many lots multiple bunch several
-two pair couple double
-three triple
+two 2 pair couple double
+three 3 triple
 ring halo hoop
 spikes spiky spiked prickly thorny
 spots spotted dots dotted polka
@@ -382,3 +382,10 @@ peeking peek peeping peekaboo
 pointing point
 grr growl growling snarl snarling angry
 friends friend besties bestie bff buddies pals
+one 1 single
+four 4
+five 5
+hundred 100
+first 1st
+second 2nd
+third 3rd

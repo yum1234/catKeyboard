@@ -205,9 +205,11 @@ for said, _, targets in lines:
     rest = [t for t in rest if described.get(t, 0) <= COMMON]
     for saying in said.split(","):
         key = "_".join(split(saying))
-        if not key or ("_" not in key and key in vocabulary):
-            skipped += 1  # one word the index already has needs no help
+        if not key or ("_" not in key and key in described):
+            skipped += 1  # one word that descriptions already have needs no help
             continue
+        if "--loose" in sys.argv and "_" not in key and key in vocabulary:
+            loose.append(f"known word: {key}: {' '.join(targets)}")
         tiers = related.setdefault(key, [""] * 6)
         tiers[0] = " ".join(dict.fromkeys(first + tiers[0].split()))
         tiers[1] = " ".join(dict.fromkeys(rest + tiers[1].split()))

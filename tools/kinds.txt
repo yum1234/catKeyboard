@@ -103,3 +103,10 @@ communication, message, messaging, chat, talk, call, contact: iphone pager fax m
 building, buildings, place, location, town, architecture: house city_sunrise
 home, household, indoors, furniture: house wastebasket alarm_clock
 body part, hand sign, gesture, hand gesture: +1 facepunch muscle raised_hands pray index_pointing_at_the_viewer shrug saluting_face shushing_face eyes eye kiss footprints skull
+
+# ---- the feel of it ----
+wholesome, heartwarming, heartfelt, touching: hugging_face people_hugging revolving_hearts innocent smiling_face_with_3_hearts relaxed mouse mending_heart bouquet pray face_holding_back_tears
+chaotic, chaos, mayhem, unhinged, feral, gremlin, havoc: zany_face exploding_head boom tornado cyclone fire face_with_symbols_on_mouth rage woozy_face dizzy_face volcano smiling_imp
+tough, strong, badass, fierce, macho, hardcore, powerful: muscle boxing_glove martial_arts_uniform sunglasses facepunch tiger lion_face wolf shark dragon rage
+cursed, unsettling, uncanny, disturbing, nightmare: melting_face dotted_line_face no_mouth eye eyes biting_lip radioactive_sign clown_face disguised_face last_quarter_moon_with_face skull exploding_head japanese_ogre
+weird, strange, odd, bizarre, trippy, surreal: upside_down_face melting_face dotted_line_face alien woozy_face zany_face mushroom eye radioactive_sign face_in_clouds cyclone
