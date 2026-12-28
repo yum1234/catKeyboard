@@ -339,7 +339,7 @@ final class EmojiIndex {
         if cache.count > 2000 { cache.removeAll() }
         // By code point, as the Kotlin does: a "+" stays a "+" whatever mark follows it.
         let sides = query.unicodeScalars.split(separator: "+")
-            .map { EmojiIndex.words(String(String.UnicodeScalarView($0))).flatMap { apart(settle($0)) } }
+            .map { spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).flatMap { apart(settle($0)) } }
             .filter { !$0.isEmpty }
         if sides.isEmpty { return [] }
         var best = [Int](repeating: 0, count: left.count)
@@ -639,6 +639,29 @@ final class EmojiIndex {
     /// dictionary says it is ("stallion" is a horse), what it goes with ("barista" and coffee),
     /// a likely misspelling, and words that start the same way. `last` says the word is the
     /// one still being typed, so it may be only the beginning of a word.
+    /// Letters typed one at a time, as the word they spell: "s o s" is "sos", "u f o" is "ufo".
+    private func spelled(_ ws: [String]) -> [String] {
+        var out: [String] = []
+        var i = 0
+        while i < ws.count {
+            var j = i
+            while j < ws.count, ws[j].utf8.count == 1, let c = ws[j].utf8.first, c >= 97, c <= 122 { j += 1 }
+            let n = j - i
+            // Two letters that begin with "a" or "i" are an article or "I" and a letter.
+            if n >= 3 || (n == 2 && ws[i] != "a" && ws[i] != "i") {
+                let w = ws[i..<j].joined()
+                if own(w) {
+                    out.append(w)
+                    i = j
+                    continue
+                }
+            }
+            out.append(ws[i])
+            i += 1
+        }
+        return out
+    }
+
     /// A stretched word as the word it was: "brrr" is "brr", "nooo" is "no".
     private func settle(_ w: String) -> String {
         let letters = Array(w.utf8)
@@ -888,6 +911,7 @@ final class EmojiIndex {
         found.sort { a, b in a.size != b.size ? a.size > b.size : a.at < b.at }
         var taken = [Bool](repeating: false, count: words.count)
         var spoken: Set<String> = [] // every word of the small talk, the filler ones too
+        var claimed: Set<String> = [] // the words of sayings that mean something: the "x" of "x eyes"
         for f in found {
             let places = f.at..<(f.at + f.size)
             if places.contains(where: { taken[$0] }) { continue }
@@ -908,11 +932,31 @@ final class EmojiIndex {
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
             let talk = images.first == K.smallTalk
-            if talk { spoken.formUnion(span) }
+            if talk { spoken.formUnion(span) } else { claimed.formUnion(span) }
             let means = images.contains { $0 != K.smallTalk && $0 != K.opposite }
             // "not awake", "doesnt care": what its words mean on their own is what is not meant.
             let denied = !alts.isEmpty && (span[0] == "not" || EmojiIndex.begunAs[span[0]] != nil
                 || (EmojiIndex.spelt[span[0]] != nil && span[1] == "not"))
+            let inSpan = out.indices.filter { span.contains(typed[$0]) }
+            if means && !denied && !inSpan.isEmpty && inSpan.allSatisfy({ EmojiIndex.weak.contains(out[$0].word) }) {
+                // A saying of position words only ("on top of something", "around it"): they
+                // are what is described here, so the saying counts as any other word does.
+                let key = span.joined(separator: "_")
+                var merged = [Int: Int]()
+                for k in inSpan {
+                    for (v, q) in out[k].alts where q * K.literal / 100 > merged[v, default: 0] {
+                        merged[v] = q * K.literal / 100
+                    }
+                }
+                for (v, q) in alts where q > merged[v, default: 0] { merged[v] = q }
+                out[inSpan[0]] = Term(word: key, alts: merged, small: talk)
+                typed[inSpan[0]] = key
+                for k in inSpan.dropFirst().reversed() {
+                    out.remove(at: k)
+                    typed.remove(at: k)
+                }
+                continue
+            }
             var used = false
             for k in out.indices where span.contains(typed[k]) {
                 used = true
@@ -932,6 +976,8 @@ final class EmojiIndex {
                 typed.append(key)
             }
         }
+        // Between two names, a word for the mixing says nothing more: "cat x dog" is cat + dog.
+        for w in words where EmojiIndex.mixing.contains(w) && !claimed.contains(w) { leftOut.insert(w) }
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
         if out.contains(where: { !$0.small && !EmojiIndex.cats.contains($0.word) && !EmojiIndex.weak.contains($0.word) }) {
@@ -1366,6 +1412,13 @@ final class EmojiIndex {
     /// Words that may sit between the names of two emojis.
     private static let glue: Set<String> = ["a", "an", "the", "with", "and"]
 
+    // Words for the mixing itself: "cat plus dog", "half cat half dog", "cat frog hybrid".
+    private static let mixing = Set((
+        "plus x mixed mix mixing combined combo combination merged fused fusion blended blend "
+            + "mashup mashed crossover hybrid meets half part together edition turned turning turns "
+            + "into became becomes times collab remix"
+    ).split(separator: " ").map(String.init))
+
     /// Position words, and words that say little by themselves ("shaped like a loaf",
     /// "saying thank you", "taking a photo"): they count a little, and an image is not
     /// marked down for lacking them.
@@ -1373,7 +1426,7 @@ final class EmojiIndex {
         "inside into onto under underneath over above behind around beside next near front "
             + "top through out off across along among between below beneath within toward towards "
             + "upon against beyond shaped shape themed theme style styled version "
-            + "saying says said taking doing getting feeling feels making seeing"
+            + "saying says said taking doing getting feeling feels making seeing coming"
     ).split(separator: " ").map(String.init))
 
     private static let vowels = Set("aeiou".utf8)

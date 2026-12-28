@@ -31,6 +31,13 @@ description of what it looks like, so these all work:
 - the words of chat that no dictionary has: `cat vacay`, `cat brekkie`, `cat delish`,
   `cat doggo`, `cat owie`, `cat hubby`, `cat nosy`
 - another word for the cat: `kitteh pizza`, `puss rocket`, `el gato robot`, `tomcat ghost`
+- where it was, when the thing itself is forgotten: `cat with something on its head`,
+  `cat holding a thing`, `cat some kind of hat`, `cat stuff coming out of its nose`,
+  `cat on top of something`, `cat weird eyes`, `cat with writing on it`, `just a paw`
+- the mix, said in words: `cat plus dog`, `half cat half fish`, `cat x ghost`,
+  `cat frog hybrid`, `cat turned into a frog` are what `cat + dog` and the rest are
+- what the keys cannot type (they are a to z, space and "+"): `cat s o s`, `cat u f o`,
+  `cat z z z`, `cat number three`, `cat x mas`, `cat six pack`, `cat question mark`
 - saying no: `cat not ok` (not the OK sign), `cat not talking`, `cat cant wait`,
   `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiles`,
   `cat doesnt care`, `cat did not know`, `cat couldnt sleep`
@@ -116,9 +123,11 @@ Everything the search knows is in text files in `tools/`:
 - `associations.txt`: what that image brings to mind (a hive for the bee); counts for less
 - `colors.txt`: the colours of each cat image, measured by `image_colors.py`
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
-  "line drawing"; counts for least
+  "line drawing"; counts for least. A line that begins with "@" only names a group, for
+  `sayings.txt` to point at: "something on its head" is `@on_its_head`, every image where
+  something is, each as good as the next
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 9,700 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 10,400 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long.
   Its last lines list 185 words and phrases of small talk ("right now", "i think",
@@ -153,7 +162,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 5,200 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 5,450 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -221,5 +230,20 @@ went from 71 of 88, 75 of 89 and 55 of 75 to 88, 88 and 73 (`clipped`, `catspeak
 it was 1,131). Plain `cat happy` used to show six cats that are happy about something they
 hold before any of the smiling faces, because their descriptions begin "happy cat"; the
 smiling faces now say so too and come first.
+When the thing is forgotten and only its place is left ("something on its head", "holding a
+thing", "some kind of hat", "stuff coming out of its nose"), the first image was one that
+fits in 60 of 104 tries: "holding", "wearing" and "something" are words a search drops, and
+"on", "top" and "inside" hardly count. A saying can now name a whole group of images, and a
+saying made only of position words counts as a word does. With five of the lists of what
+fits put right it was 65 of 104 before and is 103 now (`something`), and of the first ten
+images 89% fit where 59% did. The mix said in words ("cat plus dog", "half cat half fish", "cat x ghost") put the
+image of those two first 25 times in 44 and does 41 times now (`mixwords`): a word for the
+mixing between two names is no longer looked for in the pictures. What the keyboard cannot
+type and has to be said in letters ("number three", "x mas", "s o s", "six pack") found its
+image 81 times in 99. Letters typed one at a time are now read as the word they spell, and
+a few sayings were added; with three guesses put right and one dropped it was 82 of 98
+before and is 98 now (`untypeable`). Putting the image whose name
+was typed first among equals was tried and left out: over all the checks it won as often
+as it lost.
 
 The images are Google's artwork; this project has no license to redistribute them.

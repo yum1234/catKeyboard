@@ -111,3 +111,30 @@ chaotic, chaos, mayhem, unhinged, feral, gremlin, havoc: zany_face exploding_hea
 tough, strong, badass, fierce, macho, hardcore, powerful: muscle boxing_glove martial_arts_uniform sunglasses facepunch tiger lion_face wolf shark dragon rage
 cursed, unsettling, uncanny, disturbing, nightmare: melting_face dotted_line_face no_mouth eye eyes biting_lip radioactive_sign clown_face disguised_face last_quarter_moon_with_face skull exploding_head japanese_ogre
 weird, strange, odd, bizarre, trippy, surreal: upside_down_face melting_face dotted_line_face alien woozy_face zany_face mushroom eye radioactive_sign face_in_clouds cyclone
+
+# ---- where something is: groups that sayings.txt points at ("something on its head") ----
+# A name that begins with "@" is only a name: it adds no words to the descriptions, so these
+# lists can be as wide as the saying needs without "head" or "everywhere" finding them.
+@on_its_head: partying_face face_with_cowboy_hat snowman_without_snow fried_egg tractor airplane mortar_board crown mag_right raccoon mushroom birthday tulip cupid innocent seedling tomato carrot face_with_head_bandage exploding_head dove_of_peace unicorn_face deer goat headphones cherry_blossom sleeping cold_face star2 broken_heart warning bulb gear banana mango strawberry pineapple earth_africa confetti_ball revolving_hearts heavy_heart_exclamation_mark_ornament rain_cloud flying_saucer
+@holding: bouquet mouse coffee knife_fork_plate balloon trophy microphone scales test_tube hammer_and_wrench mag_right fried_egg tractor love_letter sneezing_face
+@in_its_mouth: rose bird love_letter face_with_thermometer partying_face steam_locomotive
+@inside: hole microbe tornado cherries pea_pod avocado microscope wastebasket crystal_ball mouse_trap shark fire right_anger_bubble speech_balloon vertical_traffic_light gift pineapple dragon rotating_light goal_net ocean lightning hotdog package speaking_head_in_silhouette bread
+@sitting_on: racehorse llama roller_coaster carousel_horse soccer softball basketball volleyball football ski chess_pawn books evergreen_tree cloud city_sunrise tennis rocket ocean
+@wearing: tiger cat dog wolf bear koala rabbit fox_face cow pig frog goat deer hedgehog owl chicken goose shark whale octopus bee ladybug monkey_face lion_face star pencil2 cherries pineapple hotdog bread raccoon shrug mountain fried_egg tractor airplane mirror_ball ice_skate ballet_shoes martial_arts_uniform microphone scales mortar_board high_heel athletic_shoe test_tube stethoscope hammer_and_wrench mag_right hotsprings penguin partying_face face_with_cowboy_hat snowman_without_snow crown face_with_monocle sunglasses nerd_face disguised_face mask headphones face_with_head_bandage tulip earth_africa banana
+@over_its_eyes: see_no_evil sunglasses nerd_face disguised_face face_with_monocle face_with_peeking_eye camera
+@out_of_its_nose: triumph sleepy
+@out_of_its_mouth: face_vomiting face_exhaling drooling_face speaking_head_in_silhouette wind_blowing_face bird money_mouth_face stuck_out_tongue stuck_out_tongue_closed_eyes stuck_out_tongue_winking_eye yum hot_face zany_face partying_face dog poodle
+@out_of_its_eyes: sob joy cry rolling_on_the_floor_laughing smiling_face_with_tear rain_cloud
+@around_it: smiling_face_with_3_hearts dizzy star2 cupid two_hearts heartbeat sparkling_heart revolving_hearts hotsprings face_in_clouds recycle earth_africa sun_with_face blossom dragon snake fireworks cold_face unicorn_face love_letter
+@on_its_face: mask kiss clown_face disguised_face face_with_monocle sunglasses nerd_face art face_with_symbols_on_mouth sneezing_face face_with_head_bandage zipper_mouth_face face_with_thermometer
+@on_its_back: turtle snail bat butterfly flamingo cloud
+@behind_it: heartpulse star partly_sunny steam_locomotive sunrise_over_mountains frame_with_picture fireworks city_sunrise
+@next_to_it: two_hearts wilted_flower kissing_heart cherry_blossom 100
+@many_tiny_cats: boom cyclone dna watch alarm_clock notes up ok infinity hibiscus slot_machine
+@on_a_sign: octagonal_sign sos new free mobile_phone_off warning
+@in_profile: last_quarter_moon_with_face wind_blowing_face speaking_head_in_silhouette
+@looking_sideways: eyes smirk unamused
+@odd_eyes: heart_eyes star_struck money_mouth_face dizzy_face dizzy mushroom exclamation camera zany_face radioactive_sign eye alien
+@odd_mouth: confounded woozy_face nauseated_face dizzy mushroom zipper_mouth_face face_with_symbols_on_mouth grimacing face_with_diagonal_mouth no_mouth
+@on_a_ball: soccer softball basketball volleyball football
+@has_words: up ok new free sos mobile_phone_off 100

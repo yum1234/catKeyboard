@@ -5488,3 +5488,280 @@ cat bigmouth => open_mouth, speaking_head_in_silhouette, scream
 cat sleepover => sleeping, sleepy
 cat zoned out => face_in_clouds, dotted_line_face, neutral_face, expressionless
 cat spaced out => face_in_clouds, dotted_line_face, flying_saucer, neutral_face
+
+## something = 103
+# The thing itself is forgotten and only where it was is left: "something on its head",
+# "holding a thing", "some kind of hat", "stuff coming out of its nose", "just a paw",
+# "weird eyes", "with writing on it". Each line lists every image that fits, written from
+# the descriptions before any search was run, and passes when the first image is one of
+# them. 60 of 104 on the first run: "holding", "wearing" and "something" are words the
+# search drops, and "on", "top", "inside" and "around" hardly count. Now a saying can name
+# a whole group of images (kinds.txt, the lines that begin with "@"), and a saying made of
+# position words alone counts as a word does. Five lists were put right afterwards: who is
+# holding, wearing or dressed up as something follows the groups in kinds.txt, the pager
+# shows a "text" cat face, and the heart ornament is an "ornament" by name: with those, 65
+# before and 103 now. "cat with a ball" still begins with the confetti ball, ahead of the
+# balls of sport.
+cat with something on its head => first: innocent, sleeping, cold_face, mushroom, cupid, star2, broken_heart, warning, seedling, tulip, bulb, gear, dove_of_peace, banana, birthday, mango, carrot, face_with_cowboy_hat, crown, mortar_board, partying_face, snowman_without_snow, raccoon, fried_egg, tractor, airplane, mag_right, face_with_head_bandage, exploding_head, strawberry, tomato, pineapple
+cat with a thing on its head => first: innocent, sleeping, cold_face, mushroom, cupid, star2, broken_heart, warning, seedling, tulip, bulb, gear, dove_of_peace, banana, birthday, mango, carrot, face_with_cowboy_hat, crown, mortar_board, partying_face, snowman_without_snow, raccoon, fried_egg, tractor, airplane, mag_right, face_with_head_bandage, exploding_head, strawberry, tomato, pineapple
+cat stuff on top of its head => first: innocent, sleeping, cold_face, mushroom, cupid, star2, broken_heart, warning, seedling, tulip, bulb, gear, dove_of_peace, banana, birthday, mango, carrot, face_with_cowboy_hat, crown, mortar_board, partying_face, snowman_without_snow, raccoon, fried_egg, tractor, airplane, mag_right, face_with_head_bandage, exploding_head, strawberry, tomato, pineapple
+cat something above its head => first: innocent, sleeping, cold_face, mushroom, cupid, star2, broken_heart, warning, seedling, tulip, bulb, gear, dove_of_peace, banana, birthday, mango, carrot, face_with_cowboy_hat, crown, mortar_board, partying_face, snowman_without_snow, raccoon, fried_egg, tractor, airplane, mag_right, face_with_head_bandage, exploding_head, strawberry, tomato, pineapple
+cat with something floating over its head => first: innocent, sleeping, cupid, star2, broken_heart, warning, bulb, gear
+cat wearing a hat or something => first: face_with_cowboy_hat, partying_face, mortar_board, crown, snowman_without_snow, raccoon, fried_egg, tractor, airplane, mag_right, banana, strawberry, tulip
+cat some kind of hat => first: face_with_cowboy_hat, partying_face, mortar_board, crown, snowman_without_snow, raccoon, fried_egg, tractor, airplane, mag_right, banana, strawberry, tulip
+cat with some sort of hat => first: face_with_cowboy_hat, partying_face, mortar_board, crown, snowman_without_snow, raccoon, fried_egg, tractor, airplane, mag_right, banana, strawberry, tulip
+cat with a funny hat => first: face_with_cowboy_hat, partying_face, mortar_board, crown, snowman_without_snow, raccoon, fried_egg, tractor, airplane, mag_right, banana, strawberry, tulip
+cat holding something => first: bouquet, mouse, coffee, knife_fork_plate, balloon, trophy, microphone, scales, test_tube, hammer_and_wrench, mag_right, fried_egg, tractor, love_letter, sneezing_face
+cat holding a thing => first: bouquet, mouse, coffee, knife_fork_plate, balloon, trophy, microphone, scales, test_tube, hammer_and_wrench, mag_right, fried_egg, tractor, love_letter, sneezing_face
+cat with something in its paws => first: bouquet, mouse, coffee, knife_fork_plate, balloon, trophy, microphone, scales, test_tube, hammer_and_wrench, mag_right, fried_egg, tractor, love_letter, sneezing_face
+cat carrying something => first: bouquet, mouse, coffee, knife_fork_plate, balloon, trophy, microphone, scales, test_tube, hammer_and_wrench, mag_right, fried_egg, tractor, love_letter, sneezing_face
+cat with something in its mouth => first: rose, face_with_thermometer, bird, money_mouth_face, partying_face, steam_locomotive
+cat has a thing in its mouth => first: rose, face_with_thermometer, bird, money_mouth_face, partying_face, steam_locomotive
+cat wearing something => first: tiger, cat, dog, wolf, bear, koala, rabbit, fox_face, cow, pig, frog, goat, deer, hedgehog, owl, chicken, goose, shark, whale, octopus, star, pencil2, cherries, hotdog, raccoon, shrug, mountain, fried_egg, tractor, airplane, mirror_ball, ice_skate, ballet_shoes, martial_arts_uniform, microphone, scales, mortar_board, high_heel, athletic_shoe, test_tube, stethoscope, hammer_and_wrench, mag_right, hotsprings, penguin, partying_face, face_with_cowboy_hat, snowman_without_snow, crown, face_with_monocle, sunglasses, nerd_face, disguised_face, mask, headphones, face_with_head_bandage, tulip, earth_africa, banana
+cat wearing clothes => first: tiger, cat, dog, wolf, bear, koala, rabbit, fox_face, cow, pig, frog, goat, deer, hedgehog, owl, chicken, goose, shark, whale, octopus, bee, ladybug, monkey_face, lion_face, star, pencil2, cherries, pineapple, hotdog, bread, raccoon, shrug, hotsprings, mountain, mirror_ball, ice_skate, ballet_shoes, martial_arts_uniform, microphone, scales, test_tube, stethoscope, hammer_and_wrench, athletic_shoe, high_heel, airplane, tractor, mag_right, penguin, fried_egg, shirt, hibiscus
+cat in an outfit => first: tiger, cat, dog, wolf, bear, koala, rabbit, fox_face, cow, pig, frog, goat, deer, hedgehog, owl, chicken, goose, shark, whale, octopus, bee, ladybug, monkey_face, lion_face, star, pencil2, cherries, pineapple, hotdog, bread, raccoon, shrug, hotsprings, mountain, mirror_ball, ice_skate, ballet_shoes, martial_arts_uniform, microphone, scales, test_tube, stethoscope, hammer_and_wrench, athletic_shoe, high_heel, airplane, tractor, mag_right, penguin, fried_egg, shirt, hibiscus
+cat dressed up => first: tiger, cat, dog, wolf, bear, koala, rabbit, fox_face, cow, pig, frog, goat, deer, hedgehog, owl, chicken, goose, shark, whale, octopus, bee, ladybug, monkey_face, lion_face, star, pencil2, cherries, pineapple, hotdog, bread, raccoon, shrug, hotsprings, mountain, mirror_ball, ice_skate, ballet_shoes, martial_arts_uniform, microphone, scales, test_tube, stethoscope, hammer_and_wrench, athletic_shoe, high_heel, airplane, tractor, mag_right, penguin, fried_egg, shirt, hibiscus
+cat dressed as something => first: tiger, cat, dog, wolf, bear, koala, rabbit, fox_face, cow, pig, frog, goat, deer, hedgehog, owl, chicken, goose, shark, whale, octopus, bee, ladybug, monkey_face, lion_face, star, pencil2, cherries, pineapple, hotdog, bread, raccoon
+cat in some kind of costume => first: tiger, cat, dog, wolf, bear, koala, rabbit, fox_face, cow, pig, frog, goat, deer, hedgehog, owl, chicken, goose, shark, whale, octopus, bee, ladybug, monkey_face, lion_face, star, pencil2, cherries, pineapple, hotdog, bread, raccoon
+cat dressed as an animal => first: tiger, cat, dog, wolf, bear, koala, rabbit, fox_face, cow, pig, frog, goat, deer, hedgehog, owl, chicken, goose, shark, whale, octopus, bee, ladybug, monkey_face, lion_face, star, pencil2, cherries, pineapple, hotdog, bread, raccoon
+cat wearing an animal hood => first: tiger, cat, dog, wolf, bear, koala, rabbit, fox_face, cow, pig, frog, goat, deer, hedgehog, owl, chicken, goose, shark, whale, octopus, bee, ladybug, monkey_face, lion_face, star, pencil2, cherries, pineapple, hotdog, bread, raccoon
+cat with something over its eyes => first: see_no_evil, sunglasses, nerd_face, disguised_face, face_with_monocle, face_with_peeking_eye, camera
+cat with something on its eyes => first: see_no_evil, sunglasses, nerd_face, disguised_face, face_with_monocle, face_with_peeking_eye, camera
+cat eyes covered => first: see_no_evil, sunglasses, nerd_face, disguised_face, face_with_monocle, face_with_peeking_eye, camera
+cat with something coming out of its nose => first: triumph, sleepy
+cat stuff coming out of its nose => first: triumph, sleepy
+cat with something coming out of its mouth => first: face_vomiting, face_exhaling, drooling_face, speaking_head_in_silhouette, wind_blowing_face, bird, money_mouth_face, stuck_out_tongue, stuck_out_tongue_closed_eyes, stuck_out_tongue_winking_eye, yum, hot_face, zany_face, partying_face, dog, poodle
+cat stuff coming out of mouth => first: face_vomiting, face_exhaling, drooling_face, speaking_head_in_silhouette, wind_blowing_face, bird, money_mouth_face, stuck_out_tongue, stuck_out_tongue_closed_eyes, stuck_out_tongue_winking_eye, yum, hot_face, zany_face, partying_face, dog, poodle
+cat with something coming out of its eyes => first: sob, joy, cry, rolling_on_the_floor_laughing, smiling_face_with_tear
+cat water coming out of its eyes => first: sob, joy, cry, rolling_on_the_floor_laughing, smiling_face_with_tear
+cat inside something => first: fire, bubbles, hole, microbe, right_anger_bubble, speech_balloon, dragon, pea_pod, avocado, pineapple, gift, wastebasket, crystal_ball, shark, rotating_light, microscope, goal_net, ocean, lightning, package, mouse_trap
+cat in a thing => first: fire, bubbles, hole, microbe, right_anger_bubble, speech_balloon, dragon, pea_pod, avocado, pineapple, gift, wastebasket, crystal_ball, shark, rotating_light, microscope, goal_net, ocean, lightning, package, mouse_trap
+cat stuck inside something => first: fire, bubbles, hole, microbe, right_anger_bubble, speech_balloon, dragon, pea_pod, avocado, pineapple, gift, wastebasket, crystal_ball, shark, rotating_light, microscope, goal_net, ocean, lightning, package, mouse_trap
+cat inside an object => first: fire, bubbles, hole, microbe, right_anger_bubble, speech_balloon, dragon, pea_pod, avocado, pineapple, gift, wastebasket, crystal_ball, shark, rotating_light, microscope, goal_net, ocean, lightning, package, mouse_trap
+cat on top of something => first: llama, racehorse, soccer, softball, basketball, volleyball, football, chess_pawn, books, cloud, city_sunrise, tennis, evergreen_tree
+cat sitting on something => first: llama, racehorse, soccer, softball, basketball, volleyball, football, chess_pawn, books, cloud, city_sunrise, tennis, evergreen_tree
+cat lying on something => first: llama, racehorse, soccer, softball, basketball, volleyball, football, chess_pawn, books, cloud, city_sunrise, tennis, evergreen_tree
+cat on a thing => first: llama, racehorse, soccer, softball, basketball, volleyball, football, chess_pawn, books, cloud, city_sunrise, tennis, evergreen_tree
+cat with things floating around it => first: smiling_face_with_3_hearts, dizzy, star2, cupid, two_hearts, heartbeat, sparkling_heart, revolving_hearts, hotsprings, face_in_clouds, recycle, earth_africa, sun_with_face, blossom, dragon, snake
+cat stuff around its head => first: smiling_face_with_3_hearts, dizzy, star2, cupid, two_hearts, heartbeat, sparkling_heart, revolving_hearts, hotsprings, face_in_clouds, recycle, earth_africa, sun_with_face, blossom, dragon, snake
+cat with things around its face => first: smiling_face_with_3_hearts, dizzy, star2, cupid, two_hearts, heartbeat, sparkling_heart, revolving_hearts, hotsprings, face_in_clouds, recycle, earth_africa, sun_with_face, blossom, dragon, snake
+more than one cat => first: revolving_hearts, people_hugging, pea_pod, interrobang, roller_coaster, boxing_glove, cyclone, boom, infinity, dna, up, ok, white_check_mark, slot_machine, clapper, notes, watch, alarm_clock
+many little cats => first: revolving_hearts, people_hugging, pea_pod, interrobang, roller_coaster, boxing_glove, cyclone, boom, infinity, dna, up, ok, white_check_mark, slot_machine, clapper, notes, watch, alarm_clock
+a bunch of cats => first: revolving_hearts, people_hugging, pea_pod, interrobang, roller_coaster, boxing_glove, cyclone, boom, infinity, dna, up, ok, white_check_mark, slot_machine, clapper, notes, watch, alarm_clock
+several cats => first: revolving_hearts, people_hugging, pea_pod, interrobang, roller_coaster, boxing_glove, cyclone, boom, infinity, dna, up, ok, white_check_mark, slot_machine, clapper, notes, watch, alarm_clock
+just a cat paw => first: +1, facepunch, muscle, raised_hands, pray, index_pointing_at_the_viewer, footprints
+cat only the paw no face => first: +1, facepunch, muscle, raised_hands, pray, index_pointing_at_the_viewer, footprints
+cat hand => first: +1, facepunch, muscle, raised_hands, pray, index_pointing_at_the_viewer, footprints
+cat paw doing something => first: +1, facepunch, muscle, raised_hands, pray, index_pointing_at_the_viewer, footprints
+cat arm => first: +1, facepunch, muscle, raised_hands, pray, index_pointing_at_the_viewer, footprints
+cat on a sign => first: sos, mobile_phone_off, new, free, octagonal_sign, warning
+square sign with a cat => first: sos, mobile_phone_off, new, free, octagonal_sign, warning
+word made of cats => first: up, ok, new, free, 100, sos
+letters made of cats => first: up, ok, new, free, 100, sos
+cat text => first: up, ok, new, free, 100, sos, pager
+cat with writing => first: up, ok, new, free, 100, sos
+cat figurine => first: wood, rock, ice_cube, chess_pawn
+cat figure => first: wood, rock, ice_cube, chess_pawn
+cat ornament => first: wood, rock, ice_cube, chess_pawn, heavy_heart_exclamation_mark_ornament
+drawn cat => first: linked_paperclips, white_flower, package, space_invader, fish_cake
+cat sketch => first: linked_paperclips, white_flower, package, space_invader, fish_cake
+cat in profile => first: last_quarter_moon_with_face, wind_blowing_face, speaking_head_in_silhouette
+cat side view => first: last_quarter_moon_with_face, wind_blowing_face, speaking_head_in_silhouette
+cat seen from the side => first: last_quarter_moon_with_face, wind_blowing_face, speaking_head_in_silhouette
+cat looking sideways => first: eyes, smirk, unamused
+cat looking to the side => first: eyes, smirk, unamused
+cat looking away => first: eyes, smirk, unamused
+cat with weird eyes => first: heart_eyes, star_struck, money_mouth_face, dizzy_face, dizzy, mushroom, exclamation, camera, zany_face, radioactive_sign, eye, alien
+cat strange eyes => first: heart_eyes, star_struck, money_mouth_face, dizzy_face, dizzy, mushroom, exclamation, camera, zany_face, radioactive_sign, eye, alien
+cat eyes are shapes => first: heart_eyes, star_struck, money_mouth_face, dizzy_face, dizzy, mushroom, exclamation, camera, zany_face, radioactive_sign, eye, alien
+cat with symbols for eyes => first: heart_eyes, star_struck, money_mouth_face, dizzy_face, dizzy, mushroom, exclamation, camera, zany_face, radioactive_sign, eye, alien
+cat funny eyes => first: heart_eyes, star_struck, money_mouth_face, dizzy_face, dizzy, mushroom, exclamation, camera, zany_face, radioactive_sign, eye, alien
+cat with a weird mouth => first: confounded, woozy_face, nauseated_face, dizzy, mushroom, zipper_mouth_face, face_with_symbols_on_mouth, grimacing, face_with_diagonal_mouth, no_mouth
+cat strange mouth => first: confounded, woozy_face, nauseated_face, dizzy, mushroom, zipper_mouth_face, face_with_symbols_on_mouth, grimacing, face_with_diagonal_mouth, no_mouth
+cat funny mouth => first: confounded, woozy_face, nauseated_face, dizzy, mushroom, zipper_mouth_face, face_with_symbols_on_mouth, grimacing, face_with_diagonal_mouth, no_mouth
+winged cat => first: cloud, bat, butterfly, flamingo, money_with_wings
+cat with horns => first: smiling_imp, imp, japanese_ogre, cow, goat, unicorn_face, deer
+horned cat => first: smiling_imp, imp, japanese_ogre, cow, goat, unicorn_face, deer
+cat with stripes => first: tiger, bee, partying_face, candy, muscle, parachute, unicorn_face, raccoon
+stripy cat => first: tiger, bee, partying_face, candy, muscle, parachute, unicorn_face, raccoon
+cat with spots => first: ladybug, cow, mushroom, game_die
+spotty cat => first: ladybug, cow, mushroom, game_die
+cat with sparkles => first: sparkling_heart, unicorn_face, crystal_ball, star2, ice_skate, pleading_face, fireworks
+sparkly cat => first: sparkling_heart, unicorn_face, crystal_ball, star2, ice_skate, pleading_face, fireworks
+glowing cat => first: radioactive_sign, bulb, dragon, star2
+cat with a drop => first: sweat_smile, sweat, cold_sweat, disappointed_relieved, cry, smiling_face_with_tear, hot_face, drooling_face
+cat blue drop => first: sweat_smile, sweat, cold_sweat, disappointed_relieved, cry, smiling_face_with_tear, hot_face, drooling_face
+cat with a water drop on it => first: sweat_smile, sweat, cold_sweat, disappointed_relieved, cry, smiling_face_with_tear, hot_face, drooling_face
+cat with steam => first: triumph, coffee, hotsprings
+cat steam coming off => first: triumph, coffee, hotsprings
+heart shaped cat => first: hearts, heartpulse, mending_heart, gift_heart
+cat riding something => first: racehorse, llama, roller_coaster, rocket, ski, ocean
+cat riding on a thing => first: racehorse, llama, roller_coaster, rocket, ski, ocean
+cat face on food => first: strawberry, watermelon, lemon, tomato, carrot, cheese_wedge, pizza, spaghetti, mango
+food with a cat face => first: strawberry, watermelon, lemon, tomato, carrot, cheese_wedge, pizza, spaghetti, mango
+food shaped like a cat => first: strawberry, watermelon, lemon, tomato, carrot, cheese_wedge, pizza, spaghetti, mango
+cat with a job => first: fried_egg, tractor, airplane, scales, test_tube, stethoscope, hammer_and_wrench, mag_right, microphone, mortar_board, martial_arts_uniform, mountain, mirror_ball, ballet_shoes, ice_skate, high_heel, athletic_shoe, computer
+cat in uniform => first: fried_egg, tractor, airplane, scales, test_tube, stethoscope, hammer_and_wrench, mag_right, microphone, mortar_board, martial_arts_uniform, mountain, mirror_ball, ballet_shoes, ice_skate, high_heel, athletic_shoe, computer
+working cat => first: fried_egg, tractor, airplane, scales, test_tube, stethoscope, hammer_and_wrench, mag_right, microphone, mortar_board, martial_arts_uniform, mountain, mirror_ball, ballet_shoes, ice_skate, high_heel, athletic_shoe, computer
+cat on a ball => first: soccer, softball, basketball, volleyball, football, baseball, bowling
+cat with a ball => first: soccer, softball, basketball, volleyball, football, baseball, bowling
+cat lying on a ball => first: soccer, softball, basketball, volleyball, football, baseball, bowling
+
+## untypeable = 98
+# What the keyboard's own keys cannot type, said in letters: digits ("hundred", "number
+# three", "plus one", "six pack"), signs ("question mark", "dollar sign", "up arrow"),
+# hyphens and apostrophes ("x mas", "jack o lantern", "t shirt", "b day", "o clock") and
+# letters typed one at a time ("s o s", "u f o", "z z z"). 123 were written and 24 were
+# already in this file; of the 99 left, 81 passed on the first run. "cat hashtag" was
+# dropped: the description does not say which signs the swearing cat's bar shows. Three
+# guesses are put right: "r i p" is "rip", which already had a line here, and "cloud nine"
+# is the saying for being very happy, not a cloud. With those, 82 of 98 before and 98 now.
+cat one hundred => 100
+cat a hundred percent => 100
+cat hundred percent => 100
+cat one hundred percent => 100
+cat hundo => 100
+cat ten out of ten => 100
+cat percent => 100
+cat full marks => 100
+cat a plus => 100, mortar_board
+cat number one => first_place_medal
+cat first place => first_place_medal
+cat first prize => first_place_medal, trophy
+cat number one fan => first_place_medal, star_struck
+cat second place => second_place_medal
+cat number two => second_place_medal, hankey
+cat third place => third_place_medal
+cat number three => third_place_medal
+cat plus one => +1
+cat two thumbs up => +1
+cat a ok => ok, +1
+cat aok => ok, +1
+cat face with three hearts => smiling_face_with_3_hearts
+cat smiling face with three hearts => smiling_face_with_3_hearts
+cat o k => ok
+cat u p => up
+cat s o s => sos
+cat zz => sleeping
+cat z z z => sleeping
+cat catching zs => sleeping
+cat catching some zs => sleeping
+cat forty winks => sleeping, sleepy
+cat jackolantern => jack_o_lantern
+cat u f o => flying_saucer
+cat yinyang => yin_yang
+cat ying yang => yin_yang
+cat merrygoround => carousel_horse
+cat iceskate => ice_skate
+cat tshirt => shirt
+cat tee shirt => shirt
+cat scifi => alien, flying_saucer, robot_face, rocket, space_invader
+cat d j => headphones
+cat do it yourself => hammer_and_wrench
+cat question mark => question
+cat exclamation mark => exclamation
+cat exclamation point => exclamation
+cat question mark exclamation mark => interrobang
+cat exclamation question => interrobang
+cat checkmark => white_check_mark
+cat green tick => white_check_mark
+cat dollar sign => money_mouth_face, money_with_wings
+cat dollar signs for eyes => money_mouth_face
+cat dollars => money_mouth_face, money_with_wings
+cat infinity sign => infinity
+cat infinity symbol => infinity
+cat figure eight => infinity
+cat sideways eight => infinity
+cat recycle symbol => recycle
+cat recycling sign => recycle
+cat three arrows => recycle
+cat arrows in a triangle => recycle
+cat triangle with exclamation mark => warning
+cat yellow triangle => warning
+cat no phones => mobile_phone_off
+cat phone off => mobile_phone_off
+cat radioactive symbol => radioactive_sign
+cat nuclear sign => radioactive_sign
+cat up arrow => up, chart_with_upwards_trend
+cat arrow going up => up, chart_with_upwards_trend
+cat down arrow => chart_with_downwards_trend
+cat arrow going down => chart_with_downwards_trend
+cat x eyes => dizzy_face
+cat xs for eyes => dizzy_face
+cat crosses for eyes => dizzy_face
+cat xo => kiss, kissing_heart, kissing
+cat mac n cheese => cheese_wedge, spaghetti
+cat mac and cheese => cheese_wedge, spaghetti
+cat fish n chips => fish, fishing_pole_and_fish, fish_cake
+cat rock n roll => microphone, notes, headphones
+cat b day => birthday
+cat b day cake => birthday
+cat x mas => evergreen_tree, gift, snowman_without_snow
+cat new years => fireworks, mirror_ball, confetti_ball, partying_face
+cat new years eve => fireworks, mirror_ball, confetti_ball, partying_face
+cat nye => fireworks, mirror_ball, confetti_ball, partying_face
+cat valentines => cupid, love_letter, gift_heart
+cat o clock => alarm_clock, watch
+cat five o clock => alarm_clock, watch
+cat oclock => alarm_clock, watch
+cat r i p => skull, wilted_flower, ghost
+cat vs => boxing_glove, martial_arts_uniform, facepunch, scales
+cat versus => boxing_glove, martial_arts_uniform, facepunch, scales
+cat highheels => high_heel
+cat cloud nine => grinning, smiley, smile, star_struck
+cat on cloud nine => grinning, smiley, smile, star_struck
+cat six pack => muscle
+cat sixpack => muscle
+cat one eye open => face_with_peeking_eye, wink
+cat one eyed => eye, wink, face_with_peeking_eye
+
+## mixwords = 41
+# The mix said in words instead of with the "+" key: "cat plus dog", "half cat half fish",
+# "cat x ghost", "cat frog hybrid", "cat turned into a frog", "pizza but cat". The image
+# of exactly those two has to be first. 25 of 44 on the first run: "plus", "half", "mix"
+# and "x" were looked for in the pictures. "half cat half robot" needs the emoji's whole
+# name (robot face), and "in one" and "edition of" are not known as mixing words.
+cat plus crown => first: crown
+cat plus dog => first: dog
+cat plus pizza => first: pizza
+cat plus a ghost => first: ghost
+cat mixed with a dog => first: dog
+cat mixed with pizza => first: pizza
+cat combined with a frog => first: frog
+cat crossed with a frog => first: frog
+cat crossed with a shark => first: shark
+cat merged with a ghost => first: ghost
+cat fused with a robot => first: robot_face
+cat meets robot => first: robot_face
+cat x dog => first: dog
+cat x ghost => first: ghost
+half cat half dog => first: dog
+half cat half fish => first: fish
+half cat half bird => first: bird
+half cat half robot => first: robot_face
+part cat part bird => first: bird
+part cat part octopus => first: octopus
+cat dog hybrid => first: dog
+cat frog hybrid => first: frog
+cat dog mix => first: dog
+cat shark mix => first: shark
+cat frog mashup => first: frog
+cat pizza mashup => first: pizza
+cat bee combo => first: bee
+cat and dog combined => first: dog
+cat and frog together => first: frog
+cat and ghost in one => first: ghost
+cat turned into a frog => first: frog
+cat turned into a ghost => first: ghost
+cat version of a robot => first: robot_face
+cat version of the skull => first: skull
+the cat one of the frog => first: frog
+frog but its a cat => first: frog
+ghost but a cat => first: ghost
+pizza but cat => first: pizza
+robot but make it cat => first: robot_face
+catified skull => first: skull
+cat ified ghost => first: ghost
+kitty edition of the alien => first: alien
+cat form of the dragon => first: dragon
+skull in cat form => first: skull

@@ -302,6 +302,53 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue((0...9).contains(place("cat aaargh", "1f631")))
     }
 
+    func testAForgottenThingIsFoundByWhereItWas() {
+        let (triumph, sleepy, innocent, sleeping) = ("1f624", "1f62a", "1f607", "1f634")
+        // "holding" and "something" are words a search drops: together they are the images
+        // in which the cat holds a thing.
+        XCTAssertTrue((0...2).contains(place("cat holding something", "1f490")))
+        // Two cats have something coming out of the nose: steam, and a snot bubble.
+        XCTAssertEqual(place("cat with something coming out of its nose", triumph), 0)
+        XCTAssertEqual(place("cat with something coming out of its nose", sleepy), 1)
+        // Position words alone: the cat on the llama is on top of something.
+        XCTAssertTrue((0...9).contains(place("cat on top of something", "1f999")))
+        // Where it was, with the thing named, still finds the thing.
+        XCTAssertEqual(place("cat with a halo above its head", innocent), 0)
+        XCTAssertEqual(place("cat with zzz above its head", sleeping), 0)
+        XCTAssertTrue((0...2).contains(place("cat with a crown on its head", "1f451")))
+        // "horned" is horns on the head, before the party horn.
+        XCTAssertLessThan(place("horned cat", "1f608"), place("horned cat", "1f973"))
+        // What it said is forgotten: the first image is one with words on it.
+        let worded = ["1f199", "1f197", "1f195", "1f193", "1f198", "1f4af", "1f4f4"]
+        XCTAssertTrue(worded.contains { place("cat with writing on it", $0) == 0 })
+    }
+
+    func testWhatTheKeysCannotTypeIsSaidInLetters() {
+        // Letters typed one at a time are the word they spell.
+        XCTAssertEqual(place("cat s o s", "1f198"), 0)
+        XCTAssertEqual(place("cat u f o", "1f6f8"), 0)
+        XCTAssertEqual(place("cat z z z", "1f634"), 0)
+        XCTAssertEqual(place("cat o k", "1f197"), 0)
+        // ... but "a" and "i" before one letter are an article and "I".
+        XCTAssertEqual(index.search("cat b"), index.search("cat a b"))
+        XCTAssertEqual(index.search("cat c"), index.search("cat i c"))
+        // Digits and hyphens, said in words.
+        XCTAssertEqual(place("cat number three", "1f949"), 0)
+        XCTAssertEqual(place("cat six pack", "1f4aa"), 0)
+        XCTAssertEqual(place("cat x mas", "1f332"), 0)
+    }
+
+    func testTheMixSaidInWords() {
+        XCTAssertEqual(place("cat plus dog", "1f436"), 0)
+        XCTAssertEqual(place("half cat half fish", "1f41f"), 0)
+        XCTAssertEqual(place("cat x ghost", "1f47b"), 0)
+        XCTAssertEqual(place("cat frog hybrid", "1f438"), 0)
+        // A saying keeps its words: "x eyes" is the knocked-out face, not cat + eyes.
+        XCTAssertEqual(place("cat x eyes", "1f635"), 0)
+        // ... and such a word still describes the picture when no second name is said.
+        XCTAssertEqual(place("cat paws together", "1f64f"), 0)
+    }
+
     func testASayingSaidAnotherWay() {
         let (shrug, bags, neutral, zipper) = ("1f937", "1fae9", "1f610", "1f910")
         // "dont care", "cant sleep" and "not smiling" are the sayings listed.
@@ -408,7 +455,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 37)
+        XCTAssertGreaterThanOrEqual(expected.count, 40)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

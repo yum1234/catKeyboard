@@ -189,7 +189,7 @@ class EmojiIndex private constructor(
      */
     fun search(query: String, limit: Int = 400): List<Combo> {
         if (cache.size > 2000) cache.clear()
-        val sides = query.split('+').map { side -> words(side).flatMap { apart(settle(it)) } }
+        val sides = query.split('+').map { side -> spelled(words(side)).flatMap { apart(settle(it)) } }
             .filter { it.isNotEmpty() }
         if (sides.isEmpty()) return emptyList()
         val best = IntArray(left.size)
@@ -216,6 +216,28 @@ class EmojiIndex private constructor(
     }
 
     // ---- what a query word may stand for ----------------------------------------------------
+
+    /** Letters typed one at a time, as the word they spell: "s o s" is "sos", "u f o" is "ufo". */
+    private fun spelled(ws: List<String>): List<String> {
+        val out = ArrayList<String>()
+        var i = 0
+        while (i < ws.size) {
+            var j = i
+            while (j < ws.size && ws[j].length == 1 && ws[j][0] in 'a'..'z') j++
+            val n = j - i
+            // Two letters that begin with "a" or "i" are an article or "I" and a letter.
+            if (n >= 3 || (n == 2 && ws[i] != "a" && ws[i] != "i")) {
+                val w = ws.subList(i, j).joinToString("")
+                if (own(w)) {
+                    out += w
+                    i = j
+                    continue
+                }
+            }
+            out += ws[i++]
+        }
+        return out
+    }
 
     /** A stretched word as the word it was: "brrr" is "brr", "nooo" is "no". */
     private fun settle(w: String): String {
@@ -666,6 +688,7 @@ class EmojiIndex private constructor(
         found.sortWith(compareBy({ -it.size }, { it.at }))
         val taken = BooleanArray(words.size)
         val spoken = HashSet<String>() // every word of the small talk, the filler ones too
+        val claimed = HashSet<String>() // the words of sayings that mean something: the "x" of "x eyes"
         for (f in found) {
             val places = f.at until f.at + f.size
             if (places.any { taken[it] }) continue
@@ -685,11 +708,30 @@ class EmojiIndex private constructor(
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
             val talk = images.firstOrNull() == SMALL_TALK
-            if (talk) spoken += span
+            if (talk) spoken += span else claimed += span
             val means = images.any { it != SMALL_TALK && it != OPPOSITE }
             // "not awake", "doesnt care": what its words mean on their own is what is not meant.
             val denied = alts.isNotEmpty() &&
                 (span[0] == "not" || span[0] in BEGUN_AS || (span[0] in SPELT && span[1] == "not"))
+            val inSpan = out.indices.filter { typed[it] in span }
+            if (means && !denied && inSpan.isNotEmpty() && inSpan.all { out[it].word in WEAK }) {
+                // A saying of position words only ("on top of something", "around it"): they
+                // are what is described here, so the saying counts as any other word does.
+                val key = span.joinToString("_")
+                val merged = HashMap<Int, Int>()
+                for (k in inSpan) for ((v, q) in out[k].alts) {
+                    val fit = q * LITERAL / 100
+                    if (fit > (merged[v] ?: 0)) merged[v] = fit
+                }
+                for ((v, q) in alts) if (q > (merged[v] ?: 0)) merged[v] = q
+                out[inSpan[0]] = Term(key, merged, talk)
+                typed[inSpan[0]] = key
+                for (k in inSpan.drop(1).asReversed()) {
+                    out.removeAt(k)
+                    typed.removeAt(k)
+                }
+                continue
+            }
             var used = false
             for ((k, t) in out.withIndex()) {
                 if (typed[k] !in span) continue
@@ -708,6 +750,8 @@ class EmojiIndex private constructor(
                 typed += key
             }
         }
+        // Between two names, a word for the mixing says nothing more: "cat x dog" is cat + dog.
+        if (leftOut != null) for (w in words) if (w in MIXING && w !in claimed) leftOut += w
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
         if (out.any { !it.small && it.word !in CATS && it.word !in WEAK }) {
@@ -1216,6 +1260,13 @@ class EmojiIndex private constructor(
         /** Words that may sit between the names of two emojis. */
         private val GLUE = setOf("a", "an", "the", "with", "and")
 
+        // Words for the mixing itself: "cat plus dog", "half cat half dog", "cat frog hybrid".
+        private val MIXING = (
+            "plus x mixed mix mixing combined combo combination merged fused fusion blended blend " +
+                "mashup mashed crossover hybrid meets half part together edition turned turning turns " +
+                "into became becomes times collab remix"
+            ).split(' ').toSet()
+
         /**
          * Position words, and words that say little by themselves ("shaped like a loaf",
          * "saying thank you", "taking a photo"): they count a little, and an image is not
@@ -1225,7 +1276,7 @@ class EmojiIndex private constructor(
             "inside into onto under underneath over above behind around beside next near front " +
                 "top through out off across along among between below beneath within toward towards " +
                 "upon against beyond shaped shape themed theme style styled version " +
-                "saying says said taking doing getting feeling feels making seeing"
+                "saying says said taking doing getting feeling feels making seeing coming"
             ).split(' ').toSet()
 
         private fun words(s: String) =

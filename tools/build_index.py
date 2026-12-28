@@ -140,12 +140,18 @@ for row, colours in entries(COLORS).items():
     captions[row] = f"{seen}; {extra.strip()} {some.strip()}".strip()
 # Words shared by a whole group of cat images: "animal", "whole body", "line drawing".
 kinds = {}
+group_of = {}  # "on_its_head" -> the images of the group that lists "on its head"
 for line in KINDS.read_text(encoding="utf-8").splitlines():
     if line and not line.startswith("#"):
         words, names = line.split(":")
-        for name in names.split():
-            row = row_index[frozenset((by_name["cat"], by_name[name]))]
+        members = [row_index[frozenset((by_name["cat"], by_name[name]))] for name in names.split()]
+        if words.startswith("@"):  # only a name for sayings.txt to point at: no words of its own
+            group_of[words.strip()[1:]] = members
+            continue
+        for row in members:
             kinds[row] = f"{kinds[row]}, {words.strip()}" if row in kinds else words.strip()
+        for phrase in words.split(","):
+            group_of.setdefault("_".join(phrase.split()), members)
 if kinds.keys() - captions.keys():
     sys.exit("kinds.txt names an image that captions.txt does not describe")
 # Each description becomes "what is seen; other words for it; what it brings to mind; its groups".
@@ -156,10 +162,21 @@ if associations.keys() - captions.keys():
 # sayings that mean that one image to point at. The digits keep it from having other forms.
 own_word = {i: "0" + "".join(split(emojis[rows[i][0]]["alt"]) + split(emojis[rows[i][1]]["alt"])) + "0"
             for i in captions}
+# A group that a saying points at ("something on its head: @on_its_head") gets such a word
+# too, shared by its images, since a saying may only name a few images one by one.
+pointed = sorted({t[1:] for line in SAYINGS.read_text(encoding="utf-8").splitlines()
+                  if line and not line.startswith("#") for t in line.rpartition(":")[2].split() if t[0] == "@"})
+if set(pointed) - group_of.keys():
+    sys.exit(f"sayings.txt points at groups kinds.txt does not have: {' '.join(set(pointed) - group_of.keys())}")
+group_word = {g: f"0kind{g.replace('_', '')}0" for g in pointed}
+shared = {}
+for g in pointed:
+    for row in group_of[g]:
+        shared[row] = f"{shared.get(row, '')}, {group_word[g]}"
 out += struct.pack(">I", len(captions))
 for i, words in captions.items():
     seen, _, extra = words.partition(";")
-    out += struct.pack(">I", i) + text(f"{seen.strip()}, {own_word[i]}; {extra.strip()}; "
+    out += struct.pack(">I", i) + text(f"{seen.strip()}, {own_word[i]}{shared.get(i, '')}; {extra.strip()}; "
                                        f"{associations.get(i, '').replace(';', ' ')}; {kinds.get(i, '')}".strip())
 
 groups = [" ".join(line.split()) for line in SYNONYMS.read_text(encoding="utf-8").splitlines()
@@ -214,7 +231,7 @@ for said, _, targets in lines:
 # think"). The apps leave those out of a search when something else in it describes the image.
 small = {"_".join(split(saying)) for said, _, targets in lines if targets.split() == ["-"] for saying in each(said)}
 lines = [line for line in lines if line[2].split() != ["-"]]
-unknown = sorted({t for _, _, targets in lines for t in targets.split() if t[0] != "="} - vocabulary)
+unknown = sorted({t for _, _, targets in lines for t in targets.split() if t[0] not in "=@"} - vocabulary)
 if unknown:
     sys.exit(f"sayings.txt points at words the index does not have: {' '.join(unknown)}")
 # A saying means the images it names ("=cold_face"); or the images named by the words it points
@@ -237,6 +254,16 @@ for words in has.values():
 loose = []
 places = {}  # saying -> the images it means, each with its place among them
 for said, _, targets in lines:
+    if "@" in targets:  # a whole group of images, each as good as the next
+        if any(t[0] != "@" for t in targets.split()):
+            sys.exit(f"sayings.txt mixes groups with other things for: {said[:60]}")
+        for saying in each(said):
+            key = "_".join(split(saying))
+            related.setdefault(key, [""] * 6)
+            for t in targets.split():
+                places.setdefault(key, {})[group_word[t[1:]]] = 0
+            sayings += 1
+        continue
     exact = [t[1:] for t in targets.split() if t[0] == "="]
     targets = [t for t in targets.split() if t[0] != "="]
     if set(exact) - image.keys():

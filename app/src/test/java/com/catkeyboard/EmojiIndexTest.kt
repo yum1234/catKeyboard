@@ -283,6 +283,53 @@ class EmojiIndexTest {
         assertTrue(place("cat aaargh", "1f631") in 0..9)
     }
 
+    @Test fun aForgottenThingIsFoundByWhereItWas() {
+        val (triumph, sleepy, innocent, sleeping) = listOf("1f624", "1f62a", "1f607", "1f634")
+        // "holding" and "something" are words a search drops: together they are the images
+        // in which the cat holds a thing.
+        assertTrue(place("cat holding something", "1f490") in 0..2)
+        // Two cats have something coming out of the nose: steam, and a snot bubble.
+        assertEquals(0, place("cat with something coming out of its nose", triumph))
+        assertEquals(1, place("cat with something coming out of its nose", sleepy))
+        // Position words alone: the cat on the llama is on top of something.
+        assertTrue(place("cat on top of something", "1f999") in 0..9)
+        // Where it was, with the thing named, still finds the thing.
+        assertEquals(0, place("cat with a halo above its head", innocent))
+        assertEquals(0, place("cat with zzz above its head", sleeping))
+        assertTrue(place("cat with a crown on its head", "1f451") in 0..2)
+        // "horned" is horns on the head, before the party horn.
+        assertTrue(place("horned cat", "1f608") < place("horned cat", "1f973"))
+        // What it said is forgotten: the first image is one with words on it.
+        val worded = listOf("1f199", "1f197", "1f195", "1f193", "1f198", "1f4af", "1f4f4")
+        assertTrue(worded.any { place("cat with writing on it", it) == 0 })
+    }
+
+    @Test fun whatTheKeysCannotTypeIsSaidInLetters() {
+        // Letters typed one at a time are the word they spell.
+        assertEquals(0, place("cat s o s", "1f198"))
+        assertEquals(0, place("cat u f o", "1f6f8"))
+        assertEquals(0, place("cat z z z", "1f634"))
+        assertEquals(0, place("cat o k", "1f197"))
+        // ... but "a" and "i" before one letter are an article and "I".
+        assertEquals(index.search("cat b"), index.search("cat a b"))
+        assertEquals(index.search("cat c"), index.search("cat i c"))
+        // Digits and hyphens, said in words.
+        assertEquals(0, place("cat number three", "1f949"))
+        assertEquals(0, place("cat six pack", "1f4aa"))
+        assertEquals(0, place("cat x mas", "1f332"))
+    }
+
+    @Test fun theMixSaidInWords() {
+        assertEquals(0, place("cat plus dog", "1f436"))
+        assertEquals(0, place("half cat half fish", "1f41f"))
+        assertEquals(0, place("cat x ghost", "1f47b"))
+        assertEquals(0, place("cat frog hybrid", "1f438"))
+        // A saying keeps its words: "x eyes" is the knocked-out face, not cat + eyes.
+        assertEquals(0, place("cat x eyes", "1f635"))
+        // ... and such a word still describes the picture when no second name is said.
+        assertEquals(0, place("cat paws together", "1f64f"))
+    }
+
     @Test fun aSayingSaidAnotherWay() {
         val (shrug, bags, neutral, zipper) = listOf("1f937", "1fae9", "1f610", "1f910")
         // "dont care", "cant sleep" and "not smiling" are the sayings listed.
@@ -385,7 +432,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 37)
+        assertTrue(expected.size >= 40)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }
