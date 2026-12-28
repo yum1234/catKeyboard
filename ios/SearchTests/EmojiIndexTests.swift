@@ -107,6 +107,27 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat useless", "1f5d1-fe0f"), 0)
     }
 
+    func testAShadeIsTheColour() {
+        let blue = Array(index.search("blue cat").prefix(5))
+        for q in ["navy cat", "bluish cat", "baby blue cat"] {
+            XCTAssertEqual(Array(index.search(q).prefix(5)), blue, q)
+        }
+        XCTAssertEqual(Array(index.search("maroon cat").prefix(5)), Array(index.search("red cat").prefix(5)))
+        // The word in front says which shade, not what else is in the picture: no hot face.
+        XCTAssertEqual(place("hot pink cat", "1f47e"), 0)
+        XCTAssertFalse(index.search("hot pink cat").prefix(5).contains { uses($0, "1f975") })
+    }
+
+    func testAFaceMadeOfLetters() {
+        XCTAssertEqual(place("cat xp", "1f61d"), 0)
+        XCTAssertEqual(place("cat uwu", "1f60a"), 0)
+        // Typed apart, as the keys have no symbols to hold a face together.
+        XCTAssertEqual(place("cat t t", "1f62d"), 0)
+        XCTAssertEqual(place("cat n n", "1f60a"), 0)
+        // The name of a chat emote.
+        XCTAssertEqual(place("cat monkas", "1f630"), 0)
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -523,7 +544,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 47)
+        XCTAssertGreaterThanOrEqual(expected.count, 50)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

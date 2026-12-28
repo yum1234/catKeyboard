@@ -6313,3 +6313,152 @@ cat prideful => smirk, sunglasses, triumph, crown, lion_face, muscle, trophy, ra
 cat eventful => confetti_ball, fireworks, partying_face, balloon, admission_tickets, exploding_head, roller_coaster, boom
 cat beatiful => rose, bouquet, hibiscus, cherry_blossom, tulip, heart_eyes, gem, butterfly, sparkling_heart, star_struck, blossom
 cat greatful => pray, hugging_face, bouquet, people_hugging
+
+## shades = 58
+# A shade of a colour: the first image has to be one that is mostly that colour, going by
+# colors.txt. The shades and the colour each stands for were listed before any was tried,
+# and 25 of 60 passed. Two guesses were wrong (caramel is the sweet, and emerald the gem:
+# as a word for green it hid the gem) and others too strict: the red faces are red by their
+# descriptions, the mask is white, a slate is the clapperboard. With those put right it was
+# 30 of 58 before the shades were listed in synonyms.txt and the words in front ("dark",
+# "baby", "hot") pointed at the images of the colour.
+bluish cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+greenish cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+pinkish cat => first: space_invader, gift_heart, flamingo, luggage, mirror_ball, ice_skate, jigsaw, shirt
+reddish cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+brownish cat => first: hankey, wood, monkey_face, bear, goat, deer, sloth, hedgehog, owl, house, package, mouse_trap
+greyish cat => first: alien, robot_face, people_hugging, mountain, rock, wolf, koala, rabbit, spider, flying_saucer, second_place_medal, slot_machine, newspaper, mag_right
+grayish cat => first: alien, robot_face, people_hugging, mountain, rock, wolf, koala, rabbit, spider, flying_saucer, second_place_medal, slot_machine, newspaper, mag_right
+whitish cat => first: clown_face, ghost, heartpulse, skull, white_flower, blossom, snowman_without_snow, tornado, partly_sunny, panda_face, poodle, llama, fish_cake, candy, baseball, martial_arts_uniform, boxing_glove, bowling, game_die, black_joker, chart_with_upwards_trend, chart_with_downwards_trend, newspaper, watch, right_anger_bubble, speech_balloon, mask
+blackish cat => first: sunglasses, panda_face, penguin, vertical_traffic_light, airplane, clapper, pager, mortar_board
+teal cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket, nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+turquoise cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket, nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+aqua cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+cyan cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+navy cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+navy blue cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+azure cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+cobalt cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+sky blue cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+baby blue cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+light blue cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+dark blue cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+royal blue cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+maroon cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+crimson cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+scarlet cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+burgundy cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+ruby red cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+cherry red cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+dark red cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+bright red cat => first: japanese_ogre, 100, octopus, ladybug, strawberry, cherries, watermelon, tomato, octagonal_sign, rotating_light, rocket, city_sunrise, admission_tickets, high_heel, amphora, sos, rage, hot_face
+hot pink cat => first: space_invader, gift_heart, flamingo, luggage, mirror_ball, ice_skate, jigsaw, shirt
+light pink cat => first: space_invader, gift_heart, flamingo, luggage, mirror_ball, ice_skate, jigsaw, shirt
+pastel pink cat => first: space_invader, gift_heart, flamingo, luggage, mirror_ball, ice_skate, jigsaw, shirt
+baby pink cat => first: space_invader, gift_heart, flamingo, luggage, mirror_ball, ice_skate, jigsaw, shirt
+lime green cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+mint green cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+olive green cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+dark green cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+light green cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+khaki cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod, hankey, wood, monkey_face, bear, goat, deer, sloth, hedgehog, owl, house, package, mouse_trap
+sage green cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+tan cat => first: hankey, wood, monkey_face, bear, goat, deer, sloth, hedgehog, owl, house, package, mouse_trap, fortune_cookie
+chestnut cat => first: hankey, wood, monkey_face, bear, goat, deer, sloth, hedgehog, owl, house, package, mouse_trap
+tawny cat => first: hankey, wood, monkey_face, bear, goat, deer, sloth, hedgehog, owl, house, package, mouse_trap
+charcoal cat => first: alien, robot_face, people_hugging, mountain, rock, wolf, koala, rabbit, spider, flying_saucer, second_place_medal, slot_machine, newspaper, mag_right, sunglasses, panda_face, penguin, vertical_traffic_light, airplane, clapper, pager, mortar_board
+silver cat => first: alien, robot_face, people_hugging, mountain, rock, wolf, koala, rabbit, spider, flying_saucer, second_place_medal, slot_machine, newspaper, mag_right
+silvery cat => first: alien, robot_face, people_hugging, mountain, rock, wolf, koala, rabbit, spider, flying_saucer, second_place_medal, slot_machine, newspaper, mag_right
+slate grey cat => first: alien, robot_face, people_hugging, mountain, rock, wolf, koala, rabbit, spider, flying_saucer, second_place_medal, slot_machine, newspaper, mag_right, clapper
+off white cat => first: clown_face, ghost, heartpulse, skull, white_flower, blossom, snowman_without_snow, tornado, partly_sunny, panda_face, poodle, llama, fish_cake, candy, baseball, martial_arts_uniform, boxing_glove, bowling, game_die, black_joker, chart_with_upwards_trend, chart_with_downwards_trend, newspaper, watch, right_anger_bubble, speech_balloon
+snowy white cat => first: clown_face, ghost, heartpulse, skull, white_flower, blossom, snowman_without_snow, tornado, partly_sunny, panda_face, poodle, llama, fish_cake, candy, baseball, martial_arts_uniform, boxing_glove, bowling, game_die, black_joker, chart_with_upwards_trend, chart_with_downwards_trend, newspaper, watch, right_anger_bubble, speech_balloon
+jet black cat => first: sunglasses, panda_face, penguin, vertical_traffic_light, airplane, clapper, pager, mortar_board
+pitch black cat => first: sunglasses, panda_face, penguin, vertical_traffic_light, airplane, clapper, pager, mortar_board
+dark grey cat => first: alien, robot_face, people_hugging, mountain, rock, wolf, koala, rabbit, spider, flying_saucer, second_place_medal, slot_machine, newspaper, mag_right
+light grey cat => first: alien, robot_face, people_hugging, mountain, rock, wolf, koala, rabbit, spider, flying_saucer, second_place_medal, slot_machine, newspaper, mag_right
+light brown cat => first: hankey, wood, monkey_face, bear, goat, deer, sloth, hedgehog, owl, house, package, mouse_trap
+dark brown cat => first: hankey, wood, monkey_face, bear, goat, deer, sloth, hedgehog, owl, house, package, mouse_trap
+pale blue cat => first: cold_face, bubbles, footprints, ocean, wind_blowing_face, milky_way, earth_africa, whale, fish, ice_cube, flying_saucer, low_battery, gem, wastebasket
+bright green cat => first: nauseated_face, microbe, seedling, cactus, evergreen_tree, turtle, frog, pea_pod
+
+## letterfaces = 38
+# Faces made of letters, which is how a face is typed on keys that are letters only ("xd",
+# "t t", "uwu"), each with the faces it stands for. Most had been tried one by one before the
+# list was written. 16 of 41 passed; three guesses were dropped ("tot" is a small child, "ovo"
+# an egg, "huhu" a greeting, a sob or a beetle), which left 16 of 38.
+cat xd => laughing, joy, rolling_on_the_floor_laughing, smile
+cat xdd => laughing, joy, rolling_on_the_floor_laughing, smile
+cat x d => laughing, joy, rolling_on_the_floor_laughing, smile
+cat xp => stuck_out_tongue_closed_eyes, stuck_out_tongue, stuck_out_tongue_winking_eye
+cat x p => stuck_out_tongue_closed_eyes, stuck_out_tongue, stuck_out_tongue_winking_eye
+cat uwu => blush, relaxed, smiling_face_with_3_hearts, pleading_face, kissing_closed_eyes
+cat u w u => blush, relaxed, smiling_face_with_3_hearts, pleading_face, kissing_closed_eyes
+cat uwu face => blush, relaxed, smiling_face_with_3_hearts, pleading_face, kissing_closed_eyes
+cat owo => open_mouth, flushed, astonished, hushed, eyes
+cat o w o => open_mouth, flushed, astonished, hushed, eyes
+cat owo whats this => open_mouth, flushed, astonished, hushed, eyes, face_with_monocle
+cat qq => sob, cry
+cat q q => sob, cry
+cat tt => sob, cry
+cat t t => sob, cry
+cat qwq => sob, cry, face_holding_back_tears, pleading_face
+cat twt => sob, cry, face_holding_back_tears, pleading_face
+cat tvt => sob, cry, face_holding_back_tears, pleading_face
+cat nwn => blush, smile, relaxed, laughing
+cat n n => blush, smile, relaxed, laughing
+cat unu => pensive, disappointed, relieved, sleeping
+cat u u => pensive, disappointed, relieved, sleeping
+cat v v => pensive, disappointed, unamused
+cat orz => weary, sob, disappointed, tired_face
+cat otl => weary, sob, disappointed, tired_face
+cat x x => dizzy_face
+cat xx => dizzy_face
+cat o o => open_mouth, flushed, astonished, hushed, eyes
+cat oo => open_mouth, flushed, astonished, hushed, eyes
+cat dx => confounded, persevere, tired_face, weary, anguished
+cat xc => confounded, persevere, cry, sob, tired_face
+cat xo => kissing_heart, kissing, kiss, kissing_closed_eyes, people_hugging
+cat xoxo => kissing_heart, kissing, kiss, kissing_closed_eyes, kissing_smiling_eyes, people_hugging
+cat hihi => face_with_hand_over_mouth, laughing, smile, grin
+cat hehehe => face_with_hand_over_mouth, laughing, smile, grin, smiling_imp
+cat ehe => face_with_hand_over_mouth, sweat_smile, stuck_out_tongue_winking_eye, laughing
+cat oho => smirk, face_with_raised_eyebrow, open_mouth, face_with_monocle
+cat psst => shushing_face, face_with_hand_over_mouth, speaking_head_in_silhouette
+
+## emotewords = 34
+# The names of chat emotes typed as words ("kekw", "monkas", "sadge"): 16 of 35 at first, and
+# 16 of 34 with "aware" dropped, which is a word before it is an emote.
+cat kekw => joy, rolling_on_the_floor_laughing, laughing
+cat omegalul => joy, rolling_on_the_floor_laughing, laughing
+cat lul => joy, rolling_on_the_floor_laughing, laughing
+cat pepelaugh => joy, face_with_hand_over_mouth, laughing, rolling_on_the_floor_laughing
+cat pog => astonished, star_struck, open_mouth, exploding_head
+cat poggers => astonished, star_struck, open_mouth, exploding_head
+cat pogchamp => astonished, star_struck, open_mouth, exploding_head
+cat sadge => pensive, disappointed, cry, white_frowning_face, slightly_frowning_face
+cat madge => angry, rage, triumph
+cat gladge => blush, smile, relaxed, slightly_smiling_face, relieved
+cat bedge => sleeping, sleepy
+cat prayge => pray
+cat okayge => ok, slightly_smiling_face, +1, neutral_face
+cat nerdge => nerd_face
+cat copium => face_holding_back_tears, smiling_face_with_tear, clown_face, upside_down_face
+cat hopium => pray, face_holding_back_tears, pleading_face, star_struck
+cat monkas => cold_sweat, fearful, sweat, grimacing
+cat kappa => smirk, upside_down_face, wink, face_with_rolling_eyes
+cat pepehands => sob, cry
+cat feelsbadman => pensive, disappointed, cry, sob
+cat feelsgoodman => relieved, blush, smile, sunglasses
+cat biblethump => sob, cry, face_holding_back_tears, pleading_face
+cat notlikethis => scream, anguished, weary, confounded, tired_face
+cat residentsleeper => sleeping, sleepy, yawning_face
+cat weirdchamp => unamused, face_with_raised_eyebrow, grimacing, nauseated_face
+cat pepega => clown_face, zany_face, woozy_face
+cat jebaited => smirk, smiling_imp, stuck_out_tongue_winking_eye, joy
+cat kreygasm => heart_eyes, drooling_face, star_struck, weary
+cat catjam => notes, headphones, mirror_ball, microphone
+cat ez clap => sunglasses, smirk, raised_hands
+cat peeposad => pensive, disappointed, cry, pleading_face
+cat peepohappy => blush, smile, relaxed, smiley
+cat pausechamp => eyes, face_with_monocle, thinking_face, hushed, open_mouth
+cat susge => face_with_raised_eyebrow, face_with_monocle, eyes, thinking_face

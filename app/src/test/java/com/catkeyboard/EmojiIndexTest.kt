@@ -91,6 +91,25 @@ class EmojiIndexTest {
         assertEquals(0, place("cat useless", "1f5d1-fe0f"))
     }
 
+    @Test fun aShadeIsTheColour() {
+        val blue = index.search("blue cat").take(5)
+        for (q in listOf("navy cat", "bluish cat", "baby blue cat")) assertEquals(q, blue, index.search(q).take(5))
+        assertEquals(index.search("red cat").take(5), index.search("maroon cat").take(5))
+        // The word in front says which shade, not what else is in the picture: no hot face.
+        assertEquals(0, place("hot pink cat", "1f47e"))
+        assertTrue(index.search("hot pink cat").take(5).none { it.uses("1f975") })
+    }
+
+    @Test fun aFaceMadeOfLetters() {
+        assertEquals(0, place("cat xp", "1f61d"))
+        assertEquals(0, place("cat uwu", "1f60a"))
+        // Typed apart, as the keys have no symbols to hold a face together.
+        assertEquals(0, place("cat t t", "1f62d"))
+        assertEquals(0, place("cat n n", "1f60a"))
+        // The name of a chat emote.
+        assertEquals(0, place("cat monkas", "1f630"))
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -495,7 +514,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 47)
+        assertTrue(expected.size >= 50)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

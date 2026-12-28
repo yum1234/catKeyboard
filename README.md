@@ -28,6 +28,8 @@ description of what it looks like, so these all work:
 - what you would send it for: `cat good luck`, `cat on my way`, `cat get well soon`
 - chat shorthand, slang and cat talk: `cat brb`, `cat idk`, `cat no cap`, `cat zoomies`,
   `cat toe beans`, `cat purrfect`, `cat honk shoo`
+- a face made of letters, since the keys have no symbols: `cat xd`, `cat t t`, `cat uwu`,
+  `cat xp`, `cat n n`; and the names of chat emotes: `cat kekw`, `cat sadge`, `cat monkas`
 - memes: `cat this is fine`, `cat woman yelling at cat`, `cat one brain cell`,
   `cat hide the pain harold`, `cat caught in four k`
 - a person's words for the cat's parts: `cat hands on its face`, `cat finger on lips`,
@@ -70,6 +72,8 @@ description of what it looks like, so these all work:
 - what you have not finished typing: the keyboard searches at every letter, and `cat cant wai`
   already shows the cat that cannot wait, `cat knock on woo` the wood, `cat rocke` the rocket
   and `cat stallio` the horse. A finished word is left alone: `cat pal` is not `cat palace`
+- a shade of a colour: `navy cat`, `maroon cat`, `bluish cat`, `dark blue cat`,
+  `baby blue cat`, `hot pink cat` (pink ones, not the hot face)
 - either spelling: `cat colour` or `cat color`, `cat jewellery`, `cat maths`
 - one word for a whole kind of thing: `cat farm`, `cat spooky`, `cat retro`, `cat fast`,
   `cat brave`
@@ -138,7 +142,7 @@ Everything the search knows is in text files in `tools/`:
   `sayings.txt` to point at: "something on its head" is `@on_its_head`, every image where
   something is, each as good as the next
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 11,700 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 12,000 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long.
   Its last lines list 200 words and phrases of small talk ("right now", "i think",
@@ -178,7 +182,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 5,950 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 6,100 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -294,5 +298,19 @@ and 10 of 30 before, with five guesses put right, and 114 and 29 now (`lessful`,
 Held out, the 37 commonest such words of Twitter that none of this had used found their
 image 18 times before and 17 after, so the sayings help the words they list and no others;
 those were then listed as well (`lessmore`).
+Shades of a colour ("navy", "maroon", "bluish", "dark blue", "hot pink") were listed with
+the colour each stands for before any was tried: of the first five images for 90 of them,
+61% had that colour, where the plain colour word gets nearly all. The names were unknown or
+led elsewhere ("navy", "burgundy"), and the word in front was read for itself: "hot pink"
+began with the hot face, "baby blue" with the seedling. The names are now in
+`synonyms.txt`, and a shade word in front of a colour points at the images that are mostly
+that colour, a group `build_index.py` makes from `colors.txt`: 89% now, and the first image
+is one of that colour for 58 of 58 where it was for 30 (`shades`). "Emerald" was taken
+back out: as a word for green it hid the gem.
+Faces made of letters ("xd", "t t", "uwu", "qwq") and the names of chat emotes ("kekw",
+"monkas", "sadge") found a fitting face 32 times in 76. Four guesses were dropped ("tot" is
+a child, "ovo" an egg), and with the rest listed it is 72 of 72 where it was 32
+(`letterfaces`, `emotewords`). Two letters typed apart are read as the pair, by the rule
+that reads "s o s".
 
 The images are Google's artwork; this project has no license to redistribute them.

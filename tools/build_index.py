@@ -165,6 +165,12 @@ for line in KINDS.read_text(encoding="utf-8").splitlines():
             group_of.setdefault("_".join(phrase.split()), members)
 if kinds.keys() - captions.keys():
     sys.exit("kinds.txt names an image that captions.txt does not describe")
+# The images that are mostly one colour are a group as well, for the shades of it in
+# sayings.txt to point at: "navy blue" and "baby blue" are @mostly_blue.
+for row, colours in coloured.items():
+    if row in captions:
+        for colour in colours.partition(";")[0].split():
+            group_of.setdefault(f"mostly_{colour}", []).append(row)
 # Each description becomes "what is seen; other words for it; what it brings to mind; its groups".
 associations = entries(ASSOCIATIONS)
 if associations.keys() - captions.keys():

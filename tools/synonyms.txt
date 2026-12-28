@@ -172,14 +172,18 @@ headphones earphones headset earbuds airpods
 watch wristwatch timepiece
 
 # colours
-yellow orange gold golden amber ginger
-red crimson scarlet
-pink magenta fuchsia
-purple violet lilac
-blue cyan teal turquoise aqua
-grey gray silver
-brown tan beige
-white pale
+yellow orange gold golden amber
+orange orangey orangish ginger
+yellow yellowish blonde blond
+red crimson scarlet maroon burgundy vermilion reddish
+pink magenta fuchsia pinkish
+purple violet lilac lavender mauve purplish
+blue cyan teal turquoise aqua navy azure cobalt indigo bluish
+grey gray silver greyish grayish charcoal
+brown tan beige brownish chestnut tawny khaki
+white pale whitish
+green greenish
+black blackish ebony
 rainbow colorful multicolored colourful pride spectrum
 
 # animals and creatures

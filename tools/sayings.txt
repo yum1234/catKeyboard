@@ -230,7 +230,7 @@ banana peel, go bananas, banana split, top banana, slip on a banana, banana suit
 sour lemon, when life gives you lemons, lemon aid, sour face, sour puss, easy peasy, lemon squeezy, lemon drop, bitter lemon, citrus fruit, lemon head, pucker up, lemon tree, zesty, sherbet lemon, lemon fresh, a bit of a lemon: lemon sour
 tomato head, red as a tomato, rotten tomatoes, tomato tomato, you say tomato, beet red, tomato sauce, bloody mary, thrown tomatoes, la tomatina, red in the face, sun burn, sun burnt, lobster red, catch up: =tomato tomato red
 too spicy, hot sauce, chilli pepper, red hot chilli peppers, spice girl, spice it up, hot chilli, mouth on fire, hot wings, hot ones, spicy cat, feeling spicy, five alarm, fire breathing, blow your head off, vindaloo, hot tamale, scotch bonnet, ghost pepper: pepper spicy chili
-carrot top, carrot head, whats up doc, carrot cake, carrot stick, dangling carrot, ginger cat, ginger hair, root vegetable, rabbit food, eat your veg, snowman nose, good eyesight, night vision, ginger nut, ed sheeran, ginger ninja, carrot and stick: carrot
+carrot top, carrot head, whats up doc, carrot cake, carrot stick, dangling carrot, ginger hair, root vegetable, rabbit food, eat your veg, snowman nose, good eyesight, night vision, ginger nut, ed sheeran, ginger ninja, carrot and stick: carrot
 peas in a pod, two peas in a pod, like two peas, sweet pea, green beans, snap peas, mushy peas, give peas a chance, peas please, bunk beds, room mates, princess and the pea, sugar snap, mange tout, best buds, womb mates, close quarters, sleeping bag, canoe, kayak: peas pod
 avocado toast, holy guacamole, holy moly, avocado half, good fats, stone fruit, avo cat o, avo cuddle, avo cardio, smashed avo, hass, brunch time, hipster: avocado
 cat loaf, in bread, pure bred, loaf of bread, bread head, bread winner, use your loaf, slice of bread, sliced bread, best thing since sliced bread, white bread, daily bread, loafing around, bread face, french toast, peanut butter, toast of the town, bun cat, pure bread, bread box: bread loaf toast
@@ -304,7 +304,7 @@ film strip, film reel, movie night, home movie, roll film, the movies, film buff
 clapper board, lights camera action, take one, take two, and action, thats a wrap, cut, quiet on set, movie director, film set, behind the scenes, directors chair, hollywood, on set, scene one, roll camera, show business, film crew, movie magic, action, film maker, block buster, box office, oscar night, the director, movie set, screen play, final cut, in the can, show time: clapper film director action
 movie ticket, cinema ticket, golden ticket, ticket stub, admit one, raffle ticket, lottery ticket, just the ticket, box office, sold out, ticket to ride, front row, one way ticket, season ticket, hot ticket, tickets please, concert ticket, got tickets, meal ticket, winning ticket, big ticket, back stage pass, vip pass, free pass, admission, coupon, voucher, token, fair ground, ride ticket: ticket admission
 smart phone, mobile phone, cell phone, phone call, face time, video call, selfie mode, phone case, lock screen, home screen, wall paper, screen saver, screen time, text me, call me, on my phone, glued to my phone, phone addict, incoming call, cat calling, phone home, pick up the phone, new phone who dis, hello kitty, phone a friend, apple phone, android phone, missed call, zoom call, video chat: phone screen mobile
-pager, beeper, text face, kao moji, emoticon, text cat, ascii art, ascii cat, on call, page me, beep me, old phone, walkie talkie, retro tech, nineties tech, game boy, tamagotchi, digital pet, virtual pet, calculator, hand held, text speak, uwu, owo, cat face text, typed cat, lcd screen, green screen, doctor on call, kim possible: pager screen text
+pager, beeper, text face, kao moji, emoticon, text cat, ascii art, ascii cat, on call, page me, beep me, old phone, walkie talkie, retro tech, nineties tech, game boy, tamagotchi, digital pet, virtual pet, calculator, hand held, text speak, cat face text, typed cat, lcd screen, green screen, doctor on call, kim possible: pager screen text
 fax machine, send a fax, office phone, desk phone, land line, phone and fax, print out, incoming fax, old office, dial up, copy cat, photo copy, xerox, copier, carbon copy, phone home, answer phone, answering machine, working nine to five, office space, the office, dunder mifflin, paper jam, call centre, reception desk, hot line, bat phone, telephone, ring ring, hold the line: fax phone machine
 full battery, fully charged, full of energy, full power, power up, charged up, energizer bunny, duracell, all charged up, ready to go, good to go, full tank, power pack, energy drink, juiced up, fresh as a daisy, raring to go, bright eyed, on full power, hundred percent, at full strength, maximum power, peak performance, well rested, fighting fit, top form, double a, power cell: battery charged full energy
 low battery, battery low, out of juice, running low, out of energy, running on empty, need a recharge, need to charge, one percent, almost dead, dead battery, battery dying, phone dying, out of steam, no energy, flat battery, social battery, power down, energy crisis, drained battery, on my last bar, power saving, low power mode, need a break, need coffee, out of gas, run down, burn out, exhausted, charger please: low battery drained empty
@@ -930,6 +930,58 @@ tasteful, good taste, classy, stylish: =gem =crown =face_with_monocle =sunglasse
 masterful, mastery, mastered it, like a pro: =trophy =first_place_medal =crown =sunglasses =100
 eventful, busy day, what a day, a lot happened: =confetti_ball =fireworks =exploding_head =roller_coaster =partying_face
 greatful, greatfull, gratefull: =pray =hugging_face =bouquet =people_hugging
+
+# ---- shades of a colour ----
+# A word in front of a colour that says which shade it is says nothing more that a picture
+# of a cat shows: "dark blue" and "baby blue" are blue, "hot pink" is pink. Each points at the
+# images that are mostly that colour, which build_index.py groups from colors.txt.
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, navy, sky, ice, icy, steel * blue: @mostly_blue
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, lime, mint, olive, sage, forest, sea * green: @mostly_green
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, blood, brick * red: @mostly_red
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, salmon, bubblegum, shocking * pink: @mostly_pink
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, mustard, canary * yellow: @mostly_yellow
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, jet, pitch, coal * black: @mostly_black
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, off, pure * white: @mostly_white
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, chocolate, coffee, sandy * brown: @mostly_brown
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, ash, stone, steel * grey: @mostly_grey
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder, ash, stone, steel * gray: @mostly_grey
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder * purple: @mostly_purple
+light, dark, bright, pale, deep, pastel, neon, vivid, soft, dull, rich, dusty, burnt, electric, baby, hot, royal, midnight, powder * orange: @mostly_orange
+
+# ---- faces made of letters, and the names of chat emotes ----
+# The keys are letters only, so a face is typed as "xd" or "t t", never ":)". Two letters
+# typed apart are read as the pair when the pair is listed here.
+xd, xdd, xdxd, ecksdee: =laughing =joy =rolling_on_the_floor_laughing
+xp, xpp: =stuck_out_tongue_closed_eyes =stuck_out_tongue_winking_eye =stuck_out_tongue
+uwu, uwuu, uwu face: =blush =relaxed =smiling_face_with_3_hearts =pleading_face =pager
+tt, ttt, qwq, twt, tvt: =sob =cry =face_holding_back_tears
+nwn, nn: =blush =smile =relaxed
+unu, uu: =pensive =disappointed =relieved
+vv: =pensive =disappointed
+xx: =dizzy_face
+oo: =open_mouth =astonished =flushed =hushed
+dx: =confounded =persevere =tired_face =anguished
+xc: =persevere =confounded =cry
+xo: =kissing_heart =kiss =people_hugging
+hihi, hihihi, ehe, ehehe, tehe: =face_with_hand_over_mouth =laughing =sweat_smile =smile
+oho, ohoho: =smirk =face_with_raised_eyebrow =face_with_monocle
+psst, pssst: =shushing_face =face_with_hand_over_mouth =speaking_head_in_silhouette
+kekl, omegalul, lulw, pepelaugh: =joy =rolling_on_the_floor_laughing =laughing
+peeposad, biblethump: =pensive =cry =sob =disappointed =face_holding_back_tears
+madge: =angry =rage =triumph
+gladge, peepohappy, feelsgoodman: =blush =smile =relaxed =relieved
+bedge, residentsleeper: =sleeping =sleepy =yawning_face
+okayge: =ok =slightly_smiling_face
+monkas, monkaw: =cold_sweat =fearful =sweat =grimacing
+kappa: =smirk =upside_down_face =wink
+notlikethis: =scream =anguished =weary =confounded
+weirdchamp: =unamused =face_with_raised_eyebrow =grimacing
+pepega: =clown_face =zany_face =woozy_face
+jebaited: =smirk =smiling_imp =stuck_out_tongue_winking_eye
+kreygasm: =heart_eyes =drooling_face =star_struck
+ez clap, ez, ez game, too easy: =sunglasses =smirk =raised_hands
+pausechamp: =eyes =face_with_monocle =thinking_face
+susge: =face_with_raised_eyebrow =face_with_monocle =eyes
 
 # ---- saying no, not, can't and don't ----
 not a happy cat, not a happy bunny, not pleased, not best pleased, not thrilled, displeased: =unamused =white_frowning_face =disappointed
