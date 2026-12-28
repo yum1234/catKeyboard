@@ -977,8 +977,14 @@ final class EmojiIndex {
             + "looking like emoji at to for it his her their this some something thing kind sort "
             + "you your my me i are was be as or by from but so when while who which these those "
             + "there here just really also too than then them they he she we us am do does did "
-            + "can could would should will get gets got going being been were have had about im"
+            + "can could would should will get gets got going being been were have had about im "
+            // said while describing, and about no image: "kinda looked like", "it wore"
+            + "kinda sorta quite basically literally actually probably looked seems seemed wore "
+            + "sticker where"
     ).split(separator: " ").map(String.init))
+
+    /// Words that point at an image: "the one with a hat".
+    private static let pointing: Set<String> = ["the", "that", "this", "which"]
 
     /// Position words: they count a little, and an image is not marked down for lacking them.
     /// Colours: they count in full, but an image is not marked down for lacking them.
@@ -1045,8 +1051,15 @@ final class EmojiIndex {
 
     /// The words that carry meaning, or all of them if none do.
     private static func useful(_ words: [String]) -> [String] {
-        let kept = unique(words.filter { !filler.contains($0) })
+        let kept = unique(words.indices.filter { !filler.contains(words[$0]) && !standsIn(words, $0) }
+            .map { words[$0] })
         return kept.isEmpty ? unique(words) : kept
+    }
+
+    /// "the one with a hat": "one" stands for the image, it is not a number.
+    private static func standsIn(_ words: [String], _ n: Int) -> Bool {
+        words[n] == "one" && n > 0 && pointing.contains(words[n - 1])
+            && (n == words.count - 1 || filler.contains(words[n + 1]))
     }
 
     private static func undouble(_ s: [UInt8]) -> [UInt8] {

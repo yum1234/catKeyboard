@@ -139,6 +139,15 @@ class EmojiIndexTest {
         assertTrue(index.search("cat carfull") != index.search("cat car full"))
     }
 
+    @Test fun wordsSaidWhileDescribingAreLeftOut() {
+        assertEquals(index.search("sad cat in the rain"), index.search("the one with the sad cat in the rain"))
+        assertEquals(index.search("cat sad"), index.search("cat kinda looked sad"))
+        assertEquals(index.search("cat blue hat"), index.search("that one where the cat actually wore a blue hat"))
+        // "one" is still a number where it is one.
+        assertTrue(index.search("cat number") != index.search("cat number one"))
+        assertTrue(index.search("the eyed cat") != index.search("the one eyed cat"))
+    }
+
     @Test fun wordsSpeltAsTheySoundComeOutTheSame() {
         val said = mapOf(
             "circus" to "srks", "sercus" to "srks", "accident" to "akstnt", "axedent" to "akstnt",
@@ -209,7 +218,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 20)
+        assertTrue(expected.size >= 21)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

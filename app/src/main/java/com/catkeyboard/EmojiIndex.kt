@@ -836,8 +836,14 @@ class EmojiIndex private constructor(
                 "looking like emoji at to for it his her their this some something thing kind sort " +
                 "you your my me i are was be as or by from but so when while who which these those " +
                 "there here just really also too than then them they he she we us am do does did " +
-                "can could would should will get gets got going being been were have had about im"
+                "can could would should will get gets got going being been were have had about im " +
+                // said while describing, and about no image: "kinda looked like", "it wore"
+                "kinda sorta quite basically literally actually probably looked seems seemed wore " +
+                "sticker where"
             ).split(' ').toSet()
+
+        /** Words that point at an image: "the one with a hat". */
+        private val POINTING = setOf("the", "that", "this", "which")
 
         /** Colours: they count in full, but an image is not marked down for lacking them. */
         private val HUES = "red orange yellow green blue purple pink brown black white grey gray".split(' ').toSet()
@@ -856,7 +862,12 @@ class EmojiIndex private constructor(
 
         /** The words that carry meaning, or all of them if none do. */
         private fun useful(words: List<String>) =
-            words.filter { it !in FILLER }.distinct().ifEmpty { words.distinct() }
+            words.filterIndexed { n, w -> w !in FILLER && !standsIn(words, n) }.distinct()
+                .ifEmpty { words.distinct() }
+
+        /** "the one with a hat": "one" stands for the image, it is not a number. */
+        private fun standsIn(words: List<String>, n: Int) = words[n] == "one" && n > 0 &&
+            words[n - 1] in POINTING && (n == words.size - 1 || words[n + 1] in FILLER)
 
         private fun undouble(s: String) =
             if (s.length > 2 && s[s.length - 1] == s[s.length - 2]) s.dropLast(1) else s

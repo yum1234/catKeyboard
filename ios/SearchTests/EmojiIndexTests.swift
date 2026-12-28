@@ -156,6 +156,16 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertNotEqual(index.search("cat carfull"), index.search("cat car full"))
     }
 
+    func testWordsSaidWhileDescribingAreLeftOut() {
+        XCTAssertEqual(index.search("sad cat in the rain"), index.search("the one with the sad cat in the rain"))
+        XCTAssertEqual(index.search("cat sad"), index.search("cat kinda looked sad"))
+        XCTAssertEqual(index.search("cat blue hat"),
+                       index.search("that one where the cat actually wore a blue hat"))
+        // "one" is still a number where it is one.
+        XCTAssertNotEqual(index.search("cat number"), index.search("cat number one"))
+        XCTAssertNotEqual(index.search("the eyed cat"), index.search("the one eyed cat"))
+    }
+
     func testWordsSpeltAsTheySoundComeOutTheSame() {
         let said = [
             "circus": "srks", "sercus": "srks", "accident": "akstnt", "axedent": "akstnt",
@@ -232,7 +242,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 20)
+        XCTAssertGreaterThanOrEqual(expected.count, 21)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

@@ -35,6 +35,7 @@ description of what it looks like, so these all work:
   `cat brrrr`, or a missed space bar: `cat bluehalo`, `catonfire`
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
+- the way you would say it: `the one with the blue halo`, `cat kinda looked sad`
 
 Close but not the one you wanted? Long-press an image: its description goes into the search
 box, which shows the words that find it and brings up the images most like it.
@@ -107,7 +108,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 3,700 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 3,750 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -121,6 +122,9 @@ make: of 1,500 tried from the
 image the right word finds: 89% of the typing slips collected from Wikipedia, 60% of the
 attempts by children and poor spellers. It was 60% of them all before words were also
 matched by how they sound. With one space left out of each description of what an image
-looks like, 99% still find it (95% before the space was put back).
+looks like, 99% still find it (95% before the space was put back). Wrapped in small talk
+thirty ways ("i think it was a ... or something"), 99.8% still find it and 89% put it first,
+against 93% for the description alone. And another form of a word in a description, as the
+dictionary derives it ("starry" or "stellar" for star), finds the same image 88% of the time.
 
 The images are Google's artwork; this project has no license to redistribute them.

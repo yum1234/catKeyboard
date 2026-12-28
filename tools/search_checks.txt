@@ -3844,3 +3844,50 @@ cat disco => mirror_ball
 cat the rock eyebrow => face_with_raised_eyebrow
 cat absolute unit => magic_wand
 cat carpen => wood
+
+## chatty = 38
+# Typed the way it would be said. Descriptions from looks and glimpse that put their image
+# first, each inside some small talk, and the image still has to be first. 37 of these 40
+# passed before "kinda", "looked", "wore" and the like were left out and the "one" of "the one
+# with" stopped being the number one; it is a small sample of the test the README describes.
+# The two that fail have a word that is also what some image is about: "want", "think".
+the one with the cat awkward laugh with sweat drop => first: sweat_smile
+i think it was a cat with teary shiny eyes => first: face_holding_back_tears
+cat mouth wide open paw in front sleepy i think => first: yawning_face
+cat slight frown or something => first: slightly_frowning_face
+something like a cat sleeping with z's => first: sleeping
+you know the cat brown western hat one => first: face_with_cowboy_hat
+cat spiral eyes stars circling emoji => first: dizzy
+big yellow heart above tiny cat sticker => first: heavy_heart_exclamation_mark_ornament
+maybe cat pointing finger at me => first: index_pointing_at_the_viewer
+kinda like gray stone cat statue => first: rock
+cat face brown monkey ears thing => first: monkey_face
+where is the green cat with shell => first: turtle
+i remember a black white cat bow tie => first: penguin
+what was that cat orange red fruit leaf => first: mango
+cookie with paper slip cat idk => first: fortune_cookie
+it looked like a cat rocket ship red => first: rocket
+find cat on yellow ball => first: softball
+show me the slot machine cats => first: slot_machine
+cat behind laptop green code please => first: computer
+not sure but cat thinking gears above head => first: gear
+orange vase cat maybe => first: amphora
+the one where the letters ok made of cats => first: ok
+i want the cat stars where eyes should be => first: star_struck
+cat paw under chin frowning eyebrow i guess => first: thinking_face
+whats it called cat big glossy puppy eyes => first: pleading_face
+need the cat dripping like wax => first: melting_face
+that one with the cat long nose => first: lying_face
+it was a cat light blue see through i think => first: bubbles
+the cat inside green germ that seems kinda odd => first: microbe
+cat ring of flowers on head it actually wore that => first: tulip
+which one was the cat rising behind dark hills orange sky => first: sunrise_over_mountains
+the one that looked like a black and white round face eye patches => first: panda_face
+it was quite a cat with spiral shell on back => first: snail
+this one with the dark brown cat inside green fruit pit => first: avocado
+basically a cat wrapped as a present red bow => first: gift
+cat face on yellow bullseye probably => first: dart
+the cat in red flamenco dress sticker => first: high_heel
+literally a cat three eyes green glow => first: radioactive_sign
+cat kissy face happy eyes or something like that => first: kissing_smiling_eyes
+the one with a cat with a ring over its head => first: innocent
