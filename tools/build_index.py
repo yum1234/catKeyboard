@@ -3,12 +3,13 @@
 Usage: python tools/build_index.py path/to/metadata.json
 Source: https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json
 The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings are u16 length
-+ ASCII). Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
++ ASCII). The last part, which images are like which, is worked out here from the other files. Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
 associations.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt, common.txt and
 opposites.txt from this folder.
 """
 import itertools
 import json
+import math
 import re
 import struct
 import sys
@@ -31,6 +32,12 @@ NEARBY = Path(__file__).with_name("nearby.txt")
 ALIKE = 1  # the vectors' closest words go with the "kind of" words
 COMMON_WORDS = Path(__file__).with_name("common.txt")
 OPPOSITES = Path(__file__).with_name("opposites.txt")
+LIKE = 30  # how many images are listed as like each described image, for "show similar"
+# What makes two described images alike, and how much each counts: being of a kind (a group of
+# kinds.txt, or the group Unicode puts the emoji in), then the words they share.
+ALIKE_BY = {"kind": 1.5, "seen": 1.0, "same": 0.6, "extra": 0.5, "name": 0.5,
+            "mind": 0.3, "colour": 0.3, "category": 0.3}
+DULL = set("a an the with and of on in its it is to as at by for from cat cats face head s t".split())
 OUT = Path(__file__).resolve().parent.parent / "app/src/main/assets/kitchen.bin"
 BASE = "https://www.gstatic.com/android/keyboard/emojikitchen"
 
@@ -97,7 +104,7 @@ rows = sorted(combos.values())
 dates = sorted({r[2] for r in rows})
 date_index = {d: i for i, d in enumerate(dates)}
 
-out = bytearray(b"CKB5")
+out = bytearray(b"CKB6")
 out += struct.pack(">H", len(dates)) + b"".join(text(d) for d in dates)
 out += struct.pack(">H", len(emojis))
 for e in emojis:
@@ -130,7 +137,9 @@ captions = entries(CAPTIONS)
 for row, words in captions.items():
     if words.count(";") != 1:
         sys.exit(f"Description needs exactly one ';': {words}")
-for row, colours in entries(COLORS).items():
+pictured = dict(captions)  # as written, before the colours are added
+coloured = entries(COLORS)
+for row, colours in coloured.items():
     if row not in captions:
         continue
     seen, _, extra = captions[row].partition(";")
@@ -141,10 +150,12 @@ for row, colours in entries(COLORS).items():
 # Words shared by a whole group of cat images: "animal", "whole body", "line drawing".
 kinds = {}
 group_of = {}  # "on_its_head" -> the images of the group that lists "on its head"
+every_group = []  # the images of each line of kinds.txt
 for line in KINDS.read_text(encoding="utf-8").splitlines():
     if line and not line.startswith("#"):
         words, names = line.split(":")
         members = [row_index[frozenset((by_name["cat"], by_name[name]))] for name in names.split()]
+        every_group.append(members)
         if words.startswith("@"):  # only a name for sayings.txt to point at: no words of its own
             group_of[words.strip()[1:]] = members
             continue
@@ -195,12 +206,35 @@ out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 # it is a word: "less" and "skin" are then not taken for "legs" and "skis" misspelt.
 related = {}
 unsure = set()
+# A word that says by its ending what is missing ("wingless", "cloudless") is no word for that
+# thing. The vectors put it right next to wings, so for something a picture can show they are
+# not asked, and no list may lead from such a word to the thing itself ("carless: car").
+shown = set(split(" ".join(e["alt"] for e in emojis) + " " + " ".join(w.partition(";")[0] for w in pictured.values())))
+shown |= {w[:-1] for w in shown if w.endswith("s")}
+
+
+def missing(word):
+    """The thing a word says is not there, if the word says so: "wing" for "wingless"."""
+    return word[:-4] if word.endswith("less") and len(word) > 6 and "_" not in word else ""
+
+
+def form_of(word, stem):
+    return word.startswith(stem) and len(word) - len(stem) <= 3
+
+
 for path, first in ((RELATED, 0), (NEARBY, 4)):
     if not path.exists():
         continue
     for line in path.read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             word, _, rest = line.partition(": ")
+            stem = missing(word)
+            if stem:
+                if path == NEARBY and stem in shown:
+                    continue
+                rest = ";".join(" ".join(w for w in tier.split() if not form_of(w, stem)) for tier in rest.split(";"))
+                if not rest.strip("; "):
+                    continue
             tiers = related.setdefault(word, [""] * 6)
             if path == NEARBY and ";" in rest:
                 # the vectors' closest words are as good as the dictionary's: "brekkie; lunch"
@@ -336,6 +370,8 @@ for line in OPPOSITES.read_text(encoding="utf-8").splitlines() if OPPOSITES.exis
         opposites += 1
 plain = 0
 for word in sorted(common - vocabulary):
+    if missing(word) in shown and word not in related:
+        continue  # "hatless": the apps read it as "without a hat"
     tiers = related.setdefault(word, [""] * 6)
     if (word in unsure or not any(tiers[:4])) and not tiers[5]:
         tiers[0] = "+"
@@ -344,6 +380,59 @@ if "--loose" in sys.argv:
     print("\n".join(loose))
 blob = "".join(f"{word}:{';'.join(related[word]).rstrip(';')}\n" for word in sorted(related)).encode("ascii")
 out += struct.pack(">I", len(blob)) + blob
+
+# Images like each other, for "show similar": for each described image, in the order of the
+# descriptions above, a byte that says how many follow and then the places of the described
+# images most like it, closest first. Each image is a list of what it has (its groups, the
+# words of its description, its colours), where a thing that few images have counts for more,
+# and two images are as alike as those lists are.
+traits = {i: {} for i in captions}
+
+
+def note(i, thing, by):
+    if i in traits:
+        traits[i][thing] = max(traits[i].get(thing, 0), ALIKE_BY[by])
+
+
+same = {}  # word -> the lines of synonyms.txt it is in
+for n, group in enumerate(groups):
+    for w in group.split():
+        same.setdefault(w, []).append(n)
+for i, words in pictured.items():
+    for part, by in zip(words.split(";"), ("seen", "extra")):
+        for w in split(part):
+            if w not in DULL:
+                note(i, f"word {w}", by)
+                for n in same.get(w, ()):
+                    note(i, f"same {n}", "same")
+    for w in split(associations.get(i, "")):
+        note(i, f"word {w}", "mind")
+    for w in split(coloured.get(i, "").partition(";")[0]):
+        note(i, f"colour {w}", "colour")
+    for e in {emojis[n]["alt"]: emojis[n] for n in rows[i][:2]}.values():
+        if e["alt"] != "cat" or rows[i][0] == rows[i][1]:
+            for w in split(e["alt"]):
+                if w not in DULL:
+                    note(i, f"word {w}", "name")
+            note(i, f"unicode {e['subcategory']}", "kind")
+            note(i, f"unicode all {e['category']}", "category")
+for n, members in enumerate(every_group):
+    for i in members:
+        note(i, f"kind {n}", "kind")
+held = {}  # thing -> how many images have it
+for things in traits.values():
+    for thing in things:
+        held[thing] = held.get(thing, 0) + 1
+weight = {i: {thing: by * math.log(len(traits) / held[thing]) for thing, by in things.items() if held[thing] > 1}
+          for i, things in traits.items()}
+length = {i: math.sqrt(sum(v * v for v in things.values())) or 1 for i, things in weight.items()}
+spot = {i: k for k, i in enumerate(captions)}
+for i in captions:
+    mine = weight[i]
+    near = sorted((-round(sum(v * weight[j][t] for t, v in mine.items() if t in weight[j]) / (length[i] * length[j]), 6),
+                   spot[j]) for j in captions if j != i)[:LIKE]
+    near = [k for score, k in near if score < 0]
+    out += bytes([len(near)]) + struct.pack(f">{len(near)}H", *near)
 OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(groups)} synonym groups, "

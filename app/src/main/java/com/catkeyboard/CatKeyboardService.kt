@@ -104,7 +104,7 @@ class CatKeyboardService : InputMethodService() {
 
     // ---- Search ----
 
-    private fun setQuery(text: String, byHand: Boolean = true) {
+    private fun setQuery(text: String, byHand: Boolean = true, like: Combo? = null) {
         if (destroyed) return
         query = text
         queryView?.text = text
@@ -125,7 +125,9 @@ class CatKeyboardService : InputMethodService() {
             val found = if (text.isBlank()) {
                 (index.find(recents()) + index.search("cat")).distinctBy { it.id }
             } else {
-                (index.find(chosen) + index.search(text)).distinctBy { it.id }
+                // After a long press, the images most like the one pressed go first.
+                val alike = like?.let { index.similar(it) } ?: emptyList()
+                (index.find(chosen) + alike + index.search(text)).distinctBy { it.id }
             }
             main.post {
                 if (id == searchId) {
@@ -138,12 +140,15 @@ class CatKeyboardService : InputMethodService() {
         }
     }
 
-    /** Puts the words that describe an image in the search box, to find others like it. */
+    /**
+     * Shows the images most like one, and puts the words that describe it in the search box:
+     * they say how it is found, and they find more when the ones like it run out.
+     */
     private fun showSimilar(combo: Combo) = searcher.execute {
         val words = index?.describe(combo) ?: return@execute
         main.post {
             keysView?.visibility = View.VISIBLE
-            setQuery(words, byHand = false)
+            setQuery(words, byHand = false, like = combo)
         }
     }
 

@@ -36,6 +36,7 @@ class EmojiIndex private constructor(
     captionTexts: List<String>, // "what is seen; other words for it; what it brings to mind"
     groups: List<List<String>>, // tools/synonyms.txt
     private val related: ByteArray, // sorted "word:same;kind of;looser;definition;goes with\n"
+    private val alike: Array<IntArray>, // per description: the descriptions of the images most like it
 ) {
     private class Term(val word: String, val alts: HashMap<Int, Int>, var small: Boolean = false)
     private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean, val small: Boolean)
@@ -173,13 +174,30 @@ class EmojiIndex private constructor(
      * the start of its own description if it has one, otherwise the names of its two emojis.
      */
     fun describe(combo: Combo): String {
+        val k = described(combo)
+        return if (k >= 0) captionLead[k] else combo.label.replace(" + ", " ").replace('_', ' ')
+    }
+
+    /**
+     * The described images most like [combo], closest first, after the image itself: others
+     * of its kind, and of those the ones that look most like it (tools/build_index.py works
+     * out which). Nothing for an image without a description of its own.
+     */
+    fun similar(combo: Combo): List<Combo> {
+        val k = described(combo)
+        if (k < 0) return emptyList()
+        return (listOf(k) + alike[k].filter { it < captionRows.size }).map { combo(captionRows[it]) }
+    }
+
+    /** Which description is [combo]'s, or -1 if it has none. */
+    private fun described(combo: Combo): Int {
         val l = codeId[combo.left]
         val r = codeId[combo.right]
         for (k in captionRows.indices) {
             val i = captionRows[k]
-            if (left[i] == l && right[i] == r) return captionLead[k]
+            if (left[i] == l && right[i] == r) return k
         }
-        return combo.label.replace(" + ", " ").replace('_', ' ')
+        return -1
     }
 
     /**
@@ -189,9 +207,11 @@ class EmojiIndex private constructor(
      */
     fun search(query: String, limit: Int = 400): List<Combo> {
         if (cache.size > 2000) cache.clear()
-        val sides = query.split('+').map { side -> spelled(words(side)).flatMap { apart(settle(it)) } }
+        val typed = query.split('+').map { side -> spelled(words(side)).map { settle(it) } }
             .filter { it.isNotEmpty() }
-        if (sides.isEmpty()) return emptyList()
+        if (typed.isEmpty()) return emptyList()
+        val sides = (if (typed.size == 1) listOf(lacking(typed[0])) else typed)
+            .map { side -> side.flatMap { apart(it) } }
         val best = IntArray(left.size)
         val cut = if (sides.size == 1) unwanted(sides[0]) else null
         when {
@@ -245,6 +265,20 @@ class EmojiIndex private constructor(
         val two = STRETCH.replace(w) { it.groupValues[1].repeat(2) }
         val one = STRETCH.replace(w) { it.groupValues[1] }
         return listOf(two, one).firstOrNull { alternatives(it, true).known } ?: two
+    }
+
+    /**
+     * A word no list has that says by its ending what is missing, as the words for that:
+     * "hatless cat" is "cat without hat". The ones a list has mean something else, or more:
+     * "heartless", "speechless".
+     */
+    private fun lacking(ws: List<String>): List<String> {
+        val gone = ws.filter {
+            it.length > 6 && it.endsWith("less") && !own(it) && family(it.dropLast(4), 100, HashMap())
+        }
+        if (gone.isEmpty()) return ws
+        val rest = ws.filter { it !in gone }
+        return rest.ifEmpty { listOf("cat") } + gone.flatMap { listOf("without", it.dropLast(4)) }
     }
 
     /** A word typed without its spaces, as the words it was: "bluehalo" is "blue halo". */
@@ -1409,7 +1443,7 @@ class EmojiIndex private constructor(
         }
 
         fun load(input: InputStream): EmojiIndex = DataInputStream(input.buffered()).use { d ->
-            check(d.readInt() == 0x434B4235) { "Not a catKeyboard index" } // "CKB5"
+            check(d.readInt() == 0x434B4236) { "Not a catKeyboard index" } // "CKB6"
             val dates = Array(d.readUnsignedShort()) { d.readUTF() }
             val count = d.readUnsignedShort()
             val codes = ArrayList<String>(count)
@@ -1432,9 +1466,10 @@ class EmojiIndex private constructor(
             }
             val groups = List(d.readUnsignedShort()) { words(d.readUTF()) }
             val related = ByteArray(d.readInt()).also { d.readFully(it) }
+            val alike = Array(captionRows.size) { IntArray(d.readUnsignedByte()) { d.readUnsignedShort() } }
             EmojiIndex(
                 dates, codes.toTypedArray(), names.toTypedArray(), keywords, left, right, date,
-                captionRows, captionTexts, groups, related,
+                captionRows, captionTexts, groups, related, alike,
             )
         }
     }

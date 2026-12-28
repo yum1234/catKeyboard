@@ -1627,7 +1627,7 @@ cat fortune teller => crystal_ball
 cat ancient greece => amphora
 cat keyhole => lock
 
-## fresh2 = 276
+## fresh2 = 277
 # A second batch, written after associations.txt: harder words, sayings and names. 174
 # passed before word vectors (nearby.txt), 199 after, 206 with the dictionary's phrases and
 # 210 with group words (kinds.txt): up to there no word was added anywhere to make a line
@@ -4911,7 +4911,7 @@ cat wasnt listening => headphones, face_with_rolling_eyes, unamused
 cat hat not => partying_face, face_with_cowboy_hat
 cat says no => first: no_mouth
 
-## opposites = 93
+## opposites = 94
 # "Not" and a word that has an opposite: "not awake" is asleep and "not well" is ill; and
 # words that say what is missing: "unsure", "speechless". The dictionary's opposites
 # (opposites.txt) and some sayings answer these. Before, "not awake" found every cat that is
@@ -6112,3 +6112,204 @@ cat doomscrolling => iphone, face_with_bags_under_eyes
 cat chronically online => iphone, computer
 cat caught in four k => camera
 cat receipts => camera, newspaper, mag_right
+
+## lessful = 114
+# Words that end in "-less" and "-ful", written from the names of the images before any was
+# tried: 85 of 114 found the image at first. Three guesses were too narrow and were widened
+# ("powerless" is also the pleading face, "awful" the sad ones, "tireless" the one that
+# perseveres), which made it 88 before the sayings for these words were written. Treating
+# "-ful" as a form of the word before it was tried and left out: it found 4 more of the 54
+# and made "helpful" the SOS sign.
+cat speechless => no_mouth, astonished, open_mouth, hushed, zipper_mouth_face, flushed
+cat mouthless => no_mouth
+cat emotionless => expressionless, neutral_face
+cat sleepless => face_with_bags_under_eyes, tired_face, weary
+cat clueless => confused, shrug, thinking_face, face_with_diagonal_mouth, question
+cat hopeless => disappointed, pensive, weary, sob, cry, frowning, white_frowning_face, anguished, tired_face
+cat fearless => muscle, lion_face, sunglasses, triumph
+cat heartless => imp, smiling_imp, cold_face, broken_heart, robot_face, ice_cube
+cat breathless => face_exhaling, hot_face, weary, tired_face, astonished
+cat spotless => bubbles
+cat flawless => 100, gem, star_struck, crown, sunglasses, first_place_medal, trophy
+cat endless => infinity
+cat bottomless => hole
+cat weightless => balloon, parachute, rocket, flying_saucer, bubbles, cloud, face_in_clouds, milky_way
+cat penniless => money_with_wings, pleading_face
+cat powerless => low_battery, mobile_phone_off, weary, tired_face, pleading_face, sos, sob
+cat wireless => iphone, headphones, computer, pager, microphone
+cat brainless => clown_face, zany_face, woozy_face, dizzy_face, drooling_face, upside_down_face, exploding_head
+cat spineless => fearful, chicken, cold_sweat, scream
+cat voiceless => no_mouth, zipper_mouth_face, shushing_face, speaking_head_in_silhouette
+cat wordless => no_mouth, zipper_mouth_face, astonished, open_mouth, hushed, shushing_face
+cat noiseless => shushing_face, zipper_mouth_face, no_mouth, mobile_phone_off
+cat soundless => shushing_face, zipper_mouth_face, no_mouth, mobile_phone_off
+toothless => dragon
+cat restless => worried, grimacing, tired_face, weary, face_with_bags_under_eyes, zany_face, cold_sweat
+cat useless => wastebasket, shrug, low_battery, hankey, clown_face
+cat pointless => shrug, face_with_rolling_eyes, unamused, wastebasket
+cat worthless => wastebasket, hankey, sob, disappointed, pensive
+cat priceless => gem, joy, money_mouth_face, crown, rolling_on_the_floor_laughing, star_struck
+cat lifeless => skull, ghost, dizzy_face, wilted_flower
+cat faceless => dotted_line_face, speaking_head_in_silhouette, no_mouth, ghost
+cat motionless => rock, sleeping, ice_cube, cold_face, mountain, skull
+cat effortless => sunglasses, relieved, 100, muscle, smirk
+cat loveless => broken_heart, pensive, disappointed, cry, sob, wilted_flower
+cat friendless => broken_heart, pensive, disappointed, cry, sob, wilted_flower
+cat joyless => disappointed, pensive, unamused, expressionless, slightly_frowning_face, white_frowning_face, frowning, neutral_face
+cat humorless => unamused, expressionless, neutral_face, face_with_rolling_eyes
+cat soulless => skull, robot_face, expressionless, dotted_line_face, imp, ghost
+cat harmless => innocent, slightly_smiling_face, blush, dove_of_peace
+cat helpless => sos, pleading_face, sob, weary, worried, anguished, fearful, cry
+cat selfless => innocent, hugging_face, people_hugging, gift_heart, gift
+cat tireless => muscle, battery, fire, lightning, persevere
+cat ruthless => imp, smiling_imp, rage, angry, skull, japanese_ogre, shark
+cat merciless => imp, smiling_imp, rage, angry, skull, japanese_ogre, shark
+cat reckless => zany_face, roller_coaster, fire, boom, rotating_light, warning, taxi, racehorse
+cat shameless => smirk, smiling_imp, biting_lip, wink, upside_down_face
+cat timeless => infinity, amphora, watch, alarm_clock
+cat countless => infinity, 100
+cat limitless => infinity, rocket, milky_way
+cat ceaseless => infinity
+cat cloudless => sun_with_face, sunrise_over_mountains, city_sunrise
+cat tasteless => nauseated_face, face_vomiting, unamused, clown_face
+cat senseless => dizzy_face, woozy_face, clown_face, confused, shrug
+cat defenseless => pleading_face, fearful, mouse, worried
+cat listless => tired_face, weary, pensive, face_with_bags_under_eyes, sleepy, expressionless, unamused, disappointed
+cat gutless => fearful, chicken, cold_sweat, scream
+cat moneyless => money_with_wings, pleading_face
+cat headless => skull, ghost, jack_o_lantern, dotted_line_face
+cat crying nevertheless => cry, sob
+needless to say cat angry => angry, rage
+cat tearful => cry, sob, face_holding_back_tears, smiling_face_with_tear, pleading_face
+cat joyful => joy, grinning, smiley, smile, grin, laughing, partying_face, blush, star_struck
+cat cheerful => grinning, smiley, smile, grin, blush, slightly_smiling_face, sun_with_face, laughing
+cat hopeful => pray, pleading_face, star_struck, face_holding_back_tears, rainbow, seedling, slightly_smiling_face
+cat thankful => pray, hugging_face, bouquet, people_hugging
+cat grateful => pray, hugging_face, bouquet, people_hugging
+cat playful => stuck_out_tongue, stuck_out_tongue_winking_eye, zany_face, wink, stuck_out_tongue_closed_eyes
+cat bashful => blush, flushed, face_with_hand_over_mouth, relaxed, face_with_peeking_eye, pleading_face
+cat mournful => cry, sob, pensive, disappointed, white_frowning_face, frowning, slightly_frowning_face
+cat sorrowful => cry, sob, pensive, disappointed, white_frowning_face, frowning, slightly_frowning_face
+cat gleeful => grinning, grin, laughing, smiley, smile, joy, star_struck
+cat blissful => relieved, relaxed, blush, innocent, smiling_face_with_3_hearts, smile
+cat peaceful => relieved, dove_of_peace, sleeping, relaxed, yin_yang, innocent
+cat doubtful => face_with_raised_eyebrow, thinking_face, unamused, confused, face_with_diagonal_mouth, face_with_monocle
+cat spiteful => imp, smiling_imp, rage, angry, face_with_symbols_on_mouth
+cat hateful => imp, smiling_imp, rage, angry, face_with_symbols_on_mouth
+cat wrathful => rage, angry, face_with_symbols_on_mouth, imp, triumph
+cat scornful => unamused, face_with_rolling_eyes, smirk, face_with_raised_eyebrow, triumph
+cat boastful => smirk, sunglasses, triumph, muscle, crown, trophy
+cat dreadful => scream, fearful, ghost, japanese_ogre, skull, jack_o_lantern, cold_sweat, anguished
+cat frightful => scream, fearful, ghost, japanese_ogre, skull, jack_o_lantern, cold_sweat, anguished
+cat awful => nauseated_face, face_vomiting, hankey, weary, confounded, tired_face, persevere, cry, pensive, disappointed
+cat painful => face_with_head_bandage, confounded, persevere, weary, tired_face, sob, cry
+cat stressful => cold_sweat, grimacing, exploding_head, weary, tired_face, sweat, confounded, anguished
+cat forgetful => thinking_face, confused, dotted_line_face, question, shrug, face_with_diagonal_mouth
+cat thoughtful => thinking_face, face_with_monocle, pensive, gift_heart, hugging_face
+cat watchful => eyes, eye, face_with_monocle, mag_right, owl, face_with_peeking_eye
+cat colorful => rainbow, art, confetti_ball, fireworks, mirror_ball, lower_left_crayon, balloon
+cat colourful => rainbow, art, confetti_ball, fireworks, mirror_ball, lower_left_crayon, balloon
+cat beautiful => rose, bouquet, hibiscus, cherry_blossom, tulip, heart_eyes, gem, butterfly, sparkling_heart, star_struck, blossom
+cat graceful => ballet_shoes, dove_of_peace, flamingo, butterfly, ice_skate, deer, goose
+cat powerful => muscle, lightning, battery, lion_face, boom, crown, rocket, volcano, facepunch
+cat hurtful => broken_heart, face_with_head_bandage, cry, sob, pensive
+cat wonderful => star_struck, heart_eyes, grinning, smiley, +1, 100, raised_hands, partying_face, sparkling_heart, star2
+cat deceitful => lying_face, disguised_face, smirk, snake, smiling_imp
+cat sinful => smiling_imp, imp, biting_lip, smirk
+cat lustful => biting_lip, drooling_face, heart_eyes, smirk, kiss
+cat harmful => warning, radioactive_sign, skull, octagonal_sign, snake, scorpion
+cat careful => warning, rotating_light, octagonal_sign, face_with_monocle, vertical_traffic_light, grimacing, eyes
+cat helpful => +1, hammer_and_wrench, hugging_face, bulb, saluting_face, people_hugging, stethoscope
+cat useful => hammer_and_wrench, bulb, +1, gear, scissors
+cat merciful => innocent, pray, dove_of_peace, hugging_face
+cat regretful => pensive, disappointed, pleading_face, cry, face_holding_back_tears, disappointed_relieved, grimacing
+cat remorseful => pensive, disappointed, pleading_face, cry, face_holding_back_tears, disappointed_relieved, grimacing
+cat resentful => unamused, angry, triumph, rage, face_with_rolling_eyes
+cat respectful => saluting_face, pray
+cat shameful => flushed, see_no_evil, face_with_peeking_eye, pensive, disappointed, face_with_hand_over_mouth, grimacing
+cat delightful => grinning, smiley, blush, heart_eyes, star_struck, smile, relaxed, yum, sparkling_heart
+cat mindful => relieved, yin_yang, thinking_face, pray
+cat restful => sleeping, relieved, sleepy, relaxed
+cat tuneful => notes, microphone, headphones, bird
+cat fruitful => strawberry, cherries, mango, watermelon, pineapple, banana, lemon, tangerine
+cat lawful => scales
+cat faithful => dog, pray, people_hugging, gift_heart
+
+## lacking = 29
+# A "-less" word that only says what is not there, where no image named may be among the
+# first ten. 10 of 30 before such a word was read as "without" the thing: the lists led from
+# "wingless" to wings. Two guesses were wrong: "sunless" is overcast, so the cloud with the
+# sun behind it belongs, and "sad hatless cat" begins as "sad cat" does, with the pleading
+# face. "crownless" still finds the crown: the dictionary calls it a word for royal.
+wingless cat => none: butterfly, bat, dove_of_peace, bird
+cat starless => none: star, star2, star_struck, dizzy, milky_way
+cat cloudless => none: cloud, rain_cloud, face_in_clouds, partly_sunny
+hatless cat => none: face_with_cowboy_hat, mortar_board, partying_face
+cat hatless => none: face_with_cowboy_hat, mortar_board, partying_face
+eyeless cat => none: eye, eyes
+cat leafless => none: seedling, evergreen_tree
+cat tearless => none: cry, sob, joy
+carless cat => none: taxi, truck
+cat moonless => none: last_quarter_moon_with_face
+cat treeless => none: evergreen_tree
+cat keyless => none: lock
+cat crownless => none: crown
+cat flowerless => none: rose, tulip, hibiscus, cherry_blossom, bouquet, blossom, white_flower
+cat sunless => none: sun_with_face, sunrise_over_mountains
+cat fireless => none: fire
+cat sugarless => none: candy, cupcake, birthday
+cat boneless => none: poultry_leg, skull
+cat meatless => none: poultry_leg, hotdog
+cat shirtless => none: shirt
+cat shoeless => none: athletic_shoe, high_heel, ballet_shoes
+cat hornless => none: imp, smiling_imp, goat, unicorn_face, japanese_ogre
+cat tongueless => none: stuck_out_tongue, yum, stuck_out_tongue_winking_eye
+tailless cat => none: dragon, racehorse, fox_face
+smileless cat => none: slightly_smiling_face, smile, smiley, grinning
+cat collarless => none: shirt, dog
+cat heartless but smiling => smiling_imp, smirk, slightly_smiling_face, smile, smiley, grinning
+mouthless cat => no_mouth
+cat toothless grin => grin, dragon
+sad hatless cat => first: pleading_face, disappointed, pensive, cry, white_frowning_face, slightly_frowning_face, frowning, sob, worried
+
+## lessmore = 37
+# Held out: the commonest "-less" and "-ful" words of Twitter that nothing above had used.
+# 18 of 37 found the image before the changes above and 17 after them: sayings help the
+# words they list and no others. These were then listed too.
+cat homeless => pleading_face, cry, sob, pensive, disappointed, face_holding_back_tears
+cat meaningless => shrug, face_with_rolling_eyes, unamused, wastebasket, dotted_line_face, expressionless, neutral_face
+cat jobless => money_with_wings, pleading_face, pensive, disappointed, sob, cry, face_holding_back_tears
+cat lawless => smiling_imp, imp, disguised_face, skull, sunglasses, rage
+cat sleeveless => shirt, muscle
+cat painless => relieved, slightly_smiling_face, smile, relaxed, blush, grinning, sunglasses
+cat talentless => clown_face, shrug, pensive, disappointed, wastebasket, hankey
+cat nameless => question, dotted_line_face, speaking_head_in_silhouette, disguised_face, ghost, shrug
+cat cordless => headphones, iphone, microphone, computer
+cat phoneless => mobile_phone_off
+cat faithless => lying_face, broken_heart, smirk, snake, disguised_face, smiling_imp
+cat successful => trophy, first_place_medal, sunglasses, muscle, 100, chart_with_upwards_trend, raised_hands, star_struck, partying_face, crown, white_check_mark
+cat disrespectful => face_with_rolling_eyes, unamused, stuck_out_tongue, smirk, angry, rage, stuck_out_tongue_winking_eye, face_with_symbols_on_mouth, triumph
+cat meaningful => thinking_face, gift_heart, sparkling_heart, pensive, face_with_monocle, bulb, books, heartpulse
+cat ungrateful => unamused, face_with_rolling_eyes, angry, triumph, pensive, disappointed
+cat wishful => star2, star, pray, pleading_face, face_in_clouds, thinking_face, star_struck, crystal_ball, birthday
+cat truthful => innocent, pray, scales, saluting_face, white_check_mark, 100
+cat unfaithful => lying_face, broken_heart, smirk, snake, disguised_face, smiling_imp
+cat disgraceful => unamused, angry, disappointed, face_with_rolling_eyes, rage, flushed, see_no_evil, triumph, pensive
+cat pitiful => pleading_face, cry, sob, pensive, disappointed, face_holding_back_tears, disappointed_relieved, white_frowning_face
+cat insightful => bulb, face_with_monocle, thinking_face, nerd_face, mag_right, owl, books, crystal_ball
+cat soulful => notes, microphone, headphones, pensive, relieved, heartpulse, sparkling_heart
+cat unsuccessful => disappointed, pensive, chart_with_downwards_trend, weary, sob, cry, white_frowning_face
+cat youthful => seedling, balloon, grinning, smiley, zany_face, blossom, cherry_blossom
+cat skillful => trophy, first_place_medal, dart, muscle, 100, hammer_and_wrench, sunglasses, nerd_face
+cat wasteful => wastebasket, money_with_wings, recycle
+cat rightful => crown, scales, white_check_mark
+cat unlawful => smiling_imp, imp, disguised_face, scales, octagonal_sign, warning, rotating_light, chains, lock
+cat woeful => cry, sob, pensive, disappointed, weary, white_frowning_face, frowning, anguished
+cat tasteful => gem, crown, face_with_monocle, sparkling_heart, rose, art, yum
+cat forceful => muscle, facepunch, boxing_glove, rage, angry, triumph, boom
+cat resourceful => bulb, hammer_and_wrench, nerd_face, gear, recycle, face_with_monocle, thinking_face
+cat masterful => trophy, first_place_medal, crown, 100, sunglasses, martial_arts_uniform, mortar_board, chess_pawn
+cat prideful => smirk, sunglasses, triumph, crown, lion_face, muscle, trophy, rainbow
+cat eventful => confetti_ball, fireworks, partying_face, balloon, admission_tickets, exploding_head, roller_coaster, boom
+cat beatiful => rose, bouquet, hibiscus, cherry_blossom, tulip, heart_eyes, gem, butterfly, sparkling_heart, star_struck, blossom
+cat greatful => pray, hugging_face, bouquet, people_hugging

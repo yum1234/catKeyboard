@@ -69,7 +69,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
 
     // MARK: Search
 
-    private func setQuery(_ text: String, byHand: Bool = true) {
+    private func setQuery(_ text: String, byHand: Bool = true, like: Combo? = nil) {
         query = text
         if byHand { typed = text }
         queryLabel.text = text.isEmpty ? Self.hint : text
@@ -108,7 +108,9 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
                 found = (index.find(recents) + index.search("cat")).filter { seen.insert($0.id).inserted }
             } else {
                 var seen = Set<String>()
-                found = (index.find(chosen) + index.search(text)).filter { seen.insert($0.id).inserted }
+                // After a long press, the images most like the one pressed go first.
+                let alike = like.map { index.similar($0) } ?? []
+                found = (index.find(chosen) + alike + index.search(text)).filter { seen.insert($0.id).inserted }
             }
             DispatchQueue.main.async {
                 guard let self, id == self.searchID else { return } // a newer keystroke has taken over
@@ -186,7 +188,8 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         send(results[indexPath.item])
     }
 
-    /// A long press puts the words that describe an image in the search box, to find others like it.
+    /// A long press shows the images most like one, and puts the words that describe it in the
+    /// search box: they say how it is found, and they find more when the ones like it run out.
     @objc private func showSimilar(_ press: UILongPressGestureRecognizer) {
         guard press.state == .began,
               let at = grid.indexPathForItem(at: press.location(in: grid)),
@@ -196,7 +199,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
             guard let words = KeyboardViewController.index?.describe(combo) else { return }
             DispatchQueue.main.async {
                 self?.showLetters(true)
-                self?.setQuery(words, byHand: false)
+                self?.setQuery(words, byHand: false, like: combo)
             }
         }
     }

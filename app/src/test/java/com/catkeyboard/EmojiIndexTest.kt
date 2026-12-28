@@ -61,6 +61,36 @@ class EmojiIndexTest {
         assertEquals(plain, index.search(index.describe(plain)).first())
     }
 
+    @Test fun aLongPressShowsTheImagesMostLikeOne() {
+        /** The cat images most like the one made with [code], each as its other emoji. */
+        fun like(code: String): List<String> {
+            val image = index.find(listOf("${cat}_$code", "${code}_$cat")).first()
+            return index.similar(image).map { if (it.left == cat) it.right else it.left }
+        }
+        // The image itself, then others of its kind, the ones that look most like it first.
+        val pizza = like("1f355")
+        assertEquals("1f355", pizza.first())
+        assertEquals(31, pizza.distinct().size)
+        assertEquals(setOf("1f9c0", "1f35e", "1f32d", "1f357"), pizza.subList(1, 5).toSet()) // cheese, bread, hot dog, drumstick
+        assertTrue(like("1f62d").subList(1, 4).containsAll(listOf("1f622", "1f602"))) // sobbing: crying, tears of joy
+        assertTrue(like("1f60d").subList(1, 3).containsAll(listOf("1f929", "1f970"))) // heart eyes: star eyes, hearts around
+        assertEquals(listOf("1f197", "1f195"), like("1f199").subList(1, 3)) // the word UP: OK, NEW
+        assertTrue("1f6f8" in like("1f680").subList(1, 4)) // rocket: flying saucer
+        // An image with no description of its own has none: the search for its words finds them.
+        assertTrue(index.similar(index.search("lion + fire").first()).isEmpty())
+    }
+
+    @Test fun aWordThatSaysWhatIsMissing() {
+        // A "-less" word that no list has is read as "without" the thing.
+        assertEquals(index.search("cat without hat"), index.search("hatless cat"))
+        assertEquals(index.search("cat without wing"), index.search("wingless"))
+        assertTrue(index.search("cat starless").take(10).none { it.uses("2b50") || it.uses("1f31f") })
+        // One that a list has means what it says there.
+        assertEquals(0, place("cat heartless", "1f976"))
+        assertEquals(0, place("mouthless cat", "1f636"))
+        assertEquals(0, place("cat useless", "1f5d1-fe0f"))
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -465,7 +495,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 44)
+        assertTrue(expected.size >= 47)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

@@ -116,6 +116,7 @@ final class EmojiIndex {
     private let date: [Int]
     private let captionRows: [Int] // rows that have their own description
     private let related: [UInt8] // sorted "word:same;kind of;looser;definition;goes with\n"
+    private let alike: [[Int]] // per description: the descriptions of the images most like it
 
     private let nameKey: [[String]]
     private let nameWords: [Set<String>]
@@ -180,7 +181,7 @@ final class EmojiIndex {
 
     init(data: Data) throws {
         var r = Reader(bytes: [UInt8](data))
-        guard r.u32() == 0x434B_4235 else { throw BadIndex() } // "CKB5"
+        guard r.u32() == 0x434B_4236 else { throw BadIndex() } // "CKB6"
         let dateCount = r.u16()
         dates = (0..<dateCount).map { _ in r.string() }
         let emojiCount = r.u16()
@@ -207,6 +208,14 @@ final class EmojiIndex {
         let groups = (0..<groupCount).map { _ in EmojiIndex.words(r.string()) }
         let relatedCount = r.u32()
         related = r.take(relatedCount)
+        var alike: [[Int]] = []
+        for _ in 0..<captionCount {
+            let count = r.u8()
+            var near: [Int] = []
+            for _ in 0..<count { near.append(r.u16()) }
+            alike.append(near)
+        }
+        self.alike = alike
         if r.short { throw BadIndex() } // the file ends before what it says it has
 
         let nameKey = names.map { EmojiIndex.words($0).filter { !EmojiIndex.filler.contains($0) } }
@@ -324,12 +333,25 @@ final class EmojiIndex {
     /// Words that describe `combo`, to show how it is found and to search for others like it:
     /// the start of its own description if it has one, otherwise the names of its two emojis.
     func describe(_ combo: Combo) -> String {
-        if let l = codeId[combo.left], let r = codeId[combo.right] {
-            for k in captionRows.indices where left[captionRows[k]] == l && right[captionRows[k]] == r {
-                return captionLead[k]
-            }
-        }
+        if let k = described(combo) { return captionLead[k] }
         return combo.label.replacingOccurrences(of: " + ", with: " ").replacingOccurrences(of: "_", with: " ")
+    }
+
+    /// The described images most like `combo`, closest first, after the image itself: others
+    /// of its kind, and of those the ones that look most like it (tools/build_index.py works
+    /// out which). Nothing for an image without a description of its own.
+    func similar(_ combo: Combo) -> [Combo] {
+        guard let k = described(combo) else { return [] }
+        return ([k] + alike[k].filter { $0 < captionRows.count }).map { self.combo(captionRows[$0]) }
+    }
+
+    /// Which description is `combo`'s, if it has one.
+    private func described(_ combo: Combo) -> Int? {
+        guard let l = codeId[combo.left], let r = codeId[combo.right] else { return nil }
+        for k in captionRows.indices where left[captionRows[k]] == l && right[captionRows[k]] == r {
+            return k
+        }
+        return nil
     }
 
     /// "cat + fire" needs one emoji matching each side. Anything else is read as a description
@@ -338,10 +360,12 @@ final class EmojiIndex {
     func search(_ query: String, limit: Int = 400) -> [Combo] {
         if cache.count > 2000 { cache.removeAll() }
         // By code point, as the Kotlin does: a "+" stays a "+" whatever mark follows it.
-        let sides = query.unicodeScalars.split(separator: "+")
-            .map { spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).flatMap { apart(settle($0)) } }
+        var sides = query.unicodeScalars.split(separator: "+")
+            .map { spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).map { settle($0) } }
             .filter { !$0.isEmpty }
         if sides.isEmpty { return [] }
+        if sides.count == 1 { sides[0] = lacking(sides[0]) }
+        sides = sides.map { side in side.flatMap { apart($0) } }
         var best = [Int](repeating: 0, count: left.count)
         if sides.count > 1 {
             scorePair(sides[0], sides[1], &best)
@@ -372,6 +396,19 @@ final class EmojiIndex {
             if q2 > alts[list[n], default: 0] { alts[list[n]] = q2 }
             n += 2
         }
+    }
+
+    /// A word no list has that says by its ending what is missing, as the words for that:
+    /// "hatless cat" is "cat without hat". The ones a list has mean something else, or more:
+    /// "heartless", "speechless".
+    private func lacking(_ ws: [String]) -> [String] {
+        let gone = ws.filter { w in
+            var none: [Int: Int] = [:]
+            return w.utf8.count > 6 && w.hasSuffix("less") && !own(w) && family(String(w.dropLast(4)), 100, &none)
+        }
+        if gone.isEmpty { return ws }
+        let rest = ws.filter { !gone.contains($0) }
+        return (rest.isEmpty ? ["cat"] : rest) + gone.flatMap { ["without", String($0.dropLast(4))] }
     }
 
     /// A word typed without its spaces, as the words it was: "bluehalo" is "blue halo".

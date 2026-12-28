@@ -44,6 +44,9 @@ description of what it looks like, so these all work:
   `cat frog hybrid`, `cat turned into a frog` are what `cat + dog` and the rest are
 - what the keys cannot type (they are a to z, space and "+"): `cat s o s`, `cat u f o`,
   `cat z z z`, `cat number three`, `cat x mas`, `cat six pack`, `cat question mark`
+- a word that ends in "-less" or "-ful": `cat speechless`, `cat clueless`, `cat heartless`,
+  `cat hopeful`, `cat bashful`; and one that only says what is not there is read as
+  "without" it, so `hatless cat` and `cat wingless` no longer bring up hats and wings
 - saying no: `cat not ok` (not the OK sign), `cat not talking`, `cat cant wait`,
   `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiles`,
   `cat doesnt care`, `cat did not know`, `cat couldnt sleep`
@@ -79,8 +82,10 @@ description of what it looks like, so these all work:
   `cat trying not to laugh`
 - the noise it makes: `cat ugh`, `cat phew`, `cat achoo`, `cat mwah`, `cat pfft`, `cat vroom`
 
-Close but not the one you wanted? Long-press an image: its description goes into the search
-box, which shows the words that find it and brings up the images most like it.
+Close but not the one you wanted? Long-press an image and the ones most like it come up:
+others of its kind first (after the pizza the cheese, the bread and the hot dog; after the
+sobbing cat the other tearful ones), and of those the ones that look most alike. Its
+description goes into the search box, which shows the words that find it.
 
 The keyboard remembers what you typed when you chose an image. Type those words again,
 however odd they were, and that image comes first, even if you only found it by
@@ -133,10 +138,10 @@ Everything the search knows is in text files in `tools/`:
   `sayings.txt` to point at: "something on its head" is `@on_its_head`, every image where
   something is, each as good as the next
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 11,500 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 11,700 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long.
-  Its last lines list 185 words and phrases of small talk ("right now", "i think",
+  Its last lines list 200 words and phrases of small talk ("right now", "i think",
   "obviously", "lol"), which a search leaves out when something else in it describes the image
 - `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
   that mean the same or name the kind of thing it is. Written by `wordnet_related.py` from
@@ -162,13 +167,18 @@ Everything the search knows is in text files in `tools/`:
   `common_words.py` from the word order of the GloVe vectors, which are in the public
   domain, and the words of WordNet
 
+Which images are like which, for the long press, is worked out by `build_index.py` from
+these files and from the group Unicode puts each emoji in: two images are alike when they
+are of a kind, and then by the words, colours and associations they share, where what few
+images have counts for most. Thirty are listed for each described image.
+
 After editing, download [metadata.json](https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json)
 (about 100 MB) and run `python tools/build_index.py metadata.json`. If you added words that
 are new to the index, also run `wordnet_related.py` and `vector_related.py` (each says at
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 5,750 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 5,950 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -267,5 +277,22 @@ were, and memes and phrases of the day ("woman yelling at cat", "one brain cell"
 issue") 34 times in 76. Seven of the memes had no image that plainly fits and were dropped,
 and four guesses were put right; with that it was 62 of 68 and 35 of 69 before, and all of
 them now that the rest are listed (`bodywords`, `memes`).
+A long press used to search for the first phrase of the image's description, and of the ten
+images after it one in four was of its kind, going by the groups Unicode puts emojis in
+(25%). The lists of images like each other, made without those groups, bring that to 50%,
+and to 79% with them; measured the other way round, against the groups of `kinds.txt`, it
+went from 27% to 46% without them. It seldom rescues a search that went wrong altogether:
+of 73 checks whose image is not among the first ten, a long press on one of the first three
+results reached it for 7 the old way and reaches it for 14 now.
+Words that end in "-less" and "-ful" found a fitting image 85 times in 114 on the first try.
+The word vectors put a "-less" word next to the thing it says is missing ("carless" by car,
+"wingless" by wings), so one that only says what is not there brought the thing up: of 30
+such words 10 kept it out of the first ten. They are now read as "without" the thing when
+no list has more to say, the vectors are not asked about them, and sayings were written
+for the common ones that mean something else ("heartless", "useless", "hopeful"): 88 of 114
+and 10 of 30 before, with five guesses put right, and 114 and 29 now (`lessful`, `lacking`).
+Held out, the 37 commonest such words of Twitter that none of this had used found their
+image 18 times before and 17 after, so the sayings help the words they list and no others;
+those were then listed as well (`lessmore`).
 
 The images are Google's artwork; this project has no license to redistribute them.

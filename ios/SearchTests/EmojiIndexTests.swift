@@ -72,6 +72,41 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(index.search(index.describe(plain)).first, plain)
     }
 
+    func testALongPressShowsTheImagesMostLikeOne() throws {
+        /// The cat images most like the one made with `code`, each as its other emoji.
+        func like(_ code: String) throws -> [String] {
+            let image = try XCTUnwrap(index.find(["\(cat)_\(code)", "\(code)_\(cat)"]).first)
+            return index.similar(image).map { $0.left == cat ? $0.right : $0.left }
+        }
+        // The image itself, then others of its kind, the ones that look most like it first.
+        let pizza = try like("1f355")
+        XCTAssertEqual(pizza.first, "1f355")
+        XCTAssertEqual(Set(pizza).count, 31)
+        XCTAssertEqual(Set(pizza[1..<5]), ["1f9c0", "1f35e", "1f32d", "1f357"]) // cheese, bread, hot dog, drumstick
+        let sob = try like("1f62d")
+        XCTAssertTrue(Set(sob[1..<4]).isSuperset(of: ["1f622", "1f602"])) // sobbing: crying, tears of joy
+        let hearts = try like("1f60d")
+        XCTAssertTrue(Set(hearts[1..<3]).isSuperset(of: ["1f929", "1f970"])) // heart eyes: star eyes, hearts around
+        let up = try like("1f199")
+        XCTAssertEqual(Array(up[1..<3]), ["1f197", "1f195"]) // the word UP: OK, NEW
+        let rocket = try like("1f680")
+        XCTAssertTrue(rocket[1..<4].contains("1f6f8")) // rocket: flying saucer
+        // An image with no description of its own has none: the search for its words finds them.
+        let plain = try XCTUnwrap(index.search("lion + fire").first)
+        XCTAssertTrue(index.similar(plain).isEmpty)
+    }
+
+    func testAWordThatSaysWhatIsMissing() {
+        // A "-less" word that no list has is read as "without" the thing.
+        XCTAssertEqual(index.search("hatless cat"), index.search("cat without hat"))
+        XCTAssertEqual(index.search("wingless"), index.search("cat without wing"))
+        XCTAssertFalse(index.search("cat starless").prefix(10).contains { uses($0, "2b50") || uses($0, "1f31f") })
+        // One that a list has means what it says there.
+        XCTAssertEqual(place("cat heartless", "1f976"), 0)
+        XCTAssertEqual(place("mouthless cat", "1f636"), 0)
+        XCTAssertEqual(place("cat useless", "1f5d1-fe0f"), 0)
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -488,7 +523,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 44)
+        XCTAssertGreaterThanOrEqual(expected.count, 47)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }
