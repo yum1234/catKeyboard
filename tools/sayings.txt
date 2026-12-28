@@ -595,6 +595,41 @@ never give up, dont give up, never quit, keep going, you got this, you can do it
 never again, never ever again, learned my lesson, lesson learned, big mistake, huge mistake, instant regret: =face_with_head_bandage =weary =grimacing
 nobody cares, no one cares, who asked, did i ask, nobody asked, didnt ask: =face_with_rolling_eyes =unamused =yawning_face
 
+# ---- "not" and a word whose opposite in opposites.txt is not what is meant, or that has none ----
+not healthy, unhealthy, in bad health, bad for you: =face_with_thermometer =nauseated_face =mask
+not quiet, noisy, so noisy, making noise, what a racket, so loud: =speaking_head_in_silhouette =rotating_light =bell
+not loud, not noisy, nice and quiet, keeping it down: =shushing_face =zipper_mouth_face
+not serious, not being serious, not that serious, messing about, messing around, fooling around, goofing off, goofing around: =zany_face =stuck_out_tongue_winking_eye =clown_face
+not joking, not kidding, im not joking, no joke, im serious, deadly serious, i mean it: =neutral_face =expressionless =face_with_raised_eyebrow
+not innocent, guilty, guilty as charged, guilty conscience: =smiling_imp =imp =face_with_peeking_eye
+not real, not a real cat, make believe, imaginary, made up: =unicorn_face =ghost =robot_face =alien =disguised_face
+not calm, cant calm down, cant relax, worked up: =cold_sweat =fearful =anguished
+not wrong, youre not wrong, not incorrect, fair point, good point: =white_check_mark =1 =100
+not alone, never alone, youre not alone, im here for you, here for you, by your side, got your back: =people_hugging =two_hearts =hugging_face
+not first, didnt come first, not the winner, didnt win: =second_place_medal =third_place_medal
+not up, not going up: =chart_with_downwards_trend
+not down, not going down: =up =chart_with_upwards_trend
+not impressed, unimpressed, hardly impressed, less than impressed: =unamused =expressionless =neutral_face
+not day, not daytime, not during the day: =last_quarter_moon_with_face =milky_way =star
+not human, not a human, not a person, non human, inhuman: =alien =robot_face =ghost
+not excited, unexcited, not that excited, not enthusiastic, unenthusiastic: =neutral_face =expressionless =unamused
+not surprised, unsurprised, not shocked, no surprise, saw it coming, saw that coming: =unamused =face_with_rolling_eyes =smirk
+uncomfortable, not comfortable, uncomfy, not comfy, ill at ease: =grimacing =biting_lip =cold_sweat
+undead, living dead, walking dead, back from the dead, risen from the grave: =ghost =skull
+emotionless, no emotion, no emotions, without emotion, unemotional, not emotional, showing nothing: =expressionless =neutral_face
+breathless, catching my breath, puffed out, huffing and puffing, short of breath: =face_exhaling =hot_face =wind_blowing_face
+helpless, powerless, defenceless, defenseless: =pleading_face =sos =sob
+shameless, no shame, unashamed, not ashamed, not embarrassed: =smirk =sunglasses =stuck_out_tongue_winking_eye
+priceless, invaluable, worth a fortune: =gem =crown =money_mouth_face
+cant stop laughing, couldnt stop laughing, cant stop giggling, wont stop laughing: =joy =rolling_on_the_floor_laughing
+cant stop crying, wont stop crying, cant stop the tears: =sob =cry
+cant stop smiling, cant stop grinning: =grin =blush =smile
+cant stop thinking about you, cant stop thinking of you: =smiling_face_with_3_hearts =heart_eyes =thinking_face
+cant stop eating: =yum =drooling_face
+dont cry, please dont cry, no more tears, dry your eyes, dont be sad: =hugging_face =face_holding_back_tears =people_hugging
+orz, otl: =weary =sob =disappointed
+qq: =sob =cry
+
 # ---- slang that is another word with an ending: "hammered" is not a hammer ----
 # These were in synonyms.txt, where "cat waste" and "cat plaster" found the drunk cat first.
 hammered, plastered, wasted, trashed: =woozy_face

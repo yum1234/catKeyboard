@@ -56,6 +56,7 @@ final class EmojiIndex {
         static let images = 5 // the part of a dictionary line with the images a saying names
         static let next = 90 // how well each of those fits, as a percentage of the one before
         static let smallTalk = "-" // in front of the images of a saying that is said about no image
+        static let opposite = "!" // in their place: the saying means what the opposite words listed mean
         static let plainWord = ["+"] // what a common word means the same as, if no list has it
         static let unwanted = 50 // how well an image must fit what was not wanted to be marked down
         static let unwantedMost = 40 // ... unless more than this share of the descriptions do, in percent
@@ -791,6 +792,8 @@ final class EmojiIndex {
         }
         if out.count > 1 {
             for k in 0..<(out.count - 1) {
+                // Not across "not": "trying not to laugh" is not the saying "not laughing".
+                if out[k].word == "not" || EmojiIndex.begunAs[out[k].word] != nil { continue }
                 let joined = alternatives(out[k].word + out[k + 1].word, last: true)
                 if !joined.known { continue }
                 for (v, q) in joined.alts where q >= K.strong {
@@ -822,19 +825,33 @@ final class EmojiIndex {
             if places.contains(where: { taken[$0] }) { continue }
             for k in places { taken[k] = true }
             let span = Array(words[places])
+            let images = f.entry.count > K.images ? f.entry[K.images] : []
             var alts: [Int: Int] = [:]
-            addRelated(f.entry, K.phrase, f.scale, &alts)
+            if images.first == K.opposite {
+                // "not awake": whatever "asleep" means, as if that had been typed.
+                for other in f.entry[0] {
+                    for (v, q) in alternatives(other, last: false).alts where q * f.scale / 100 > alts[v, default: 0] {
+                        alts[v] = q * f.scale / 100
+                    }
+                }
+            } else {
+                addRelated(f.entry, K.phrase, f.scale, &alts)
+            }
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
-            let images = f.entry.count > K.images ? f.entry[K.images] : []
             let talk = images.first == K.smallTalk
             if talk { spoken.formUnion(span) }
-            let means = images.contains { $0 != K.smallTalk }
+            let means = images.contains { $0 != K.smallTalk && $0 != K.opposite }
+            // "not awake", "doesnt care": what its words mean on their own is what is not meant.
+            let denied = !alts.isEmpty && (span[0] == "not" || EmojiIndex.begunAs[span[0]] != nil
+                || (EmojiIndex.spelt[span[0]] != nil && span[1] == "not"))
             var used = false
             for k in out.indices where span.contains(typed[k]) {
                 used = true
                 out[k].small = talk
-                if means {
+                if denied {
+                    out[k].alts.removeAll()
+                } else if means {
                     for v in Array(out[k].alts.keys) { out[k].alts[v] = out[k].alts[v]! * K.literal / 100 }
                 }
                 for (v, q) in alts where q > out[k].alts[v, default: 0] {
@@ -859,10 +876,15 @@ final class EmojiIndex {
 
     /// The dictionary entry for a run of words, allowing other endings on the first and last.
     private func knownPhrase(_ span: [String]) -> (entry: [[String]], scale: Int)? {
+        // "does not care" is "doesnt care".
+        if span.count > 2, span[1] == "not", let joined = EmojiIndex.spelt[span[0]],
+           let hit = knownPhrase([joined] + Array(span[2...])) {
+            return hit
+        }
         let middle = Array(span[1..<(span.count - 1)])
         // "isnt happy", "never smiling": the saying is listed as "not happy", "not smiling".
         var firsts = endings(span[0])
-        if EmojiIndex.notForms.contains(span[0]) { firsts.append((word: "not", quality: 100)) }
+        for word in EmojiIndex.begunAs[span[0]] ?? [] { firsts.append((word: word, quality: 100)) }
         for a in firsts {
             for b in endings(span[span.count - 1]) {
                 let key = ([a.word] + middle + [b.word]).joined(separator: "_")
@@ -882,7 +904,8 @@ final class EmojiIndex {
         let text = " " + words.joined(separator: " ") + " "
         for n in 1..<(words.count - 1) {
             let w = words[n]
-            if (!EmojiIndex.nots.contains(w) && w != "no") || EmojiIndex.notApart.contains(words[n + 1]) { continue }
+            let pair = EmojiIndex.notPairs[w] == words[n + 1]
+            if (!EmojiIndex.nots.contains(w) && w != "no" && !pair) || EmojiIndex.notApart.contains(words[n + 1]) { continue }
             // Part of a saying or a name that began before it: "sorry not sorry", "see no evil".
             var within = false
             for i in max(0, n - K.phraseWords + 1)..<n where !within {
@@ -1212,10 +1235,28 @@ final class EmojiIndex {
     ).split(separator: " ").map(String.init))
 
     /// Words that begin what the image is not: "hat not cowboy", "smiling without teeth".
-    private static let nots: Set<String> = ["not", "without", "except", "minus", "isnt", "arent", "wasnt", "werent", "aint"]
+    private static let nots: Set<String> = [
+        "not", "without", "except", "minus", "isnt", "arent", "wasnt", "werent", "aint", "doesnt", "didnt",
+        "excluding",
+    ]
 
-    /// Said for "not" in a saying: "isnt happy" is "not happy".
-    private static let notForms: Set<String> = ["isnt", "arent", "wasnt", "werent", "aint", "never"]
+    /// ... and pairs of words that do: "other than", "apart from". Not "instead of" or "rather
+    /// than": "a zipper instead of a mouth" says what the picture looks like.
+    private static let notPairs = ["other": "than", "apart": "from", "aside": "from"]
+
+    /// Another way of beginning a saying: "isnt happy" is "not happy", "couldnt wait" is "cant wait".
+    private static let begunAs: [String: [String]] = [
+        "isnt": ["not"], "arent": ["not"], "wasnt": ["not"], "werent": ["not"], "aint": ["not"], "never": ["not"],
+        "dont": ["doesnt", "didnt", "not"], "doesnt": ["dont", "didnt", "not"], "didnt": ["dont", "doesnt", "not"],
+        "cant": ["cannot", "couldnt"], "cannot": ["cant", "couldnt"], "couldnt": ["cant", "cannot"],
+        "wont": ["wouldnt"], "wouldnt": ["wont"],
+    ]
+
+    /// ... and in two words: "does not care" is "doesnt care".
+    private static let spelt = [
+        "do": "dont", "does": "doesnt", "did": "didnt", "can": "cant", "could": "couldnt",
+        "will": "wont", "would": "wouldnt",
+    ]
 
     /// "not cowboy or party": two things it is not.
     private static let notBreaks: Set<String> = ["or", "nor", "and"]

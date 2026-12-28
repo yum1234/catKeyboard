@@ -588,6 +588,8 @@ class EmojiIndex private constructor(
             typed += w
         }
         for (k in 0 until out.size - 1) {
+            // Not across "not": "trying not to laugh" is not the saying "not laughing".
+            if (out[k].word == "not" || out[k].word in BEGUN_AS) continue
             val joined = alternatives(out[k].word + out[k + 1].word, true)
             if (!joined.known) continue
             for ((v, q) in joined.alts) {
@@ -613,20 +615,35 @@ class EmojiIndex private constructor(
             if (places.any { taken[it] }) continue
             for (k in places) taken[k] = true
             val span = words.subList(f.at, f.at + f.size)
+            val images = f.entry.getOrNull(IMAGES) ?: emptyList()
             val alts = HashMap<Int, Int>()
-            addRelated(f.entry, PHRASE, f.scale, alts)
+            if (images.firstOrNull() == OPPOSITE) {
+                // "not awake": whatever "asleep" means, as if that had been typed.
+                for (other in f.entry[0]) for ((v, q) in alternatives(other, false).alts) {
+                    val fit = q * f.scale / 100
+                    if (fit > (alts[v] ?: 0)) alts[v] = fit
+                }
+            } else {
+                addRelated(f.entry, PHRASE, f.scale, alts)
+            }
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
-            val images = f.entry.getOrNull(IMAGES) ?: emptyList()
             val talk = images.firstOrNull() == SMALL_TALK
             if (talk) spoken += span
-            val means = images.any { it != SMALL_TALK }
+            val means = images.any { it != SMALL_TALK && it != OPPOSITE }
+            // "not awake", "doesnt care": what its words mean on their own is what is not meant.
+            val denied = alts.isNotEmpty() &&
+                (span[0] == "not" || span[0] in BEGUN_AS || (span[0] in SPELT && span[1] == "not"))
             var used = false
             for ((k, t) in out.withIndex()) {
                 if (typed[k] !in span) continue
                 used = true
                 t.small = talk
-                if (means) for (e in t.alts.entries) e.setValue(e.value * LITERAL / 100)
+                if (denied) {
+                    t.alts.clear()
+                } else if (means) {
+                    for (e in t.alts.entries) e.setValue(e.value * LITERAL / 100)
+                }
                 for ((v, q) in alts) if (q > (t.alts[v] ?: 0)) t.alts[v] = q
             }
             if (means && !used) { // "as if": no word of it counts on its own
@@ -660,7 +677,7 @@ class EmojiIndex private constructor(
         val text = " " + words.joinToString(" ") + " "
         for (n in 1 until words.size - 1) {
             val w = words[n]
-            if ((w !in NOTS && w != "no") || words[n + 1] in NOT_APART) continue
+            if ((w !in NOTS && w != "no" && (w to words[n + 1]) !in NOT_PAIRS) || words[n + 1] in NOT_APART) continue
             // Part of a saying or a name that began before it: "sorry not sorry", "see no evil".
             if ((maxOf(0, n - PHRASE_WORDS + 1) until n).any { i ->
                     (n - i + 1..minOf(PHRASE_WORDS, words.size - i)).any { knownPhrase(words.subList(i, i + it)) != null }
@@ -751,9 +768,12 @@ class EmojiIndex private constructor(
 
     /** The dictionary entry for a run of words, allowing other endings on the first and last. */
     private fun knownPhrase(span: List<String>): Pair<List<List<String>>, Int>? {
+        // "does not care" is "doesnt care".
+        val joined = if (span.size > 2 && span[1] == "not") SPELT[span[0]] else null
+        if (joined != null) knownPhrase(listOf(joined) + span.subList(2, span.size))?.let { return it }
         val middle = span.subList(1, span.size - 1)
         // "isnt happy", "never smiling": the saying is listed as "not happy", "not smiling".
-        val firsts = endings(span.first()) + if (span.first() in NOT_FORMS) listOf("not" to 100) else emptyList()
+        val firsts = endings(span.first()) + (BEGUN_AS[span.first()] ?: emptyList()).map { it to 100 }
         for ((a, qa) in firsts) for ((b, qb) in endings(span.last())) {
             val entry = relatedTo((listOf(a) + middle + b).joinToString("_")) ?: continue
             return entry to minOf(qa, qb)
@@ -942,6 +962,7 @@ class EmojiIndex private constructor(
         private const val IMAGES = 5 // the part of a dictionary line with the images a saying names
         private const val NEXT = 90 // how well each of those fits, as a percentage of the one before
         private const val SMALL_TALK = "-" // in front of the images of a saying that is said about no image
+        private const val OPPOSITE = "!" // in their place: the saying means what the opposite words listed mean
         private val PLAIN_WORD = listOf("+") // what a common word means the same as, if no list has it
         private const val UNWANTED = 50 // how well an image must fit what was not wanted to be marked down
         private const val UNWANTED_MOST = 40 // ... unless more than this share of the descriptions do, in percent
@@ -1057,10 +1078,30 @@ class EmojiIndex private constructor(
             ).split(' ').toSet()
 
         /** Words that begin what the image is not: "hat not cowboy", "smiling without teeth". */
-        private val NOTS = "not without except minus isnt arent wasnt werent aint".split(' ').toSet()
+        private val NOTS =
+            "not without except minus isnt arent wasnt werent aint doesnt didnt excluding".split(' ').toSet()
 
-        /** Said for "not" in a saying: "isnt happy" is "not happy". */
-        private val NOT_FORMS = "isnt arent wasnt werent aint never".split(' ').toSet()
+        /**
+         * ... and pairs of words that do: "other than", "apart from". Not "instead of" or
+         * "rather than": "a zipper instead of a mouth" says what the picture looks like.
+         */
+        private val NOT_PAIRS = setOf("other" to "than", "apart" to "from", "aside" to "from")
+
+        /** Another way of beginning a saying: "isnt happy" is "not happy", "couldnt wait" is "cant wait". */
+        private val BEGUN_AS = mapOf(
+            "isnt" to listOf("not"), "arent" to listOf("not"), "wasnt" to listOf("not"),
+            "werent" to listOf("not"), "aint" to listOf("not"), "never" to listOf("not"),
+            "dont" to listOf("doesnt", "didnt", "not"), "doesnt" to listOf("dont", "didnt", "not"),
+            "didnt" to listOf("dont", "doesnt", "not"),
+            "cant" to listOf("cannot", "couldnt"), "cannot" to listOf("cant", "couldnt"),
+            "couldnt" to listOf("cant", "cannot"), "wont" to listOf("wouldnt"), "wouldnt" to listOf("wont"),
+        )
+
+        /** ... and in two words: "does not care" is "doesnt care". */
+        private val SPELT = mapOf(
+            "do" to "dont", "does" to "doesnt", "did" to "didnt", "can" to "cant", "could" to "couldnt",
+            "will" to "wont", "would" to "wouldnt",
+        )
 
         /** "not cowboy or party": two things it is not. */
         private val NOT_BREAKS = setOf("or", "nor", "and")

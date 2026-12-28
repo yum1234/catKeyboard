@@ -218,6 +218,40 @@ class EmojiIndexTest {
         assertEquals(0, place("cat snowman without snow", "26c4"))
         assertEquals(0, place("cat face without mouth", "1f636"))
         assertEquals(0, place("cat eyes but without mouth", "1f636"))
+        // Other ways of saying what is not wanted.
+        assertTrue(place("cat hat other than cowboy", cowboy) !in 0..99)
+        assertTrue(place("cat fruit excluding banana", "1f34c") !in 0..99)
+        // "Instead of" does not: it says what the picture has in place of something.
+        assertEquals(0, place("cat zipper instead of mouth", "1f910"))
+        assertTrue(place("cat trying not to laugh", joy) in 0..2)
+        assertTrue(place("cat hearts apart from eyes", "1f60d") !in 0..99)
+    }
+
+    @Test fun notAndAWordIsItsOpposite() {
+        val (sleeping, snail, rocket, coldFace) = listOf("1f634", "1f40c", "1f680", "1f976")
+        // With nothing else described, "not awake" is asleep and "not fast" is slow: the
+        // word's own images are what is not meant.
+        assertEquals(0, place("cat not awake", sleeping))
+        assertTrue(place("cat fast", rocket) in 0..2)
+        assertTrue(place("cat not fast", snail) in 0..2)
+        assertTrue(place("cat not fast", rocket) !in 0..9)
+        assertEquals(0, place("cat not hot", coldFace))
+        assertEquals(0, place("cat isnt hot", coldFace))
+    }
+
+    @Test fun aSayingSaidAnotherWay() {
+        val (shrug, bags, neutral, zipper) = listOf("1f937", "1fae9", "1f610", "1f910")
+        // "dont care", "cant sleep" and "not smiling" are the sayings listed.
+        for (said in listOf("dont care", "doesnt care", "didnt care", "does not care", "did not care")) {
+            assertEquals(said, 0, place("cat $said", shrug))
+        }
+        for (said in listOf("cant sleep", "cannot sleep", "couldnt sleep", "can not sleep", "could not sleep")) {
+            assertEquals(said, 0, place("cat $said", bags))
+        }
+        for (said in listOf("not smiling", "never smiles", "doesnt smile", "didnt smile", "isnt smiling")) {
+            assertEquals(said, 0, place("cat $said", neutral))
+        }
+        assertEquals(0, place("cat wouldnt say", zipper))
     }
 
     @Test fun howMuchIsHeard() {
@@ -307,7 +341,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 31)
+        assertTrue(expected.size >= 33)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

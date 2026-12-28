@@ -237,6 +237,40 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat snowman without snow", "26c4"), 0)
         XCTAssertEqual(place("cat face without mouth", "1f636"), 0)
         XCTAssertEqual(place("cat eyes but without mouth", "1f636"), 0)
+        // Other ways of saying what is not wanted.
+        XCTAssertTrue(gone(place("cat hat other than cowboy", cowboy)))
+        XCTAssertTrue(gone(place("cat fruit excluding banana", "1f34c")))
+        // "Instead of" does not: it says what the picture has in place of something.
+        XCTAssertEqual(place("cat zipper instead of mouth", "1f910"), 0)
+        XCTAssertTrue((0...2).contains(place("cat trying not to laugh", joy)))
+        XCTAssertTrue(gone(place("cat hearts apart from eyes", "1f60d")))
+    }
+
+    func testNotAndAWordIsItsOpposite() {
+        let (sleeping, snail, rocket, coldFace) = ("1f634", "1f40c", "1f680", "1f976")
+        // With nothing else described, "not awake" is asleep and "not fast" is slow: the
+        // word's own images are what is not meant.
+        XCTAssertEqual(place("cat not awake", sleeping), 0)
+        XCTAssertTrue((0...2).contains(place("cat fast", rocket)))
+        XCTAssertTrue((0...2).contains(place("cat not fast", snail)))
+        XCTAssertFalse((0...9).contains(place("cat not fast", rocket)))
+        XCTAssertEqual(place("cat not hot", coldFace), 0)
+        XCTAssertEqual(place("cat isnt hot", coldFace), 0)
+    }
+
+    func testASayingSaidAnotherWay() {
+        let (shrug, bags, neutral, zipper) = ("1f937", "1fae9", "1f610", "1f910")
+        // "dont care", "cant sleep" and "not smiling" are the sayings listed.
+        for said in ["dont care", "doesnt care", "didnt care", "does not care", "did not care"] {
+            XCTAssertEqual(place("cat \(said)", shrug), 0, said)
+        }
+        for said in ["cant sleep", "cannot sleep", "couldnt sleep", "can not sleep", "could not sleep"] {
+            XCTAssertEqual(place("cat \(said)", bags), 0, said)
+        }
+        for said in ["not smiling", "never smiles", "doesnt smile", "didnt smile", "isnt smiling"] {
+            XCTAssertEqual(place("cat \(said)", neutral), 0, said)
+        }
+        XCTAssertEqual(place("cat wouldnt say", zipper), 0)
     }
 
     func testHowMuchIsHeard() {
@@ -330,7 +364,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 31)
+        XCTAssertGreaterThanOrEqual(expected.count, 33)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

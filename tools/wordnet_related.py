@@ -26,6 +26,10 @@ PHRASE = 4  # longest phrase kept, in words
 COMMON_LOOSE = 40  # a word in this many descriptions says too little to be a looser match
 COMMON_DEFINITION = 10  # ... or to be picked out of a definition
 COMMON_DESCRIBING = 30  # ... unless it defines a describing word: "inconsolable: sad beyond comforting"
+# Where a definition turns to what the word is not: "hatless: not wearing a hat" is no word for a hat.
+DENIES = re.compile(r"\b(?:not|no|without|lacking|lacks?|never|neither|unable|incapable|absence|absent|devoid|"
+                    r"free (?:from|of)|fail(?:s|ing|ure)? to|other than|rather than|instead of|except|opposed to|"
+                    r"opposite|contrary to|deprived of|having lost|loss of)\b")
 
 # Too general to help, or too often wrong, as something to search for instead.
 GENERIC = set("""
@@ -256,8 +260,8 @@ def main():
                     add(2, single(p, o))
                 if rank == 0:
                     common = COMMON_DEFINITION if pos == "n" else COMMON_DESCRIBING
-                    add(3, filter(None, (described(w, common)
-                                         for w in re.split(r"[^a-z]+", synsets[(pos, offset)][2].lower()))))
+                    said = DENIES.split(synsets[(pos, offset)][2].lower())[0]
+                    add(3, filter(None, (described(w, common) for w in re.split(r"[^a-z]+", said))))
     lines = []
     for lemma, best in sorted(entries.items()):
         # Forms of the word itself are found without help; common words say too little.

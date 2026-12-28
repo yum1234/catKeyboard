@@ -4,8 +4,8 @@ Usage: python tools/build_index.py path/to/metadata.json
 Source: https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json
 The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings are u16 length
 + ASCII). Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
-associations.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt and common.txt from this
-folder.
+associations.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt, common.txt and
+opposites.txt from this folder.
 """
 import itertools
 import json
@@ -29,6 +29,7 @@ COMMON = 40  # a word in more descriptions than this ("cat", "eyes") leads nowhe
 RELATED = Path(__file__).with_name("related.txt")
 NEARBY = Path(__file__).with_name("nearby.txt")
 COMMON_WORDS = Path(__file__).with_name("common.txt")
+OPPOSITES = Path(__file__).with_name("opposites.txt")
 OUT = Path(__file__).resolve().parent.parent / "app/src/main/assets/kitchen.bin"
 BASE = "https://www.gstatic.com/android/keyboard/emojikitchen"
 
@@ -169,7 +170,9 @@ out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 # its words. The first four come from the dictionary (related.txt), the fifth from word vectors
 # (nearby.txt), the last from sayings.txt: the own words of the images a saying means, best
 # first, with "=" in front of one that is as good as the one before it, and "-" before them
-# all if the saying is small talk. A common word (common.txt) that the dictionary and the
+# all if the saying is small talk; "!" alone there says that the phrase ("not awake") means
+# whatever the words listed as the same ("asleep") mean, which the apps then look up as if
+# they had been typed. A common word (common.txt) that the dictionary and the
 # sayings have nothing for gets "+" as what it means the same as, which tells the apps that
 # it is a word: "less" and "skin" are then not taken for "legs" and "skis" misspelt.
 related = {}
@@ -274,16 +277,34 @@ for key, found in places.items():
 for key in small - {""}:  # "-" goes in front of the images, if the saying also means some
     tiers = related.setdefault(key, [""] * 6)
     tiers[5] = f"- {tiers[5]}".strip()
+common = {word for line in (COMMON_WORDS.read_text(encoding="utf-8").splitlines() if COMMON_WORDS.exists() else ())
+          if not line.startswith("#") for word in line.split()}
+# What "not" in front of a word means. A saying may say so ("not smiling"), and then "not smile"
+# ("doesnt smile") means the same. Otherwise it is what the opposite of the word means
+# (opposites.txt): "not awake" is "asleep", and "not well" whatever the index has for "ill".
+for key in [k for k in related if k.startswith("not_") and k.endswith("ing") and k.count("_") == 1]:
+    stem = key[:-3]
+    for base in (stem, stem + "e", stem[:-1] if stem[-1:] == stem[-2:-1] else stem):
+        if base[4:] in common | vocabulary:
+            related.setdefault(base, list(related[key]))
+            break
+opposites = 0
+for line in OPPOSITES.read_text(encoding="utf-8").splitlines() if OPPOSITES.exists() else ():
+    word, _, others = line.partition(": ")
+    key = f"not_{word}"
+    if line.startswith("#") or not others or key in related:
+        continue
+    # "!" where a saying has its images: the apps then look up the words as if they were typed
+    others = [other for other in others.split() if other in vocabulary or any(related.get(other, ""))]
+    if others:
+        related[key] = [" ".join(others), "", "", "", "", "!"]
+        opposites += 1
 plain = 0
-if COMMON_WORDS.exists():
-    for line in COMMON_WORDS.read_text(encoding="utf-8").splitlines():
-        for word in "" if line.startswith("#") else line.split():
-            if word in vocabulary:
-                continue
-            tiers = related.setdefault(word, [""] * 6)
-            if not any(tiers[:4]) and not tiers[5]:
-                tiers[0] = "+"
-                plain += 1
+for word in sorted(common - vocabulary):
+    tiers = related.setdefault(word, [""] * 6)
+    if not any(tiers[:4]) and not tiers[5]:
+        tiers[0] = "+"
+        plain += 1
 if "--loose" in sys.argv:
     print("\n".join(loose))
 blob = "".join(f"{word}:{';'.join(related[word]).rstrip(';')}\n" for word in sorted(related)).encode("ascii")
@@ -292,5 +313,5 @@ OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(groups)} synonym groups, "
       f"{sayings} sayings ({skipped} more left out: one word that a description already has), "
-      f"{len(small)} of small talk, {plain} plain words, "
+      f"{len(small)} of small talk, {opposites} opposites, {plain} plain words, "
       f"{len(related)} related words and phrases, {len(out) / 1024:.0f} KB")

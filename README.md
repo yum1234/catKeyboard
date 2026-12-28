@@ -29,10 +29,13 @@ description of what it looks like, so these all work:
 - chat shorthand, slang and cat talk: `cat brb`, `cat idk`, `cat no cap`, `cat zoomies`,
   `cat toe beans`, `cat purrfect`
 - saying no: `cat not ok` (not the OK sign), `cat not talking`, `cat cant wait`,
-  `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiling`
+  `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiles`,
+  `cat doesnt care`, `cat did not know`, `cat couldnt sleep`
+- the opposite: `cat not awake` is the sleeping cat, `cat not fast` the snail and the sloth,
+  `cat isnt hot` the frozen one. The word after "not" no longer finds its own images
 - what it is not: `cat hat not cowboy`, `cat smiling without teeth`, `cat sad but not crying`,
-  `cat fruit except banana`. What you rule out goes to the end, and so do words that mean
-  the same: `not crying` is not sobbing either
+  `cat fruit except banana`, `cat hat other than cowboy`. What you rule out goes to the end,
+  and so do words that mean the same: `not crying` is not sobbing either
 - the kind of image, or its feel: `cat animal`, `cat food`, `cat two cats`, `cat wholesome`
 - a slip of the thumb: `cat ballon`, `cat nalloon`, `cat mbrella`, `cat sun glasses`,
   `cat brrrr`, or a missed space bar: `cat bluehalo`, `catonfire`
@@ -109,7 +112,7 @@ Everything the search knows is in text files in `tools/`:
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
   "line drawing"; counts for least
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 9,300 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 9,500 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long.
   Its last lines list 185 words and phrases of small talk ("right now", "i think",
@@ -117,7 +120,12 @@ Everything the search knows is in text files in `tools/`:
 - `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
   that mean the same or name the kind of thing it is. Written by `wordnet_related.py` from
   [WordNet](https://wordnet.princeton.edu/), whose licence is in
-  `app/src/main/assets/WORDNET-LICENSE.txt`
+  `app/src/main/assets/WORDNET-LICENSE.txt`. A definition stops counting where it turns to
+  what the word is not: "hatless: not wearing a hat" is no word for a hat
+- `opposites.txt`: the opposites WordNet gives for 1,500 common words that say how something
+  is ("awake: asleep"), which is what "not" in front of the word then means. Written by
+  `wordnet_opposites.py`. A line in `sayings.txt` for the same words comes first, where the
+  dictionary's opposite is not what anyone means ("not first" is second and third place)
 - `nearby.txt`: for 64,000 words the index lacks, the words above that go with them (coffee
   for "barista", a cowboy for "lasso"). Written by `vector_related.py` from
   [ConceptNet Numberbatch](https://github.com/commonsense/conceptnet-numberbatch) word
@@ -134,7 +142,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 4,700 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 4,900 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -171,7 +179,11 @@ that just woke up", "cat seeing a ghost", "cat skydiving") 105 in 117 (`scenes`)
 word for a whole kind of thing ("farm", "retro", "brave") 90 in 107 (`themes`).
 Saying what an image is not ("hat not cowboy", "sad no tears") passed 23 checks in 83 while
 the word after "not" still counted for an image, and 81 on the first run of the rule that
-sends such images to the end (`unwanted`). Of the 15,700 common words, 5,200 are ones no
+sends such images to the end (`unwanted`). "Not" and a word with an opposite ("not awake",
+"not fast", "isnt sure") found a fitting image in 37 of 95 tries, in 63 once the dictionary's
+opposites were read, and in 93 after sayings were listed for those it still missed
+(`opposites`). A saying said another way ("doesnt care", "did not know", "couldnt sleep")
+went from 30 of 85 to all of them (`said`). Of the 15,700 common words, 5,200 are ones no
 list has anything for, and 381 of those used to be taken for another word misspelt ("less"
 for "legs", "skin" for "skis"). The cost: 27 of 6,800 real misspellings are common words
 themselves ("thing" for "think") and are no longer put right. With one of 190 little words
