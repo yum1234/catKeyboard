@@ -515,7 +515,7 @@ legend, legendary, absolute legend, what a legend, you legend, goated, hall of f
 doh, d oh, facepalm, face palm, headdesk, head desk, im dumb, im an idiot, derp moment, brain fart, brainfart, blonde moment, senior moment: =grimacing =sweat_smile =confounded
 sketchy, sus af, dodgy, sussy, sussy baka, kinda sus, seems legit: =face_with_raised_eyebrow =unamused =thinking_face
 hottie, hawt, smokin, smoking hot, sexy, studmuffin, thirst trap, dreamboat, heartthrob, a whole snack, zaddy: =hot_face =heart_eyes =smirk
-bestie, besties, bffl, bestest friend, best bud, ride or die, homie, homies, homeboy, homegirl, homeslice, my guy, my dude, amigo, amigos, fam, squad: =people_hugging =two_hearts =facepunch
+bestie, besties, bffl, bestest friend, best bud, ride or die, homie, homies, homeboy, homegirl, homeslice, my guy, my dude, amigo, amigos, fam, squad, mate, mates, matey, best mate, chum, chums: =people_hugging =two_hearts =facepunch
 hugz, huggles, hugsies, cwtch, snuggles, snuggly: =people_hugging =hugging_face
 srsly, srs, 4 real, 4real, seriously tho, like seriously, rly, o rly, orly, oh rly, really tho: =face_with_raised_eyebrow =unamused =face_with_rolling_eyes
 wut, wat, wot, whaa, whaat, huh what, wha: =confused =question =face_with_raised_eyebrow
@@ -602,7 +602,7 @@ stoned: =face_in_clouds =woozy_face =mushroom
 pooped, pooped out: =tired_face =weary =sleepy
 crushed: =broken_heart
 ripped, jacked: =muscle
-pleased, well pleased: =blush =relieved =smile
+pleased, well pleased, chuffed, well chuffed, chuffed to bits: =blush =relieved =smile
 pumped, pumped up: =star_struck =grinning =partying_face
 puzzled: =confused =thinking_face =face_with_diagonal_mouth
 aviators, sunnies: =sunglasses
@@ -670,3 +670,8 @@ tsk, tsk tsk, tut, tut tut: =unamused =face_with_rolling_eyes
 vroom, vroom vroom, brum brum: =taxi =truck
 bravo, encore, kudos, props to you, mad props, hats off: =raised_hands =trophy =1
 ooh la la: =smirk =heart_eyes =kissing_heart
+
+# ---- words from one side of the ocean ----
+fancy dress, fancy dress party, in costume, dressing up box: costume
+uni, at uni, off to uni: =mortar_board =books
+revision, revising, cramming, swotting, hit the books, exam prep: =books =nerd_face =pencil2

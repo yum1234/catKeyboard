@@ -93,7 +93,7 @@ Everything the search knows is in text files in `tools/`:
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
   "line drawing"; counts for least
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 9,000 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 9,100 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long
 - `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
@@ -112,7 +112,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 4,000 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 4,100 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -135,7 +135,8 @@ Words for how much ("very angry", "a bit sad", "huge smile") put a face of that 
 first in 28 of 118 tries before they were listed in `sayings.txt`, and in all of them now
 (`degrees`), which shows that the lists work and nothing about phrases they leave out.
 Noises typed for a feeling ("ugh", "phew", "achoo") found a fitting image 77 times in 87 on
-the first try (`noises`), and amounts and sizes ("lots of hearts", "big eyes") 34 in 41
-(`amounts`).
+the first try (`noises`), amounts and sizes ("lots of hearts", "big eyes") 34 in 41
+(`amounts`), and everyday words from Britain and America ("petrol", "sneakers", "ladybird",
+"cuppa") 97 in 105 (`dialect`).
 
 The images are Google's artwork; this project has no license to redistribute them.
