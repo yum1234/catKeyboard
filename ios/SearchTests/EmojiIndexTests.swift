@@ -174,6 +174,34 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertNotEqual(index.search("cat"), index.search("cat lots"))
     }
 
+    func testSmallTalkIsLeftOutWhenSomethingElseIsSaid() {
+        XCTAssertEqual(index.search("cat sleepy"), index.search("cat sleepy right now"))
+        XCTAssertEqual(index.search("cat angry"), index.search("cat still angry i think"))
+        XCTAssertEqual(index.search("cat angry"), index.search("cat the angry one"))
+        // Naming both halves is still naming both halves.
+        XCTAssertEqual(index.search("cat crown"), index.search("cat crown i think"))
+        // Alone it means what it always did: the alarm clock, the thinking face.
+        XCTAssertEqual(place("cat right now", "23f0"), 0)
+        XCTAssertEqual(place("cat i think", "1f914"), 0)
+    }
+
+    func testTwoSpellingsAreOneWord() {
+        XCTAssertEqual(Array(index.search("cat color").prefix(5)), Array(index.search("cat colour").prefix(5)))
+        XCTAssertEqual(Array(index.search("cat favorite").prefix(5)), Array(index.search("cat favourite").prefix(5)))
+        XCTAssertEqual(Array(index.search("cat realize").prefix(5)), Array(index.search("cat realise").prefix(5)))
+        XCTAssertEqual(EmojiIndex.american("colourful"), "colorful")
+        XCTAssertEqual(EmojiIndex.american("apologised"), "apologized")
+        for w in ["four", "hour", "your", "noise", "raise", "wise", "kisses", "color"] {
+            XCTAssertEqual(EmojiIndex.american(w), w)
+        }
+    }
+
+    func testAPluralUsesTheSayingOfItsSingular() {
+        // "legends" has a dictionary line of its own; the saying is for "legend".
+        XCTAssertEqual(index.search("cat legend").first, index.search("cat legends").first)
+        XCTAssertEqual(index.search("cat hero").first, index.search("cat heroes").first)
+    }
+
     func testHowMuchIsHeard() {
         let (angry, rage, sob, tear) = ("1f620", "1f621", "1f62d", "1f622")
         // The red, raging face for "very angry"; the plain frown before it for "a bit angry".
@@ -263,7 +291,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 28)
+        XCTAssertGreaterThanOrEqual(expected.count, 30)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

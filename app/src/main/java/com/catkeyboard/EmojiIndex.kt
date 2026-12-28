@@ -37,8 +37,8 @@ class EmojiIndex private constructor(
     groups: List<List<String>>, // tools/synonyms.txt
     private val related: ByteArray, // sorted "word:same;kind of;looser;definition;goes with\n"
 ) {
-    private class Term(val word: String, val alts: HashMap<Int, Int>)
-    private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean)
+    private class Term(val word: String, val alts: HashMap<Int, Int>, var small: Boolean = false)
+    private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean, val small: Boolean)
 
     private val nameKey = names.map { n -> words(n).filter { it !in FILLER } }
     private val nameWords = names.map { n -> words(n).filter { it !in GLUE }.toSet() }
@@ -351,19 +351,37 @@ class EmojiIndex private constructor(
         for ((tier, targets) in entry.withIndex()) {
             if (tier >= tiers.size || tiers[tier] == 0) continue
             val quality = tiers[tier] * scale / 100
-            if (tier == IMAGES) addImages(targets, quality, alts) else for (t in targets) family(t, quality, alts)
+            if (tier == IMAGES) addImages(targets, quality, alts) else for (t in targets) kin(t, quality, alts)
+        }
+    }
+
+    /**
+     * [family] for a word the dictionary led to. One that fits a great many of the described
+     * images says little about which is meant: "cowardly" is also "yellow", and most of the
+     * cats are yellow.
+     */
+    private fun kin(w: String, quality: Int, alts: HashMap<Int, Int>) {
+        val mine = HashMap<Int, Int>()
+        family(w, quality, mine)
+        for ((v, q) in mine) {
+            val share = captionPost[v].size / 2 * 100 / maxOf(captionRows.size, 1)
+            val fit = if (share > BROAD) q * BROAD / share else q
+            if (fit > (alts[v] ?: 0)) alts[v] = fit
         }
     }
 
     /**
      * Adds the images a saying means, which come best first: each fits a little less than
      * the one before ("very angry" is the red face first), unless "=" in front of it says
-     * that it fits as well.
+     * that it fits as well. A "-" in front of them all marks small talk, and is no image.
      */
     private fun addImages(images: List<String>, quality: Int, alts: HashMap<Int, Int>) {
         var fit = quality
-        for ((n, image) in images.withIndex()) {
-            if (n > 0 && !image.startsWith("=")) fit = fit * NEXT / 100
+        var first = true
+        for (image in images) {
+            if (image == SMALL_TALK) continue
+            if (!first && !image.startsWith("=")) fit = fit * NEXT / 100
+            first = false
             family(image.removePrefix("="), fit, alts)
         }
     }
@@ -383,14 +401,29 @@ class EmojiIndex private constructor(
         // The dictionary entry for the word itself, else for the word it is a form of.
         var real = false
         var listed = false // some list has the word, if only the word vectors
-        for ((k, q) in keys(w).entries.sortedWith(compareBy({ -it.value }, { it.key }))) {
-            if (q < STEM) continue
+        var small = false // said about no image: "now", "honestly"
+        val forms = keys(w).entries.filter { it.value >= STEM }
+            .sortedWith(compareBy({ -it.value }, { american(it.key) != it.key }, { it.key }))
+        for ((k, q) in forms) {
             val entry = relatedTo(k) ?: continue
             listed = true
             // A word the dictionary or a saying has is a real word; one that only the word
             // vectors have may be a misspelling they picked up.
             real = entry.take(4).any { it.isNotEmpty() } || entry.size > IMAGES && entry[IMAGES].isNotEmpty()
-            addRelated(entry, if (known) RELATED_KNOWN else RELATED, q, alts)
+            val tiers = if (known) RELATED_KNOWN else RELATED
+            addRelated(entry, tiers, q, alts)
+            small = entry.getOrNull(IMAGES)?.firstOrNull() == SMALL_TALK
+            if (entry.getOrNull(IMAGES).isNullOrEmpty()) {
+                // "legends" has a line of its own, but the saying is for "legend".
+                for ((k2, q2) in forms) {
+                    val images = if (k2 == k) null else relatedTo(k2)?.getOrNull(IMAGES)
+                    if (images.isNullOrEmpty()) continue
+                    addImages(images, tiers[IMAGES] * q2 / 100, alts)
+                    real = true
+                    small = images[0] == SMALL_TALK
+                    break
+                }
+            }
             break
         }
         if (!known) {
@@ -483,11 +516,14 @@ class EmojiIndex private constructor(
                 }
             }
         }
-        return Alternatives(alts, known).also { cache[cacheKey] = it }
+        return Alternatives(alts, known, small).also { cache[cacheKey] = it }
     }
 
-    /** The query as terms to look for; also splits "icecream" and joins "sun glasses". */
-    private fun terms(words: List<String>): List<Term> {
+    /**
+     * The query as terms to look for; also splits "icecream" and joins "sun glasses". The
+     * words of small talk that were left out are added to [leftOut].
+     */
+    private fun terms(words: List<String>, leftOut: MutableSet<String>? = null): List<Term> {
         val useful = useful(words)
         val out = ArrayList<Term>()
         val typed = ArrayList<String>() // the word as typed that each term came from
@@ -511,7 +547,7 @@ class EmojiIndex private constructor(
                     continue
                 }
             }
-            out += Term(w, HashMap(found.alts))
+            out += Term(w, HashMap(found.alts), found.small)
             typed += w
         }
         for (k in 0 until out.size - 1) {
@@ -534,6 +570,7 @@ class EmojiIndex private constructor(
         }
         found.sortWith(compareBy({ -it.size }, { it.at }))
         val taken = BooleanArray(words.size)
+        val spoken = HashSet<String>() // every word of the small talk, the filler ones too
         for (f in found) {
             val places = f.at until f.at + f.size
             if (places.any { taken[it] }) continue
@@ -543,19 +580,32 @@ class EmojiIndex private constructor(
             addRelated(f.entry, PHRASE, f.scale, alts)
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
-            val means = f.entry.size > IMAGES && f.entry[IMAGES].isNotEmpty()
+            val images = f.entry.getOrNull(IMAGES) ?: emptyList()
+            val talk = images.firstOrNull() == SMALL_TALK
+            if (talk) spoken += span
+            val means = images.any { it != SMALL_TALK }
             var used = false
             for ((k, t) in out.withIndex()) {
                 if (typed[k] !in span) continue
                 used = true
+                t.small = talk
                 if (means) for (e in t.alts.entries) e.setValue(e.value * LITERAL / 100)
                 for ((v, q) in alts) if (q > (t.alts[v] ?: 0)) t.alts[v] = q
             }
             if (means && !used) { // "as if": no word of it counts on its own
                 val key = span.joinToString("_")
-                out += Term(key, alts)
+                out += Term(key, alts, talk)
                 typed += key
             }
+        }
+        // Small talk ("right now", "i think") is left out when something else in the search
+        // describes the image; alone, it means what it always did.
+        if (out.any { !it.small && it.word !in CATS && it.word !in WEAK }) {
+            if (leftOut != null) {
+                leftOut += spoken
+                for ((k, t) in out.withIndex()) if (t.small) leftOut += typed[k]
+            }
+            out.removeAll { it.small }
         }
         return out
     }
@@ -642,7 +692,8 @@ class EmojiIndex private constructor(
      */
     private fun scoreDescription(words: List<String>, best: IntArray) {
         val useful = useful(words)
-        val terms = terms(words)
+        val leftOut = HashSet<String>()
+        val terms = terms(words, leftOut)
         val scores = terms.map { termScores(it.alts) }
         val weights = IntArray(terms.size) { weight(terms[it]) }
         val total = weights.sum()
@@ -726,11 +777,12 @@ class EmojiIndex private constructor(
         // The query is the names of both halves of an image and nothing more: "cat with a
         // crown" is cat + crown, but "cat on the house" is not cat + house.
         val said = words.filter { it !in GLUE }.toSet()
+        val rest = said.filter { it !in leftOut } // small talk may be there too: "cat crown i think"
         val part = BooleanArray(names.size) { nameWords[it].isNotEmpty() && said.containsAll(nameWords[it]) }
         for (i in best.indices) {
             val l = left[i]
             val r = right[i]
-            if (part[l] && part[r] && said.all { it in nameWords[l] || it in nameWords[r] }) {
+            if (part[l] && part[r] && rest.all { it in nameWords[l] || it in nameWords[r] }) {
                 best[i] = maxOf(best[i], WHOLE_PAIR)
             }
         }
@@ -750,6 +802,8 @@ class EmojiIndex private constructor(
         private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
         private const val IMAGES = 5 // the part of a dictionary line with the images a saying names
         private const val NEXT = 90 // how well each of those fits, as a percentage of the one before
+        private const val SMALL_TALK = "-" // in front of the images of a saying that is said about no image
+        private const val BROAD = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less
         private const val PHRASE_WORDS = 8 // the longest saying looked for; build_index.py allows no longer
         private const val TYPO_REAL = 60 // scales a spelling fix that is less certain
         private const val TYPO1 = 55 // one slip
@@ -880,7 +934,8 @@ class EmojiIndex private constructor(
          */
         private val WEAK = (
             "inside into onto under underneath over above behind around beside next near front " +
-                "top through out off shaped shape themed theme style styled version " +
+                "top through out off across along among between below beneath within toward towards " +
+                "upon against beyond shaped shape themed theme style styled version " +
                 "saying says said taking doing getting feeling feels making seeing"
             ).split(' ').toSet()
 
@@ -892,9 +947,12 @@ class EmojiIndex private constructor(
             words.filterIndexed { n, w -> w !in FILLER && !standsIn(words, n) && !ofOthers(words, n) }.distinct()
                 .ifEmpty { words.distinct() }
 
-        /** "the one with a hat": "one" stands for the image, it is not a number. */
-        private fun standsIn(words: List<String>, n: Int) = words[n] == "one" && n > 0 &&
-            words[n - 1] in POINTING && (n == words.size - 1 || words[n + 1] in FILLER)
+        /** "the one with a hat", "the angry one": "one" stands for the image, it is not a number. */
+        private fun standsIn(words: List<String>, n: Int): Boolean {
+            if (words[n] != "one" || n == 0) return false
+            if (words[n - 1] in POINTING && (n == words.size - 1 || words[n + 1] in FILLER)) return true
+            return n == words.size - 1 && n >= 2 && words[n - 1] !in FILLER // at the end, after what it is like
+        }
 
         /** "lots of tears": how many there are of something else says nothing of how many cats. */
         private fun ofOthers(words: List<String>, n: Int): Boolean {
@@ -959,7 +1017,22 @@ class EmojiIndex private constructor(
                 add(undouble(w.dropLast(1)), LOOSE)
                 add(w.dropLast(1) + "e", LOOSE)
             }
+            for ((k, q) in out.entries.toList()) add(american(k), q)
             return out
+        }
+
+        private val OUR = setOf("", "s", "ed", "ing", "ful", "ite", "ites", "y", "less")
+        private val ISE = setOf("e", "ed", "es", "ing", "er", "ers", "ation", "ations")
+
+        /** The other spelling of a word that has two: "colour" as "color", "realise" as "realize". */
+        internal fun american(w: String): String {
+            var at = w.lastIndexOf("our")
+            if (at >= 2 && w.substring(at + 3) in OUR) return w.substring(0, at) + "or" + w.substring(at + 3)
+            for ((s, z) in listOf("is" to "iz", "ys" to "yz")) {
+                at = w.lastIndexOf(s)
+                if (at >= 3 && w.substring(at + 2) in ISE) return w.substring(0, at) + z + w.substring(at + 2)
+            }
+            return w
         }
 
         /** Edits to turn [a] into [b], counting a swap of neighbours as one; [limit] + 1 if more. */

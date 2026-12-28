@@ -35,7 +35,13 @@ description of what it looks like, so these all work:
   `cat brrrr`, or a missed space bar: `cat bluehalo`, `catonfire`
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
-- the way you would say it: `the one with the blue halo`, `cat kinda looked sad`
+- the way you would say it: `the one with the blue halo`, `cat kinda looked sad`,
+  `show me the angry one`, `cat obviously blushing lol`, `cat sleepy right now`. Small talk is
+  left out when something else describes the image; alone it means what it always did, so
+  `cat right now` is still the alarm clock and `cat i think` the thinking face
+- either spelling: `cat colour` or `cat color`, `cat jewellery`, `cat maths`
+- one word for a whole kind of thing: `cat farm`, `cat spooky`, `cat retro`, `cat fast`,
+  `cat brave`
 - how much: `cat very angry` puts the red, raging face first and `cat a bit angry` the plain
   frown; `cat huge smile`, `cat little smile`, `cat crying a lot`, `cat laughing a little`
 - how many: `cat lots of hearts`, `cat so many stars`, `cat lots of cats`
@@ -97,9 +103,11 @@ Everything the search knows is in text files in `tools/`:
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
   "line drawing"; counts for least
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 9,200 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 9,300 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
-  if it names several, they come in that order. A saying can be up to eight words long
+  if it names several, they come in that order. A saying can be up to eight words long.
+  Its last lines list 185 words and phrases of small talk ("right now", "i think",
+  "obviously", "lol"), which a search leaves out when something else in it describes the image
 - `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
   that mean the same or name the kind of thing it is. Written by `wordnet_related.py` from
   [WordNet](https://wordnet.princeton.edu/), whose licence is in
@@ -116,7 +124,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 4,400 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 4,600 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -131,8 +139,13 @@ image the right word finds: 89% of the typing slips collected from Wikipedia, 60
 attempts by children and poor spellers. It was 60% of them all before words were also
 matched by how they sound. With one space left out of each description of what an image
 looks like, 99% still find it (95% before the space was put back). Wrapped in small talk
-thirty ways ("i think it was a ... or something"), 99.8% still find it and 89% put it first,
-against 93% for the description alone. Another form of a word in a description, as the
+thirty ways ("i think it was a ... or something"), every one still finds it and 93.9% put it
+first, the same as the description alone; it was 89% before small talk was left out. In 69
+frames from chat ("me when ...", "pov ...", "... fr fr", "... right now") 99.9% find it and
+91.8% put it first, up from 86.5%. A sample no benchmark had used (`talk`) went from 62 of
+81 to all 81. Of 84 words that Britain and America spell differently, 50 pairs now find the
+same first three images, up from 31: the rest are spelt too differently for a rule
+("tyre"), or are two words ("storey"). Another form of a word in a description, as the
 dictionary derives it ("starry" or "stellar" for star), finds the same image 88% of the time,
 and another word the dictionary gives for it ("brow" for forehead) 99% of the time.
 Words for how much ("very angry", "a bit sad", "huge smile") put a face of that strength
@@ -143,7 +156,8 @@ the first try (`noises`), amounts and sizes ("lots of hearts", "big eyes") 34 in
 (`amounts`), everyday words from Britain and America ("petrol", "sneakers", "ladybird",
 "cuppa") 97 in 105 (`dialect`), what an image might be sent for ("running late",
 "jet lag", "pay rise") 74 in 92 (`occasions`), what the cat has been made into ("made of
-bread", "inside a bubble", "as a pumpkin") 103 in 108 (`forms`), and what it is doing ("cat
-that just woke up", "cat seeing a ghost", "cat skydiving") 105 in 117 (`scenes`).
+bread", "inside a bubble", "as a pumpkin") 103 in 108 (`forms`), what it is doing ("cat
+that just woke up", "cat seeing a ghost", "cat skydiving") 105 in 117 (`scenes`), and one
+word for a whole kind of thing ("farm", "retro", "brave") 90 in 107 (`themes`).
 
 The images are Google's artwork; this project has no license to redistribute them.

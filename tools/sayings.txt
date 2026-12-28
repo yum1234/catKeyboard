@@ -707,3 +707,35 @@ showing off, show off, showoff, show boat, showboating, look at me: =sunglasses 
 sneaky, sneaking, being sneaky, sneaky sneaky, up to no good: =smirk =face_with_peeking_eye =smiling_imp =raccoon
 working out, work out, at the gym, gym time, hit the gym, leg day, pumping iron: =muscle =athletic_shoe =sweat
 taking a photo, take a photo, taking a picture, take a picture, taking photos, taking pictures, snap a pic: =camera
+
+# ---- one word for a whole kind of thing ----
+fast, faster, quick, quickly, speedy, speed, speeding, rapid, swift, super fast, so fast, top speed, full speed: =rocket =racehorse =athletic_shoe =lightning =steam_locomotive =airplane
+pets, house pets, pet shop, pet store, my pets, family pet: =dog =rabbit =mouse =fish =bird =turtle
+france, paris, parisian, bonjour, oui oui, vive la france: =poodle =bread
+fairy tale, fairytale, fairy tales, fairy story, story book, storybook, once upon a time: =unicorn_face =dragon =crown =frog =crystal_ball
+math, maths, mathematics, arithmetic, algebra, calculus, doing sums, equation, equations: =100 =infinity =chart_with_upwards_trend =nerd_face
+toy, toys, plaything, playthings, toy box, toy shop, toy store: =jigsaw =game_die =chess_pawn =balloon =carousel_horse =fishing_pole_and_fish
+bitter, bitterness, bitter taste: =lemon =unamused =coffee
+resentful, resentment, grudge, holding a grudge, embittered, begrudge: =unamused =triumph =angry
+sharp, pointy, razor sharp, sharp things, sharp object: =scissors =cactus =dart =hedgehog
+weak, weakling, feeble, frail, no strength, no energy, feeling weak, so weak, weakness: =low_battery =wilted_flower =weary =dotted_line_face =dizzy_face
+dumb, stupid, idiot, idiotic, dummy, dimwit, moron, fool, foolish, dunce, brainless, no brain, airhead, derp, derpy, doofus, dopey, daft: =zany_face =clown_face =woozy_face =upside_down_face
+brave, bravery, courage, courageous, fearless, daring, lionheart, lionhearted, lion heart, no fear, valiant: =lion_face =muscle =smiling_face_with_tear =saluting_face
+hero, heroic, superhero, super hero, my hero, saviour, savior, to the rescue: =muscle =lion_face =first_place_medal =trophy
+coward, cowardly, cowardice, fraidy cat, chickened out, wimp, wuss, yellow belly, yellow bellied, lily livered: =chicken =fearful =scream =face_with_peeking_eye
+poor, penniless, hard up, down and out, no cash, skint: =money_with_wings =face_holding_back_tears =pleading_face
+
+# ---- small talk ----
+# Said about no image. A line that points at "-" lists words and sayings that are left out of
+# a search when something else in it describes the image: "cat sleepy right now" is "cat
+# sleepy", and "the angry one i think" is the angry one. Alone they mean what they always did:
+# "cat right now" is still the alarm clock. Leave out anything that may be the description
+# itself ("dont know", "i forgot", "whatever").
+now, today, rn, fr, ngl, tbh, irl, istg, pls, plz, af, asf, yo, btw, tho: -
+honestly, obviously, instead, although, however, somehow, already, anyway, anyways, apparently, finally, rather, though, unless, because, cuz, since, whether, if, currently, mostly, mainly, often, perhaps, sometimes, whenever, wherever, possibly, simply, until, usually, definitely, clearly, else, either, such: -
+other, another, own, any, anybody, anyone, anything, everybody, everyone, everything, somebody, someone, whose, whom, our, ours, yours, mine, hers, itself, himself, herself, myself, yourself, themselves: -
+must, might, may, shall, once, ever, still, only, even, almost, nearly, totally, completely, absolutely, entirely, fully, extremely, more, most, much, during, before, after, main, certain, each, every: -
+expression, mood, vibes, vibe, meme, pic, pics, gif, picture, pictures, image, images, current: -
+maybe, please, find, idk, dunno, lol, lmao, lmfao, haha, hehe, bruh, omg, tbf, imo, imho: -
+right now, for real, no cap, fr fr, on god, all day, all day long, all the time, every day, its giving, to be honest, as usual, of course, you know, you know the one, i mean, i think, i guess, i suppose, i believe, i remember, i saw, show me, give me, send me, find me, or whatever, and stuff, at the moment, for some reason, i swear, trust me, let me see, lets see, by the way, current mood: -
+not sure but, im not sure but, not sure if, i want the, i need the, need the, want the, i want that, i need that, find the, find that, find me the, what was that, what was the, what is that, what is the, whats that, whats the: -

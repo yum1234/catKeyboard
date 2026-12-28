@@ -166,7 +166,8 @@ out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 # in place: "word:same;kind of;looser;definition;goes with;images". A phrase has "_" between
 # its words. The first four come from the dictionary (related.txt), the fifth from word vectors
 # (nearby.txt), the last from sayings.txt: the own words of the images a saying means, best
-# first, with "=" in front of one that is as good as the one before it.
+# first, with "=" in front of one that is as good as the one before it, and "-" before them
+# all if the saying is small talk.
 related = {}
 for path, first in ((RELATED, 0), (NEARBY, 4)):
     if not path.exists():
@@ -194,6 +195,10 @@ for said, _, targets in lines:
     for saying in each(said):
         if len(split(saying)) > PHRASE_WORDS:  # the apps would never look for it
             sys.exit(f"sayings.txt has a saying of more than {PHRASE_WORDS} words: {saying.strip()}")
+# Small talk: a line that points at "-" lists what is said about no image ("right now", "i
+# think"). The apps leave those out of a search when something else in it describes the image.
+small = {"_".join(split(saying)) for said, _, targets in lines if targets.split() == ["-"] for saying in each(said)}
+lines = [line for line in lines if line[2].split() != ["-"]]
 unknown = sorted({t for _, _, targets in lines for t in targets.split() if t[0] != "="} - vocabulary)
 if unknown:
     sys.exit(f"sayings.txt points at words the index does not have: {' '.join(unknown)}")
@@ -262,6 +267,9 @@ for key, found in places.items():
         words.append(("=" if place == last else "") + word)
         last = place
     related[key][5] = " ".join(words)
+for key in small - {""}:  # "-" goes in front of the images, if the saying also means some
+    tiers = related.setdefault(key, [""] * 6)
+    tiers[5] = f"- {tiers[5]}".strip()
 if "--loose" in sys.argv:
     print("\n".join(loose))
 blob = "".join(f"{word}:{';'.join(related[word]).rstrip(';')}\n" for word in sorted(related)).encode("ascii")
@@ -270,4 +278,5 @@ OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(groups)} synonym groups, "
       f"{sayings} sayings ({skipped} more left out: one word that a description already has), "
+      f"{len(small)} of small talk, "
       f"{len(related)} related words and phrases, {len(out) / 1024:.0f} KB")

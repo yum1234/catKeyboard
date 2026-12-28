@@ -32,11 +32,13 @@ final class EmojiIndex {
     private struct Term {
         let word: String
         var alts: [Int: Int]
+        var small = false
     }
 
     private struct Alternatives {
         let alts: [Int: Int]
         let known: Bool
+        let small: Bool
     }
 
     /// How sure a match is, out of 100, and how much a word says about an image.
@@ -53,6 +55,8 @@ final class EmojiIndex {
         static let literal = 60 // scales the plain meaning of words typed as a saying
         static let images = 5 // the part of a dictionary line with the images a saying names
         static let next = 90 // how well each of those fits, as a percentage of the one before
+        static let smallTalk = "-" // in front of the images of a saying that is said about no image
+        static let broad = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less
         static let phraseWords = 8 // the longest saying looked for; build_index.py allows no longer
         static let typoReal = 60 // scales a spelling fix that is less certain
         static let typo1 = 55 // one slip
@@ -515,19 +519,34 @@ final class EmojiIndex {
             if tier == K.images {
                 addImages(targets, quality, &alts)
             } else {
-                for target in targets { family(target, quality, &alts) }
+                for target in targets { kin(target, quality, &alts) }
             }
+        }
+    }
+
+    /// `family` for a word the dictionary led to. One that fits a great many of the described
+    /// images says little about which is meant: "cowardly" is also "yellow", and most of the
+    /// cats are yellow.
+    private func kin(_ w: String, _ quality: Int, _ alts: inout [Int: Int]) {
+        var mine: [Int: Int] = [:]
+        family(w, quality, &mine)
+        for (v, q) in mine {
+            let share = captionPost[v].count / 2 * 100 / max(captionRows.count, 1)
+            let fit = share > K.broad ? q * K.broad / share : q
+            if fit > alts[v, default: 0] { alts[v] = fit }
         }
     }
 
     /// Adds the images a saying means, which come best first: each fits a little less than
     /// the one before ("very angry" is the red face first), unless "=" in front of it says
-    /// that it fits as well.
+    /// that it fits as well. A "-" in front of them all marks small talk, and is no image.
     private func addImages(_ images: [String], _ quality: Int, _ alts: inout [Int: Int]) {
         var fit = quality
-        for (n, image) in images.enumerated() {
+        var first = true
+        for image in images where image != K.smallTalk {
             let tied = image.hasPrefix("=")
-            if n > 0 && !tied { fit = fit * K.next / 100 }
+            if !first && !tied { fit = fit * K.next / 100 }
+            first = false
             family(tied ? String(image.dropFirst()) : image, fit, &alts)
         }
     }
@@ -568,16 +587,32 @@ final class EmojiIndex {
         // The dictionary entry for the word itself, else for the word it is a form of.
         var real = false
         var listed = false // some list has the word, if only the word vectors
-        let forms = EmojiIndex.keys(w).sorted { a, b in
-            a.value != b.value ? a.value > b.value : a.key < b.key
+        var small = false // said about no image: "now", "honestly"
+        let forms = EmojiIndex.keys(w).filter { $0.value >= K.stem }.sorted { a, b in
+            if a.value != b.value { return a.value > b.value }
+            let ownA = EmojiIndex.american(a.key) == a.key
+            let ownB = EmojiIndex.american(b.key) == b.key
+            return ownA != ownB ? ownA : a.key < b.key
         }
-        for form in forms where form.value >= K.stem {
+        for form in forms {
             guard let entry = relatedTo(form.key) else { continue }
             listed = true
             // A word the dictionary or a saying has is a real word; one that only the word
             // vectors have may be a misspelling they picked up.
             real = entry.prefix(4).contains { !$0.isEmpty } || (entry.count > K.images && !entry[K.images].isEmpty)
-            addRelated(entry, known ? K.relatedKnown : K.related, form.value, &alts)
+            let tiers = known ? K.relatedKnown : K.related
+            addRelated(entry, tiers, form.value, &alts)
+            small = entry.count > K.images && entry[K.images].first == K.smallTalk
+            if entry.count <= K.images || entry[K.images].isEmpty {
+                // "legends" has a line of its own, but the saying is for "legend".
+                for other in forms where other.key != form.key {
+                    guard let line = relatedTo(other.key), line.count > K.images, !line[K.images].isEmpty else { continue }
+                    addImages(line[K.images], tiers[K.images] * other.value / 100, &alts)
+                    real = true
+                    small = line[K.images][0] == K.smallTalk
+                    break
+                }
+            }
             break
         }
         if !known && bytes.count >= 4 {
@@ -673,13 +708,14 @@ final class EmojiIndex {
                 }
             }
         }
-        let result = Alternatives(alts: alts, known: known)
+        let result = Alternatives(alts: alts, known: known, small: small)
         cache[cacheKey] = result
         return result
     }
 
-    /// The query as terms to look for; also splits "icecream" and joins "sun glasses".
-    private func terms(_ words: [String]) -> [Term] {
+    /// The query as terms to look for; also splits "icecream" and joins "sun glasses". The
+    /// words of small talk that were left out are added to `leftOut`.
+    private func terms(_ words: [String], leftOut: inout Set<String>) -> [Term] {
         let useful = EmojiIndex.useful(words)
         var out: [Term] = []
         var typed: [String] = [] // the word as typed that each term came from
@@ -708,7 +744,7 @@ final class EmojiIndex {
                     continue
                 }
             }
-            out.append(Term(word: w, alts: found.alts))
+            out.append(Term(word: w, alts: found.alts, small: found.small))
             typed.append(w)
         }
         if out.count > 1 {
@@ -738,6 +774,7 @@ final class EmojiIndex {
         }
         found.sort { a, b in a.size != b.size ? a.size > b.size : a.at < b.at }
         var taken = [Bool](repeating: false, count: words.count)
+        var spoken: Set<String> = [] // every word of the small talk, the filler ones too
         for f in found {
             let places = f.at..<(f.at + f.size)
             if places.contains(where: { taken[$0] }) { continue }
@@ -747,10 +784,14 @@ final class EmojiIndex {
             addRelated(f.entry, K.phrase, f.scale, &alts)
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
-            let means = f.entry.count > K.images && !f.entry[K.images].isEmpty
+            let images = f.entry.count > K.images ? f.entry[K.images] : []
+            let talk = images.first == K.smallTalk
+            if talk { spoken.formUnion(span) }
+            let means = images.contains { $0 != K.smallTalk }
             var used = false
             for k in out.indices where span.contains(typed[k]) {
                 used = true
+                out[k].small = talk
                 if means {
                     for v in Array(out[k].alts.keys) { out[k].alts[v] = out[k].alts[v]! * K.literal / 100 }
                 }
@@ -760,9 +801,16 @@ final class EmojiIndex {
             }
             if means && !used { // "as if": no word of it counts on its own
                 let key = span.joined(separator: "_")
-                out.append(Term(word: key, alts: alts))
+                out.append(Term(word: key, alts: alts, small: talk))
                 typed.append(key)
             }
+        }
+        // Small talk ("right now", "i think") is left out when something else in the search
+        // describes the image; alone, it means what it always did.
+        if out.contains(where: { !$0.small && !EmojiIndex.cats.contains($0.word) && !EmojiIndex.weak.contains($0.word) }) {
+            leftOut.formUnion(spoken)
+            for k in out.indices where out[k].small { leftOut.insert(typed[k]) }
+            out.removeAll { $0.small }
         }
         return out
     }
@@ -843,7 +891,8 @@ final class EmojiIndex {
     private func phraseScores(_ words: [String]) -> [Int] {
         let phrase = words.joined(separator: " ")
         let useful = EmojiIndex.useful(words)
-        let per = terms(words).map { termScores($0.alts).emoji }
+        var leftOut: Set<String> = []
+        let per = terms(words, leftOut: &leftOut).map { termScores($0.alts).emoji }
         return names.indices.map { (i: Int) -> Int in
             if nameKey[i] == useful { return 200 }
             var total = 0
@@ -864,7 +913,8 @@ final class EmojiIndex {
     /// when two neighbouring query words are neighbours in the description ("blue hat").
     private func scoreDescription(_ words: [String], _ best: inout [Int]) {
         let useful = EmojiIndex.useful(words)
-        let terms = self.terms(words)
+        var leftOut: Set<String> = []
+        let terms = self.terms(words, leftOut: &leftOut)
         let scores = terms.map { termScores($0.alts) }
         let weights = terms.map { weight($0) }
         let total = weights.reduce(0, +)
@@ -946,11 +996,12 @@ final class EmojiIndex {
         // The query is the names of both halves of an image and nothing more: "cat with a
         // crown" is cat + crown, but "cat on the house" is not cat + house.
         let said = Set(words.filter { !EmojiIndex.glue.contains($0) })
+        let rest = said.subtracting(leftOut) // small talk may be there too: "cat crown i think"
         let part = nameWords.map { !$0.isEmpty && $0.isSubset(of: said) }
         for i in best.indices {
             let l = left[i]
             let r = right[i]
-            if part[l] && part[r] && said.isSubset(of: nameWords[l].union(nameWords[r])) {
+            if part[l] && part[r] && rest.isSubset(of: nameWords[l].union(nameWords[r])) {
                 best[i] = max(best[i], K.wholePair)
             }
         }
@@ -1022,7 +1073,8 @@ final class EmojiIndex {
     /// marked down for lacking them.
     private static let weak = Set((
         "inside into onto under underneath over above behind around beside next near front "
-            + "top through out off shaped shape themed theme style styled version "
+            + "top through out off across along among between below beneath within toward towards "
+            + "upon against beyond shaped shape themed theme style styled version "
             + "saying says said taking doing getting feeling feels making seeing"
     ).split(separator: " ").map(String.init))
 
@@ -1085,10 +1137,11 @@ final class EmojiIndex {
         return kept.isEmpty ? unique(words) : kept
     }
 
-    /// "the one with a hat": "one" stands for the image, it is not a number.
+    /// "the one with a hat", "the angry one": "one" stands for the image, it is not a number.
     private static func standsIn(_ words: [String], _ n: Int) -> Bool {
-        words[n] == "one" && n > 0 && pointing.contains(words[n - 1])
-            && (n == words.count - 1 || filler.contains(words[n + 1]))
+        if words[n] != "one" || n == 0 { return false }
+        if pointing.contains(words[n - 1]) && (n == words.count - 1 || filler.contains(words[n + 1])) { return true }
+        return n == words.count - 1 && n >= 2 && !filler.contains(words[n - 1]) // at the end, after what it is like
     }
 
     /// "lots of tears": how many there are of something else says nothing of how many cats.
@@ -1161,7 +1214,34 @@ final class EmojiIndex {
             add(undouble(cut(1)), K.loose)
             add(cut(1) + e, K.loose)
         }
+        for (k, q) in out {
+            let other = american(k)
+            if other.utf8.count > 1 && q > out[other, default: 0] { out[other] = q }
+        }
         return out
+    }
+
+    private static let ourEndings: Set<String> = ["", "s", "ed", "ing", "ful", "ite", "ites", "y", "less"]
+    private static let iseEndings: Set<String> = ["e", "ed", "es", "ing", "er", "ers", "ation", "ations"]
+
+    /// The other spelling of a word that has two: "colour" as "color", "realise" as "realize".
+    static func american(_ word: String) -> String {
+        let w = Array(word.utf8)
+        func last(_ part: String) -> Int? {
+            let p = Array(part.utf8)
+            if w.count < p.count { return nil }
+            return (0...(w.count - p.count)).last { at in w[at..<(at + p.count)].elementsEqual(p) }
+        }
+        func text(_ bytes: ArraySlice<UInt8>) -> String { String(decoding: bytes, as: UTF8.self) }
+        if let at = last("our"), at >= 2, ourEndings.contains(text(w[(at + 3)...])) {
+            return text(w[..<at]) + "or" + text(w[(at + 3)...])
+        }
+        for (s, z) in [("is", "iz"), ("ys", "yz")] {
+            if let at = last(s), at >= 3, iseEndings.contains(text(w[(at + 2)...])) {
+                return text(w[..<at]) + z + text(w[(at + 2)...])
+            }
+        }
+        return word
     }
 
     /// Edits to turn `a` into `b`, counting a swap of neighbours as one; `limit` + 1 if more.

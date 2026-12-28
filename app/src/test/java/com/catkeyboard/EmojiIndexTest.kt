@@ -156,6 +156,34 @@ class EmojiIndexTest {
         assertTrue(index.search("cat") != index.search("cat lots"))
     }
 
+    @Test fun smallTalkIsLeftOutWhenSomethingElseIsSaid() {
+        assertEquals(index.search("cat sleepy"), index.search("cat sleepy right now"))
+        assertEquals(index.search("cat angry"), index.search("cat still angry i think"))
+        assertEquals(index.search("cat angry"), index.search("cat the angry one"))
+        // Naming both halves is still naming both halves.
+        assertEquals(index.search("cat crown"), index.search("cat crown i think"))
+        // Alone it means what it always did: the alarm clock, the thinking face.
+        assertEquals(0, place("cat right now", "23f0"))
+        assertEquals(0, place("cat i think", "1f914"))
+    }
+
+    @Test fun twoSpellingsAreOneWord() {
+        assertEquals(index.search("cat color").take(5), index.search("cat colour").take(5))
+        assertEquals(index.search("cat favorite").take(5), index.search("cat favourite").take(5))
+        assertEquals(index.search("cat realize").take(5), index.search("cat realise").take(5))
+        assertEquals("colorful", EmojiIndex.american("colourful"))
+        assertEquals("apologized", EmojiIndex.american("apologised"))
+        for (w in listOf("four", "hour", "your", "noise", "raise", "wise", "kisses", "color")) {
+            assertEquals(w, EmojiIndex.american(w))
+        }
+    }
+
+    @Test fun aPluralUsesTheSayingOfItsSingular() {
+        // "legends" has a dictionary line of its own; the saying is for "legend".
+        assertEquals(index.search("cat legend").first(), index.search("cat legends").first())
+        assertEquals(index.search("cat hero").first(), index.search("cat heroes").first())
+    }
+
     @Test fun howMuchIsHeard() {
         val (angry, rage, sob, tear) = listOf("1f620", "1f621", "1f62d", "1f622")
         // The red, raging face for "very angry"; the plain frown before it for "a bit angry".
@@ -239,7 +267,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 28)
+        assertTrue(expected.size >= 30)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

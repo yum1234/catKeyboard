@@ -64,7 +64,7 @@ no nope nah disagree
 dead died rip deceased
 idk dunno shrug shrugging
 facepalm ashamed
-suspicious sus skeptical doubtful doubting
+suspicious sus skeptical sceptical doubtful doubting
 judging judgmental
 drunk tipsy woozy sloshed
 high tripping trippy
@@ -159,7 +159,7 @@ dress gown
 robe bathrobe towel
 crown tiara
 king queen royal royalty prince princess emperor empress monarch
-gem jewel diamond gemstone jewelry bling
+gem jewel diamond gemstone jewelry jewellery jewels bling
 bandage bandaged wrapped plaster bandaid
 tuxedo tux
 shoe shoes sneaker sneakers trainer trainers kicks footwear
@@ -238,7 +238,7 @@ candy sweet sweets lollipop toffee bonbon
 cookie biscuit cracker
 coffee tea latte cocoa espresso cappuccino mocha java
 juice drink beverage smoothie soda
-egg eggs yolk omelette
+egg eggs yolk omelette omelet
 pizza pepperoni
 tangerine orange mandarin clementine satsuma
 lemon lime citrus
@@ -388,3 +388,11 @@ hundred 100
 first 1st
 second 2nd
 third 3rd
+
+# one word, two spellings (the -our/-or and -ise/-ize ones are matched by the search itself)
+doughnut donut
+plough plow
+cosy cozy
+whisky whiskey
+yoghurt yogurt yoghourt
+programme program

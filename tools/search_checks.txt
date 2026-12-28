@@ -1626,7 +1626,7 @@ cat fortune teller => crystal_ball
 cat ancient greece => amphora
 cat keyhole => lock
 
-## fresh2 = 274
+## fresh2 = 275
 # A second batch, written after associations.txt: harder words, sayings and names. 174
 # passed before word vectors (nearby.txt), 199 after, 206 with the dictionary's phrases and
 # 210 with group words (kinds.txt): up to there no word was added anywhere to make a line
@@ -1634,7 +1634,8 @@ cat keyhole => lock
 # jumps to 264, so it no longer measures words nobody planned for. The 9 after that came
 # from changing the word vectors behind nearby.txt (GloVe to ConceptNet Numberbatch), with
 # no word added for any line, and one more from no longer splitting a word that is the start
-# of a dictionary phrase ("buttercream"). Do not fix a failure here by adding that one word
+# of a dictionary phrase ("buttercream"), and one ("overloaded") from a related word counting
+# for less when it fits a great many images. Do not fix a failure here by adding that one word
 # somewhere; fix the kind of failure, then write a new batch.
 cat conjurer => magic_wand
 cat jubilant => grinning, smiley, smile, grin, laughing, partying_face
@@ -3847,12 +3848,13 @@ cat the rock eyebrow => face_with_raised_eyebrow
 cat absolute unit => magic_wand
 cat carpen => wood
 
-## chatty = 38
+## chatty = 40
 # Typed the way it would be said. Descriptions from looks and glimpse that put their image
 # first, each inside some small talk, and the image still has to be first. 37 of these 40
 # passed before "kinda", "looked", "wore" and the like were left out and the "one" of "the one
 # with" stopped being the number one; it is a small sample of the test the README describes.
-# The two that fail have a word that is also what some image is about: "want", "think".
+# The two that failed had a word that is also what some image is about: "want", "think".
+# Small talk ("i think", "i want the") is now left out when something else is said.
 the one with the cat awkward laugh with sweat drop => first: sweat_smile
 i think it was a cat with teary shiny eyes => first: face_holding_back_tears
 cat mouth wide open paw in front sleepy i think => first: yawning_face
@@ -4611,3 +4613,206 @@ cat faxing => fax
 cat saving => floppy_disk
 cat charging => battery, low_battery
 cat linking => linked_paperclips, chains
+
+## themes = 105
+# One word for a whole kind of thing: "cat farm", "cat spooky", "cat retro", "cat brave".
+# Written before looking: 90 of 107 passed on the first run. The misses were words heard as
+# something else ("fast" as fast food, "pets" as petting, "brave" only as a brave face),
+# which are now sayings; "cowardly", which the dictionary also calls yellow, so every yellow
+# cat tied (a related word that fits a great many images now counts for less); and
+# "jewellery" and "maths", spelt the way half the world spells them. Two lines were my own
+# wrong guesses and are gone ("stadium" is an emoji of its own; "dark" is a shade), and
+# "shiny" now also allows the shiny-eyed faces.
+cat farm => tractor, cow, pig, chicken, goat
+cat jungle => tiger, monkey_face, lion_face, snake
+cat forest => evergreen_tree, deer, fox_face, owl, hedgehog, wolf, bear, mushroom
+cat desert => cactus, scorpion
+cat arctic => penguin, cold_face, ice_cube, snowman_without_snow
+cat garden => butterfly, snail, ladybug, bee, seedling, tulip, rose, blossom
+cat beach => ocean, crab, sun_with_face
+cat kitchen => fried_egg, knife_fork_plate, bread, spaghetti
+cat office => computer, printer, fax, linked_paperclips, chart_with_upwards_trend
+cat hospital => stethoscope, mask, face_with_thermometer, face_with_head_bandage
+cat casino => slot_machine, game_die, black_joker
+cat circus => clown_face
+cat zoo => lion_face, tiger, monkey_face, panda_face, koala, penguin, flamingo, llama
+cat aquarium => fish, shark, octopus, whale, turtle, crab
+cat pets => dog, rabbit, mouse, fish, bird, turtle, poodle
+cat school => books, pencil2, mortar_board
+cat lab => test_tube, microscope, dna
+cat gym => muscle, athletic_shoe
+cat airport => airplane, luggage
+cat road => taxi, truck, vertical_traffic_light, octagonal_sign
+cat city => city_sunrise
+cat countryside => tractor, mountain, sunrise_over_mountains, cow
+cat mountains => mountain, sunrise_over_mountains, volcano, ski
+cat sea => ocean, fish, shark, whale, crab, octopus
+cat sky => cloud, rainbow, airplane, sun_with_face, parachute, balloon
+cat space => milky_way, rocket, flying_saucer, alien, earth_africa
+cat winter => snowman_without_snow, ski, ice_skate, cold_face
+cat summer => sun_with_face, ocean, watermelon, hot_face, sunglasses
+cat spring => blossom, tulip, seedling, cherry_blossom
+cat night => last_quarter_moon_with_face, milky_way, bat, owl, sleeping
+cat morning => sunrise_over_mountains, coffee, alarm_clock, sun_with_face
+cat christmas => evergreen_tree, gift
+cat easter => rabbit, chicken
+cat thanksgiving => poultry_leg
+cat japan => japanese_ogre, fish_cake, martial_arts_uniform, cherry_blossom
+cat china => dragon, fortune_cookie, panda_face
+cat mexico => hot_pepper, cactus, avocado
+cat italy => pizza, spaghetti
+cat america => hotdog, football, face_with_cowboy_hat, baseball
+cat france => poodle, bread
+cat australia => koala
+cat africa => earth_africa, lion_face
+cat hawaii => hibiscus, pineapple, ocean, volcano
+cat wild west => face_with_cowboy_hat, cactus, racehorse
+cat medieval => crown, dragon, chess_pawn
+cat fairy tale => unicorn_face, dragon, crown, frog, magic_wand
+cat horror => ghost, skull, jack_o_lantern, scream, japanese_ogre, spider, bat
+cat sci fi => alien, flying_saucer, robot_face, rocket
+cat romance => rose, love_letter, cupid, kissing_heart, heart_eyes
+cat comedy => joy, clown_face, rolling_on_the_floor_laughing, black_joker
+cat sports => soccer, basketball, baseball, tennis, football, volleyball, trophy
+cat music => notes, microphone, headphones
+cat science => test_tube, microscope, dna
+cat maths => 100, chart_with_upwards_trend, infinity
+cat technology => computer, iphone, robot_face, battery, floppy_disk
+cat weather => rain_cloud, partly_sunny, cloud, lightning, tornado, rainbow, umbrella
+cat transport => taxi, truck, steam_locomotive, airplane, rocket
+cat clothes => shirt, high_heel, athletic_shoe, crown
+cat jewellery => gem, crown
+cat tools => hammer_and_wrench, gear, scissors, magnet
+cat stationery => pencil2, lower_left_crayon, linked_paperclips, scissors, books
+cat toys => jigsaw, game_die, chess_pawn, balloon
+cat medicine => stethoscope, mask, face_with_thermometer, test_tube
+cat religion => pray, innocent, dove_of_peace, yin_yang
+cat magic => magic_wand, crystal_ball, unicorn_face
+cat luck => fortune_cookie, slot_machine, game_die
+cat danger => warning, radioactive_sign, rotating_light, skull, sos
+cat peace => dove_of_peace, yin_yang, relieved
+cat death => skull, ghost, wilted_flower, dizzy_face
+cat retro => floppy_disk, pager, fax, space_invader
+cat fancy => face_with_monocle, crown, gem, high_heel
+cat fast => rocket, racehorse, athletic_shoe, lightning
+cat slow => snail, turtle, sloth
+cat loud => speaking_head_in_silhouette, microphone, bell, rotating_light
+cat quiet => shushing_face, zipper_mouth_face, no_mouth
+cat sweet => candy, cupcake, birthday
+cat sour => lemon
+cat spicy => hot_pepper
+cat bitter => coffee, lemon
+cat smelly => hankey, nauseated_face
+cat sharp => cactus, scissors, hedgehog, dart
+cat shiny => gem, star2, trophy, sparkling_heart, mirror_ball, pleading_face, face_holding_back_tears
+cat bright => bulb, sun_with_face, star2, rotating_light
+cat wet => rain_cloud, ocean, bubbles, sweat
+cat dry => cactus
+cat dirty => hankey, wastebasket
+cat clean => bubbles
+cat broken => broken_heart, chains
+cat fixed => mending_heart, hammer_and_wrench
+cat rich => money_mouth_face, crown, gem
+cat poor => money_with_wings
+cat strong => muscle
+cat weak => low_battery, wilted_flower, weary
+cat smart => nerd_face, bulb, mortar_board
+cat dumb => clown_face, zany_face, woozy_face
+cat brave => muscle, lion_face
+cat cowardly => chicken, fearful
+cat lazy => sloth, sleeping
+cat busy => bee, computer
+cat trapped => mouse_trap, lock, chains
+cat famous => sunglasses, camera, microphone, star, star_struck
+cat royal => crown
+cat holy => innocent, pray, dove_of_peace
+cat evil => smiling_imp, imp, japanese_ogre, skull
+cat wild => tiger, lion_face, wolf, zany_face
+
+## talk = 81
+# Small talk inside and around a description: "cat obviously laughing with eyes closed",
+# "show me the cat worried", "cat sticking tongue out lol". Made by rule, not by hand: every
+# ninth line of looks and glimpse (not the lines the benchmarks sample) with one of forty
+# frames, and "first:" wherever the plain line puts its image first. 62 of these 81 passed
+# before small talk was left out; all of them were in the first ten even then.
+cat obviously laughing with eyes closed => first: smile, laughing
+cat kissy face happy eyes right now => first: kissing_smiling_eyes
+cat still with a little smile => first: slightly_smiling_face
+i think it was the cat smiling rosy cheeks => first: blush, relaxed
+cat paw on chin wondering lol => thinking_face
+cat totally with a single round eyeglass => first: face_with_monocle
+show me the cat worried => first: worried
+cat afraid blue forehead one => first: fearful
+cat already tired sweat drop eyes closed => first: sweat
+cat asleep snot bubble for real => first: sleepy
+that cat green face sick picture => first: nauseated_face
+cat only dark glasses cool => first: sunglasses
+metal cat with antenna tbh => first: robot_face
+maybe explosion with little cats => first: boom
+cat somehow with big light pink heart behind => heartpulse
+orange and gray cats hugging all day => first: people_hugging
+not sure but cat with fist => first: facepunch
+sad most cat with dying roses => first: wilted_flower
+its giving cat on top of christmas tree => first: evergreen_tree
+angry cat lava erupting honestly => first: volcano
+blue between cat earth on head => first: earth_africa
+i want the cat gray koala hood => first: koala
+golden dragon around cat no cap => first: dragon
+sloth another with cat mouth => first: sloth
+black white cat bow tie fr fr => first: penguin
+what was that cat bug long antennae => first: cockroach
+cat even inside pineapple => first: pineapple
+cat chef hat frying pan mood => first: fried_egg
+the cat frosting sprinkles blue wrapper meme => first: cupcake
+traffic before light green cat => first: vertical_traffic_light
+cat on pole merry go round idk => first: carousel_horse
+silver medal cat today => first: second_place_medal
+find the two rackets wreath cat => first: tennis
+cat everything ball knocking pins => first: bowling
+yellow crayon cat as usual => first: lower_left_crayon
+orange battery cat or whatever => first: battery
+cat below graduation hat => first: mortar_board
+you know the cat u shaped magnet one => first: magnet
+graph going down blue cat i guess => first: chart_with_downwards_trend
+cat currently inside purple glass ball => first: crystal_ball
+orange obviously square phone off cat => first: mobile_phone_off
+letters ok made of cats right now => first: ok
+cat still laughing two tears => first: joy
+i think it was the cat stars where eyes should be => first: star_struck
+cat blue ring floating above head lol => first: innocent
+cat totally one finger held up to lips => first: shushing_face
+show me the cat half closed eyes side look annoyed => first: unamused
+cat single tear on cheek frown one => first: cry
+cat already wavy squiggle mouth eyes squeezed => first: confounded
+cat fog around face for real => first: face_in_clouds
+that cat white wrap around head picture => first: face_with_head_bandage
+cat only white sheet floating => first: ghost
+cat inside flame tbh => first: fire
+maybe cat crown of pink hearts on head => first: cupid
+cat somehow sad cracked heart above => first: broken_heart
+cat teeth pressing lower lip all day => first: biting_lip
+not sure but cat arms full of mixed flowers => first: bouquet
+green most cat leaves sprouting from head => first: seedling
+its giving lots of little cats in a spiral => first: cyclone
+cat striped in many colours honestly => rainbow
+cat between grey hood pointy ears => first: wolf
+i want the cat pink snout => first: pig
+cat antlers no cap => first: deer
+white another bird with twig sitting on cats head => first: dove_of_peace
+grey cat eight legs fr fr => first: spider
+what was that cat holding peeled orange segments => first: tangerine
+dark even brown cat inside green fruit pit => first: avocado
+folded pastry with paper slip cat mood => first: fortune_cookie
+the cat inside red flashing dome meme => first: rotating_light
+cat before captain hat uniform => first: airplane
+cat in white suit dancing pointing up idk => first: mirror_ball
+cat on brown oval ball today => first: football
+find the cats fighting dust cloud => first: boxing_glove
+cat everything splattered with paint => first: art
+cat coming out of yellow office phone machine as usual => fax
+pink tee with cat or whatever => shirt
+cat below sitting in a round glass dish => first: microscope
+you know the red line going up grid one => first: chart_with_upwards_trend
+cat trench coat hat magnifier i guess => first: mag_right
+phone currently with letters f f => first: mobile_phone_off
+cat obviously in jagged bubble => first: right_anger_bubble
