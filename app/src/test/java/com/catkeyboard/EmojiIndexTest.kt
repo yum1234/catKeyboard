@@ -130,6 +130,15 @@ class EmojiIndexTest {
         assertEquals(3, EmojiIndex.distance("cat", "balloon", 2)) // more than the limit
     }
 
+    @Test fun aWordTypedWithoutItsSpaceIsTheWordsItWas() {
+        assertEquals(index.search("cat blue halo"), index.search("cat bluehalo"))
+        assertEquals(index.search("cat fire"), index.search("catfire"))
+        assertEquals(index.search("cat on fire"), index.search("catonfire"))
+        assertEquals(index.search("cat crystal ball"), index.search("cat crystalball"))
+        // One word misspelt ("careful"), not two words run together.
+        assertTrue(index.search("cat carfull") != index.search("cat car full"))
+    }
+
     @Test fun wordsSpeltAsTheySoundComeOutTheSame() {
         val said = mapOf(
             "circus" to "srks", "sercus" to "srks", "accident" to "akstnt", "axedent" to "akstnt",
@@ -200,7 +209,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 16)
+        assertTrue(expected.size >= 18)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

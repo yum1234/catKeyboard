@@ -167,7 +167,8 @@ class EmojiIndex private constructor(
      */
     fun search(query: String, limit: Int = 400): List<Combo> {
         if (cache.size > 2000) cache.clear()
-        val sides = query.split('+').map { side -> words(side).map { settle(it) } }.filter { it.isNotEmpty() }
+        val sides = query.split('+').map { side -> words(side).flatMap { apart(settle(it)) } }
+            .filter { it.isNotEmpty() }
         if (sides.isEmpty()) return emptyList()
         val best = IntArray(left.size)
         if (sides.size > 1) scorePair(sides[0], sides[1], best) else scoreDescription(sides[0], best)
@@ -192,6 +193,56 @@ class EmojiIndex private constructor(
         val two = STRETCH.replace(w) { it.groupValues[1].repeat(2) }
         val one = STRETCH.replace(w) { it.groupValues[1] }
         return listOf(two, one).firstOrNull { alternatives(it, true).known } ?: two
+    }
+
+    /** A word typed without its spaces, as the words it was: "bluehalo" is "blue halo". */
+    private fun apart(w: String): List<String> {
+        if (w.length < 5 || !w.all { it in 'a'..'z' } || own(w) || starts(w)) return listOf(w)
+        for (k in 2 until w.length - 1) { // a phrase that a list has: "crystalball"
+            val (a, b) = w.substring(0, k) to w.substring(k)
+            if (relatedTo(a + "_" + b) != null) return listOf(a, b)
+        }
+        // With a word that sounds like it, or is one slip away, it is more likely one word misspelt.
+        if (alternatives(w, true).alts.values.any { it >= SOUND_NEAR }) return listOf(w)
+        return parts(w) ?: listOf(w)
+    }
+
+    /** True for a word that the index or a list has, in some form. */
+    private fun own(w: String) =
+        family(w, 100, HashMap()) || keys(w).any { it.value >= STEM && relatedTo(it.key) != null }
+
+    /** True if [w] is how a word of the index begins: it may still be being typed. */
+    private fun starts(w: String): Boolean {
+        var lo = 0
+        var hi = lexicon.size
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (lexicon[mid] < w) lo = mid + 1 else hi = mid
+        }
+        return lo < lexicon.size && lexicon[lo].startsWith(w)
+    }
+
+    private fun word(s: String) = s.length >= 3 && (s in FILLER || s in lexiconSet)
+
+    /**
+     * [w] as two words of the index, or as three, where the middle one may be "on" or "of":
+     * "cat" and a word if that is one way, else the most even.
+     */
+    private fun parts(w: String): List<String>? {
+        val n = w.length
+        var found = (3..n - 3).filter { word(w.substring(0, it)) && word(w.substring(it)) }
+            .map { listOf(w.substring(0, it), w.substring(it)) }
+        if (found.isEmpty()) {
+            found = (3..n - 5).filter { word(w.substring(0, it)) }.flatMap { i ->
+                (i + 2..n - 3).filter { j ->
+                    val middle = w.substring(i, j)
+                    word(w.substring(j)) && (word(middle) || j - i == 2 && middle in FILLER)
+                }.map { j -> listOf(w.substring(0, i), w.substring(i, j), w.substring(j)) }
+            }
+        }
+        return found.filter { p -> p.any { it !in FILLER } }.minByOrNull { p ->
+            (if (p[0] == "cat") 0 else 1_000) + p.maxOf { it.length } - p.minOf { it.length }
+        }
     }
 
     /** Adds the words that are forms of [w], and of words meaning the same. False if there are none. */
@@ -275,6 +326,12 @@ class EmojiIndex private constructor(
             at = lineEnd(colon) + 1
         }
         return out
+    }
+
+    /** Adds the word a misspelling was meant to be, and the images a saying means by it. */
+    private fun mend(v: String, quality: Int, alts: HashMap<Int, Int>) {
+        family(v, quality, alts)
+        if (quality >= SOUND_NEAR) relatedTo(v)?.getOrNull(5)?.forEach { family(it, quality, alts) } // a close fix
     }
 
     private fun addRelated(entry: List<List<String>>, tiers: IntArray, scale: Int, alts: HashMap<Int, Int>) {
@@ -378,9 +435,9 @@ class EmojiIndex private constructor(
             }
             if (near.isEmpty()) {
                 val q = if (best == 1) TYPO1 else TYPO2
-                for (v in closest) family(v, if (real) q * TYPO_REAL / 100 else q, alts)
+                for (v in closest) mend(v, if (real) q * TYPO_REAL / 100 else q, alts)
             }
-            for ((v, q) in sounds) family(v, q, alts)
+            for ((v, q) in sounds) mend(v, q, alts)
         }
         known = known || real
         if (w.length >= 2) {

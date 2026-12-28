@@ -147,6 +147,15 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(EmojiIndex.distance("cat", "balloon", 2), 3) // more than the limit
     }
 
+    func testAWordTypedWithoutItsSpaceIsTheWordsItWas() {
+        XCTAssertEqual(index.search("cat blue halo"), index.search("cat bluehalo"))
+        XCTAssertEqual(index.search("cat fire"), index.search("catfire"))
+        XCTAssertEqual(index.search("cat on fire"), index.search("catonfire"))
+        XCTAssertEqual(index.search("cat crystal ball"), index.search("cat crystalball"))
+        // One word misspelt ("careful"), not two words run together.
+        XCTAssertNotEqual(index.search("cat carfull"), index.search("cat car full"))
+    }
+
     func testWordsSpeltAsTheySoundComeOutTheSame() {
         let said = [
             "circus": "srks", "sercus": "srks", "accident": "akstnt", "axedent": "akstnt",
@@ -218,7 +227,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 16)
+        XCTAssertGreaterThanOrEqual(expected.count, 18)
         XCTAssertEqual(passed, expected)
     }
 }

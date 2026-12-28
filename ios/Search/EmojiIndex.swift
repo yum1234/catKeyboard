@@ -287,7 +287,7 @@ final class EmojiIndex {
     func search(_ query: String, limit: Int = 400) -> [Combo] {
         if cache.count > 2000 { cache.removeAll() }
         let sides = query.split(separator: "+")
-            .map { EmojiIndex.words(String($0)).map { settle($0) } }.filter { !$0.isEmpty }
+            .map { EmojiIndex.words(String($0)).flatMap { apart(settle($0)) } }.filter { !$0.isEmpty }
         if sides.isEmpty { return [] }
         var best = [Int](repeating: 0, count: left.count)
         if sides.count > 1 {
@@ -315,6 +315,75 @@ final class EmojiIndex {
             if q2 > alts[list[n], default: 0] { alts[list[n]] = q2 }
             n += 2
         }
+    }
+
+    /// A word typed without its spaces, as the words it was: "bluehalo" is "blue halo".
+    private func apart(_ w: String) -> [String] {
+        let letters = Array(w.utf8)
+        if letters.count < 5 || !letters.allSatisfy({ $0 >= 97 && $0 <= 122 }) || own(w) || starts(w) {
+            return [w]
+        }
+        for k in stride(from: 2, to: letters.count - 1, by: 1) { // a phrase that a list has: "crystalball"
+            let a = String(decoding: letters[..<k], as: UTF8.self)
+            let b = String(decoding: letters[k...], as: UTF8.self)
+            if relatedTo(a + "_" + b) != nil { return [a, b] }
+        }
+        // With a word that sounds like it, or is one slip away, it is more likely one word misspelt.
+        if alternatives(w, last: true).alts.values.contains(where: { $0 >= K.soundNear }) { return [w] }
+        return parts(letters) ?? [w]
+    }
+
+    /// True for a word that the index or a list has, in some form.
+    private func own(_ w: String) -> Bool {
+        var none: [Int: Int] = [:]
+        if family(w, 100, &none) { return true }
+        return EmojiIndex.keys(w).contains { $0.value >= K.stem && relatedTo($0.key) != nil }
+    }
+
+    /// True if `w` is how a word of the index begins: it may still be being typed.
+    private func starts(_ w: String) -> Bool {
+        var lo = 0
+        var hi = lexicon.count
+        while lo < hi {
+            let mid = (lo + hi) / 2
+            if lexicon[mid] < w { lo = mid + 1 } else { hi = mid }
+        }
+        return lo < lexicon.count && lexicon[lo].hasPrefix(w)
+    }
+
+    private func isWord(_ s: String) -> Bool {
+        s.utf8.count >= 3 && (EmojiIndex.filler.contains(s) || lexiconSet.contains(s))
+    }
+
+    /// `letters` as two words of the index, or as three, where the middle one may be "on" or
+    /// "of": "cat" and a word if that is one way, else the most even.
+    private func parts(_ letters: [UInt8]) -> [String]? {
+        let n = letters.count
+        func text(_ from: Int, _ to: Int) -> String {
+            String(decoding: letters[from..<to], as: UTF8.self)
+        }
+        var found: [[String]] = []
+        for k in stride(from: 3, through: n - 3, by: 1) {
+            let (a, b) = (text(0, k), text(k, n))
+            if isWord(a) && isWord(b) { found.append([a, b]) }
+        }
+        if found.isEmpty {
+            for i in stride(from: 3, through: n - 5, by: 1) {
+                let a = text(0, i)
+                if !isWord(a) { continue }
+                for j in stride(from: i + 2, through: n - 3, by: 1) {
+                    let (middle, b) = (text(i, j), text(j, n))
+                    if isWord(b) && (isWord(middle) || j - i == 2 && EmojiIndex.filler.contains(middle)) {
+                        found.append([a, middle, b])
+                    }
+                }
+            }
+        }
+        func key(_ p: [String]) -> Int {
+            let lengths = p.map { $0.utf8.count }
+            return (p[0] == "cat" ? 0 : 1_000) + lengths.max()! - lengths.min()!
+        }
+        return found.filter { p in p.contains { !EmojiIndex.filler.contains($0) } }.min { key($0) < key($1) }
     }
 
     /// Adds the words that are forms of `w`, and of words meaning the same. False if there are none.
@@ -410,6 +479,14 @@ final class EmojiIndex {
             at = lineEnd(colon) + 1
         }
         return out
+    }
+
+    /// Adds the word a misspelling was meant to be, and the images a saying means by it.
+    private func mend(_ v: String, _ quality: Int, _ alts: inout [Int: Int]) {
+        family(v, quality, &alts)
+        if quality >= K.soundNear, let entry = relatedTo(v), entry.count > 5 { // a close fix
+            for image in entry[5] { family(image, quality, &alts) }
+        }
     }
 
     private func addRelated(_ entry: [[String]], _ tiers: [Int], _ scale: Int, _ alts: inout [Int: Int]) {
@@ -539,9 +616,9 @@ final class EmojiIndex {
             }
             if near.isEmpty {
                 let q = best == 1 ? K.typo1 : K.typo2
-                for v in closest { family(v, real ? q * K.typoReal / 100 : q, &alts) }
+                for v in closest { mend(v, real ? q * K.typoReal / 100 : q, &alts) }
             }
-            for (v, q) in sounds { family(v, q, &alts) }
+            for (v, q) in sounds { mend(v, q, &alts) }
         }
         known = known || real
         if bytes.count >= 2 {

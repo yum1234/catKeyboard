@@ -430,7 +430,7 @@ meowy christmas, meowy xmas, meowy catmas, merry catmas, santa paws: =evergreen_
 meowloween, happy meowloween, howloween: =jack_o_lantern =ghost
 purrthday, happy purrthday, pawty, pawty time, pawty animal, lets pawty: =birthday =partying_face
 meowdy, meowdy partner: =face_with_cowboy_hat
-are you kitten me, you gotta be kitten me, kitten me, kitten me right meow, you have got to be kidding me, you gotta be kidding, are you kidding me, seriously: =face_with_raised_eyebrow =unamused =astonished
+are you kitten me, kitten me, kitten me right meow, you gotta be kidding, are you kidding me, seriously: =face_with_raised_eyebrow =unamused =astonished
 right meow, right now, this instant: =alarm_clock =rotating_light
 bruh, bruh moment, bro what, bro really, bruv: =expressionless =unamused =face_with_raised_eyebrow
 sheesh, jeez, geez, jeez louise, oh brother, for crying out loud: =face_exhaling =astonished =hot_face
@@ -460,7 +460,7 @@ copium, hopium, huffing copium, coping hard, cope harder, coping, cope: =smiling
 npc, n p c, non player character, npc energy, background character: =robot_face =neutral_face
 chad, gigachad, giga chad, sigma, sigma male, alpha male, gym bro, gymbro, built different, top g: =sunglasses =muscle
 down bad, down horrendous, down astronomical, simping, simping hard: =pleading_face =drooling_face =heart_eyes
-duh, well duh, no duh, obvs, obvi, obviously, captain obvious, no kidding sherlock, tell me something i dont know: =face_with_rolling_eyes =unamused
+duh, well duh, no duh, obvs, obvi, obviously, captain obvious, no kidding sherlock: =face_with_rolling_eyes =unamused
 ahh, aah, aa, aahh, eep, aiee, yipes: =scream =fearful
 welp, whelp, ah well, oh welp, such is life, cest la vie, que sera sera, what can you do: =shrug =sweat_smile
 otw, omw now, en route, on route: =taxi =athletic_shoe =rocket
@@ -482,7 +482,7 @@ say less, bet, aight bet, alright bet, aight, ight, yessir, heard that: =1 =ok
 mid, its mid, kinda mid, so mid, mediocre: =neutral_face =expressionless =face_with_diagonal_mouth
 yup, yeppers, yuppers, mhm, mm hmm, mhmm, yuh, yea, ya: =1 =head_shaking_vertically =white_check_mark
 kk, okie, oki, okii, okey, okay okay, mkay, mmkay, kay: =ok =1
-stfu, shut it, shut your mouth, shut your trap, put a sock in it: =zipper_mouth_face =shushing_face
+stfu, shut it, shut your mouth, shut your trap: =zipper_mouth_face =shushing_face
 ick, the ick, gives me the ick, got the ick, icky, blech, yucky: =nauseated_face =face_vomiting
 waah, wah, wahh, waa, wah wah, sniff sniff, bawling, bawl: =sob =cry
 woah, whoah, woa, woah there, whoa there, holy smokes, wowza, wowzers, wowee, zoinks, jinkies, blimey, crikey: =astonished =open_mouth =exploding_head
@@ -492,7 +492,7 @@ salty, so salty, butthurt, butt hurt, sore loser, big mad, seething, seethe, mal
 cringey, cringy, cringing, second hand embarrassment, secondhand embarrassment, big yikes, yikes on bikes: =grimacing
 left on read, left on seen, left me on read, no reply, no text back, aired: =mobile_phone_off =pensive =ghost
 fomo, missing out, wish i was there, not invited: =pleading_face =pensive =face_holding_back_tears
-tmi, overshare, oversharing, didnt need to know that: =see_no_evil =face_with_peeking_eye =grimacing
+tmi, overshare, oversharing: =see_no_evil =face_with_peeking_eye =grimacing
 sksksk, and i oop, i oop, oop, oopsie, oopsies, oopsie daisy, whoopsie, my b: =face_with_hand_over_mouth =sweat_smile =grimacing
 woot, w00t, woot woot, wahoo, yahoo, whoop whoop, huzzah, hurrah, hurray, yippie, whee: =partying_face =raised_hands =confetti_ball
 awh, daww, cute overload, cuteness overload, too cute, adorbs, totes adorbs, squee, kawaii: =smiling_face_with_3_hearts =pleading_face =heart_eyes
@@ -501,7 +501,7 @@ slayed, slaying, ate that, left no crumbs, serving looks, served looks, yass que
 mondays, monday blues, case of the mondays, i hate mondays, is it friday yet, manic monday: =face_with_bags_under_eyes =tired_face =weary
 friyay, fri yay, friday feeling, friday vibes, its friday, weekend vibes, weekend mode: =partying_face
 ootd, outfit of the day, fit check, fit pic, dripped out, drippy: =shirt =high_heel
-pics, pic, pix, piccy, pics or it didnt happen, send pics, photo dump: =camera =frame_with_picture
+pics, pic, pix, piccy, send pics, photo dump: =camera =frame_with_picture
 lolz, lols, lawl, lel, lul, lulz, roflcopter, roflmao, lmaoo, bahaha, bwahaha, ahaha, jajaja, jaja, kekw, lolol, lololol, trololol: =joy =laughing =rolling_on_the_floor_laughing
 mwahaha, muahaha, mwahahaha, bwahahaha: =smiling_imp =imp
 noice, nais, naisu, schweet, neato, nifty, groovy, rad, radical, tubular, gnarly, dope, top notch, legit, bangin: =1 =ok =star_struck
@@ -541,3 +541,52 @@ i c u, lurker, lurkers, lurk, just lurking, creeping, creepin, im watching you, 
 epic win, for the win, ftw, numero uno, victory royale: =trophy =first_place_medal
 rage quit, ragequit, alt f4: =rage =face_with_symbols_on_mouth =computer
 404, error 404, not found, page not found, glitch, glitched, glitching, bsod, blue screen, it crashed: =warning =interrobang =computer
+
+# ---- saying no, not, can't and don't ----
+not a happy cat, not a happy bunny, not pleased, not best pleased, not thrilled, displeased: =unamused =white_frowning_face =disappointed
+not funny, thats not funny, not laughing, not a joke, too soon: =unamused =expressionless =neutral_face
+not ok, not okay, not alright, not fine, im not ok, not doing well, not doing great, not good, not great, not so good: =pensive =face_holding_back_tears =white_frowning_face
+not well, not feeling well, not feeling good, not feeling great, feeling off, feeling rough, feeling poorly, poorly: =face_with_thermometer =nauseated_face =mask
+not listening, im not listening, not hearing it, tuned out, ignoring you: =headphones =face_with_rolling_eyes =unamused
+not talking, not talking to you, not speaking, not speaking to you, silent treatment, the silent treatment, saying nothing, not saying anything, wont say, cant say, cant talk, cant speak, keeping quiet, staying quiet: =zipper_mouth_face =no_mouth =shushing_face
+not smiling, no smile, blank face, blank look: =neutral_face =expressionless =slightly_frowning_face
+not crying, im not crying, not gonna cry: =face_holding_back_tears =smiling_face_with_tear =pleading_face
+not angry, not mad, im not mad, not mad just disappointed, not angry just disappointed, just disappointed, im not angry, not upset: =disappointed =unamused =slightly_smiling_face
+not awake, not awake yet, still asleep, not up yet, barely awake, too early, too early for this: =sleeping =sleepy =yawning_face
+not interested, not bothered, cba, not fussed, no interest, not my thing: =unamused =face_with_rolling_eyes =yawning_face
+no thank you, nah thanks, nope, nope nope, nah, hard pass, ill pass, im good thanks, not for me: =octagonal_sign =unamused =face_with_diagonal_mouth
+not scared, not afraid, unafraid, no fear, fearless, im not scared, cant scare me: =sunglasses =smirk =muscle
+not cool, so not cool, uncool, not nice, thats not nice, how rude, so rude, thats messed up: =unamused =angry =face_with_raised_eyebrow
+not fair, thats not fair, so unfair, unfair, no fair, its not fair: =pleading_face =triumph =sob
+not today, not today satan, not now, not right now, not yet, maybe later, another time, some other time, ask me later, not in the mood, not feeling it: =octagonal_sign =face_with_rolling_eyes =unamused
+not again, oh not again, again really: =face_exhaling =face_with_rolling_eyes =weary
+not bad, not too bad, not bad at all, not too shabby, pretty good, could be worse, cant complain, cant grumble: =1 =ok =smirk
+not sorry, sorry not sorry, not even sorry, no regrets, zero regrets, regret nothing: =smirk =sunglasses =stuck_out_tongue_winking_eye
+not guilty, it wasnt me, didnt do it, i didnt do it, not me: =innocent =shrug
+not ready, im not ready, not prepared, unprepared, wasnt ready, not ready for this: =fearful =cold_sweat =grimacing
+im not looking, look away, looking away, avert your eyes: =see_no_evil =face_with_peeking_eye
+not working, its not working, doesnt work, out of order, wont work, wont start, wont load, not loading: =warning =mobile_phone_off =low_battery
+not convinced, not buying it, dont buy it, dont believe you, dont believe it, pull the other one: =face_with_raised_eyebrow =unamused =thinking_face
+dont worry, no need to worry, dont stress, dont panic, its okay, itll be ok, it will be ok, everything will be ok, there there, youll be fine: =hugging_face =relieved =1
+dont like, dont like it, i dont like it, do not like, not a fan, dislike, hate it, i hate it, thumbs down: =unamused =nauseated_face =face_with_diagonal_mouth
+dont want to, dont wanna, do not want, i dont wanna, dont make me, i refuse, no way jose, not gonna happen, not happening, wont do it, not a chance, no chance, fat chance, in your dreams, dream on: =unamused =face_with_rolling_eyes =octagonal_sign
+paws off, back off, stay away, keep away, leave me alone, go away, get lost, shoo, buzz off, bug off: =octagonal_sign =angry =right_anger_bubble
+dont mind, i dont mind, dont mind me, doesnt bother me, either way: =shrug =slightly_smiling_face =ok
+cant wait, i cant wait, cant hardly wait, so excited, counting down, counting the days, looking forward to it: =star_struck =partying_face =alarm_clock
+cant breathe, i cant breathe, dying laughing, crying laughing, in hysterics: =rolling_on_the_floor_laughing =joy =sob
+cant hear, what did you say, sorry what: =question =confused =headphones
+cant remember, i forgot, i forget, cant recall, dont remember, slipped my mind, memory like a sieve: =thinking_face =dotted_line_face =sweat_smile
+cant decide, undecided, in two minds, torn between: =thinking_face =shrug =confused
+i cant believe it, cant believe my eyes, unbelievable, are you for real: =astonished =open_mouth =exploding_head
+cant cope, cant deal, cant do this, cant handle it, its too much, im overwhelmed, at my limit: =weary =confounded =exploding_head
+cant stop, cant stop wont stop, unstoppable, no stopping me: =fire =rocket =muscle
+no more please, enough already, stop that, knock it off, give it a rest: =octagonal_sign =face_exhaling =weary
+no wifi, no internet, no bars, im offline, no connection, no reception, lost signal: =mobile_phone_off =warning
+no battery, out of battery, phone is dead, need a charger: =low_battery =mobile_phone_off
+no money, im broke, out of cash, empty wallet, cant afford it, too expensive: =money_with_wings =face_holding_back_tears
+no rest, havent slept, sleepless, insomnia: =face_with_bags_under_eyes =tired_face =coffee
+out of time, so late, late again, in a rush: =alarm_clock =watch =athletic_shoe
+no access, forbidden, not allowed, prohibited, off limits: =octagonal_sign =lock =warning
+never give up, dont give up, never quit, keep going, you got this, you can do it, no pain no gain, no days off: =muscle =fire =trophy
+never again, never ever again, learned my lesson, lesson learned, big mistake, huge mistake, instant regret: =face_with_head_bandage =weary =grimacing
+nobody cares, no one cares, who asked, did i ask, nobody asked, didnt ask: =face_with_rolling_eyes =unamused =yawning_face
