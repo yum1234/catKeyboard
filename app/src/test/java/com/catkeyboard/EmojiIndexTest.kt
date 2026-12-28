@@ -328,6 +328,7 @@ class EmojiIndexTest {
         assertEquals(0, place("cat x eyes", "1f635"))
         // ... and such a word still describes the picture when no second name is said.
         assertEquals(0, place("cat paws together", "1f64f"))
+        assertEquals(0, place("cat hybrid", "1f435"))
     }
 
     @Test fun wordsBorrowedFromOtherLanguages() {
@@ -344,6 +345,22 @@ class EmojiIndexTest {
         // One slip from an English word is still that word: a halo, and poison.
         assertEquals(0, place("cat hallo", "1f607"))
         assertEquals(0, place("cat poisson", "1f480"))
+    }
+
+    @Test fun aPersonsWordsAndTheWordsOfTheDay() {
+        // The cat's parts in the words for a person's.
+        assertEquals(0, place("cat hands on its face", "1f631"))
+        assertEquals(0, place("cat on its toes", "1fa70"))
+        assertEquals(0, place("cat arms around each other", "1fac2"))
+        assertEquals(0, place("cat eyebrows down", "1f620"))
+        // Memes: the picture is known by what it is called.
+        assertEquals(0, place("cat woman yelling at cat", "1f37d-fe0f"))
+        assertEquals(0, place("cat but thats none of my business", "2615"))
+        assertEquals(0, place("cat ceiling cat", "1f573-fe0f"))
+        assertEquals(0, place("cat caught in four k", "1f4f7"))
+        // "lowkey" and "heckin" say how much, not what.
+        assertEquals(index.search("cat sad"), index.search("cat lowkey sad"))
+        assertEquals(index.search("cat cute"), index.search("cat heckin cute"))
     }
 
     @Test fun aSayingSaidAnotherWay() {
@@ -448,7 +465,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 42)
+        assertTrue(expected.size >= 44)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

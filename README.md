@@ -28,6 +28,10 @@ description of what it looks like, so these all work:
 - what you would send it for: `cat good luck`, `cat on my way`, `cat get well soon`
 - chat shorthand, slang and cat talk: `cat brb`, `cat idk`, `cat no cap`, `cat zoomies`,
   `cat toe beans`, `cat purrfect`, `cat honk shoo`
+- memes: `cat this is fine`, `cat woman yelling at cat`, `cat one brain cell`,
+  `cat hide the pain harold`, `cat caught in four k`
+- a person's words for the cat's parts: `cat hands on its face`, `cat finger on lips`,
+  `cat arms in the air`, `cat on its toes`, `cat eyebrows down`
 - the words of chat that no dictionary has: `cat vacay`, `cat brekkie`, `cat delish`,
   `cat doggo`, `cat owie`, `cat hubby`, `cat nosy`
 - another word for the cat: `kitteh pizza`, `puss rocket`, `el gato robot`, `tomcat ghost`
@@ -129,7 +133,7 @@ Everything the search knows is in text files in `tools/`:
   `sayings.txt` to point at: "something on its head" is `@on_its_head`, every image where
   something is, each as good as the next
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 11,300 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 11,500 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long.
   Its last lines list 185 words and phrases of small talk ("right now", "i think",
@@ -164,7 +168,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 5,600 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 5,750 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -257,5 +261,11 @@ commonest Indonesian, Dutch and Turkish words are still unknown (3 of 46). A bor
 that is one slip from an English word with another meaning was left out, since someone
 typing English more likely means that: "hallo" stays a halo, "poisson" poison, "balon" a
 balloon.
+Two more batches written before looking: a person's words for the cat's parts ("hands on
+cheeks", "finger on lips", "shrugging shoulders") found the image 59 times in 68 as things
+were, and memes and phrases of the day ("woman yelling at cat", "one brain cell", "skill
+issue") 34 times in 76. Seven of the memes had no image that plainly fits and were dropped,
+and four guesses were put right; with that it was 62 of 68 and 35 of 69 before, and all of
+them now that the rest are listed (`bodywords`, `memes`).
 
 The images are Google's artwork; this project has no license to redistribute them.

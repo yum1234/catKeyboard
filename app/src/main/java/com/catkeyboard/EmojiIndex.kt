@@ -1065,9 +1065,12 @@ class EmojiIndex private constructor(
         val said = words.filter { it !in GLUE }.toSet()
         val rest = said.filter { it !in leftOut } // small talk may be there too: "cat crown i think"
         val part = BooleanArray(names.size) { nameWords[it].isNotEmpty() && said.containsAll(nameWords[it]) }
+        // A word for mixing with one name only is a word like any other: "cat half".
+        val mixed = said.any { it in MIXING && it in leftOut }
         for (i in best.indices) {
             val l = left[i]
             val r = right[i]
+            if (mixed && l == r) continue
             if (part[l] && part[r] && rest.all { it in nameWords[l] || it in nameWords[r] }) {
                 best[i] = maxOf(best[i], WHOLE_PAIR)
             }

@@ -619,6 +619,42 @@ with a ball, has a ball, got a ball, playing with a ball, playing ball, some kin
 horned, has horns, got horns, with horns, with horns on, horns on its head, with little horns, two horns: @horns
 with writing, with writing on it, writing on it, has writing, has writing on it, with words, with words on it, words on it, has words, has words on it, with a word on it, a word on it, word on it, with letters, with letters on it, letters on it, has letters, with text on it, text on it, has text on it, says something, that says something, spells something, spelling something, spells a word, spelling a word, made of letters: @has_words
 
+# ---- the cat's parts, in the words for a person's ----
+hand on its face, hands on its face, paw on its face, paws on its face, hand on face, hands on face, paw on face, paws on face, touching its face, holding its face, hand to its face, hand on her face, hand on his face: @hand_on_face
+hugging each other, holding each other, arms around each other, arms round each other, cuddling each other, holding on to each other: =people_hugging
+furrowed brow, furrowed brows, furrowed eyebrows, knitted brow, knitted brows, knit brows, eyebrows down, eyebrows pointing down, eyebrows slanted down, lowered eyebrows, slanted eyebrows, v shaped eyebrows, angry brows: =angry =rage =triumph =face_with_symbols_on_mouth
+on its toes, on her toes, on his toes, on tiptoes, tip toes, tip toe, tiptoeing, on tip toe: =ballet_shoes
+one eyeball, single eyeball, a giant eye, giant eyeball, big eyeball, one giant eye, just an eye, only an eye: =eye
+
+# ---- memes ----
+none of my business, but thats none of my business, thats none of my business, kermit tea, kermit sipping tea, sips tea, sipping tea: =coffee
+hide the pain harold, hide the pain, harold meme, pain behind the smile, smiling through the pain, smile through the pain, im fine everything is fine: =smiling_face_with_tear =slightly_smiling_face =sweat_smile
+success kid, fist pump, yes fist: =facepunch =muscle
+shut up and take my money, take my money, take all my money: =money_with_wings =money_mouth_face
+trollface, troll face, trolled, get trolled, u mad bro, you mad bro, problem officer: =smirk =smiling_imp =grin
+forever alone, alone forever, foreveralone: =sob =cry =pensive
+bye felicia: =saluting_face =face_with_rolling_eyes =kissing_heart
+ok boomer, okay boomer: =face_with_rolling_eyes =unamused
+karen, speak to the manager, speak to your manager, can i speak to the manager, i want to speak to the manager: =rage =face_with_raised_eyebrow =angry
+among us, amogus, sussy, sussy baka, kinda sus, impostor, imposter, sus af: =face_with_raised_eyebrow =face_with_monocle =eyes
+big chungus, chungus: =rabbit
+murder mittens, murder mitts, stabby toes: =footprints =facepunch =boxing_glove
+one brain cell, single brain cell, the brain cell, shared brain cell, orange cat behavior, orange cat behaviour, orange cat energy, orange cat moment, no thoughts head empty, head empty, no thoughts, not a thought, brain empty, smooth brain, empty head: =zany_face =woozy_face =upside_down_face =dotted_line_face
+ceiling cat, ceiling cat is watching, basement cat: =hole =face_with_peeking_eye =eyes
+smudge, smudge cat, smudge the cat, woman yelling at cat, woman yelling at a cat, lady yelling at cat, confused cat at dinner, salad cat: =knife_fork_plate =confused
+keyboard cat, bongo cat, play him off: =notes =headphones =microphone
+chipi chipi, chipi chipi chapa chapa, dubi dubi, happy happy happy: =notes =mirror_ball
+maxwell, maxwell cat, maxwell the cat, oiia, oiiai, oiia cat, oiiaoiia: =cyclone =dizzy
+brain rot, brainrot, rotted my brain, brain rotted, my brain is rotting: =woozy_face =melting_face =zany_face =dizzy_face
+no rizz, zero rizz, negative rizz, got no rizz, l rizz: =pensive =cry =clown_face
+skill issue, skill issues, git gud, get good: =smirk =shrug =clown_face
+based, so based, based and redpilled, based af: =sunglasses =100 thumbs
+gyatt, gyat, dayum, dayumn, hot damn, damn girl: =astonished =eyes =hot_face
+understood the assignment, understand the assignment, did the assignment, ate that, ate and left no crumbs, left no crumbs: =100 =white_check_mark =star_struck
+doomscrolling, doom scrolling, doomscroll, doom scroll, chronically online, terminally online, extremely online, screen time, glued to my phone, phone addict: =iphone =face_with_bags_under_eyes =computer
+caught in four k, caught in 4k, in four k, caught on camera, caught red handed, caught lacking: =camera =eyes
+receipts, show me the receipts, got the receipts, i have the receipts, screenshot, screenshots, screenshotted, pics or it didnt happen: =camera =mag_right
+
 # ---- what the keys cannot type: digits, signs and words with a hyphen ----
 number three: bronze medal third
 plus one: thumbs approve
@@ -713,7 +749,7 @@ karma, bad karma, good karma, instant karma: =yin_yang =recycle
 ohana, familia, famille: family
 # animals
 perro, perrito, cachorro, chien, chiot, toutou, hund, hundchen, inu, wanko, sobaka, kangaji, kutta: dog
-gata, gatito, gatita, gatos, gatinho, gatinha, chaton, minou, minet, minette, le chat, un chat, petit chat, mon chat, katze, katzchen, kater, mieze, gatto, gattino, micio, koshka, kotik, goyangi: cat
+gata, el gato, il gatto, die katze, o gato, gatito, gatita, gatos, gatinho, gatinha, chaton, minou, minet, minette, le chat, un chat, petit chat, mon chat, katze, katzchen, kater, mieze, gatto, gattino, micio, koshka, kotik, goyangi: cat
 chat noir, le chat noir, gato negro, schwarze katze, gatto nero, kuroneko: black cat
 pajaro, oiseau, vogel, uccello: bird
 pollo, poulet, huhn: chicken
@@ -1055,5 +1091,6 @@ other, another, own, any, anybody, anyone, anything, everybody, everyone, everyt
 must, might, may, shall, once, ever, still, only, even, almost, nearly, totally, completely, absolutely, entirely, fully, extremely, more, most, much, during, before, after, main, certain, each, every: -
 expression, mood, vibes, vibe, meme, pic, pics, gif, picture, pictures, image, images, current: -
 maybe, please, find, idk, dunno, lol, lmao, lmfao, haha, hehe, bruh, omg, tbf, imo, imho: -
+lowkey, low key, highkey, high key, heckin, hecking: -
 right now, for real, no cap, fr fr, on god, all day, all day long, all the time, every day, its giving, to be honest, as usual, of course, you know, you know the one, i mean, i think, i guess, i suppose, i believe, i remember, i saw, show me, give me, send me, find me, or whatever, and stuff, at the moment, for some reason, i swear, trust me, let me see, lets see, by the way, current mood: -
 not sure but, im not sure but, not sure if, i want the, i need the, need the, want the, i want that, i need that, find the, find that, find me the, what was that, what was the, what is that, what is the, whats that, whats the: -

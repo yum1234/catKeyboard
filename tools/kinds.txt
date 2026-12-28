@@ -138,3 +138,4 @@ weird, strange, odd, bizarre, trippy, surreal: upside_down_face melting_face dot
 @odd_mouth: confounded woozy_face nauseated_face dizzy mushroom zipper_mouth_face face_with_symbols_on_mouth grimacing face_with_diagonal_mouth no_mouth
 @on_a_ball: soccer softball basketball volleyball football
 @has_words: up ok new free sos mobile_phone_off 100
+@hand_on_face: scream face_with_hand_over_mouth face_with_open_eyes_and_hand_over_mouth face_with_peeking_eye thinking_face shushing_face saluting_face see_no_evil yawning_face gear question bird

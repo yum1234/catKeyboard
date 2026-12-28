@@ -1312,9 +1312,12 @@ final class EmojiIndex {
         let said = Set(words.filter { !EmojiIndex.glue.contains($0) })
         let rest = said.subtracting(leftOut) // small talk may be there too: "cat crown i think"
         let part = nameWords.map { !$0.isEmpty && $0.isSubset(of: said) }
+        // A word for mixing with one name only is a word like any other: "cat half".
+        let mixed = said.contains { EmojiIndex.mixing.contains($0) && leftOut.contains($0) }
         for i in best.indices {
             let l = left[i]
             let r = right[i]
+            if mixed && l == r { continue }
             if part[l] && part[r] && rest.isSubset(of: nameWords[l].union(nameWords[r])) {
                 best[i] = max(best[i], K.wholePair)
             }

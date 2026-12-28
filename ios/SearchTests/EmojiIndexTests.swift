@@ -347,6 +347,7 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat x eyes", "1f635"), 0)
         // ... and such a word still describes the picture when no second name is said.
         XCTAssertEqual(place("cat paws together", "1f64f"), 0)
+        XCTAssertEqual(place("cat hybrid", "1f435"), 0)
     }
 
     func testWordsBorrowedFromOtherLanguages() {
@@ -363,6 +364,22 @@ final class EmojiIndexTests: XCTestCase {
         // One slip from an English word is still that word: a halo, and poison.
         XCTAssertEqual(place("cat hallo", "1f607"), 0)
         XCTAssertEqual(place("cat poisson", "1f480"), 0)
+    }
+
+    func testAPersonsWordsAndTheWordsOfTheDay() {
+        // The cat's parts in the words for a person's.
+        XCTAssertEqual(place("cat hands on its face", "1f631"), 0)
+        XCTAssertEqual(place("cat on its toes", "1fa70"), 0)
+        XCTAssertEqual(place("cat arms around each other", "1fac2"), 0)
+        XCTAssertEqual(place("cat eyebrows down", "1f620"), 0)
+        // Memes: the picture is known by what it is called.
+        XCTAssertEqual(place("cat woman yelling at cat", "1f37d-fe0f"), 0)
+        XCTAssertEqual(place("cat but thats none of my business", "2615"), 0)
+        XCTAssertEqual(place("cat ceiling cat", "1f573-fe0f"), 0)
+        XCTAssertEqual(place("cat caught in four k", "1f4f7"), 0)
+        // "lowkey" and "heckin" say how much, not what.
+        XCTAssertEqual(index.search("cat sad"), index.search("cat lowkey sad"))
+        XCTAssertEqual(index.search("cat cute"), index.search("cat heckin cute"))
     }
 
     func testASayingSaidAnotherWay() {
@@ -471,7 +488,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 42)
+        XCTAssertGreaterThanOrEqual(expected.count, 44)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }
