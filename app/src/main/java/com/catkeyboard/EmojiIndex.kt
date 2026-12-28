@@ -560,9 +560,11 @@ class EmojiIndex private constructor(
         val scores = terms.map { termScores(it.alts) }
         val weights = IntArray(terms.size) { weight(terms[it]) }
         val total = weights.sum()
-        // Words like "on" and "behind" help the order but an image need not have them.
-        val need = terms.count { it.word !in WEAK }.let { if (it == 0) terms.size else it }
-        val counted = BooleanArray(terms.size) { terms[it].word !in WEAK || need == terms.size }
+        // Words like "on" and "behind" help the order but an image need not have them, and
+        // nor need it have a colour, which is easily misremembered.
+        val loose = BooleanArray(terms.size) { terms[it].word in WEAK || terms[it].word in HUES }
+        val need = loose.count { !it }.let { if (it == 0) terms.size else it }
+        val counted = BooleanArray(terms.size) { !loose[it] || need == terms.size }
         // The whole query names one emoji, e.g. "four leaf clover".
         val phrase = words.joinToString(" ")
         val whole = IntArray(names.size) {
@@ -766,6 +768,9 @@ class EmojiIndex private constructor(
                 "there here just really also too than then them they he she we us am do does did " +
                 "can could would should will get gets got going being been were have had about im"
             ).split(' ').toSet()
+
+        /** Colours: they count in full, but an image is not marked down for lacking them. */
+        private val HUES = "red orange yellow green blue purple pink brown black white grey gray".split(' ').toSet()
 
         /** Words that may sit between the names of two emojis. */
         private val GLUE = setOf("a", "an", "the", "with", "and")

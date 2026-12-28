@@ -752,10 +752,12 @@ final class EmojiIndex {
         let scores = terms.map { termScores($0.alts) }
         let weights = terms.map { weight($0) }
         let total = weights.reduce(0, +)
-        // Words like "on" and "behind" help the order but an image need not have them.
-        let strongCount = terms.filter { !EmojiIndex.weak.contains($0.word) }.count
+        // Words like "on" and "behind" help the order but an image need not have them, and
+        // nor need it have a colour, which is easily misremembered.
+        let loose = terms.map { EmojiIndex.weak.contains($0.word) || EmojiIndex.hues.contains($0.word) }
+        let strongCount = loose.filter { !$0 }.count
         let need = strongCount == 0 ? terms.count : strongCount
-        let counted = terms.map { !EmojiIndex.weak.contains($0.word) || need == terms.count }
+        let counted = loose.map { !$0 || need == terms.count }
         // The whole query names one emoji, e.g. "four leaf clover".
         let phrase = words.joined(separator: " ")
         let whole: [Int] = names.indices.map { (i: Int) -> Int in
@@ -883,6 +885,9 @@ final class EmojiIndex {
     ).split(separator: " ").map(String.init))
 
     /// Position words: they count a little, and an image is not marked down for lacking them.
+    /// Colours: they count in full, but an image is not marked down for lacking them.
+    private static let hues = Set("red orange yellow green blue purple pink brown black white grey gray".split(separator: " ").map(String.init))
+
     /// Words that may sit between the names of two emojis.
     private static let glue: Set<String> = ["a", "an", "the", "with", "and"]
 

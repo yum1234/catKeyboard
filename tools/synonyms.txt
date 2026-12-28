@@ -171,7 +171,7 @@ headphones earphones headset earbuds airpods
 watch wristwatch timepiece
 
 # colours
-yellow orange gold golden amber
+yellow orange gold golden amber ginger
 red crimson scarlet
 pink magenta fuchsia
 purple violet lilac
