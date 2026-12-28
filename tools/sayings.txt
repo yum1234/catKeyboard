@@ -8,7 +8,9 @@
 # --loose" lists the lines that fit no image, or more than one, to check.
 # A saying is matched as typed, give or take the ending of its first and last word, so write
 # it plainly: "blow a fuse", not "blew a fuse". These join the dictionary's own phrases
-# (related.txt). Rebuild with build_index.py.
+# (related.txt). A "*" between two lists is each of the first with each of the second:
+# "very, so * sad, down" is "very sad", "very down", "so sad" and "so down".
+# Rebuild with build_index.py.
 
 # ---- moods and faces ----
 over the moon, on cloud nine, on top of the world, walking on air, tickled pink, full of beans, made my day: happy joy delighted
@@ -603,3 +605,54 @@ pumped, pumped up: =star_struck =grinning =partying_face
 puzzled: =confused =thinking_face =face_with_diagonal_mouth
 aviators, sunnies: =sunglasses
 doodle: =lower_left_crayon =pencil2
+
+# ---- how much: "very angry" is the red face, "a bit sad" a mild one ----
+# The images named come first, then the others the words fit, as they would without it.
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * angry, mad, cross, furious, pissed, pissed off: =rage =face_with_symbols_on_mouth =triumph
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * angry, mad, cross: =angry =unamused =expressionless
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * annoyed, irritated, grumpy, fed up: =triumph =angry =rage =face_with_symbols_on_mouth
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * annoyed, irritated, grumpy, fed up, bothered: =unamused =expressionless =face_with_rolling_eyes
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * sad, unhappy, upset, down, miserable, depressed: =sob =cry =weary
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * sad, unhappy, upset, down, gloomy: =pensive =slightly_frowning_face =disappointed =white_frowning_face =worried
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * happy, glad, cheerful, pleased, joyful: =grin =grinning =smiley =laughing =star_struck =partying_face
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * happy, glad, cheerful, pleased: =slightly_smiling_face =relaxed =blush =relieved =smile
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * scared, afraid, frightened, spooked, terrified, freaked out: =scream =fearful =cold_sweat =anguished
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * scared, afraid, frightened, spooked: =worried =grimacing =sweat =disappointed_relieved =cold_sweat
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * nervous, anxious, worried, stressed, uneasy: =cold_sweat =fearful =anguished =sweat
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * nervous, anxious, worried, stressed, uneasy, concerned: =sweat_smile =grimacing =worried =sweat
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * surprised, shocked, stunned, amazed, startled: =astonished =exploding_head =scream =flushed
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * surprised, shocked, startled: =hushed =open_mouth =face_with_raised_eyebrow
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * tired, exhausted, worn out, drained: =weary =tired_face =sleeping =dizzy_face
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * tired, worn out, drained: =yawning_face =sleepy =face_exhaling
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * sleepy, drowsy: =sleeping =sleepy =yawning_face
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * sleepy, drowsy: =yawning_face =sleepy
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * sick, ill, unwell, poorly, queasy: =face_vomiting =nauseated_face =face_with_thermometer
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * sick, ill, unwell, poorly, queasy: =face_with_thermometer =sneezing_face =mask =nauseated_face
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * funny, hilarious, amused: =joy =rolling_on_the_floor_laughing =laughing
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * funny, amused: =laughing =face_with_hand_over_mouth =smile =wink
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * embarrassed, shy, awkward, ashamed: =flushed =face_with_peeking_eye =grimacing
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * embarrassed, shy, awkward, ashamed: =blush =sweat_smile =face_with_hand_over_mouth =grimacing
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * hungry: =drooling_face =yum =knife_fork_plate
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * hungry: =yum =drooling_face
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * excited, thrilled, hyped: =star_struck =partying_face =grin
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * in love, much in love: =heart_eyes =smiling_face_with_3_hearts =kissing_heart
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * confused, puzzled, unsure, lost: =confused =thinking_face =face_with_diagonal_mouth
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * bored: =expressionless =yawning_face =sleeping =face_with_rolling_eyes
+a bit, a little, a little bit, little bit, a wee bit, a tad, a touch, slightly, kinda, kind of, sort of, sorta, somewhat, mildly * bored: =neutral_face =unamused
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * cold: =cold_face
+very, really, so, super, extremely, incredibly, totally, absolutely, hella, extra, real, proper, so so, very very, really really, so very * hot: =hot_face =melting_face
+happiest: =grin =grinning =smiley =star_struck =partying_face
+saddest: =sob =cry
+angriest, maddest: =rage =face_with_symbols_on_mouth
+sleepiest: =sleeping
+funniest: =joy =rolling_on_the_floor_laughing
+big, huge, wide, giant, massive, broad, great big, really big, toothy, full * smile, grin: =grin =grinning =smiley =smile =laughing
+little, small, slight, tiny, faint, subtle, weak, soft, gentle, polite * smile: =slightly_smiling_face =relaxed =blush
+slight, little, small, tiny, faint * frown: =slightly_frowning_face =white_frowning_face
+big, deep, huge * frown: =white_frowning_face =angry
+cry, weep, sob * a lot, hard, so hard, so much, loudly, buckets, like a baby: =sob
+cry, weep * a little, a bit, a little bit, softly, quietly: =cry =smiling_face_with_tear =face_holding_back_tears
+one tear, a tear, a single tear, little tear, tiny tear: =cry =smiling_face_with_tear
+laugh * hard, so hard, a lot, too hard, so much, out loud, loudly, like crazy: =joy =rolling_on_the_floor_laughing
+laugh, giggle * a little, a bit, softly, quietly, politely: =laughing =face_with_hand_over_mouth =smile
+little laugh, small laugh, quiet laugh, little giggle: =laughing =face_with_hand_over_mouth =smile

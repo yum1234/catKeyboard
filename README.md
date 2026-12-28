@@ -36,6 +36,8 @@ description of what it looks like, so these all work:
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
 - the way you would say it: `the one with the blue halo`, `cat kinda looked sad`
+- how much: `cat very angry` puts the red, raging face first and `cat a bit angry` the plain
+  frown; `cat huge smile`, `cat little smile`, `cat crying a lot`, `cat laughing a little`
 
 Close but not the one you wanted? Long-press an image: its description goes into the search
 box, which shows the words that find it and brings up the images most like it.
@@ -89,9 +91,9 @@ Everything the search knows is in text files in `tools/`:
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
   "line drawing"; counts for least
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 7,100 sayings, names and titles and the image each one means ("pooh" is
-  the bear). The image a saying means comes first, ahead of images that only fit its words.
-  A saying can be up to eight words long
+- `sayings.txt`: 9,000 sayings, names and titles and the image each one means ("pooh" is
+  the bear). The image a saying means comes first, ahead of images that only fit its words;
+  if it names several, they come in that order. A saying can be up to eight words long
 - `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
   that mean the same or name the kind of thing it is. Written by `wordnet_related.py` from
   [WordNet](https://wordnet.princeton.edu/), whose licence is in
@@ -108,7 +110,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 3,750 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 3,870 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -124,7 +126,11 @@ attempts by children and poor spellers. It was 60% of them all before words were
 matched by how they sound. With one space left out of each description of what an image
 looks like, 99% still find it (95% before the space was put back). Wrapped in small talk
 thirty ways ("i think it was a ... or something"), 99.8% still find it and 89% put it first,
-against 93% for the description alone. And another form of a word in a description, as the
-dictionary derives it ("starry" or "stellar" for star), finds the same image 88% of the time.
+against 93% for the description alone. Another form of a word in a description, as the
+dictionary derives it ("starry" or "stellar" for star), finds the same image 88% of the time,
+and another word the dictionary gives for it ("brow" for forehead) 99% of the time.
+Words for how much ("very angry", "a bit sad", "huge smile") put a face of that strength
+first in 28 of 118 tries before they were listed in `sayings.txt`, and in all of them now
+(`degrees`), which shows that the lists work and nothing about phrases they leave out.
 
 The images are Google's artwork; this project has no license to redistribute them.

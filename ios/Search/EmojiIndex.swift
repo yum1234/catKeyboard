@@ -51,6 +51,8 @@ final class EmojiIndex {
         static let relatedKnown = [38, 30, 0, 0, 0, 100]
         static let phrase = [60, 45, 30, 22, 0, 100] // ... for a phrase, which has fewer meanings
         static let literal = 60 // scales the plain meaning of words typed as a saying
+        static let images = 5 // the part of a dictionary line with the images a saying names
+        static let next = 90 // how well each of those fits, as a percentage of the one before
         static let phraseWords = 8 // the longest saying looked for; build_index.py allows no longer
         static let typoReal = 60 // scales a spelling fix that is less certain
         static let typo1 = 55 // one slip
@@ -501,14 +503,24 @@ final class EmojiIndex {
     /// Adds the word a misspelling was meant to be, and the images a saying means by it.
     private func mend(_ v: String, _ quality: Int, _ alts: inout [Int: Int]) {
         family(v, quality, &alts)
-        if quality >= K.soundNear, let entry = relatedTo(v), entry.count > 5 { // a close fix
-            for image in entry[5] { family(image, quality, &alts) }
+        if quality >= K.soundNear, let entry = relatedTo(v), entry.count > K.images { // a close fix
+            var fit = quality
+            for image in entry[K.images] {
+                family(image, fit, &alts)
+                fit = fit * K.next / 100
+            }
         }
     }
 
+    /// Adds what a dictionary entry leads to. The images a saying names fit in the order they
+    /// are named, each a little less than the one before: "very angry" is the red face first.
     private func addRelated(_ entry: [[String]], _ tiers: [Int], _ scale: Int, _ alts: inout [Int: Int]) {
         for (tier, targets) in entry.enumerated() where tier < tiers.count && tiers[tier] > 0 {
-            for target in targets { family(target, tiers[tier] * scale / 100, &alts) }
+            var fit = tiers[tier] * scale / 100
+            for target in targets {
+                family(target, fit, &alts)
+                if tier == K.images { fit = fit * K.next / 100 }
+            }
         }
     }
 
@@ -556,7 +568,7 @@ final class EmojiIndex {
             listed = true
             // A word the dictionary or a saying has is a real word; one that only the word
             // vectors have may be a misspelling they picked up.
-            real = entry.prefix(4).contains { !$0.isEmpty } || (entry.count > 5 && !entry[5].isEmpty)
+            real = entry.prefix(4).contains { !$0.isEmpty } || (entry.count > K.images && !entry[K.images].isEmpty)
             addRelated(entry, known ? K.relatedKnown : K.related, form.value, &alts)
             break
         }
@@ -727,7 +739,7 @@ final class EmojiIndex {
             addRelated(f.entry, K.phrase, f.scale, &alts)
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
-            let means = f.entry.count > 5 && !f.entry[5].isEmpty
+            let means = f.entry.count > K.images && !f.entry[K.images].isEmpty
             var used = false
             for k in out.indices where span.contains(typed[k]) {
                 used = true

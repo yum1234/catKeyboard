@@ -343,12 +343,26 @@ class EmojiIndex private constructor(
     /** Adds the word a misspelling was meant to be, and the images a saying means by it. */
     private fun mend(v: String, quality: Int, alts: HashMap<Int, Int>) {
         family(v, quality, alts)
-        if (quality >= SOUND_NEAR) relatedTo(v)?.getOrNull(5)?.forEach { family(it, quality, alts) } // a close fix
+        if (quality < SOUND_NEAR) return // only for a close fix
+        var fit = quality
+        for (image in relatedTo(v)?.getOrNull(IMAGES) ?: emptyList()) {
+            family(image, fit, alts)
+            fit = fit * NEXT / 100
+        }
     }
 
+    /**
+     * Adds what a dictionary entry leads to. The images a saying names fit in the order they
+     * are named, each a little less than the one before: "very angry" is the red face first.
+     */
     private fun addRelated(entry: List<List<String>>, tiers: IntArray, scale: Int, alts: HashMap<Int, Int>) {
         for ((tier, targets) in entry.withIndex()) {
-            if (tier < tiers.size && tiers[tier] > 0) for (t in targets) family(t, tiers[tier] * scale / 100, alts)
+            if (tier >= tiers.size || tiers[tier] == 0) continue
+            var fit = tiers[tier] * scale / 100
+            for (t in targets) {
+                family(t, fit, alts)
+                if (tier == IMAGES) fit = fit * NEXT / 100
+            }
         }
     }
 
@@ -373,7 +387,7 @@ class EmojiIndex private constructor(
             listed = true
             // A word the dictionary or a saying has is a real word; one that only the word
             // vectors have may be a misspelling they picked up.
-            real = entry.take(4).any { it.isNotEmpty() } || entry.size > 5 && entry[5].isNotEmpty()
+            real = entry.take(4).any { it.isNotEmpty() } || entry.size > IMAGES && entry[IMAGES].isNotEmpty()
             addRelated(entry, if (known) RELATED_KNOWN else RELATED, q, alts)
             break
         }
@@ -527,7 +541,7 @@ class EmojiIndex private constructor(
             addRelated(f.entry, PHRASE, f.scale, alts)
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
-            val means = f.entry.size > 5 && f.entry[5].isNotEmpty()
+            val means = f.entry.size > IMAGES && f.entry[IMAGES].isNotEmpty()
             var used = false
             for ((k, t) in out.withIndex()) {
                 if (typed[k] !in span) continue
@@ -732,6 +746,8 @@ class EmojiIndex private constructor(
         private val RELATED_KNOWN = intArrayOf(38, 30, 0, 0, 0, 100)
         private val PHRASE = intArrayOf(60, 45, 30, 22, 0, 100) // ... for a phrase, which has fewer meanings
         private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
+        private const val IMAGES = 5 // the part of a dictionary line with the images a saying names
+        private const val NEXT = 90 // how well each of those fits, as a percentage of the one before
         private const val PHRASE_WORDS = 8 // the longest saying looked for; build_index.py allows no longer
         private const val TYPO_REAL = 60 // scales a spelling fix that is less certain
         private const val TYPO1 = 55 // one slip

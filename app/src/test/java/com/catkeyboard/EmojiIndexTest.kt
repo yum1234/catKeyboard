@@ -148,6 +148,19 @@ class EmojiIndexTest {
         assertTrue(index.search("the eyed cat") != index.search("the one eyed cat"))
     }
 
+    @Test fun howMuchIsHeard() {
+        val (angry, rage, sob, tear) = listOf("1f620", "1f621", "1f62d", "1f622")
+        // The red, raging face for "very angry"; the plain frown before it for "a bit angry".
+        assertEquals(0, place("cat very angry", rage))
+        assertTrue(place("cat a bit angry", angry) < place("cat a bit angry", rage))
+        // Streaming tears, then the single tear: the images a saying names come in its order.
+        assertEquals(0, place("cat so sad", sob))
+        assertEquals(1, place("cat so sad", tear))
+        assertEquals(0, place("cat crying a little", tear))
+        assertEquals(0, place("cat little smile", "1f642"))
+        assertEquals(0, place("cat huge smile", "1f601"))
+    }
+
     @Test fun wordsSpeltAsTheySoundComeOutTheSame() {
         val said = mapOf(
             "circus" to "srks", "sercus" to "srks", "accident" to "akstnt", "axedent" to "akstnt",
@@ -218,7 +231,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 21)
+        assertTrue(expected.size >= 22)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

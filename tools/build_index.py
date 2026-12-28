@@ -6,6 +6,7 @@ The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings ar
 + ASCII). Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
 associations.txt, synonyms.txt, sayings.txt, related.txt and nearby.txt from this folder.
 """
+import itertools
 import json
 import re
 import struct
@@ -38,6 +39,11 @@ def url(date, left, right):
 def split(s):
     """The words of a text, as the apps split a search."""
     return [w for w in re.split(r"[^a-z0-9]+", s.lower().replace("'", "").replace("\u2019", "")) if w]
+
+
+def each(said):
+    """The sayings of a line. "very, so * sad, blue" is each of the first with each of the second."""
+    return [" ".join(words) for words in itertools.product(*(part.split(",") for part in said.split("*")))]
 
 
 def text(s):
@@ -184,7 +190,7 @@ lines = [line.partition(":") for line in SAYINGS.read_text(encoding="utf-8").spl
 for said, _, targets in lines:
     if not targets.split():
         sys.exit(f"sayings.txt has a line that points at nothing: {said[:60]}")
-    for saying in said.split(","):
+    for saying in each(said):
         if len(split(saying)) > PHRASE_WORDS:  # the apps would never look for it
             sys.exit(f"sayings.txt has a saying of more than {PHRASE_WORDS} words: {saying.strip()}")
 unknown = sorted({t for _, _, targets in lines for t in targets.split() if t[0] != "="} - vocabulary)
@@ -228,7 +234,7 @@ for said, _, targets in lines:
         targets = sorted(targets, key=lambda t: described.get(t, 0))
         first, rest = targets[:1], targets[1:]
     rest = [t for t in rest if described.get(t, 0) <= COMMON]
-    for saying in said.split(","):
+    for saying in each(said):
         key = "_".join(split(saying))
         plain = "_" not in key and key in described
         if not key or (plain and not exact):
