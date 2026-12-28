@@ -675,3 +675,20 @@ ooh la la: =smirk =heart_eyes =kissing_heart
 fancy dress, fancy dress party, in costume, dressing up box: costume
 uni, at uni, off to uni: =mortar_board =books
 revision, revising, cramming, swotting, hit the books, exam prep: =books =nerd_face =pencil2
+
+# ---- occasions ----
+got a promotion, promotion, promoted, got promoted, got the job, new job, got a raise: =trophy =partying_face =chart_with_upwards_trend
+summer holiday, summer holidays, summer vacation, summer break, holiday mode, vacation mode, out of office: =luggage =airplane =sun_with_face =ocean
+camping, camp site, campsite, camp fire, campfire, camping trip, in a tent, glamping: =evergreen_tree =mountain =fire
+diet, on a diet, dieting, healthy eating, eating healthy, clean eating: =carrot =avocado
+meditation, meditate, meditating, mindfulness, inner peace: =relieved =yin_yang
+rent due, rent day, rent is due, bills due, bills to pay, pay the bills, pay the rent: =money_with_wings =face_holding_back_tears
+deadline, deadlines, due today, due tomorrow, crunch time, down to the wire: =alarm_clock =cold_sweat =sweat
+password, passcode, forgot my password, wrong password, forgot the password: =lock =thinking_face =computer
+flight delayed, delayed flight, flight cancelled, missed my flight, at the airport, departure lounge, boarding now: =airplane =luggage =watch
+weekend, weekends, the weekend, its the weekend, weekend vibes, weekend mode, saturday night: =partying_face =sunglasses =relieved
+safe travels, safe trip, safe journey, bon voyage, have a good trip, safe flight, travel safe: =airplane =luggage =taxi
+first day of school, first day back, school starts, school run: =books =pencil2 =mortar_board
+last day of school, schools out, school is out, end of term, last day of term: =partying_face =mortar_board =sunglasses
+power cut, power outage, black out, no power, no electricity, lights went out: =bulb =low_battery =battery
+stargazing, star gazing, stargazer, look at the stars, looking at the stars, night sky: =milky_way =star2 =star
