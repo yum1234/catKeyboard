@@ -128,6 +128,21 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat monkas", "1f630"), 0)
     }
 
+    func testAThingSaidByWhatItDoes() {
+        // Nothing in the picture is a fridge: it is what a magnet is found on.
+        XCTAssertEqual(place("cat fridge", "1f9f2"), 0)
+        XCTAssertEqual(place("cat thing that sticks to the fridge", "1f9f2"), 0)
+        XCTAssertEqual(place("cat thing you hit a nail with", "1f6e0-fe0f"), 0)
+        XCTAssertEqual(place("cat wags its tail", "1f436"), 0)
+        XCTAssertEqual(place("cat blubber", "1f433"), 0)
+        // The sloth and the bat, in either order.
+        XCTAssertTrue((0...1).contains(place("cat animal that hangs upside down", "1f9a5")))
+        XCTAssertTrue((0...1).contains(place("cat animal that hangs upside down", "1f987")))
+        // "draw" is also how an image is drawn, and a "ring" is also a halo.
+        XCTAssertEqual(place("cat thing you draw with", "1f58d-fe0f"), 0)
+        XCTAssertEqual(place("cat thingy that rings", "1f514"), 0)
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -263,7 +278,7 @@ final class EmojiIndexTests: XCTestCase {
         // anything for is left out, as small talk is.
         XCTAssertEqual(index.search("cat angry"), index.search("cat less angry"))
         XCTAssertEqual(index.search("cat phone"), index.search("cat using phone"))
-        XCTAssertEqual(index.search("cat green"), index.search("cat with green skin"))
+        XCTAssertEqual(index.search("cat green"), index.search("cat mainly green"))
     }
 
     func testWhatTheImageIsNotGoesLast() {
@@ -544,7 +559,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 50)
+        XCTAssertGreaterThanOrEqual(expected.count, 54)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

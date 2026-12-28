@@ -1,0 +1,19 @@
+The search index (kitchen.bin) contains, for the things some images are made with, words
+for what each thing does, is used for and is found with, taken from the assertions of
+ConceptNet 5.7. https://conceptnet.io
+
+That list (tools/facts.txt in the source, and the part of kitchen.bin packed from it) is an
+adaptation of ConceptNet and may be redistributed or modified under the terms of the
+Creative Commons Attribution-ShareAlike 4.0 International licence:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+This work includes data from ConceptNet 5, which was compiled by the Commonsense Computing
+Initiative. ConceptNet 5 is freely available under the Creative Commons
+Attribution-ShareAlike license (CC BY-SA 4.0) from https://conceptnet.io. The included data
+was created by contributors to Commonsense Computing projects, contributors to Wikimedia
+projects, Games with a Purpose, Princeton University's WordNet, DBPedia, OpenCyc, and
+Umberto Eco.
+
+ConceptNet is described in:
+Robyn Speer, Joshua Chin and Catherine Havasi (2017). "ConceptNet 5.5: An Open Multilingual
+Graph of General Knowledge." In proceedings of AAAI 2017.

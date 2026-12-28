@@ -110,6 +110,21 @@ class EmojiIndexTest {
         assertEquals(0, place("cat monkas", "1f630"))
     }
 
+    @Test fun aThingSaidByWhatItDoes() {
+        // Nothing in the picture is a fridge: it is what a magnet is found on.
+        assertEquals(0, place("cat fridge", "1f9f2"))
+        assertEquals(0, place("cat thing that sticks to the fridge", "1f9f2"))
+        assertEquals(0, place("cat thing you hit a nail with", "1f6e0-fe0f"))
+        assertEquals(0, place("cat wags its tail", "1f436"))
+        assertEquals(0, place("cat blubber", "1f433"))
+        // The sloth and the bat, in either order.
+        assertTrue(place("cat animal that hangs upside down", "1f9a5") in 0..1)
+        assertTrue(place("cat animal that hangs upside down", "1f987") in 0..1)
+        // "draw" is also how an image is drawn, and a "ring" is also a halo.
+        assertEquals(0, place("cat thing you draw with", "1f58d-fe0f"))
+        assertEquals(0, place("cat thingy that rings", "1f514"))
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -238,7 +253,7 @@ class EmojiIndexTest {
         // anything for is left out, as small talk is.
         assertEquals(index.search("cat angry"), index.search("cat less angry"))
         assertEquals(index.search("cat phone"), index.search("cat using phone"))
-        assertEquals(index.search("cat green"), index.search("cat with green skin"))
+        assertEquals(index.search("cat green"), index.search("cat mainly green"))
     }
 
     @Test fun whatTheImageIsNotGoesLast() {
@@ -514,7 +529,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 50)
+        assertTrue(expected.size >= 54)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

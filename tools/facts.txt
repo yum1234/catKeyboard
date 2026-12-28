@@ -1,0 +1,147 @@
+# Written by conceptnet_facts.py: what each pictured thing does, is used for and is found
+# with, from ConceptNet 5.7 (https://conceptnet.io), which is under CC BY-SA 4.0 and so is
+# this file. Do not edit by hand; put your own words in associations.txt.
+cat + last_quarter_moon_with_face: space orbit earth night track
+cat + sun_with_face: shine heat skin solar system earth day dry laundry light brightly center universe bright brown rise morning burn far energy
+cat + sunglasses: eyes sun protect shade
+cat + nerd_face: vision improve case correcting correct sight spectator
+cat + face_with_monocle: seeing
+cat + clown_face: carnival act silly delight children
+cat + robot_face: manufacturing plant factory laboratory
+cat + jack_o_lantern: market pie
+cat + eyes: looking faces face sense light staring viewing vision
+cat + fire: burn heat destroy useful houses fireplace homes cook forest metal forests room fuel warm hands smoke provide comfort damage cloth
+cat + star: space night galaxy outer center black hole explode
+cat + star2: space night galaxy outer center black hole explode
+cat + hole: wall hide ground swiss cheese
+cat + confetti_ball: throwing thrown celebrate enhance celebration party
+cat + footprints: moon
+cat + microbe: mouth harmful
+cat + seedling: grow
+cat + cactus: desert
+cat + mountain: climbing canada surface earth austria colorado mountainous region
+cat + wood: burn fence property burned fireplace carved build boats boat hardware trees nailed building grain solid cut polished
+cat + rock: mountain bottom sea surface earth heavy bridge ground comet moon river carved crushed thrown throwing
+cat + ocean: sailing earth swim beach surface diving fish ocean salt full wet filled fishing relax sail swimming boats
+cat + wind_blowing_face: blow east air blowing hard motion sea cold trees sailor
+cat + volcano: crater
+cat + cloud: sun rain hide block cover bringing
+cat + rain_cloud: wet flooding ground forest falling weather
+cat + lightning: thunder hot
+cat + umbrella: rain dry protection closet car sun shelter beach stand stay
+cat + milky_way: universe space
+cat + earth_africa: orbit space outer covered solar system atmosphere core universe moon round gravity mostly classroom artificial satellites organisms galaxy single finite
+cat + monkey_face: forest south circus cage zoo america tropical african jungle rain barrel books brazil playful mood research laboratory africa works hanging
+cat + lion_face: roar africa hunt
+cat + tiger: zoo
+cat + dog: bark guard pet guide blind property table cat dig mark smell four legs park sense danger company backyard porch hear
+cat + bear: fish salmon hunt rabbit winter den
+cat + koala: australia jungle natural habitat woods
+cat + mouse: hole computer grain laboratory trap wall garage field attic kitchen lab cellar desk sewer cat abandoned houses corn desktop dirty
+cat + rabbit: fast
+cat + fox_face: hunt area england mountains wild box hole meadow stump wooded four legs arctic cage english rural
+cat + cow: countryside stable hamburger slaughter butcher shop canada county fair dairy farm barn stall ranch jump moon produce methane gas
+cat + dragon: breathe fire fly
+cat + turtle: long race hare hard shell
+cat + snake: pit bible pet garden field amazon ditch tropical forest cage hole ground shops aquarium barn bed cave france glass enclosed
+cat + frog: pond lawn leap green
+cat + racehorse: four legs race track riding cavalry circus stall jump pull cart canada country equestrian competition movies parade western movie carry
+cat + goat: zoo
+cat + deer: four legs
+cat + sloth: forest jungle south american rain tropical amazon brazil country dictionary trees jungles
+cat + owl: hear air slightest mouse rest day night
+cat + bird: sing wings nest fly spread legs cage forest roof build high pet song watching air sea head south land branch
+cat + chicken: eggs lay cross road produce egg pizza mother chicks plate
+cat + shark: ocean pacific sea world movie tank gulf mexico jaws pool hall reef zoo atlantic oceans salt separate shallow south
+cat + whale: ocean
+cat + fish: ocean aquarium lake river pond underwater bones boat pets striped bottom sea end line market stream tank lakes swim raw
+cat + crab: sand bay salad beach bottom pot sea ocean chinese buffet cooking cake fish market freezer rocks salt tank tide pool
+cat + octopus: ocean
+cat + spider: spin cellar web inject venom
+cat + bee: garden meadow flowers field vines orchard pumpkin patch sting
+cat + butterfly: fly
+cat + cherries: grow pit middle
+cat + watermelon: black seeds
+cat + tangerine: peel sweet
+cat + pineapple: pizza
+cat + banana: yellow monkey
+cat + tomato: market refrigerator
+cat + carrot: rabbit
+cat + bread: yeast market supermarket dinner flour oven baker sandwiches refrigerator grain baking
+cat + fried_egg: chicken nest grocery supermarket round food
+cat + cheese_wedge: age well refrigerator pizza strong odor market flavor plate better smell badly fat milk bought
+cat + pizza: oven baked plate
+cat + spaghetti: italian restaurant cooked
+cat + birthday: bakery dessert sweet party oven celebrate birthday gift wedding
+cat + candy: sugar jar movies mall supermarket taste
+cat + ice_cube: cool cold solid hard melted chilling hockey game less dense carved reduce swelling beverage food freeze meat melt melting freezer
+cat + beverage_box: refrigerator
+cat + coffee: served hot shop beans container cup internet cafe morning
+cat + knife_fork_plate: food kitchen butter cut spread table cutting peanut stabbing bread apple pocket dog plate road carving wood plane cabinet restaurant
+cat + octagonal_sign: corner streets fork road street red white stopping
+cat + fuelpump: buying
+cat + vertical_traffic_light: corner streets
+cat + truck: pull trailer garage
+cat + tractor: farm pull trailer
+cat + taxi: airport train station
+cat + steam_locomotive: arrive late power schedule near destination railroad tracks motion
+cat + flying_saucer: space
+cat + airplane: airport air arrive runway land traveling fly travel military base hangar circle journey far emergency brakes transportation flight transport
+cat + roller_coaster: carnival
+cat + carousel_horse: carnival fair park
+cat + house: rooms city door yard shelter basement bathroom doors kitchen room roof windows protection elements neighborhood residential area street suburbs surface
+cat + city_sunrise: city county germany space state businesses cities urban areas
+cat + luggage: clothes carrying trunk bus stop closet pack clothing packing trip
+cat + balloon: birthday decoration parties party opening clogged artery
+cat + gift: shop box free
+cat + mirror_ball: dancing town
+cat + first_place_medal: first
+cat + soccer: lawn leather played purchased sports equipment
+cat + baseball: park round hard hit bat break window game
+cat + basketball: air round filled throw court game full form exercise
+cat + volleyball: beach
+cat + tennis: played court bouncing sport
+cat + ski: sport dangerous broken legs traveling snow
+cat + ballet_shoes: theater
+cat + fishing_pole_and_fish: fish catching death catch die sport dad relaxing
+cat + bowling: alley
+cat + jigsaw: mental newspaper mind toy challenge entertainment distraction engaging enjoying killing solving
+cat + game_die: six sides
+cat + slot_machine: casino
+cat + camera: pictures flash suitcase photograph picture
+cat + frame_with_picture: art expressing museum show hang wall artist artists creating home improvement relaxation
+cat + art: coat wall walls surface painting shelf surfaces consist oil coloured canvas
+cat + headphones: listen
+cat + film_frames: theater recorded film movie record entertainment star actor learn movies foil negative
+cat + admission_tickets: train speeding movie pocket station enter sports event riding
+cat + iphone: desk communicate communication talking call phone ring loudly calling communicating motel desktop hotel booth calls friend friends
+cat + battery: power radio toy car charge
+cat + computer: information games process communication school table internet building calculating desktop library word processing entertain jet airliner metal computing surfing space
+cat + printer: printing documents
+cat + money_with_wings: bank wallet pocket pay buy food cash register casino purse supermarket vault last short value stored obtain sex saving
+cat + scales: fish measure weights objects
+cat + bulb: burn flash
+cat + shirt: closet wearing covering wear shop cover worn upper considered casual suitcase chest laundry souvenir tourist dressed breasts message
+cat + crown: reign
+cat + gem: drill glass cutting bit jewelry ring last forever clear harder carbon cut steel scratch
+cat + athletic_shoe: foot closet protection wearing protect feet protecting walking
+cat + test_tube: laboratory chemistry lab
+cat + stethoscope: doctor
+cat + dna: cell short acid replicate life convict identify proteins
+cat + microscope: laboratory observing
+cat + magnet: speaker
+cat + hammer_and_wrench: nails nail drive strike driving pounding break tool box glass hit hardware repair shop window hard breaking pound pulling tighten
+cat + chains: garage gear shift hardware links connect
+cat + linked_paperclips: desk together papers file
+cat + wastebasket: alley kitchen garage utility closet park cooler
+cat + pencil2: paper write case classroom mark desktop doing math desk pocket last shade sketch cup holder leave marks lead wood letter
+cat + books: learning shelf writer classroom knowledge paper university cover words learn desk entertainment bedroom closet library table pages pictures top developing
+cat + newspaper: paper news read front door list advertisers ink printed sheets lawn library subway trash report events spread information columns format
+cat + scissors: cut paper desk cabinet sharp
+cat + package: mail box
+cat + watch: track tell telling jewelry event events timing
+cat + alarm_clock: ring
+cat + bell: ring church noise school front door attention ringing toll
+cat + mag_right: create fire
+cat + amphora: table shelf flower
+cat + lock: door securing protecting front gate privacy close protection

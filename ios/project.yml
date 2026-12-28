@@ -36,11 +36,12 @@ targets:
       - Keyboard
       - Search
       # The same index file the Android app ships, and the licences of the dictionary, the
-      # emoji keywords and the word vectors in it.
+      # emoji keywords, the word vectors and the facts in it.
       - path: ../app/src/main/assets/kitchen.bin
       - path: ../app/src/main/assets/WORDNET-LICENSE.txt
       - path: ../app/src/main/assets/UNICODE-LICENSE.txt
       - path: ../app/src/main/assets/NUMBERBATCH-LICENSE.txt
+      - path: ../app/src/main/assets/CONCEPTNET-LICENSE.txt
     info:
       path: Keyboard/Info.plist
       properties:

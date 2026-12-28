@@ -3,9 +3,10 @@
 Usage: python tools/build_index.py path/to/metadata.json
 Source: https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json
 The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings are u16 length
-+ ASCII). The last part, which images are like which, is worked out here from the other files. Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
-associations.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt, common.txt and
-opposites.txt from this folder.
++ ASCII). The last part, which images are like which, is worked out here from the other
+files. Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
+associations.txt, facts.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt, common.txt
+and opposites.txt from this folder.
 """
 import itertools
 import json
@@ -22,6 +23,7 @@ CAPTIONS = Path(__file__).with_name("captions.txt")
 COLORS = Path(__file__).with_name("colors.txt")
 KINDS = Path(__file__).with_name("kinds.txt")
 ASSOCIATIONS = Path(__file__).with_name("associations.txt")
+FACTS = Path(__file__).with_name("facts.txt")
 SYNONYMS = Path(__file__).with_name("synonyms.txt")
 SAYINGS = Path(__file__).with_name("sayings.txt")
 MEANT = 6  # a saying that fits more images than this is about a kind of image, not one
@@ -175,6 +177,23 @@ for row, colours in coloured.items():
 associations = entries(ASSOCIATIONS)
 if associations.keys() - captions.keys():
     sys.exit("associations.txt names an image that captions.txt does not describe")
+# What people say the thing in an image does and is used for (facts.txt, from ConceptNet) is
+# searched like what the image brings to mind. Sayings and the images that are alike go by
+# the words written for the image alone, since the facts of a thing say more than the picture.
+facts = entries(FACTS) if FACTS.exists() else {}
+if facts.keys() - captions.keys():
+    sys.exit("facts.txt names an image that captions.txt does not describe")
+# Of a fact, only the words the index has without it are used. A word new to the index is no
+# longer looked up in the dictionary: "chemicals" finds the test tube by way of "chemistry",
+# and would stop if the one fact that paint has chemicals in it made it a word of the paint cat.
+written = set(split(" ".join(line for line in SYNONYMS.read_text(encoding="utf-8").splitlines()
+                             if not line.startswith("#"))))
+for e in emojis:
+    written.update(split(e["alt"]), split(" ".join(keywords[e["alt"]])))
+for i, words in captions.items():
+    written.update(split(f"{words} {associations.get(i, '')} {kinds.get(i, '')}"))
+mind = {i: " ".join([associations.get(i, "").replace(";", " ")]
+                    + [w for w in facts.get(i, "").split() if w in written]).strip() for i in captions}
 # Each described image also gets a word of its own that nobody types ("0catrocket0"), for the
 # sayings that mean that one image to point at. The digits keep it from having other forms.
 own_word = {i: "0" + "".join(split(emojis[rows[i][0]]["alt"]) + split(emojis[rows[i][1]]["alt"])) + "0"
@@ -194,7 +213,7 @@ out += struct.pack(">I", len(captions))
 for i, words in captions.items():
     seen, _, extra = words.partition(";")
     out += struct.pack(">I", i) + text(f"{seen.strip()}, {own_word[i]}{shared.get(i, '')}; {extra.strip()}; "
-                                       f"{associations.get(i, '').replace(';', ' ')}; {kinds.get(i, '')}".strip())
+                                       f"{mind[i]}; {kinds.get(i, '')}".strip())
 
 groups = [" ".join(line.split()) for line in SYNONYMS.read_text(encoding="utf-8").splitlines()
           if line.strip() and not line.startswith("#")]
@@ -209,7 +228,7 @@ out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 # whatever the words listed as the same ("asleep") mean, which the apps then look up as if
 # they had been typed. A common word (common.txt) that the dictionary and the
 # sayings have nothing for gets "+" as what it means the same as, which tells the apps that
-# it is a word: "less" and "skin" are then not taken for "legs" and "skis" misspelt.
+# it is a word: "less" and "using" are then not taken for "legs" and "sing" misspelt.
 related = {}
 unsure = set()
 # A word that says by its ending what is missing ("wingless", "cloudless") is no word for that
@@ -257,7 +276,7 @@ vocabulary = set(split(" ".join(groups)))
 for e in emojis:
     vocabulary.update(split(e["alt"]), split(" ".join(keywords[e["alt"]])))
 for i, words in captions.items():
-    vocabulary.update(split(f"{words} {associations.get(i, '')} {kinds.get(i, '')}"))
+    vocabulary.update(split(f"{words} {mind[i]} {kinds.get(i, '')}"))
 sayings = skipped = 0
 lines = [line.partition(":") for line in SAYINGS.read_text(encoding="utf-8").splitlines()
          if line and not line.startswith("#")]
@@ -441,7 +460,7 @@ for i in captions:
     out += bytes([len(near)]) + struct.pack(f">{len(near)}H", *near)
 OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
-      f"{len(associations)} with associations, {len(groups)} synonym groups, "
+      f"{len(associations)} with associations, {len(facts)} with facts, {len(groups)} synonym groups, "
       f"{sayings} sayings ({skipped} more left out: one word that a description already has), "
       f"{len(small)} of small talk, {opposites} opposites, {plain} plain words, "
       f"{len(related)} related words and phrases, {len(out) / 1024:.0f} KB")

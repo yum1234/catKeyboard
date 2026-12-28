@@ -30,6 +30,9 @@ description of what it looks like, so these all work:
   `cat toe beans`, `cat purrfect`, `cat honk shoo`
 - a face made of letters, since the keys have no symbols: `cat xd`, `cat t t`, `cat uwu`,
   `cat xp`, `cat n n`; and the names of chat emotes: `cat kekw`, `cat sadge`, `cat monkas`
+- what the thing does, when its name will not come: `cat thing that sticks to the fridge`
+  (the magnet), `cat animal that hangs upside down`, `cat wags its tail`, `cat blast off`,
+  `cat thingy you draw with`
 - memes: `cat this is fine`, `cat woman yelling at cat`, `cat one brain cell`,
   `cat hide the pain harold`, `cat caught in four k`
 - a person's words for the cat's parts: `cat hands on its face`, `cat finger on lips`,
@@ -135,7 +138,15 @@ Everything the search knows is in text files in `tools/`:
   [CLDR](https://cldr.unicode.org/), whose licence is in
   `app/src/main/assets/UNICODE-LICENSE.txt`
 - `captions.txt`: what one specific image shows, then other words for it
-- `associations.txt`: what that image brings to mind (a hive for the bee); counts for less
+- `associations.txt`: what that image brings to mind (a hive for the bee) and what the thing
+  in it does, is for and is found with (a fridge for the magnet, "hangs upside down" for the
+  bat); counts for less
+- `facts.txt`: more of what each thing does and where it is found, counted the same.
+  Written by `conceptnet_facts.py` from [ConceptNet](https://conceptnet.io)'s assertions,
+  keeping a fact only when two people gave it. ConceptNet is under CC BY-SA 4.0, like the
+  Numberbatch vectors below that are made from it, so this file and the part of the index
+  made from it are too: `app/src/main/assets/CONCEPTNET-LICENSE.txt`. Delete it and
+  rebuild to do without
 - `colors.txt`: the colours of each cat image, measured by `image_colors.py`
 - `kinds.txt`: words shared by a whole group of cat images, such as "animal", "sport" or
   "line drawing"; counts for least. A line that begins with "@" only names a group, for
@@ -167,7 +178,7 @@ Everything the search knows is in text files in `tools/`:
   close ("brekkie" and "breakfast", "wierd" and "weird") counts as nearly the same word,
   the others as loosely going with it
 - `common.txt`: 15,700 common English words, so that one the other lists have nothing for
-  ("less", "using", "skin") is known to be a word and not a misspelling of one. Written by
+  ("less", "using", "mainly") is known to be a word and not a misspelling of one. Written by
   `common_words.py` from the word order of the GloVe vectors, which are in the public
   domain, and the words of WordNet
 
@@ -182,7 +193,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 6,100 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 6,500 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -312,5 +323,21 @@ Faces made of letters ("xd", "t t", "uwu", "qwq") and the names of chat emotes (
 a child, "ovo" an egg), and with the rest listed it is 72 of 72 where it was 32
 (`letterfaces`, `emotewords`). Two letters typed apart are read as the pair, by the rule
 that reads "s o s".
+A thing said by what it does ("thing that sticks to the fridge", "animal that sleeps all
+winter", "cat wags its tail") found it 265 times in 314 when three batches were first
+written (`whatsit`, `whatsit2`, `cues`). What was missing was plain knowledge of the
+thing, which no description of a picture has, so three sources of it were tried. As a
+measure nobody here wrote, 176 phrases that ConceptNet's contributors gave for what 67 of
+the things do or where they are found were held back ("pound nails", "birthday parties";
+some are odd): the search found the thing for 35% of them. With the dictionary's
+definition of each thing added, 36%. With the facts from the other half of ConceptNet that
+two people gave, 41%. With 960 words written by hand, about five for each of 190 things,
+43%; with both, 46%, and that is what is in: `associations.txt` and `facts.txt`. Facts
+that only one person gave, and the parts of each thing, found a little more (49%) and
+broke eleven older checks, where this breaks none. On a fourth batch written after the
+words were in (`whatsit3`) it was 53 of 71 before and 58 after: such words help, and what
+is still missed is each time some other thing nobody wrote down ("put in a toaster"). A
+word that joins the index this way is no longer looked up in the dictionary, which is why
+a fact may only use words the index already has.
 
 The images are Google's artwork; this project has no license to redistribute them.
