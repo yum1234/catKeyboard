@@ -26,6 +26,8 @@ description of what it looks like, so these all work:
 - a saying or a name: `cat moby dick` (the whale), `cat on the house` (the "free" sign),
   `cat as if` (rolling its eyes), `cat chernobyl`
 - what you would send it for: `cat good luck`, `cat on my way`, `cat get well soon`
+- chat shorthand, slang and cat talk: `cat brb`, `cat idk`, `cat no cap`, `cat zoomies`,
+  `cat toe beans`, `cat purrfect`
 - the kind of image, or its feel: `cat animal`, `cat food`, `cat two cats`, `cat wholesome`
 - a slip of the thumb: `cat ballon`, `cat nalloon`, `cat mbrella`, `cat sun glasses`,
   `cat brrrr`
@@ -98,12 +100,13 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds 3,200 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 3,500 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
 written, which its comment records: 97% for descriptions of what an image looks like
-(`glimpse`), and about seven in ten for sayings and names that nobody had listed (`fresh3`).
+(`glimpse`), about seven in ten for sayings and names that nobody had listed (`fresh3`),
+and half for slang that nobody had listed (`slang`).
 Unicode's keywords were a test nobody here wrote: 78% of them found the cat image made with
 their emoji before they were added to the index. So were the misspellings people really
 make: of 1,500 tried from the

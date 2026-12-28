@@ -18,7 +18,7 @@ scared afraid frightened terrified fear fearful spooked horrified panic panickin
 surprised shocked astonished amazed stunned startled gasp gasping wow omg astounded gobsmacked flabbergasted whoa shook
 speechless silent wordless
 worried anxious nervous concerned uneasy stressed tense fretting
-tired sleepy exhausted weary drowsy fatigued drained knackered pooped burnout
+tired sleepy exhausted weary drowsy fatigued drained knackered pooped burnout eepy
 sleep sleeping asleep nap napping snooze snoozing doze dozing zzz snore snoring slumber
 goodnight bedtime nighty
 bored unimpressed unamused meh
@@ -110,8 +110,8 @@ eyebrow eyebrows brow brows
 mustache moustache stache
 tongue lick licking
 fur furry hairy
-fluffy fuzzy poofy
-fat chubby plump chonky chonk
+fluffy fuzzy poofy floof floofy floofer
+fat chubby plump chonky chonk chonker thicc chungus
 round circle circular oval
 orb sphere globe
 cube block square
@@ -124,7 +124,7 @@ tilted sideways
 upsidedown flipped inverted
 flat squashed flattened squished
 big huge giant large enormous massive jumbo
-small little tiny mini teeny miniature
+small little tiny mini teeny miniature smol teensy
 many lots multiple bunch several
 two 2 pair couple double
 three 3 triple
@@ -182,8 +182,8 @@ white pale
 rainbow colorful multicolored colourful pride spectrum
 
 # animals and creatures
-cat kitty kitten feline neko
-dog puppy doggy pup pooch hound mutt doge
+cat kitty kitten feline neko catto kitteh kittie moggy moggie gato
+dog puppy doggy pup pooch hound mutt doge pupper woofer
 wolf werewolf husky
 rabbit bunny hare
 pig piggy hog swine piglet boar oink

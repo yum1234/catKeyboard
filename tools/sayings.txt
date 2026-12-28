@@ -406,3 +406,138 @@ im in, count me in, sounds like a plan, im down, lets do it, its a deal: =1 =whi
 im sorry, my bad, forgive me, i apologise, i apologize, so sorry, my mistake: =pleading_face =pensive =sweat_smile
 thank you so much, thanks a lot, much appreciated, thanks a million, thanks a bunch, many thanks: =pray =bouquet =hugging_face
 gulp: =cold_sweat =fearful =grimacing
+# ---- chat shorthand, internet slang and cat talk ----
+mlem, mlems, mlem mlem: =stuck_out_tongue =yum =stuck_out_tongue_closed_eyes
+toe beans, toebeans, toe bean, toe beanies, paw pads, jelly bean toes: =footprints
+zoomies, the zoomies, got the zoomies, zoomie, zoom zoom, zooming around, frapping: =athletic_shoe =racehorse
+making biscuits, makin biscuits, making bread, making muffins, making dough, kneading, kneading dough, air biscuits: =bread
+nya, nyaa, mrow, mrrp, mrrow, miau, miaow, mew mew, meow meow: =cat
+nyan, pop tart cat, poptart cat: =rainbow
+pop cat, popcat: =open_mouth
+keyboard cat, piano cat: =notes =microphone
+absolute unit, big chungus, oh lawd he comin, chonky boi, big boi, heckin chonker, fat cat: chonky
+danger noodle, nope rope, danger noodles: snake
+teefs, teefies, toofs, toofers: teeth
+cat tax, pet tax, pay the cat tax: =camera =money_with_wings
+spoopy, spoopy season, spooky scary: =ghost =jack_o_lantern
+bamboozled, heckin bamboozled, hoodwinked, flabbergasted, discombobulated: =dizzy_face =confused =astonished
+purrfect, purfect, purrfection, purr fect, purrfecto: =100 =star_struck =ok
+pawsome, pawesome, clawsome, meowgical, meowvelous, meowvellous, cattastic, furtastic, furbulous, pawsitively great: =star_struck =sunglasses =1
+hissterical, hiss terical, purrty funny: =rolling_on_the_floor_laughing =joy
+pawsitive, pawsitivity, pawsitive vibes, feline good, feline fine: =smile =sunglasses =relieved
+cattitude, catitude, cat attitude, sassy cat: =smirk =sunglasses =unamused
+meowy christmas, meowy xmas, meowy catmas, merry catmas, santa paws: =evergreen_tree =gift
+meowloween, happy meowloween, howloween: =jack_o_lantern =ghost
+purrthday, happy purrthday, pawty, pawty time, pawty animal, lets pawty: =birthday =partying_face
+meowdy, meowdy partner: =face_with_cowboy_hat
+are you kitten me, you gotta be kitten me, kitten me, kitten me right meow, you have got to be kidding me, you gotta be kidding, are you kidding me, seriously: =face_with_raised_eyebrow =unamused =astonished
+right meow, right now, this instant: =alarm_clock =rotating_light
+bruh, bruh moment, bro what, bro really, bruv: =expressionless =unamused =face_with_raised_eyebrow
+sheesh, jeez, geez, jeez louise, oh brother, for crying out loud: =face_exhaling =astonished =hot_face
+owo, o w o, owo whats this, whats this: =open_mouth =hushed =pleading_face
+not stonks, stonks down: =chart_with_downwards_trend
+chefs kiss, chef kiss, mwah perfect, perfecto, bellissimo, magnifique: =kissing_heart =kiss =yum
+bussin, bussin bussin, scrummy, scrumdiddlyumptious, finger lickin good, nom worthy: =yum =drooling_face
+rizz, rizzler, w rizz, rizz god, unspoken rizz, got game, smooth operator, smooth talker: =smirk =sunglasses
+delulu, delusional, delulu is the solulu, in la la land, cloud cuckoo land, living in a fantasy: =face_in_clouds =zany_face =woozy_face
+caught in 4k, in 4k, 4k, caught lacking: =camera
+gg, ggs, gg wp, ggwp, good game, well played, gg ez: =trophy =raised_hands
+big w, huge w, massive w, common w, took the dub, got the dub, ez dub, ez win, easy win, clutched it, clutch play: =trophy =first_place_medal =raised_hands
+big l, huge l, massive l, common l, took the l, take the l, hold this l, epic fail, total fail, big fail: =disappointed =pensive =chart_with_downwards_trend
+o7, salute emoji: =saluting_face
+gm, gm gm, mornin, morning all, top of the morning, good meowning, meowning: =sun_with_face =coffee
+gn, gn gn, goodnight, nite nite, night night, nitey nite, nini, nighty: =sleeping =last_quarter_moon_with_face
+hbd, bday, b day, happy bday, happy b day, birthday wishes: =birthday =partying_face
+jk, jks, jkjk, j k, im kidding, only kidding, im joking, joshing, just playin, just playing: =stuck_out_tongue_winking_eye =wink =stuck_out_tongue
+wfh, work from home, remote work, on a zoom, conference call: =computer
+no cap, nocap, no kap, on god, ong, fr fr, frfr, for real, for reals, deadass, dead serious, not even joking, fur real, furreal: =100
+thats cap, cap detected, stop the cap, capping, big cap, stop capping: =lying_face
+ty, tysm, tyvm, thx, thnx, thanx, tks, thank u, thanku, thankyou, thanks so much, ty so much: =pray =bouquet =hugging_face
+np, no prob, no probs, no problemo, no biggie, nbd, yw, youre welcome, you are welcome, ur welcome, my pleasure, dont mention it, any time, anytime: =ok =1 =hugging_face
+pog, poggers, pogchamp, pog champ, pogu, pogger: =star_struck =open_mouth =astonished
+sadge, big sad, sad boi, sad boi hours, sad girl hours, feels bad, feels bad man, feelsbadman, pepehands, in my feels, in my feelings: =pensive =cry =disappointed
+copium, hopium, huffing copium, coping hard, cope harder, coping, cope: =smiling_face_with_tear =face_holding_back_tears
+npc, n p c, non player character, npc energy, background character: =robot_face =neutral_face
+chad, gigachad, giga chad, sigma, sigma male, alpha male, gym bro, gymbro, built different, top g: =sunglasses =muscle
+down bad, down horrendous, down astronomical, simping, simping hard: =pleading_face =drooling_face =heart_eyes
+duh, well duh, no duh, obvs, obvi, obviously, captain obvious, no kidding sherlock, tell me something i dont know: =face_with_rolling_eyes =unamused
+ahh, aah, aa, aahh, eep, aiee, yipes: =scream =fearful
+welp, whelp, ah well, oh welp, such is life, cest la vie, que sera sera, what can you do: =shrug =sweat_smile
+otw, omw now, en route, on route: =taxi =athletic_shoe =rocket
+gtg, g2g, gotta go, got to go, gotta dash, gotta bounce, must dash, got to run, gotta jet: =athletic_shoe =taxi =alarm_clock
+afk, away from keyboard, bbl, be back later, bbs, be back soon, back in a bit, back soon: =watch =alarm_clock =octagonal_sign
+talk to you later, talk later, ttys, talk soon, chat later, text you later, hmu, hit me up, lmk, let me know: =speech_balloon =iphone
+txt, txts, text msg, text message, texting, msg, msgs, dm, dms, dm me, slide into dms, pm me, inbox me: =speech_balloon =iphone
+wyd, wya, hbu, wbu, hru, sup, wazzup, whats good, how r u, how are you: =question =speech_balloon =eyes
+ikr, i know right, same here, big mood, relatable, so true, so real, true dat, true that, real talk: =head_shaking_vertically =100 =1
+fml, f my life, my life sucks, why me, kill me now, worst day ever, having a bad day: =weary =sob =tired_face
+nvm, nevermind, never mind, forget it, forget about it, dont worry about it, doesnt matter: =shrug =zipper_mouth_face =face_exhaling
+idc, idgaf, i dont care, dont care, couldnt care less, zero cares: =shrug =unamused =face_with_rolling_eyes
+i dunno, idek, iunno: =shrug =thinking_face =question
+gz, grats, gratz, congrats, congratz, big congrats, congrats to you: =confetti_ball =partying_face =trophy
+gl, glhf, gl hf, good luck have fun: =fortune_cookie =pray =slot_machine
+yolo, you only live once, live a little, living on the edge, full send, send it, carpe diem, seize the day: =roller_coaster =parachute =zany_face
+ded, im ded, deceased, im deceased, i cant even, im wheezing, wheezing, wheeze: =skull =rolling_on_the_floor_laughing =joy
+say less, bet, aight bet, alright bet, aight, ight, yessir, heard that: =1 =ok
+mid, its mid, kinda mid, so mid, mediocre: =neutral_face =expressionless =face_with_diagonal_mouth
+yup, yeppers, yuppers, mhm, mm hmm, mhmm, yuh, yea, ya: =1 =head_shaking_vertically =white_check_mark
+kk, okie, oki, okii, okey, okay okay, mkay, mmkay, kay: =ok =1
+stfu, shut it, shut your mouth, shut your trap, put a sock in it: =zipper_mouth_face =shushing_face
+ick, the ick, gives me the ick, got the ick, icky, blech, yucky: =nauseated_face =face_vomiting
+waah, wah, wahh, waa, wah wah, sniff sniff, bawling, bawl: =sob =cry
+woah, whoah, woa, woah there, whoa there, holy smokes, wowza, wowzers, wowee, zoinks, jinkies, blimey, crikey: =astonished =open_mouth =exploding_head
+stan, stanning, we stan, i stan, fangirl, fangirling, fanboy, biggest fan, im obsessed: =heart_eyes =star_struck
+rekt, get rekt, got rekt, pwned, pwnd, get wrecked, got wrecked, got destroyed, got roasted, got clapped, got bodied: =boom =skull =dizzy_face
+salty, so salty, butthurt, butt hurt, sore loser, big mad, seething, seethe, malding, mald: =triumph =rage =unamused
+cringey, cringy, cringing, second hand embarrassment, secondhand embarrassment, big yikes, yikes on bikes: =grimacing
+left on read, left on seen, left me on read, no reply, no text back, aired: =mobile_phone_off =pensive =ghost
+fomo, missing out, wish i was there, not invited: =pleading_face =pensive =face_holding_back_tears
+tmi, overshare, oversharing, didnt need to know that: =see_no_evil =face_with_peeking_eye =grimacing
+sksksk, and i oop, i oop, oop, oopsie, oopsies, oopsie daisy, whoopsie, my b: =face_with_hand_over_mouth =sweat_smile =grimacing
+woot, w00t, woot woot, wahoo, yahoo, whoop whoop, huzzah, hurrah, hurray, yippie, whee: =partying_face =raised_hands =confetti_ball
+awh, daww, cute overload, cuteness overload, too cute, adorbs, totes adorbs, squee, kawaii: =smiling_face_with_3_hearts =pleading_face =heart_eyes
+ilysm, ily2, luv u, luv ya, love ya, love u, wuv u, ilu, lysm: =heavy_heart_exclamation_mark_ornament =smiling_face_with_3_hearts =heart_eyes
+slayed, slaying, ate that, left no crumbs, serving looks, served looks, yass queen, iconic, girlboss, girl boss, boss babe, main character, main character energy, it girl: =crown =sunglasses =high_heel
+mondays, monday blues, case of the mondays, i hate mondays, is it friday yet, manic monday: =face_with_bags_under_eyes =tired_face =weary
+friyay, fri yay, friday feeling, friday vibes, its friday, weekend vibes, weekend mode: =partying_face
+ootd, outfit of the day, fit check, fit pic, dripped out, drippy: =shirt =high_heel
+pics, pic, pix, piccy, pics or it didnt happen, send pics, photo dump: =camera =frame_with_picture
+lolz, lols, lawl, lel, lul, lulz, roflcopter, roflmao, lmaoo, bahaha, bwahaha, ahaha, jajaja, jaja, kekw, lolol, lololol, trololol: =joy =laughing =rolling_on_the_floor_laughing
+mwahaha, muahaha, mwahahaha, bwahahaha: =smiling_imp =imp
+noice, nais, naisu, schweet, neato, nifty, groovy, rad, radical, tubular, gnarly, dope, top notch, legit, bangin: =1 =ok =star_struck
+kewl, kool, coolio, cool beans, chillin, chillaxing, chillax, swagger, swaggy, thug life, baller, ballin, too cool for school: =sunglasses
+savage, savage af, ruthless, no mercy, cold blooded: =smiling_imp =sunglasses =smirk
+legend, legendary, absolute legend, what a legend, you legend, goated, hall of famer: =trophy =crown =first_place_medal
+doh, d oh, facepalm, face palm, headdesk, head desk, im dumb, im an idiot, derp moment, brain fart, brainfart, blonde moment, senior moment: =grimacing =sweat_smile =confounded
+sketchy, sus af, dodgy, sussy, sussy baka, kinda sus, seems legit: =face_with_raised_eyebrow =unamused =thinking_face
+hottie, hawt, smokin, smoking hot, sexy, studmuffin, thirst trap, dreamboat, heartthrob, a whole snack, zaddy: =hot_face =heart_eyes =smirk
+bestie, besties, bffl, bestest friend, best bud, ride or die, homie, homies, homeboy, homegirl, homeslice, my guy, my dude, amigo, amigos, fam, squad: =people_hugging =two_hearts =facepunch
+hugz, huggles, hugsies, cwtch, snuggles, snuggly: =people_hugging =hugging_face
+srsly, srs, 4 real, 4real, seriously tho, like seriously, rly, o rly, orly, oh rly, really tho: =face_with_raised_eyebrow =unamused =face_with_rolling_eyes
+wut, wat, wot, whaa, whaat, huh what, wha: =confused =question =face_with_raised_eyebrow
+oh noes, oh noez, oh shoot: =fearful =anguished =face_with_open_eyes_and_hand_over_mouth
+ooh, ooo, ooh nice, ooh shiny, ooh pretty: =open_mouth =star_struck =hushed
+oh la la, oo la la: =smirk =heart_eyes =kissing_heart
+toodles, toodle oo, toodle pip, cya, cya later, c ya, laters, l8r, cu l8r, cul8r, later gator, ciao, ciao ciao, adios, au revoir, sayonara, cheerio, ta ta, tata, ttfn, bye for now, bfn, peace out, im out, catch ya later, bai, buh bye, bye now: =kissing_heart =saluting_face =people_hugging
+womp womp, wah wah wah, sad trombone, sad violin, tiny violin, worlds smallest violin, bummer, what a bummer, bummed, bummed out, that sucks, this sucks, sux, it sux, aw man, aww man: =disappointed =pensive =cry
+darn, darn it, dang, dang it, dangit, darnit, drat, drats, damn, damnit, dammit, damn it, gosh darn, goddamn, bugger, bollocks, fiddlesticks, frick, fricking, freaking, effing: =confounded =persevere =face_with_symbols_on_mouth
+ffs, for goodness sake, for heavens sake, for petes sake, jfc, fgs, i cant with this, i cant with you, im over it: =face_exhaling =face_with_rolling_eyes =face_with_symbols_on_mouth
+omfg, zomg, omgosh, oh em gee, ohmygod, ermahgerd, omigod, oh my gosh, oh my days, oh my word, good lord, holy shit, wtaf: =scream =astonished =open_mouth
+wth, what in the world, what in tarnation, dafuq, da fuq: =astonished =interrobang =confused
+ofc, of course, obv, natch, deffo, defo, def, defs, definitely, totes, totally, totes magotes, absolutely, abso, hundo p, fo sho, for sure, fosho, for shizzle, hell yeah, heck yeah, hell yes, heck yes, you bet, you betcha, betcha, indeedy, oh yeah: =100 =1 =ok
+sowwy, sowy, soz, sozzles, srry, sorri, my apologies, mea culpa: =pleading_face =pensive =sweat_smile
+fab, fabby, fabulicious, glam, gorg, gorge, flawless, on fleek, snatched, werk, werk it, work it, yaas, glow up: =star_struck =sunglasses =crown
+bougie, boujee, bougee, boujie, bourgeois, fancy schmancy, hoity toity, la di da, lah di dah, high class, upper crust, swanky, ritzy, snazzy, spiffy, blinged out: =face_with_monocle =crown =gem
+cheeky, cheeky git, impish, rascal, lil rascal, scamp: =wink =stuck_out_tongue_winking_eye =smirk
+diva, prima donna: =crown =microphone =sunglasses
+high maintenance, pampered: =crown =sunglasses =high_heel
+noob, n00b, newb, newbie, nub, rookie, first timer, new here, im new, fresh meat, greenhorn, newcomer: =new
+l33t, leet, 1337, elite hacker, pro gamer, epic gamer, tryhard: =sunglasses =computer
+notifs, notif, notification, notifications, ping, pinged, ping me, pinging, push notification: =bell
+breathe, deep breaths, breathe in, inhale exhale, woosah, serenity now, keep calm, stay calm, take a chill pill, simmer down: =face_exhaling =relieved =relaxed
+rawr, rawr xd, rawrr: =lion_face =tiger
+ack, gah, gahh, blargh, blarg, urgh, hnng, hnngh: =confounded =persevere =weary
+i c u, lurker, lurkers, lurk, just lurking, creeping, creepin, im watching you, eyes on you, i spy: =eyes =face_with_peeking_eye =mag_right
+epic win, for the win, ftw, numero uno, victory royale: =trophy =first_place_medal
+rage quit, ragequit, alt f4: =rage =face_with_symbols_on_mouth =computer
+404, error 404, not found, page not found, glitch, glitched, glitching, bsod, blue screen, it crashed: =warning =interrobang =computer

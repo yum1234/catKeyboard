@@ -214,14 +214,16 @@ for said, _, targets in lines:
     rest = [t for t in rest if described.get(t, 0) <= COMMON]
     for saying in said.split(","):
         key = "_".join(split(saying))
-        if not key or ("_" not in key and key in described):
+        plain = "_" not in key and key in described
+        if not key or (plain and not exact):
             skipped += 1  # one word that descriptions already have needs no help
             continue
         if "--loose" in sys.argv and "_" not in key and key in vocabulary:
             loose.append(f"known word: {key}: {' '.join(targets)}")
         tiers = related.setdefault(key, [""] * 6)
-        tiers[0] = " ".join(dict.fromkeys(first + tiers[0].split()))
-        tiers[1] = " ".join(dict.fromkeys(rest + tiers[1].split()))
+        if not plain:  # for a word in descriptions, only the images the saying names are new
+            tiers[0] = " ".join(dict.fromkeys(first + tiers[0].split()))
+            tiers[1] = " ".join(dict.fromkeys(rest + tiers[1].split()))
         tiers[5] = " ".join(dict.fromkeys(images + tiers[5].split()))
         sayings += 1
 if "--loose" in sys.argv:
