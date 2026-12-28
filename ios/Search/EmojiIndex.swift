@@ -56,6 +56,9 @@ final class EmojiIndex {
         static let images = 5 // the part of a dictionary line with the images a saying names
         static let next = 90 // how well each of those fits, as a percentage of the one before
         static let smallTalk = "-" // in front of the images of a saying that is said about no image
+        static let plainWord = ["+"] // what a common word means the same as, if no list has it
+        static let unwanted = 50 // how well an image must fit what was not wanted to be marked down
+        static let unwantedMost = 40 // ... unless more than this share of the descriptions do, in percent
         static let broad = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less
         static let phraseWords = 8 // the longest saying looked for; build_index.py allows no longer
         static let typoReal = 60 // scales a spelling fix that is less certain
@@ -120,6 +123,30 @@ final class EmojiIndex {
     private let lexiconSet: Set<String>
     private let uses: [Int] // how many images each emoji is in
     private var cache: [String: Alternatives] = [:]
+
+    /// Every name and keyword of more than one word, each with a space at both ends.
+    private lazy var ownPhrases: [String] = {
+        var out: Set<String> = []
+        for e in self.names.indices {
+            for text in [self.names[e].replacingOccurrences(of: "_", with: " ")] + Array(self.phrases[e]) where text.contains(" ") {
+                out.insert(" " + text + " ")
+            }
+        }
+        return Array(out)
+    }()
+
+    /// Per emoji, what its own name or keywords say it lacks: the mouth of "face without mouth".
+    private lazy var lacks: [Set<String>] = self.names.indices.map { e -> Set<String> in
+        var out: Set<String> = []
+        for text in [self.names[e].replacingOccurrences(of: "_", with: " ")] + Array(self.phrases[e]) {
+            let ws = text.split(separator: " ").map(String.init)
+            if ws.count < 2 { continue }
+            for k in 0..<(ws.count - 1) where ws[k] == "no" || ws[k] == "not" || ws[k] == "without" {
+                out.insert(ws[k + 1])
+            }
+        }
+        return out
+    }
 
     /// The words a misspelling may be corrected to, by how they sound; made when first needed.
     private lazy var bySound: [String: [String]] = {
@@ -306,6 +333,10 @@ final class EmojiIndex {
         var best = [Int](repeating: 0, count: left.count)
         if sides.count > 1 {
             scorePair(sides[0], sides[1], &best)
+        } else if let cut = unwanted(sides[0]) {
+            // "hat not cowboy": hats, with the cowboy's sent to the end
+            scoreDescription(cut.wanted, &best)
+            if !markDown(&best, cut.groups) { scoreDescription(sides[0], &best) }
         } else {
             scoreDescription(sides[0], &best)
         }
@@ -588,6 +619,7 @@ final class EmojiIndex {
         var real = false
         var listed = false // some list has the word, if only the word vectors
         var small = false // said about no image: "now", "honestly"
+        var plain = false // a common word, so not another word misspelt: "less" is not "legs"
         let forms = EmojiIndex.keys(w).filter { $0.value >= K.stem }.sorted { a, b in
             if a.value != b.value { return a.value > b.value }
             let ownA = EmojiIndex.american(a.key) == a.key
@@ -596,6 +628,11 @@ final class EmojiIndex {
         }
         for form in forms {
             guard let entry = relatedTo(form.key) else { continue }
+            if entry[0] == K.plainWord {
+                plain = true
+                // Nothing more on its line: the word it is a form of may have one.
+                if entry.dropFirst().allSatisfy({ $0.isEmpty }) { continue }
+            }
             listed = true
             // A word the dictionary or a saying has is a real word; one that only the word
             // vectors have may be a misspelling they picked up.
@@ -625,7 +662,12 @@ final class EmojiIndex {
                 addRelated(entry, K.phrase, 100, &alts)
             }
         }
-        if !known && bytes.count >= 4 {
+        if plain {
+            real = true
+            listed = true
+            if alts.isEmpty { small = true } // it says nothing about any image: left out like small talk
+        }
+        if !known && !plain && bytes.count >= 4 {
             // Not a word the index has: try it as a misspelling. A real but unlisted word
             // ("moose") is less likely to be a slip for a listed one ("mouse").
             let limit = bytes.count < 6 ? 1 : 2
@@ -818,7 +860,10 @@ final class EmojiIndex {
     /// The dictionary entry for a run of words, allowing other endings on the first and last.
     private func knownPhrase(_ span: [String]) -> (entry: [[String]], scale: Int)? {
         let middle = Array(span[1..<(span.count - 1)])
-        for a in endings(span[0]) {
+        // "isnt happy", "never smiling": the saying is listed as "not happy", "not smiling".
+        var firsts = endings(span[0])
+        if EmojiIndex.notForms.contains(span[0]) { firsts.append((word: "not", quality: 100)) }
+        for a in firsts {
             for b in endings(span[span.count - 1]) {
                 let key = ([a.word] + middle + [b.word]).joined(separator: "_")
                 if let entry = relatedTo(key) {
@@ -827,6 +872,118 @@ final class EmojiIndex {
             }
         }
         return nil
+    }
+
+    /// Where a description turns to what the image is not: "hat not cowboy or party" wants a
+    /// hat that is neither a cowboy's nor a party one. Nil if it never does. A saying is left
+    /// alone: "sorry not sorry", "no way", and "not happy" when nothing is described before it.
+    private func unwanted(_ words: [String]) -> (wanted: [String], groups: [[String]])? {
+        if words.count < 3 { return nil }
+        let text = " " + words.joined(separator: " ") + " "
+        for n in 1..<(words.count - 1) {
+            let w = words[n]
+            if (!EmojiIndex.nots.contains(w) && w != "no") || EmojiIndex.notApart.contains(words[n + 1]) { continue }
+            // Part of a saying or a name that began before it: "sorry not sorry", "see no evil".
+            var within = false
+            for i in max(0, n - K.phraseWords + 1)..<n where !within {
+                let most = min(K.phraseWords, words.count - i)
+                if n - i + 1 > most { continue }
+                for k in (n - i + 1)...most where knownPhrase(Array(words[i..<(i + k)])) != nil {
+                    within = true
+                    break
+                }
+            }
+            if within { continue }
+            if ownPhrases.contains(where: { $0.contains(" " + w + " ") && text.contains($0) }) { continue }
+            var starts = false
+            let most = min(K.phraseWords, words.count - n)
+            if most >= 2 {
+                for k in 2...most where knownPhrase(Array(words[n..<(n + k)])) != nil {
+                    starts = true
+                    break
+                }
+            }
+            var leftOut: Set<String> = []
+            let described = terms(Array(words[..<n]), leftOut: &leftOut).contains {
+                !$0.small && !EmojiIndex.cats.contains($0.word) && !EmojiIndex.weak.contains($0.word)
+            }
+            if starts && (w == "no" || !described) { continue } // a saying: "no way", "cat not happy"
+            if w == "no" && !described { continue } // "cat with no face": the one that has none, not all the others
+            var wanted = Array(words[..<n])
+            var groups: [[String]] = []
+            var group: [String] = []
+            var not = true
+            for x in words[(n + 1)...] {
+                if EmojiIndex.nots.contains(x) || x == "no" || x == "but" || (not && EmojiIndex.notBreaks.contains(x)) {
+                    not = x != "but" // "not smiling but angry": angry is wanted again
+                    if !group.isEmpty { groups.append(group) }
+                    group = []
+                } else if not {
+                    group.append(x)
+                } else {
+                    wanted.append(x)
+                }
+            }
+            if !group.isEmpty { groups.append(group) }
+            groups.removeAll { g in g.allSatisfy { EmojiIndex.filler.contains($0) } }
+            if groups.isEmpty { continue }
+            if !described && !wanted.contains(where: { EmojiIndex.cats.contains($0) }) { wanted.insert("cat", at: 0) }
+            return (wanted, groups)
+        }
+        return nil
+    }
+
+    /// Sends the images that are what was not wanted to the end, the surer the further. False,
+    /// and `best` is as it was, if the words give nothing to go by.
+    private func markDown(_ best: inout [Int], _ groups: [[String]]) -> Bool {
+        var worst = [Int](repeating: 0, count: best.count)
+        var spare = [Bool](repeating: false, count: names.count) // named for lacking it: the one that was meant
+        var told = false
+        for g in groups {
+            var leftOut: Set<String> = []
+            let terms = self.terms(g, leftOut: &leftOut).filter { !EmojiIndex.cats.contains($0.word) }
+            if terms.isEmpty { continue }
+            // Words that mean the same count ("not crying" is not sobbing either), unless that
+            // takes in too many images: "not gold" is then not every yellow cat, and "without a
+            // face" says too little to go by.
+            var narrowEnough: [Int]?
+            for least in [K.unwanted, K.stem] {
+                let found = fitsAll(terms, least)
+                var many = 0
+                for i in captionRows where found[i] >= K.unwanted { many += 1 }
+                if many * 100 <= captionRows.count * K.unwantedMost {
+                    narrowEnough = found
+                    break
+                }
+            }
+            guard let fit = narrowEnough else { continue }
+            told = true
+            for i in worst.indices where fit[i] > worst[i] { worst[i] = fit[i] }
+            let said = g.filter { !EmojiIndex.filler.contains($0) }
+            for e in names.indices where lacks[e].isSuperset(of: said) { spare[e] = true }
+        }
+        if !told { return false }
+        for i in best.indices where best[i] != 0 {
+            if spare[left[i]] || spare[right[i]] {
+                best[i] += K.all
+            } else if worst[i] >= K.unwanted {
+                best[i] = max(1, best[i] * (100 - worst[i]) / 100)
+            }
+        }
+        return true
+    }
+
+    /// How well each image fits every one of `terms`, 0 to 100, going by words at least `least` sure.
+    private func fitsAll(_ terms: [Term], _ least: Int) -> [Int] {
+        var fit = [Int](repeating: 100, count: left.count)
+        for t in terms {
+            let (e, c) = termScores(t.alts, least: least)
+            var one = [Int](repeating: 0, count: left.count)
+            for i in one.indices { one[i] = max(e[left[i]], e[right[i]]) }
+            for (k, i) in captionRows.enumerated() where c[k] > one[i] { one[i] = c[k] }
+            for i in fit.indices where one[i] < fit[i] { fit[i] = one[i] }
+        }
+        return fit
     }
 
     /// A word, then the words it may be a form of: "blowing" -> blowing, blow, blowe.
@@ -1053,6 +1210,18 @@ final class EmojiIndex {
             + "kinda sorta quite basically literally actually probably looked seems seemed wore "
             + "sticker where"
     ).split(separator: " ").map(String.init))
+
+    /// Words that begin what the image is not: "hat not cowboy", "smiling without teeth".
+    private static let nots: Set<String> = ["not", "without", "except", "minus", "isnt", "arent", "wasnt", "werent", "aint"]
+
+    /// Said for "not" in a saying: "isnt happy" is "not happy".
+    private static let notForms: Set<String> = ["isnt", "arent", "wasnt", "werent", "aint", "never"]
+
+    /// "not cowboy or party": two things it is not.
+    private static let notBreaks: Set<String> = ["or", "nor", "and"]
+
+    /// "trying not to laugh", "not only smiling": nothing is ruled out.
+    private static let notApart: Set<String> = ["to", "only", "just"]
 
     /// Words that point at an image: "the one with a hat".
     private static let pointing: Set<String> = ["the", "that", "this", "which"]

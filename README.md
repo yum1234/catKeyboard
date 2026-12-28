@@ -29,7 +29,10 @@ description of what it looks like, so these all work:
 - chat shorthand, slang and cat talk: `cat brb`, `cat idk`, `cat no cap`, `cat zoomies`,
   `cat toe beans`, `cat purrfect`
 - saying no: `cat not ok` (not the OK sign), `cat not talking`, `cat cant wait`,
-  `cat dont worry`
+  `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiling`
+- what it is not: `cat hat not cowboy`, `cat smiling without teeth`, `cat sad but not crying`,
+  `cat fruit except banana`. What you rule out goes to the end, and so do words that mean
+  the same: `not crying` is not sobbing either
 - the kind of image, or its feel: `cat animal`, `cat food`, `cat two cats`, `cat wholesome`
 - a slip of the thumb: `cat ballon`, `cat nalloon`, `cat mbrella`, `cat sun glasses`,
   `cat brrrr`, or a missed space bar: `cat bluehalo`, `catonfire`
@@ -39,6 +42,9 @@ description of what it looks like, so these all work:
   `show me the angry one`, `cat obviously blushing lol`, `cat sleepy right now`. Small talk is
   left out when something else describes the image; alone it means what it always did, so
   `cat right now` is still the alarm clock and `cat i think` the thinking face
+- a word it has nothing for: `cat less angry` shows the angry cats and `cat using a phone` the
+  phones. A common word that says nothing about any image is left out, where it used to be
+  taken for another word misspelt ("legs", "sing")
 - either spelling: `cat colour` or `cat color`, `cat jewellery`, `cat maths`
 - one word for a whole kind of thing: `cat farm`, `cat spooky`, `cat retro`, `cat fast`,
   `cat brave`
@@ -117,6 +123,10 @@ Everything the search knows is in text files in `tools/`:
   [ConceptNet Numberbatch](https://github.com/commonsense/conceptnet-numberbatch) word
   vectors, which are under CC BY-SA 4.0, so this file and the part of the index made from it
   are too: `app/src/main/assets/NUMBERBATCH-LICENSE.txt`
+- `common.txt`: 15,700 common English words, so that one the other lists have nothing for
+  ("less", "using", "skin") is known to be a word and not a misspelling of one. Written by
+  `common_words.py` from the word order of the GloVe vectors, which are in the public
+  domain, and the words of WordNet
 
 After editing, download [metadata.json](https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json)
 (about 100 MB) and run `python tools/build_index.py metadata.json`. If you added words that
@@ -124,7 +134,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 4,600 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 4,700 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -159,5 +169,13 @@ the first try (`noises`), amounts and sizes ("lots of hearts", "big eyes") 34 in
 bread", "inside a bubble", "as a pumpkin") 103 in 108 (`forms`), what it is doing ("cat
 that just woke up", "cat seeing a ghost", "cat skydiving") 105 in 117 (`scenes`), and one
 word for a whole kind of thing ("farm", "retro", "brave") 90 in 107 (`themes`).
+Saying what an image is not ("hat not cowboy", "sad no tears") passed 23 checks in 83 while
+the word after "not" still counted for an image, and 81 on the first run of the rule that
+sends such images to the end (`unwanted`). Of the 15,700 common words, 5,200 are ones no
+list has anything for, and 381 of those used to be taken for another word misspelt ("less"
+for "legs", "skin" for "skis"). The cost: 27 of 6,800 real misspellings are common words
+themselves ("thing" for "think") and are no longer put right. With one of 190 little words
+("still", "only", "again") put into a description, the image is still first 92.3% of the
+time; it was 85.3% before small talk was left out, and is 95.6% without the word.
 
 The images are Google's artwork; this project has no license to redistribute them.

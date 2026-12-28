@@ -184,6 +184,42 @@ class EmojiIndexTest {
         assertEquals(index.search("cat hero").first(), index.search("cat heroes").first())
     }
 
+    @Test fun aCommonWordIsNotAnotherWordMisspelt() {
+        // "less" is not "legs" and "using" is not "sing": a common word that no list has
+        // anything for is left out, as small talk is.
+        assertEquals(index.search("cat angry"), index.search("cat less angry"))
+        assertEquals(index.search("cat phone"), index.search("cat using phone"))
+        assertEquals(index.search("cat green"), index.search("cat with green skin"))
+    }
+
+    @Test fun whatTheImageIsNotGoesLast() {
+        val (cowboy, party, joy, sob) = listOf("1f920", "1f973", "1f602", "1f62d")
+        val (winking, redFace, smilingDevil, devil) = listOf("1f61c", "1f621", "1f608", "1f47f")
+        // A hat, but not the cowboy's: the others stay, and that one is no longer among them.
+        assertTrue(place("cat hat", cowboy) in 0..9)
+        assertEquals(0, place("cat hat not cowboy", party))
+        assertTrue(place("cat hat not cowboy", cowboy) !in 0..99)
+        assertTrue(place("cat hat but not party", party) !in 0..99)
+        assertTrue(place("cat hat isnt cowboy or party", cowboy) !in 0..99)
+        assertTrue(place("cat hat isnt cowboy or party", party) !in 0..99)
+        assertTrue(place("cat crying not laughing", sob) in 0..9)
+        assertTrue(place("cat crying not laughing", joy) !in 0..99)
+        assertTrue(place("cat tongue out not winking", winking) !in 0..99)
+        assertTrue(place("cat angry not red", redFace) !in 0..99)
+        assertEquals(0, place("cat devil without the smile", devil))
+        assertTrue(place("cat devil without the smile", smilingDevil) !in 0..99)
+        // A saying stays a saying: with nothing described before it, said another way, or
+        // when the words belong to a name.
+        assertEquals(0, place("cat not happy", "1f612"))
+        assertEquals(0, place("cat isnt happy", "1f612"))
+        assertEquals(0, place("cat never smiling", "1f610"))
+        assertEquals(0, place("cat shocked no way", "1f632"))
+        assertEquals(0, place("cat see no evil", "1f648"))
+        assertEquals(0, place("cat snowman without snow", "26c4"))
+        assertEquals(0, place("cat face without mouth", "1f636"))
+        assertEquals(0, place("cat eyes but without mouth", "1f636"))
+    }
+
     @Test fun howMuchIsHeard() {
         val (angry, rage, sob, tear) = listOf("1f620", "1f621", "1f62d", "1f622")
         // The red, raging face for "very angry"; the plain frown before it for "a bit angry".
@@ -228,7 +264,8 @@ class EmojiIndexTest {
 
     /**
      * tools/search_checks.txt: a line with one name passes when that cat image is in the
-     * first ten results, a line with several when one of them is in the first three. Each
+     * first ten results, a line with several when one of them is in the first three, and a
+     * line with "none:" when none of its images is in the first ten. Each
      * section says how many of its lines pass; the iOS test checks the same numbers.
      */
     @Test fun searchChecksPass() {
@@ -244,7 +281,7 @@ class EmojiIndexTest {
             if (line.isEmpty() || line.startsWith("#")) continue
             val query = line.substringBefore("=>").trim()
             val wanted = line.substringAfter("=>").trim()
-            val names = wanted.removePrefix("all:").removePrefix("first:").split(',').map { it.trim() }
+            val names = wanted.removePrefix("all:").removePrefix("first:").removePrefix("none:").split(',').map { it.trim() }
             val labels = names.flatMap { listOf("cat + $it", "$it + cat") }.toSet()
             val results = index.search(query)
             val place: Int
@@ -253,6 +290,9 @@ class EmojiIndexTest {
                 place = names.maxOf { name -> results.indexOfFirst { it.label == "cat + $name" || it.label == "$name + cat" } }
                 val first = results.take(names.size + 10).map { it.label }.toSet()
                 ok = names.all { "cat + $it" in first || "$it + cat" in first }
+            } else if (wanted.startsWith("none:")) { // what was said not to be wanted
+                place = results.indexOfFirst { it.label in labels }
+                ok = place !in 0..9
             } else {
                 place = results.indexOfFirst { it.label in labels }
                 ok = place in 0 until when {
@@ -267,7 +307,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 30)
+        assertTrue(expected.size >= 31)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

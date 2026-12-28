@@ -412,7 +412,7 @@ thank you so much, thanks a lot, much appreciated, thanks a million, thanks a bu
 gulp: =cold_sweat =fearful =grimacing
 # ---- chat shorthand, internet slang and cat talk ----
 mlem, mlems, mlem mlem: =stuck_out_tongue =yum =stuck_out_tongue_closed_eyes
-toe beans, toebeans, toe bean, toe beanies, paw pads, jelly bean toes: =footprints
+toe beans, toebeans, toe bean, toe beanies, paw pads, jelly bean toes, foot, cats feet, little feet, tootsies: =footprints
 zoomies, the zoomies, got the zoomies, zoomie, zoom zoom, zooming around, frapping: =athletic_shoe =racehorse
 making biscuits, makin biscuits, making bread, making muffins, making dough, kneading, kneading dough, air biscuits: =bread
 nya, nyaa, mrow, mrrp, mrrow, miau, miaow, mew mew, meow meow: =cat

@@ -396,3 +396,26 @@ cosy cozy
 whisky whiskey
 yoghurt yogurt yoghourt
 programme program
+
+# plurals that do not end in s, or change the word (the search works out the regular ones)
+foot feet
+goose geese
+mouse mice
+man men
+woman women
+child children kid kids
+person people
+leaf leaves
+loaf loaves
+wolf wolves
+knife knives
+elf elves
+scarf scarves
+thief thieves
+hoof hooves
+half halves
+shelf shelves
+calf calves
+cactus cacti cactuses
+fungus fungi
+octopus octopi octopuses

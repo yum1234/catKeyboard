@@ -202,6 +202,43 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(index.search("cat hero").first, index.search("cat heroes").first)
     }
 
+    func testACommonWordIsNotAnotherWordMisspelt() {
+        // "less" is not "legs" and "using" is not "sing": a common word that no list has
+        // anything for is left out, as small talk is.
+        XCTAssertEqual(index.search("cat angry"), index.search("cat less angry"))
+        XCTAssertEqual(index.search("cat phone"), index.search("cat using phone"))
+        XCTAssertEqual(index.search("cat green"), index.search("cat with green skin"))
+    }
+
+    func testWhatTheImageIsNotGoesLast() {
+        let (cowboy, party, joy, sob) = ("1f920", "1f973", "1f602", "1f62d")
+        let (winking, redFace, smilingDevil, devil) = ("1f61c", "1f621", "1f608", "1f47f")
+        let gone = { (place: Int) in place < 0 || place > 99 }
+        // A hat, but not the cowboy's: the others stay, and that one is no longer among them.
+        XCTAssertTrue((0...9).contains(place("cat hat", cowboy)))
+        XCTAssertEqual(place("cat hat not cowboy", party), 0)
+        XCTAssertTrue(gone(place("cat hat not cowboy", cowboy)))
+        XCTAssertTrue(gone(place("cat hat but not party", party)))
+        XCTAssertTrue(gone(place("cat hat isnt cowboy or party", cowboy)))
+        XCTAssertTrue(gone(place("cat hat isnt cowboy or party", party)))
+        XCTAssertTrue((0...9).contains(place("cat crying not laughing", sob)))
+        XCTAssertTrue(gone(place("cat crying not laughing", joy)))
+        XCTAssertTrue(gone(place("cat tongue out not winking", winking)))
+        XCTAssertTrue(gone(place("cat angry not red", redFace)))
+        XCTAssertEqual(place("cat devil without the smile", devil), 0)
+        XCTAssertTrue(gone(place("cat devil without the smile", smilingDevil)))
+        // A saying stays a saying: with nothing described before it, said another way, or
+        // when the words belong to a name.
+        XCTAssertEqual(place("cat not happy", "1f612"), 0)
+        XCTAssertEqual(place("cat isnt happy", "1f612"), 0)
+        XCTAssertEqual(place("cat never smiling", "1f610"), 0)
+        XCTAssertEqual(place("cat shocked no way", "1f632"), 0)
+        XCTAssertEqual(place("cat see no evil", "1f648"), 0)
+        XCTAssertEqual(place("cat snowman without snow", "26c4"), 0)
+        XCTAssertEqual(place("cat face without mouth", "1f636"), 0)
+        XCTAssertEqual(place("cat eyes but without mouth", "1f636"), 0)
+    }
+
     func testHowMuchIsHeard() {
         let (angry, rage, sob, tear) = ("1f620", "1f621", "1f62d", "1f622")
         // The red, raging face for "very angry"; the plain frown before it for "a bit angry".
@@ -271,6 +308,8 @@ final class EmojiIndexTests: XCTestCase {
             if every { wanted = String(wanted.dropFirst(4)) }
             let first = wanted.hasPrefix("first:") // nothing may come before it
             if first { wanted = String(wanted.dropFirst(6)) }
+            let none = wanted.hasPrefix("none:") // what was said not to be wanted: not in the first ten
+            if none { wanted = String(wanted.dropFirst(5)) }
             let names = wanted.components(separatedBy: ",").map { $0.trimmingCharacters(in: .whitespaces) }
             var labels = Set<String>()
             for name in names {
@@ -287,11 +326,11 @@ final class EmojiIndexTests: XCTestCase {
                 }
             } else {
                 let place = results.firstIndex { labels.contains($0.label) } ?? -1
-                ok = place >= 0 && place < (first ? 1 : names.count == 1 ? 10 : 3)
+                ok = none ? place < 0 || place > 9 : place >= 0 && place < (first ? 1 : names.count == 1 ? 10 : 3)
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 30)
+        XCTAssertGreaterThanOrEqual(expected.count, 31)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

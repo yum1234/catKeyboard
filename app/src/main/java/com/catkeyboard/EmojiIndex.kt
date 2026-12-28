@@ -46,6 +46,24 @@ class EmojiIndex private constructor(
     private val codeId = codes.withIndex().associate { it.value to it.index }
     private val phrases = keywords.map { list -> list.map { words(it).joinToString(" ") }.toSet() }
 
+    /** Every name and keyword of more than one word, each with a space at both ends. */
+    private val ownPhrases by lazy {
+        names.indices.flatMap { listOf(names[it].replace('_', ' ')) + phrases[it] }
+            .filter { ' ' in it }.map { " $it " }.distinct()
+    }
+
+    /** Per emoji, what its own name or keywords say it lacks: the mouth of "face without mouth". */
+    private val lacks by lazy {
+        names.indices.map { e ->
+            val out = HashSet<String>()
+            for (text in listOf(names[e].replace('_', ' ')) + phrases[e]) {
+                val ws = text.split(' ')
+                for (k in 0 until ws.size - 1) if (ws[k] == "no" || ws[k] == "not" || ws[k] == "without") out += ws[k + 1]
+            }
+            out
+        }
+    }
+
     /** Every word an emoji or a description can be found by, sorted. Alternatives refer to these by position. */
     private val vocab: Array<String>
     private val vocabId = HashMap<String, Int>()
@@ -175,7 +193,15 @@ class EmojiIndex private constructor(
             .filter { it.isNotEmpty() }
         if (sides.isEmpty()) return emptyList()
         val best = IntArray(left.size)
-        if (sides.size > 1) scorePair(sides[0], sides[1], best) else scoreDescription(sides[0], best)
+        val cut = if (sides.size == 1) unwanted(sides[0]) else null
+        when {
+            sides.size > 1 -> scorePair(sides[0], sides[1], best)
+            cut == null -> scoreDescription(sides[0], best)
+            else -> { // "hat not cowboy": hats, with the cowboy's sent to the end
+                scoreDescription(cut.wanted, best)
+                if (!markDown(best, cut.groups)) scoreDescription(sides[0], best)
+            }
+        }
 
         // Pack (score desc, Gboard rank asc, position) into longs to sort without boxing.
         var count = 0
@@ -402,10 +428,16 @@ class EmojiIndex private constructor(
         var real = false
         var listed = false // some list has the word, if only the word vectors
         var small = false // said about no image: "now", "honestly"
+        var plain = false // a common word, so not another word misspelt: "less" is not "legs"
         val forms = keys(w).entries.filter { it.value >= STEM }
             .sortedWith(compareBy({ -it.value }, { american(it.key) != it.key }, { it.key }))
         for ((k, q) in forms) {
             val entry = relatedTo(k) ?: continue
+            if (entry[0] == PLAIN_WORD) {
+                plain = true
+                // Nothing more on its line: the word it is a form of may have one.
+                if (entry.drop(1).all { it.isEmpty() }) continue
+            }
             listed = true
             // A word the dictionary or a saying has is a real word; one that only the word
             // vectors have may be a misspelling they picked up.
@@ -435,7 +467,12 @@ class EmojiIndex private constructor(
                 addRelated(entry, PHRASE, 100, alts)
             }
         }
-        if (!known && w.length >= 4) {
+        if (plain) {
+            real = true
+            listed = true
+            if (alts.isEmpty()) small = true // it says nothing about any image: left out like small talk
+        }
+        if (!known && !plain && w.length >= 4) {
             // Not a word the index has: try it as a misspelling. A real but unlisted word
             // ("moose") is less likely to be a slip for a listed one ("mouse").
             val limit = if (w.length < 6) 1 else 2
@@ -612,10 +649,112 @@ class EmojiIndex private constructor(
 
     private class Phrase(val at: Int, val size: Int, val entry: List<List<String>>, val scale: Int)
 
+    private class Unwanted(val wanted: List<String>, val groups: List<List<String>>)
+
+    /**
+     * Where a description turns to what the image is not: "hat not cowboy or party" wants a
+     * hat that is neither a cowboy's nor a party one. Null if it never does. A saying is left
+     * alone: "sorry not sorry", "no way", and "not happy" when nothing is described before it.
+     */
+    private fun unwanted(words: List<String>): Unwanted? {
+        val text = " " + words.joinToString(" ") + " "
+        for (n in 1 until words.size - 1) {
+            val w = words[n]
+            if ((w !in NOTS && w != "no") || words[n + 1] in NOT_APART) continue
+            // Part of a saying or a name that began before it: "sorry not sorry", "see no evil".
+            if ((maxOf(0, n - PHRASE_WORDS + 1) until n).any { i ->
+                    (n - i + 1..minOf(PHRASE_WORDS, words.size - i)).any { knownPhrase(words.subList(i, i + it)) != null }
+                }
+            ) {
+                continue
+            }
+            if (ownPhrases.any { " $w " in it && it in text }) continue
+            val starts = (2..minOf(PHRASE_WORDS, words.size - n)).any { knownPhrase(words.subList(n, n + it)) != null }
+            val described = terms(words.subList(0, n)).any { !it.small && it.word !in CATS && it.word !in WEAK }
+            if (starts && (w == "no" || !described)) continue // a saying: "no way", "cat not happy"
+            if (w == "no" && !described) continue // "cat with no face": the one that has none, not all the others
+            val wanted = ArrayList(words.subList(0, n))
+            val groups = ArrayList<List<String>>()
+            var group = ArrayList<String>()
+            var not = true
+            for (x in words.subList(n + 1, words.size)) {
+                if (x in NOTS || x == "no" || x == "but" || (not && x in NOT_BREAKS)) {
+                    not = x != "but" // "not smiling but angry": angry is wanted again
+                    if (group.isNotEmpty()) groups += group
+                    group = ArrayList()
+                } else if (not) {
+                    group += x
+                } else {
+                    wanted += x
+                }
+            }
+            if (group.isNotEmpty()) groups += group
+            groups.removeAll { g -> g.all { it in FILLER } }
+            if (groups.isEmpty()) continue
+            if (!described && wanted.none { it in CATS }) wanted.add(0, "cat")
+            return Unwanted(wanted, groups)
+        }
+        return null
+    }
+
+    /**
+     * Sends the images that are what was not wanted to the end, the surer the further. False,
+     * and [best] is as it was, if the words give nothing to go by.
+     */
+    private fun markDown(best: IntArray, groups: List<List<String>>): Boolean {
+        val worst = IntArray(best.size)
+        val spare = BooleanArray(names.size) // named for lacking it: the one that was meant
+        var told = false
+        for (g in groups) {
+            val terms = terms(g).filter { it.word !in CATS }
+            if (terms.isEmpty()) continue
+            // Words that mean the same count ("not crying" is not sobbing either), unless that
+            // takes in too many images: "not gold" is then not every yellow cat, and "without a
+            // face" says too little to go by.
+            var fit: IntArray? = null
+            for (least in intArrayOf(UNWANTED, STEM)) {
+                val found = fitsAll(terms, least)
+                if (captionRows.count { found[it] >= UNWANTED } * 100 <= captionRows.size * UNWANTED_MOST) {
+                    fit = found
+                    break
+                }
+            }
+            if (fit == null) continue
+            told = true
+            for (i in worst.indices) worst[i] = maxOf(worst[i], fit[i])
+            val said = g.filter { it !in FILLER }
+            for (e in names.indices) if (lacks[e].containsAll(said)) spare[e] = true
+        }
+        if (!told) return false
+        for (i in best.indices) {
+            if (best[i] == 0) continue
+            if (spare[left[i]] || spare[right[i]]) {
+                best[i] += ALL
+            } else if (worst[i] >= UNWANTED) {
+                best[i] = maxOf(1, best[i] * (100 - worst[i]) / 100)
+            }
+        }
+        return true
+    }
+
+    /** How well each image fits every one of [terms], 0 to 100, going by words at least [least] sure. */
+    private fun fitsAll(terms: List<Term>, least: Int): IntArray {
+        val fit = IntArray(left.size) { 100 }
+        for (t in terms) {
+            val (e, c) = termScores(t.alts, least)
+            val one = IntArray(left.size) { maxOf(e[left[it]], e[right[it]]) }
+            for (k in captionRows.indices) one[captionRows[k]] = maxOf(one[captionRows[k]], c[k])
+            for (i in fit.indices) fit[i] = minOf(fit[i], one[i])
+        }
+        return fit
+    }
+
     /** The dictionary entry for a run of words, allowing other endings on the first and last. */
     private fun knownPhrase(span: List<String>): Pair<List<List<String>>, Int>? {
         val middle = span.subList(1, span.size - 1)
-        for ((a, qa) in endings(span.first())) for ((b, qb) in endings(span.last())) {
+        // "isnt happy", "never smiling": the saying is listed as "not happy", "not smiling".
+        val firsts = endings(span.first()) + if (span.first() in NOT_FORMS) listOf("not" to 100) else emptyList()
+        for ((a, qa) in firsts) for ((b, qb) in endings(span.last())) {
             val entry = relatedTo((listOf(a) + middle + b).joinToString("_")) ?: continue
             return entry to minOf(qa, qb)
         }
@@ -803,6 +942,9 @@ class EmojiIndex private constructor(
         private const val IMAGES = 5 // the part of a dictionary line with the images a saying names
         private const val NEXT = 90 // how well each of those fits, as a percentage of the one before
         private const val SMALL_TALK = "-" // in front of the images of a saying that is said about no image
+        private val PLAIN_WORD = listOf("+") // what a common word means the same as, if no list has it
+        private const val UNWANTED = 50 // how well an image must fit what was not wanted to be marked down
+        private const val UNWANTED_MOST = 40 // ... unless more than this share of the descriptions do, in percent
         private const val BROAD = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less
         private const val PHRASE_WORDS = 8 // the longest saying looked for; build_index.py allows no longer
         private const val TYPO_REAL = 60 // scales a spelling fix that is less certain
@@ -913,6 +1055,18 @@ class EmojiIndex private constructor(
                 "kinda sorta quite basically literally actually probably looked seems seemed wore " +
                 "sticker where"
             ).split(' ').toSet()
+
+        /** Words that begin what the image is not: "hat not cowboy", "smiling without teeth". */
+        private val NOTS = "not without except minus isnt arent wasnt werent aint".split(' ').toSet()
+
+        /** Said for "not" in a saying: "isnt happy" is "not happy". */
+        private val NOT_FORMS = "isnt arent wasnt werent aint never".split(' ').toSet()
+
+        /** "not cowboy or party": two things it is not. */
+        private val NOT_BREAKS = setOf("or", "nor", "and")
+
+        /** "trying not to laugh", "not only smiling": nothing is ruled out. */
+        private val NOT_APART = setOf("to", "only", "just")
 
         /** Words that point at an image: "the one with a hat". */
         private val POINTING = setOf("the", "that", "this", "which")

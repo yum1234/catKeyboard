@@ -3,7 +3,8 @@
 # A line with one name passes when that image is in the first 10 results; a line with
 # several names passes when one of them is in the first 3. After "all:" every image named
 # has to be in the first results: as many as are named, plus ten. After "first:" the image
-# has to be the first result.
+# has to be the first result. After "none:" no image named may be in the first 10: the
+# search said what was not wanted.
 # "## section = 377" starts a section and says how many of its lines pass. The tests in
 # EmojiIndexTest.kt and EmojiIndexTests.swift read this file and fail when a count is not
 # exactly that, on either phone: after changing descriptions or the search, run the Android
@@ -4816,3 +4817,96 @@ you know the red line going up grid one => first: chart_with_upwards_trend
 cat trench coat hat magnifier i guess => first: mag_right
 phone currently with letters f f => first: mobile_phone_off
 cat obviously in jagged bubble => first: right_anger_bubble
+
+## unwanted = 83
+# Saying what the image is not: "hat not cowboy", "smiling without teeth", "sad no tears".
+# The word after "not" used to count for an image, so the cowboy's hat came first. These were
+# written before the rule that sends such images to the end: 23 of the 83 passed without it
+# and 81 with it. One line had expected only the cloud with a face ("cloud not rain") and
+# overlooked the plain cloud, which is now named; "medal not gold" failed until words that
+# only mean nearly the same ("gold" for a yellow cat) stopped counting when they take in too
+# many images. After "none:" no image named may be in the first ten. The last lines are
+# sayings, which stay sayings: "no way", and "isnt amused" for "not amused".
+cat surprised not scared => none: scream, fearful
+cat surprised not scared => astonished, open_mouth, hushed
+cat scared not screaming => none: scream
+cat scared not screaming => fearful, cold_sweat, anguished
+cat happy not laughing => none: joy, rolling_on_the_floor_laughing, laughing
+cat laughing no tears => none: joy, rolling_on_the_floor_laughing
+cat laughing no tears => laughing, sweat_smile, grin
+cat angry not swearing => none: face_with_symbols_on_mouth
+cat angry not swearing => angry, rage, triumph
+cat angry without horns => none: imp, smiling_imp, japanese_ogre
+cat angry without horns => angry, rage, triumph
+cat sleepy not yawning => none: yawning_face
+cat sleepy not yawning => sleepy, sleeping
+cat sick not green => none: nauseated_face
+cat sick not green => face_with_thermometer, mask, sneezing_face
+cat glasses not sunglasses => none: sunglasses
+cat glasses not sunglasses => nerd_face, face_with_monocle
+cat heart not broken => none: broken_heart
+cat heart no arrow => none: cupid
+cat star not eyes => none: star_struck
+cat star not eyes => star, star2
+cat money not flying => none: money_with_wings
+cat money not flying => money_mouth_face
+cat fruit not red => none: strawberry, cherries
+cat fruit not red => banana, tangerine, pineapple
+cat animal not dog => none: dog, poodle
+cat bird not penguin => none: penguin
+cat bird not penguin => bird, owl, flamingo
+cat vehicle not tractor => none: tractor
+cat sport not football => none: football, soccer
+cat medal not gold => none: first_place_medal
+cat medal not gold => third_place_medal
+cat clock not alarm => none: alarm_clock
+cat clock not alarm => watch
+cat phone not off => none: mobile_phone_off
+cat phone not off => iphone, fax
+cat cloud not rain => none: rain_cloud
+cat cloud not rain => cloud, face_in_clouds, partly_sunny
+cat flower not dead => none: wilted_flower
+cat flower not dead => tulip, cherry_blossom, blossom
+cat flower not wilted => none: wilted_flower
+cat monster not ghost => none: ghost
+cat mask not sick => none: mask
+cat mask not sick => disguised_face
+cat wink no tongue => none: stuck_out_tongue_winking_eye
+cat wink no tongue => wink
+cat hot not fire => none: fire
+cat hot not fire => hot_face
+cat love not kiss => none: kissing_heart, kiss
+cat love not kiss => heart_eyes, smiling_face_with_3_hearts
+cat eyes closed not sleeping => none: sleeping, sleepy
+cat mouth open not screaming => none: scream
+cat mouth open not screaming => open_mouth, astonished
+cat crying not sad => joy, rolling_on_the_floor_laughing, smiling_face_with_tear
+cat tears not sad => joy, rolling_on_the_floor_laughing, smiling_face_with_tear
+cat hat isnt cowboy => none: face_with_cowboy_hat
+cat fruit except banana => none: banana
+cat hearts except broken => none: broken_heart
+cat devil minus the smile => none: smiling_imp
+cat devil minus the smile => imp
+cat sweating but not smiling => none: sweat_smile
+cat sweating but not smiling => sweat, cold_sweat, hot_face
+cat smiling but not sweating => none: sweat_smile
+cat monkey no hands => none: see_no_evil
+cat monkey no hands => monkey_face
+cat hat not cowboy or party => none: face_with_cowboy_hat, partying_face
+cat smiling not crying => none: smiling_face_with_tear, joy
+cat smiling not crying => grinning, smiley, smile
+cat tired no sleep => face_with_bags_under_eyes, tired_face
+cat phone no signal => mobile_phone_off
+cat shrug no idea => first: shrug
+cat isnt amused => unamused, expressionless, neutral_face
+cat aint funny => unamused, expressionless, neutral_face
+cat never smiling => neutral_face, expressionless, slightly_frowning_face
+cat wasnt ready => fearful, cold_sweat, grimacing
+cat isnt fair => pleading_face, triumph, sob
+cat isnt working => warning, mobile_phone_off, low_battery
+cat aint scared => sunglasses, smirk, muscle
+cat never sorry => smirk, sunglasses, stuck_out_tongue_winking_eye
+cat isnt well => face_with_thermometer, nauseated_face, mask
+cat wasnt listening => headphones, face_with_rolling_eyes, unamused
+cat hat not => partying_face, face_with_cowboy_hat
+cat says no => first: no_mouth
