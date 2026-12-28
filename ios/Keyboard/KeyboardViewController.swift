@@ -10,6 +10,8 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
     private let searchQueue = DispatchQueue(label: "search", qos: .userInitiated)
     private var index: EmojiIndex? // only touched on searchQueue
     private var query = ""
+    private var typed = "" // the last search typed by hand, not one borrowed from an image
+    private lazy var picks = Picks(UserDefaults.standard.stringArray(forKey: "picks") ?? [])
     private var searchID = 0
     private var toastID = 0
     private var results: [Combo] = []
@@ -61,8 +63,9 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
 
     // MARK: Search
 
-    private func setQuery(_ text: String) {
+    private func setQuery(_ text: String, byHand: Bool = true) {
         query = text
+        if byHand { typed = text }
         queryLabel.text = text.isEmpty ? Self.hint : text
         queryLabel.textColor = text.isEmpty ? .secondaryLabel : .label
         guard hasFullAccess else {
@@ -76,6 +79,8 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         searchID += 1
         let id = searchID
         let recents = self.recents
+        // What was chosen for these words before goes first.
+        let chosen = byHand ? picks.first(text) : []
         if results.isEmpty { statusLabel.text = "Loading…" }
         searchQueue.async { [weak self] in
             guard let self else { return }
@@ -88,7 +93,8 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
                 var seen = Set<String>()
                 found = (index.find(recents) + index.search("cat")).filter { seen.insert($0.id).inserted }
             } else {
-                found = index.search(text)
+                var seen = Set<String>()
+                found = (index.find(chosen) + index.search(text)).filter { seen.insert($0.id).inserted }
             }
             DispatchQueue.main.async {
                 guard id == self.searchID else { return } // a newer keystroke has taken over
@@ -107,6 +113,8 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
     private func remember(_ combo: Combo) {
         let ids = [combo.id] + recents.filter { $0 != combo.id }
         UserDefaults.standard.set(Array(ids.prefix(24)), forKey: "recents")
+        picks.add(combo.id, typed: typed)
+        UserDefaults.standard.set(picks.lines, forKey: "picks")
     }
 
     // MARK: Copying
@@ -170,7 +178,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
             guard let self, let words = self.index?.describe(combo) else { return }
             DispatchQueue.main.async {
                 self.keys.isHidden = false
-                self.setQuery(words)
+                self.setQuery(words, byHand: false)
             }
         }
     }

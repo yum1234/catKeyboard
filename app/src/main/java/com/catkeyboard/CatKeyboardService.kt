@@ -38,9 +38,11 @@ class CatKeyboardService : InputMethodService() {
     private val sender = Executors.newSingleThreadExecutor()
     private lateinit var images: ImageStore
     private val prefs by lazy { getSharedPreferences("recents", MODE_PRIVATE) }
+    private val picks by lazy { Picks(prefs.getString("picks", "").orEmpty().split('\n')) } // main thread
 
     private var index: EmojiIndex? = null // only touched on the searcher thread
     private var query = ""
+    private var typed = "" // the last search typed by hand, not one borrowed from an image
     @Volatile private var searchId = 0
     private var inputId = 0
     private var results: List<Combo> = emptyList()
@@ -80,9 +82,12 @@ class CatKeyboardService : InputMethodService() {
 
     // ---- Search ----
 
-    private fun setQuery(text: String) {
+    private fun setQuery(text: String, byHand: Boolean = true) {
         query = text
         queryView?.text = text
+        if (byHand) typed = text
+        // What was chosen for these words before goes first.
+        val chosen = if (byHand) picks.first(text) else emptyList()
         val id = ++searchId
         if (results.isEmpty()) showStatus(R.string.loading)
         searcher.execute {
@@ -91,7 +96,7 @@ class CatKeyboardService : InputMethodService() {
             val found = if (text.isBlank()) {
                 (index.find(recents()) + index.search("cat")).distinctBy { it.id }
             } else {
-                index.search(text)
+                (index.find(chosen) + index.search(text)).distinctBy { it.id }
             }
             main.post {
                 if (id == searchId) {
@@ -109,7 +114,7 @@ class CatKeyboardService : InputMethodService() {
         val words = index?.describe(combo) ?: return@execute
         main.post {
             keysView?.visibility = View.VISIBLE
-            setQuery(words)
+            setQuery(words, byHand = false)
         }
     }
 
@@ -122,7 +127,11 @@ class CatKeyboardService : InputMethodService() {
 
     private fun remember(combo: Combo) {
         val ids = (listOf(combo.id) + recents()).distinct().take(24)
-        prefs.edit().putString("ids", ids.joinToString(",")).apply()
+        picks.add(combo.id, typed)
+        prefs.edit()
+            .putString("ids", ids.joinToString(","))
+            .putString("picks", picks.lines.joinToString("\n"))
+            .apply()
     }
 
     // ---- Sending ----
