@@ -299,6 +299,46 @@ class EmojiIndexTest {
         assertEquals(1, place("cat sto", "1f6d1"))
     }
 
+    @Test fun typedInHaste() {
+        // A short word with a slip in it. So many short words are one slip from each other
+        // that only what no list has is mended, and only by the likeliest slips: two letters
+        // the wrong way round ...
+        assertEquals(0, place("cat dgo", "1f436"))
+        assertEquals(0, place("cat ocw", "1f42e"))
+        assertEquals(0, place("cat olw", "1f989"))
+        assertEquals(0, place("cat cyr", "1f622"))
+        // ... a letter left out ...
+        assertEquals(0, place("cat lck", "1f512"))
+        assertEquals(0, place("cat blb", "1f4a1"))
+        assertEquals(0, place("cat msk", "1f637"))
+        assertEquals(0, place("cat pg", "1f437"))
+        // ... or a letter twice.
+        assertEquals(0, place("cat joyy", "1f602"))
+        assertEquals(0, place("cat bbee", "1f41d"))
+        assertEquals(0, place("cat crry", "1f622"))
+        // ... or the key beside one of its letters, pressed along with it.
+        assertEquals(0, place("cat dogf", "1f436"))
+        assertEquals(0, place("cat joyu", "1f602"))
+        assertEquals(0, place("cat owlk", "1f989"))
+        // A name with a slip in more than one of its words is still the name.
+        assertEquals(0, place("cat herat eyrs", "1f60d"))
+        assertEquals(0, place("cat oepn muoth", "1f62e"))
+        assertEquals(0, place("cat stuxk out tingue", "1f61b"))
+        // A little word misspelt is the little word, and left out as it is: "wiht" is not a
+        // white cat, "witth" before another word is no witch.
+        assertEquals(0, place("cat wiht sunglasses", "1f60e"))
+        assertEquals(0, place("cat witth a crown", "1f451"))
+        assertEquals(0, place("cat holdng a balloon", "1f388"))
+        assertEquals(0, place("cat face wiht monocle", "1f9d0"))
+        assertEquals(0, place("cat frame wtih picture", "1f5bc-fe0f"))
+        // "wth" between other words is "with" with a letter left out; on its own it is said
+        // in astonishment.
+        assertEquals(0, place("cat face wth monocle", "1f9d0"))
+        assertEquals(0, place("cat wth", "1f632"))
+        // The last word may still be being typed, and no little word ends a search.
+        assertEquals(0, place("cat witth", "1fa84"))
+    }
+
     @Test fun theKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -746,7 +786,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 68)
+        assertTrue(expected.size >= 69)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

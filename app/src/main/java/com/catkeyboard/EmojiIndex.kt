@@ -209,7 +209,7 @@ class EmojiIndex private constructor(
      */
     fun search(query: String, limit: Int = 400): List<Combo> {
         if (cache.size > 2000) cache.clear()
-        val typed = query.split('+').map { side -> rejoined(spelled(words(side)).map { settle(it) }) }
+        val typed = query.split('+').map { side -> little(rejoined(spelled(words(side)).map { settle(it) })) }
             .filter { it.isNotEmpty() }
         if (typed.isEmpty()) return emptyList()
         // What the words describe, whatever stands between them: "cat + laughing on its side"
@@ -849,13 +849,33 @@ class EmojiIndex private constructor(
             }
             for ((v, q) in sounds) mend(v, q, alts)
         }
-        if (w.length == 3 && !known && !listed && !plain && !usual && w.all { it in 'a'..'z' } && !(last && starts(w))) {
-            // Three letters that no list has ("sry" is one that some do): a word of the index
-            // with one key beside the right one.
-            for (j in w.indices) {
-                for (c in BESIDE[w[j]] ?: "") {
-                    val v = w.substring(0, j) + c + w.substring(j + 1)
-                    if (v in lexiconSet) mend(v, SHORT_SLIP, alts)
+        if (w.length in 2..4 && !known && !listed && !plain && !usual && w.all { it in 'a'..'z' } && !(last && starts(w))) {
+            // A few letters that no list has ("sry" is one that some do): a short word of the
+            // index with one slip in it, which the search for misspellings above leaves alone
+            // because so many short words are one slip from each other.
+            val tries = ArrayList<String>()
+            if (w.length == 3) {
+                for (j in w.indices) { // one key beside the right one: "dpg"
+                    for (c in BESIDE[w[j]] ?: "") tries += w.substring(0, j) + c + w.substring(j + 1)
+                }
+                tries += "" + w[1] + w[0] + w[2] // two letters the wrong way round: "sda"
+                tries += "" + w[0] + w[2] + w[1]
+            }
+            if (w.length <= 3) { // a letter left out, not the first: "lck", "sd"
+                for (j in 1..(if (w.length == 3) 3 else 1)) {
+                    for (c in 'a'..'z') tries += w.substring(0, j) + c + w.substring(j)
+                }
+            }
+            for (v in tries) if (v in lexiconSet) mend(v, SHORT_SLIP, alts)
+            if (w.length == 4) {
+                for (j in 0..2) { // a letter twice: "saad"
+                    val v = w.removeRange(j, j + 1)
+                    if (w[j] == w[j + 1] && v in lexiconSet) mend(v, SHORT_TWICE, alts)
+                }
+                for (j in 0..3) { // two keys at once, the right one and the one beside it: "dogf"
+                    val v = w.removeRange(j, j + 1)
+                    val by = listOfNotNull(w.getOrNull(j - 1), w.getOrNull(j + 1))
+                    if (v in lexiconSet && by.any { w[j] in (BESIDE[it] ?: "") }) mend(v, SHORT_SLIP, alts)
                 }
             }
         }
@@ -1248,15 +1268,18 @@ class EmojiIndex private constructor(
         // The whole query names one emoji, e.g. "four leaf clover". A name misspelt is still
         // the name: "eyws" is the eyes emoji, as "eyes" is.
         val phrase = words.joinToString(" ")
-        val slip = mended(useful)
+        val slips = mended(useful)
         val whole = IntArray(names.size) {
             val key = nameKey[it]
-            val meant = if (slip != null && key.size == useful.size &&
-                key.indices.all { n -> n == slip.at || key[n] == useful[n] }
-            ) slip.meant[key[slip.at]] else null
+            var off = if (slips.isEmpty() || key.size != useful.size) -1 else 0
+            for (n in key.indices) {
+                if (off < 0 || key[n] == useful[n]) continue
+                val q = slips[n]?.get(key[n])
+                off = if (q == null) -1 else off + (100 - q) / 10
+            }
             when {
                 key == useful -> WHOLE_NAME
-                meant != null -> WHOLE_NAME - (100 - meant) / 10
+                off >= 0 -> WHOLE_NAME - off
                 useful.size > 1 && phrase in phrases[it] -> WHOLE_PHRASE
                 else -> 0
             }
@@ -1341,46 +1364,63 @@ class EmojiIndex private constructor(
         }
         // A name misspelt is still the name: "cat eyws" is cat + eyes, before every image that
         // has eyes.
-        if (slip == null) return
-        val wrong = useful[slip.at]
-        if (wrong !in rest) return
-        for ((v, q) in slip.meant) {
-            val said2 = said - wrong + v
-            val rest2 = rest.map { if (it == wrong) v else it }
-            val part2 = BooleanArray(names.size) { nameWords[it].isNotEmpty() && said2.containsAll(nameWords[it]) }
-            for (i in best.indices) {
-                val l = left[i]
-                val r = right[i]
-                if (!part2[l] || !part2[r] || mixed && l == r) continue
-                if (rest2.all { it in nameWords[l] || it in nameWords[r] }) best[i] = maxOf(best[i], WHOLE_PAIR - (100 - q) / 10)
+        val wrong = slips.mapKeys { useful[it.key] }
+        if (wrong.isEmpty() || !rest.containsAll(wrong.keys)) return
+        val allowed = said - wrong.keys + wrong.values.flatMap { it.keys }
+        val exact = rest.filter { it !in wrong }
+        val part2 = BooleanArray(names.size) { nameWords[it].isNotEmpty() && allowed.containsAll(nameWords[it]) }
+        for (i in best.indices) {
+            val l = left[i]
+            val r = right[i]
+            if (!part2[l] || !part2[r] || mixed && l == r) continue
+            if (!exact.all { it in nameWords[l] || it in nameWords[r] }) continue
+            var off = 0
+            for (meant in wrong.values) { // each misspelt word as the likeliest word of the two names
+                val q = meant.maxOfOrNull { (v, sure) -> if (v in nameWords[l] || v in nameWords[r]) sure else 0 } ?: 0
+                off = if (q == 0 || off < 0) -1 else off + (100 - q) / 10
             }
+            if (off >= 0) best[i] = maxOf(best[i], WHOLE_PAIR - off)
         }
     }
 
-    /** Where the one word of a search that is no word stands, and what it may have been. */
-    private class Slip(val at: Int, val meant: Map<String, Int>)
+    /**
+     * The words of [useful] that are no words, or one of several: where each stands, with the
+     * words of the index it may have been and how sure each is ("eyws" may be "eyes"). Empty
+     * if there is none, or the last is how a word of the index begins.
+     */
+    private fun mended(useful: List<String>): Map<Int, Map<String, Int>> {
+        val out = HashMap<Int, Map<String, Int>>()
+        for (n in useful.indices) {
+            val w = useful[n]
+            val last = n == useful.size - 1
+            if (EITHER in w) { // one of several words ("ba g" is "bag" or "bang"): each as if it had been typed
+                out[n] = w.split(EITHER).filter { it in lexiconSet }.associateWith { 100 }
+                continue
+            }
+            val found = alternatives(w, last)
+            if (found.known) continue
+            if (last && starts(w)) return emptyMap() // it may still be being typed: "smil"
+            val meant = HashMap<String, Int>()
+            for ((id, q) in found.alts) if (q >= MENDED && vocab[id] in lexiconSet) meant[vocab[id]] = q
+            out[n] = meant
+        }
+        return out
+    }
 
     /**
-     * The one word of [useful] that is no word or one of several, with the words of the index
-     * it may have been and how sure each is: "eyws" may be "eyes". Null if there is not just
-     * one such word, or it is how a word of the index begins.
+     * A little word misspelt is the little word: "cat wiht a hat" is "cat with a hat", and
+     * "wiht" is not a white cat or one that waits. Not the last word, which may still be being
+     * typed and which no little word is; not a word that some list has; and where the slip is
+     * one that many words are away from each other, not a word that may as well be one of
+     * the index ("wih" may be "win").
      */
-    private fun mended(useful: List<String>): Slip? {
-        var at = -1
-        for (n in useful.indices) {
-            if (EITHER !in useful[n] && alternatives(useful[n], n == useful.size - 1).known) continue
-            if (at >= 0) return null
-            at = n
-        }
-        if (at < 0) return null
-        // One of several words ("ba g" is "bag" or "bang"): each as if it had been typed.
-        if (EITHER in useful[at]) return Slip(at, useful[at].split(EITHER).filter { it in lexiconSet }.associateWith { 100 })
-        if (at == useful.size - 1 && starts(useful[at])) return null // it may still be being typed: "smil"
-        val meant = HashMap<String, Int>()
-        for ((id, q) in alternatives(useful[at], at == useful.size - 1).alts) {
-            if (q >= MENDED && vocab[id] in lexiconSet) meant[vocab[id]] = q
-        }
-        return Slip(at, meant)
+    private fun little(ws: List<String>): List<String> = ws.mapIndexed { n, w ->
+        if (n == ws.size - 1 || w.length < 3 || w in FILLER || !w.all { it in 'a'..'z' }) return@mapIndexed w
+        // Between other words: "with" with a letter left out, before it is "what the hell".
+        if (w == "wth" && n > 0) return@mapIndexed "with"
+        val (f, sure) = littleSlip(w) ?: return@mapIndexed w
+        val found = alternatives(w, false)
+        if (!found.known && (sure || (found.alts.values.maxOrNull() ?: 0) < LITTLE_UNLESS)) f else w
     }
 
     companion object {
@@ -1418,7 +1458,9 @@ class EmojiIndex private constructor(
         private const val TYPO1 = 55 // one slip
         private const val TYPO2 = 40 // two slips
         private const val NEXT_KEY = 5 // more for one slip onto the key beside the right one
-        private const val SHORT_SLIP = 50 // ... in a word of three letters, where only such a slip is mended
+        private const val SHORT_SLIP = 50 // ... in a word of two or three letters, where only certain slips are mended
+        private const val SHORT_TWICE = 55 // a letter twice in a word of three: "saad"
+        private const val LITTLE_UNLESS = 50 // a little word misspelt, unless it is this surely another word
         private const val MENDED = 50 // how sure a misspelt name has to be to count as the name
         private const val SOUND_NEAR = 50 // sounds the same and is spelt nearly the same
         private const val SOUND_FAR = 40 // sounds the same
@@ -1479,10 +1521,6 @@ class EmojiIndex private constructor(
         /** Letters that sound the same at the start of a word. */
         private val SOUNDS = mapOf('k' to "c", 'c' to "ks", 's' to "cz", 'z' to "s", 'j' to "g", 'g' to "j")
 
-        /**
-         * The words [w] would be if only its start went wrong: a key beside the right one, a
-         * letter that sounds the same, the first letter missed or doubled, the first two swapped.
-         */
         /** True if [b] is [a] with one letter typed on the key beside the right one. */
         private fun oneKeyOff(a: String, b: String): Boolean {
             if (a.length != b.length) return false
@@ -1490,6 +1528,34 @@ class EmojiIndex private constructor(
             return off.size == 1 && b[off[0]] in (BESIDE[a[off[0]]] ?: "")
         }
 
+        /**
+         * The little word that [w] is with one slip of the finger, and whether the slip is one
+         * that says so by itself: two letters the wrong way round ("wiht") or a letter twice
+         * ("witth"). Else a letter left out ("wih") or the key beside the right one ("wuth"),
+         * in a word of four letters or more. Null if it is none.
+         */
+        private fun littleSlip(w: String): Pair<String, Boolean>? {
+            var other: String? = null
+            for (f in LITTLE) {
+                if (w.length == f.length) {
+                    val off = w.indices.filter { w[it] != f[it] }
+                    if (off.size == 2 && off[1] == off[0] + 1 && w[off[0]] == f[off[1]] && w[off[1]] == f[off[0]]) {
+                        return f to true
+                    }
+                    if (off.size == 1 && f.length >= 4 && w[off[0]] in (BESIDE[f[off[0]]] ?: "")) other = other ?: f
+                } else if (w.length == f.length + 1) {
+                    if (f.indices.any { w[it] == w[it + 1] && w.removeRange(it, it + 1) == f }) return f to true
+                } else if (w.length == f.length - 1 && f.length >= 4) {
+                    if ((1 until f.length).any { f.removeRange(it, it + 1) == w }) other = other ?: f
+                }
+            }
+            return other?.let { it to false }
+        }
+
+        /**
+         * The words [w] would be if only its start went wrong: a key beside the right one, a
+         * letter that sounds the same, the first letter missed or doubled, the first two swapped.
+         */
         private fun firstSlips(w: String): List<String> {
             val rest = w.substring(1)
             val out = ArrayList<String>()
@@ -1544,6 +1610,9 @@ class EmojiIndex private constructor(
                 "kinda sorta quite basically literally actually probably looked seems seemed wore " +
                 "sticker where"
             ).split(' ').toSet()
+
+        /** The little words that are left out of a search: a misspelt one is one still. */
+        private val LITTLE = FILLER.filter { it.length >= 4 }.sorted() + listOf("the", "and", "you", "its")
 
         /** Words that begin what the image is not: "hat not cowboy", "smiling without teeth". */
         private val NOTS =

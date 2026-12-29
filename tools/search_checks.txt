@@ -8641,3 +8641,130 @@ cat inside toothyg rey jaws => shark
 cato n red eight sided sign => octagonal_sign
 white cubew ith dots cat face => game_die
 red lineg oing up grid => chart_with_upwards_trend
+
+## hasty = 104
+# Typed in haste: slips where earlier sections had none to show. No lines were written for
+# this: they are older lines that pass as written, with slips made by rule (which, and
+# where, from the line's number). First every 7th of "terse" and "names" with a slip in a
+# word of three or four letters: a letter left out, two letters the wrong way round, a
+# letter twice. Then every 11th of "names" with a slip in every word of four letters or
+# more. Then every 9th of "looks", "glimpse", "terse", "literal" and "vague" with a slip
+# in a little word ("with", "holding", "from"). Last every 6th of "terse" and "names" with
+# two keys pressed at once in a word of three letters, the right one and one beside it.
+# Over all such lines:
+#   a short word, of 342 each: a letter left out 231 before, 269 after; two letters the
+#     wrong way round 294, 316; a letter twice 307, 338; two keys at once 305, 335
+#   every word, of 534 short searches: 480 before, 499 after (first: 456, 476); of 724 long
+#     ones: 697, 703 (first: 587, 615)
+#   a little word, of 261: 257 before, 259 after (first: 217, 236)
+# Of the 108 here, 88 passed before and 104 pass now (first: 80, then 98). What is left is
+# the slip that leaves a word some list has ("sar", "fae", "do") or the start of one
+# ("clow").
+cat head wrong awy up => upside_down_face
+cat surgical mas => mask
+cat video gmae => space_invader
+cat valentine crd => love_letter
+cat travel abg => luggage
+cat pos it => linked_paperclips
+cat hhot spring => hotsprings
+cat kissing smiling eyyes => first: kissing_smiling_eyes
+cat hed shaking vertically => first: head_shaking_vertically
+cat stuck out tongue closed yees => first: stuck_out_tongue_closed_eyes
+cat shushing fac => first: shushing_face
+cat fcae with raised eyebrow => first: face_with_raised_eyebrow
+cat rrage => first: rage
+cat slightly frowning fce => first: slightly_frowning_face
+cat dotted line fae => first: dotted_line_face
+cat afce in clouds => first: face_in_clouds
+cat sneezing facce => first: sneezing_face
+cat ner face => first: nerd_face
+cat eeyes => first: eyes
+cat sar => first: star
+cat twwo hearts => first: two_hearts
+cat speaking hed in silhouette => first: speaking_head_in_silhouette
+cat rpay => first: pray
+cat mobile phone ooff => first: mobile_phone_off
+cat fre => first: free
+cat rck => first: rock
+cat sunrise ovre mountains => first: sunrise_over_mountains
+cat milky wway => first: milky_way
+cat do => first: dog
+cat fxo face => first: fox_face
+cat dvoe of peace => first: dove_of_peace
+cat fih cake => first: fish_cake
+cat mirror blal => first: mirror_ball
+cat ie skate => first: ice_skate
+cat chess panw => first: chess_pawn
+cat aart => first: art
+cat geem => first: gem
+cat lck => first: lock
+cat winnk => wink
+cat silghtly zmiling cace => slightly_smiling_face
+cat smrik => smirk
+cat yawwning facce => yawning_face
+cat rrage => rage
+cat codl wseat => cold_sweat
+cat dsappointed => disappointed
+cat sun sith fface => sun_with_face
+cat faace wiht had baandage => face_with_head_bandage
+cat aliien => alien
+cat idzzy => dizzy
+cat haerts => hearts
+cat boken hheart => broken_heart
+cat inndex pointig at the ivewer => index_pointing_at_the_viewer
+cat whiet ceck maark => white_check_mark
+cat roae => rose
+cat wwood => wood
+cat rani colud => rain_cloud
+cat uunicorn fface => unicorn_face
+cat hedggehog => hedgehog
+cat ifsh => fish
+cat cheries => cherries
+cat avvocado => avocado
+cat cupacke => cupcake
+cat tractr => tractor
+cat bwlloon => balloon
+cat absketball => basketball
+cat bxing gglove => boxing_glove
+cat mocrophone => microphone
+cat cmputer => computer
+cat rest ttube => test_tube
+cat boojs => books
+cat cystal bll => crystal_ball
+cat wtih stars for eyes => star_struck
+cat straight lines ror eyes => expressionless
+cat smiling holdin up both paws => hugging_face
+cat face shaped lkie a heart => hearts
+cat big white eyes lpoking left => eyes
+white card wtih cat outline => black_joker
+money wkth wings cat => money_with_wings
+green pine tree wwith cat hanging on top => evergreen_tree
+orange mountain witg cat ears smoke lava => volcano
+green cat wwith dark green shell walking => turtle
+cat wwith yellow banana peel over head => banana
+orange cat face wkth round holes smiling => cheese_wedge
+pink yellow truck wtih cat on side => truck
+cat hholding mic devil horns hand pink jacket => microphone
+cat blue jacket hloding silver wrench => hammer_and_wrench
+cat stars where eyes shold be => star_struck
+green cat leaves sprouting ffrom head => seedling
+white bird wit twig sitting on cats head => dove_of_peace
+cat holdding peeled orange segments => tangerine
+folded pastry wit paper slip cat => fortune_cookie
+cat splattered wwith paint => art
+pink tee wit cat => shirt
+red line ggoing up grid => chart_with_upwards_trend
+phone wit letters f f => mobile_phone_off
+cat valentine chocolate boxd => gift_heart
+cat chinese newq year => dragon
+cat vbet => stethoscope
+cat jkoy => first: joy
+cat stuck okut tongue => first: stuck_out_tongue
+cat hpot face => first: hot_face
+cat ijmp => first: imp
+cat sosx => first: sos
+cat yuin yang => first: yin_yang
+cat clow => first: cow
+cat fried eggh => first: fried_egg
+cat beverage bhox => first: beverage_box
+cat iuce skate => first: ice_skate

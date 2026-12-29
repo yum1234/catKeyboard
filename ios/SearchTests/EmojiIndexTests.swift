@@ -316,6 +316,46 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat sto", "1f6d1"), 1)
     }
 
+    func testTypedInHaste() {
+        // A short word with a slip in it. So many short words are one slip from each other
+        // that only what no list has is mended, and only by the likeliest slips: two letters
+        // the wrong way round ...
+        XCTAssertEqual(place("cat dgo", "1f436"), 0)
+        XCTAssertEqual(place("cat ocw", "1f42e"), 0)
+        XCTAssertEqual(place("cat olw", "1f989"), 0)
+        XCTAssertEqual(place("cat cyr", "1f622"), 0)
+        // ... a letter left out ...
+        XCTAssertEqual(place("cat lck", "1f512"), 0)
+        XCTAssertEqual(place("cat blb", "1f4a1"), 0)
+        XCTAssertEqual(place("cat msk", "1f637"), 0)
+        XCTAssertEqual(place("cat pg", "1f437"), 0)
+        // ... or a letter twice.
+        XCTAssertEqual(place("cat joyy", "1f602"), 0)
+        XCTAssertEqual(place("cat bbee", "1f41d"), 0)
+        XCTAssertEqual(place("cat crry", "1f622"), 0)
+        // ... or the key beside one of its letters, pressed along with it.
+        XCTAssertEqual(place("cat dogf", "1f436"), 0)
+        XCTAssertEqual(place("cat joyu", "1f602"), 0)
+        XCTAssertEqual(place("cat owlk", "1f989"), 0)
+        // A name with a slip in more than one of its words is still the name.
+        XCTAssertEqual(place("cat herat eyrs", "1f60d"), 0)
+        XCTAssertEqual(place("cat oepn muoth", "1f62e"), 0)
+        XCTAssertEqual(place("cat stuxk out tingue", "1f61b"), 0)
+        // A little word misspelt is the little word, and left out as it is: "wiht" is not a
+        // white cat, "witth" before another word is no witch.
+        XCTAssertEqual(place("cat wiht sunglasses", "1f60e"), 0)
+        XCTAssertEqual(place("cat witth a crown", "1f451"), 0)
+        XCTAssertEqual(place("cat holdng a balloon", "1f388"), 0)
+        XCTAssertEqual(place("cat face wiht monocle", "1f9d0"), 0)
+        XCTAssertEqual(place("cat frame wtih picture", "1f5bc-fe0f"), 0)
+        // "wth" between other words is "with" with a letter left out; on its own it is said
+        // in astonishment.
+        XCTAssertEqual(place("cat face wth monocle", "1f9d0"), 0)
+        XCTAssertEqual(place("cat wth", "1f632"), 0)
+        // The last word may still be being typed, and no little word ends a search.
+        XCTAssertEqual(place("cat witth", "1fa84"), 0)
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -775,7 +815,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 68)
+        XCTAssertGreaterThanOrEqual(expected.count, 69)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

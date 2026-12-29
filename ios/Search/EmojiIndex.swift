@@ -76,7 +76,9 @@ final class EmojiIndex {
         static let typo1 = 55 // one slip
         static let typo2 = 40 // two slips
         static let nextKey = 5 // more for one slip onto the key beside the right one
-        static let shortSlip = 50 // ... in a word of three letters, where only such a slip is mended
+        static let shortSlip = 50 // ... in a word of two or three letters, where only certain slips are mended
+        static let shortTwice = 55 // a letter twice in a word of three: "saad"
+        static let littleUnless = 50 // a little word misspelt, unless it is this surely another word
         static let mended = 50 // how sure a misspelt name has to be to count as the name
         static let soundNear = 50 // sounds the same and is spelt nearly the same
         static let soundFar = 40 // sounds the same
@@ -391,7 +393,7 @@ final class EmojiIndex {
         if cache.count > 2000 { cache.removeAll() }
         // By code point, as the Kotlin does: a "+" stays a "+" whatever mark follows it.
         let typed = query.unicodeScalars.split(separator: "+")
-            .map { rejoined(spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).map { settle($0) }) }
+            .map { little(rejoined(spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).map { settle($0) })) }
             .filter { !$0.isEmpty }
         if typed.isEmpty { return [] }
         // What the words describe, whatever stands between them: "cat + laughing on its side"
@@ -1099,17 +1101,52 @@ final class EmojiIndex {
             }
             for (v, q) in sounds { mend(v, q, &alts) }
         }
-        if bytes.count == 3 && !known && !listed && !plain && !usual && bytes.allSatisfy({ $0 >= 97 && $0 <= 122 })
-            && !(last && starts(w)) {
-            // Three letters that no list has ("sry" is one that some do): a word of the index
-            // with one key beside the right one.
+        if bytes.count >= 2 && bytes.count <= 4 && !known && !listed && !plain && !usual
+            && bytes.allSatisfy({ $0 >= 97 && $0 <= 122 }) && !(last && starts(w)) {
+            // A few letters that no list has ("sry" is one that some do): a short word of the
+            // index with one slip in it, which the search for misspellings above leaves alone
+            // because so many short words are one slip from each other.
             let letters = Array(w)
-            for j in letters.indices {
-                for c in EmojiIndex.beside[letters[j], default: ""] {
+            var tries: [String] = []
+            if letters.count == 3 {
+                for j in letters.indices { // one key beside the right one: "dpg"
+                    for c in EmojiIndex.beside[letters[j], default: ""] {
+                        var other = letters
+                        other[j] = c
+                        tries.append(String(other))
+                    }
+                }
+                tries.append(String([letters[1], letters[0], letters[2]])) // two the wrong way round: "sda"
+                tries.append(String([letters[0], letters[2], letters[1]]))
+            }
+            if letters.count <= 3 { // a letter left out, not the first: "lck", "sd"
+                for j in 1...(letters.count == 3 ? 3 : 1) {
+                    for c in "abcdefghijklmnopqrstuvwxyz" {
+                        var other = letters
+                        other.insert(c, at: j)
+                        tries.append(String(other))
+                    }
+                }
+            }
+            for v in tries where lexiconSet.contains(v) { mend(v, K.shortSlip, &alts) }
+            if letters.count == 4 {
+                for j in 0..<3 where letters[j] == letters[j + 1] { // a letter twice: "saad"
                     var other = letters
-                    other[j] = c
+                    other.remove(at: j)
                     let v = String(other)
-                    if lexiconSet.contains(v) { mend(v, K.shortSlip, &alts) }
+                    if lexiconSet.contains(v) { mend(v, K.shortTwice, &alts) }
+                }
+                for j in 0..<4 { // two keys at once, the right one and the one beside it: "dogf"
+                    var other = letters
+                    other.remove(at: j)
+                    let v = String(other)
+                    var by: [Character] = []
+                    if j > 0 { by.append(letters[j - 1]) }
+                    if j < 3 { by.append(letters[j + 1]) }
+                    if lexiconSet.contains(v)
+                        && by.contains(where: { EmojiIndex.beside[$0, default: ""].contains(letters[j]) }) {
+                        mend(v, K.shortSlip, &alts)
+                    }
                 }
             }
         }
@@ -1541,13 +1578,16 @@ final class EmojiIndex {
         // The whole query names one emoji, e.g. "four leaf clover". A name misspelt is still
         // the name: "eyws" is the eyes emoji, as "eyes" is.
         let phrase = words.joined(separator: " ")
-        let slip = mended(useful)
+        let slips = mended(useful)
         let whole: [Int] = names.indices.map { (i: Int) -> Int in
             let key = nameKey[i]
             if key == useful { return K.wholeName }
-            if let slip = slip, key.count == useful.count,
-               key.indices.allSatisfy({ $0 == slip.at || key[$0] == useful[$0] }), let q = slip.meant[key[slip.at]] {
-                return K.wholeName - (100 - q) / 10
+            if !slips.isEmpty && key.count == useful.count {
+                var off = 0
+                for n in key.indices where off >= 0 && key[n] != useful[n] {
+                    if let q = slips[n]?[key[n]] { off += (100 - q) / 10 } else { off = -1 }
+                }
+                if off >= 0 { return K.wholeName - off }
             }
             if useful.count > 1 && phrases[i].contains(phrase) { return K.wholePhrase }
             return 0
@@ -1631,46 +1671,76 @@ final class EmojiIndex {
         }
         // A name misspelt is still the name: "cat eyws" is cat + eyes, before every image that
         // has eyes.
-        guard let one = slip, rest.contains(useful[one.at]) else { return }
-        let wrong = useful[one.at]
-        for (v, q) in one.meant {
-            let said2 = said.subtracting([wrong]).union([v])
-            let rest2 = rest.subtracting([wrong]).union([v])
-            let part2 = nameWords.map { !$0.isEmpty && $0.isSubset(of: said2) }
-            for i in best.indices {
-                let l = left[i]
-                let r = right[i]
-                if !part2[l] || !part2[r] || mixed && l == r { continue }
-                if rest2.isSubset(of: nameWords[l].union(nameWords[r])) {
-                    best[i] = max(best[i], K.wholePair - (100 - q) / 10)
-                }
+        var wrong: [String: [String: Int]] = [:]
+        for (n, meant) in slips { wrong[useful[n]] = meant }
+        guard !wrong.isEmpty, wrong.keys.allSatisfy({ rest.contains($0) }) else { return }
+        let allowed = said.subtracting(wrong.keys).union(wrong.values.flatMap { $0.keys })
+        let exact = rest.subtracting(wrong.keys)
+        let part2 = nameWords.map { !$0.isEmpty && $0.isSubset(of: allowed) }
+        for i in best.indices {
+            let l = left[i]
+            let r = right[i]
+            if !part2[l] || !part2[r] || mixed && l == r { continue }
+            let both = nameWords[l].union(nameWords[r])
+            if !exact.isSubset(of: both) { continue }
+            var off = 0
+            for meant in wrong.values where off >= 0 { // each misspelt word as the likeliest word of the two names
+                var q = 0
+                for (v, sure) in meant where sure > q && both.contains(v) { q = sure }
+                off = q == 0 ? -1 : off + (100 - q) / 10
             }
+            if off >= 0 { best[i] = max(best[i], K.wholePair - off) }
         }
     }
 
-    /// The one word of `useful` that is no word or one of several: where it stands, and the
-    /// words of the index it may have been with how sure each is ("eyws" may be "eyes"). Nil if
-    /// there is not just one, or it is how a word of the index begins.
-    private func mended(_ useful: [String]) -> (at: Int, meant: [String: Int])? {
-        var at = -1
-        for n in useful.indices
-        where useful[n].contains(K.either) || !alternatives(useful[n], last: n == useful.count - 1).known {
-            if at >= 0 { return nil }
-            at = n
+    /// The words of `useful` that are no words, or one of several: where each stands, with the
+    /// words of the index it may have been and how sure each is ("eyws" may be "eyes"). Empty
+    /// if there is none, or the last is how a word of the index begins.
+    private func mended(_ useful: [String]) -> [Int: [String: Int]] {
+        var out: [Int: [String: Int]] = [:]
+        for n in useful.indices {
+            let w = useful[n]
+            let last = n == useful.count - 1
+            var meant: [String: Int] = [:]
+            if w.contains(K.either) {
+                // One of several words ("ba g" is "bag" or "bang"): each as if it had been typed.
+                for v in w.components(separatedBy: K.either) where lexiconSet.contains(v) { meant[v] = 100 }
+                out[n] = meant
+                continue
+            }
+            let found = alternatives(w, last: last)
+            if found.known { continue }
+            if last && starts(w) { return [:] } // it may still be being typed: "smil"
+            for (id, q) in found.alts where q >= K.mended {
+                let v = String(decoding: vocab[id], as: UTF8.self)
+                if lexiconSet.contains(v) { meant[v] = q }
+            }
+            out[n] = meant
         }
-        if at < 0 { return nil }
-        var meant: [String: Int] = [:]
-        if useful[at].contains(K.either) {
-            // One of several words ("ba g" is "bag" or "bang"): each as if it had been typed.
-            for v in useful[at].components(separatedBy: K.either) where lexiconSet.contains(v) { meant[v] = 100 }
-            return (at, meant)
+        return out
+    }
+
+    /// A little word misspelt is the little word: "cat wiht a hat" is "cat with a hat", and
+    /// "wiht" is not a white cat or one that waits. Not the last word, which may still be being
+    /// typed and which no little word is; not a word that some list has; and where the slip is
+    /// one that many words are away from each other, not a word that may as well be one of
+    /// the index ("wih" may be "win").
+    private func little(_ ws: [String]) -> [String] {
+        var out = ws
+        for (n, w) in ws.enumerated() where n < ws.count - 1 {
+            let bytes = Array(w.utf8)
+            if bytes.count < 3 || EmojiIndex.filler.contains(w) || !bytes.allSatisfy({ $0 >= 97 && $0 <= 122 }) {
+                continue
+            }
+            if w == "wth" && n > 0 {
+                out[n] = "with" // between other words: "with" with a letter left out, before it is "what the hell"
+                continue
+            }
+            guard let slip = EmojiIndex.littleSlip(bytes) else { continue }
+            let found = alternatives(w, last: false)
+            if !found.known && (slip.sure || (found.alts.values.max() ?? 0) < K.littleUnless) { out[n] = slip.word }
         }
-        if at == useful.count - 1 && starts(useful[at]) { return nil } // it may still be being typed: "smil"
-        for (id, q) in alternatives(useful[at], last: at == useful.count - 1).alts where q >= K.mended {
-            let v = String(decoding: vocab[id], as: UTF8.self)
-            if lexiconSet.contains(v) { meant[v] = q }
-        }
-        return (at, meant)
+        return out
     }
 
     // MARK: - Words
@@ -1825,6 +1895,41 @@ final class EmojiIndex {
         if x.count != y.count { return false }
         let off = x.indices.filter { x[$0] != y[$0] }
         return off.count == 1 && beside[x[off[0]], default: ""].contains(y[off[0]])
+    }
+
+    /// The little words that are left out of a search: a misspelt one is one still.
+    private static let littleWords: [String] = filler.filter { $0.utf8.count >= 4 }.sorted() + ["the", "and", "you", "its"]
+
+    /// The little word that `w` is with one slip of the finger, and whether the slip is one that
+    /// says so by itself: two letters the wrong way round ("wiht") or a letter twice ("witth").
+    /// Else a letter left out ("wih") or the key beside the right one ("wuth"), in a word of
+    /// four letters or more. Nil if it is none.
+    private static func littleSlip(_ w: [UInt8]) -> (word: String, sure: Bool)? {
+        func without(_ a: [UInt8], _ k: Int) -> [UInt8] {
+            var b = a
+            b.remove(at: k)
+            return b
+        }
+        var other: String?
+        for word in littleWords {
+            let f = Array(word.utf8)
+            if w.count == f.count {
+                let off = w.indices.filter { w[$0] != f[$0] }
+                if off.count == 2 && off[1] == off[0] + 1 && w[off[0]] == f[off[1]] && w[off[1]] == f[off[0]] {
+                    return (word, true)
+                }
+                if off.count == 1 && f.count >= 4 && other == nil {
+                    let keys = beside[Character(UnicodeScalar(f[off[0]])), default: ""]
+                    if keys.utf8.contains(w[off[0]]) { other = word }
+                }
+            } else if w.count == f.count + 1 {
+                if f.indices.contains(where: { w[$0] == w[$0 + 1] && without(w, $0) == f }) { return (word, true) }
+            } else if w.count == f.count - 1 && f.count >= 4 && other == nil {
+                if (1..<f.count).contains(where: { without(f, $0) == w }) { other = word }
+            }
+        }
+        if let other = other { return (other, false) }
+        return nil
     }
 
     /// The words `w` would be if only its start went wrong: a key beside the right one, a letter

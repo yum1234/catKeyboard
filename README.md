@@ -77,6 +77,10 @@ description of what it looks like, so these all work:
   word before lost its last letter: `caworried`, `cat wearinsunglasses`, `cat smilinwith halo`
 - the space bar a keystroke too soon or too late: `ca tworried`, `cat wit hhearts for eyes`,
   `cats mile`, `catw orried`
+- a short word typed in haste: `cat dgo`, `cat lck`, `cat joyy`, `cat dogf` (two letters
+  the wrong way round, a letter left out, a letter twice, two keys at once), and a little
+  word too: `cat wiht sunglasses`, `cat witth a crown`. A name is still the name with a
+  slip in each of its words: `cat herat eyrs`, `cat oepn muoth`
 - the key beside the right one: `cat dpg`, `cat pjg`, `cat nask`, `cat whape`. A name
   misspelt is still the name: `cat eyws` is the cat made with the eyes emoji, as `cat eyes`
   is, before every cat that has eyes
@@ -549,5 +553,43 @@ none of 7,000 older searches is read differently, and 2 of their 54,000 beginnin
 ("cats un", on the way to "cats under", is "cat sun" for one keystroke). No older check is
 lost, and the 1,803 real misspellings find what they found, 1,211. What is left is two
 words that stay two words: "cats nail" is a nail, not a snail.
+
+Typing in haste was measured next, with slips made by rule in searches that pass as
+written, and three holes showed; `hasty` has a sample. The first was short words. A slip
+in a word of five letters or more was nearly always mended (93 to 100 of 100, where it
+left no word), but so many short words are one slip from each other that in a word of
+three letters only the key beside the right one was tried. Now what no list has is also
+tried as a short word of the index with two letters the wrong way round ("dgo"), a letter
+left out ("lck", "pg"), a letter twice ("joyy") or two keys pressed at once, the right
+one and one beside it ("dogf"). Of 342 short searches with such a slip in a word of three
+to five letters: a letter left out, 231 found their image and 269 do now; two the wrong
+way round, 294 and 316; a letter twice, 307 and 338; two keys at once, 305 and 335. Where
+the slip left no word that is 171 to 207 of 242, 289 to 311 of 320, 298 to 329 of 330
+and 297 to 327 of 331, and in words of three letters, where nearly all of the change is,
+24 to 37 of 51, 21 to 41 of 47, 23 to 53 of 53 and 23 to 53 of 55; what is left is the
+slip that makes another word ("fog" for "frog"). The second hole was a name
+with a slip in more than one word: one misspelt word of a name was read as the name, two
+were not, and "cat oepn muoth" was 12th. With a slip in every word of four letters or
+more, 480 of 534 short searches found their image and 499 do now (first: 456, then 476,
+against 521 typed right); long descriptions, which say enough to survive it, 697 and 703
+of 724 (first: 587, then 615). The third was the little words. "with" and "holding" are
+left out of a search, but "wiht" was read as white, wait or what, "witth" as a witch and
+"wearng" as weary. A little word with a slip is now the little word: always if two
+letters are the wrong way round or one is twice, and for a letter left out or the key
+beside only if it is not as surely a word of the index ("wih" may be "win"); never the
+last word, which may still be being typed. "wth" between other words is "with". Of 261
+searches with such a slip 257 found their image and 259 do, and it is first for 236
+where it was for 217 (243 typed right). Of 37,700 real misspellings the rule takes 148
+for a little word, 122 of them rightly and 13 where a word of the index was meant
+("lik" was "lick"). What all three cost was looked for in the 7,448 other searches of the
+check file, which the new rules should leave alone: they read about thirty differently,
+nearly all of them slips of another kind, the first ten images change for eight, and the
+wanted image moves in two (one a place sooner, one two places later). Of their 64,857
+half-typed beginnings a few hundred read differently for a keystroke or two; leaving out
+those that are slips themselves, three leave the first screen for one keystroke, each a
+string of letters on the way to one that some list has ("cat sr" before "cat sry"), and
+none comes onto it. No older check was lost, the 1,803 real misspellings find 1,211 as
+before, the same ones, and of 1,470 half-typed names 1,356 are on the first screen as
+before.
 
 The images are Google's artwork; this project has no license to redistribute them.
