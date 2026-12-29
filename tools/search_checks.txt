@@ -1627,7 +1627,7 @@ cat fortune teller => crystal_ball
 cat ancient greece => amphora
 cat keyhole => lock
 
-## fresh2 = 283
+## fresh2 = 282
 # A second batch, written after associations.txt: harder words, sayings and names. 174
 # passed before word vectors (nearby.txt), 199 after, 206 with the dictionary's phrases and
 # 210 with group words (kinds.txt): up to there no word was added anywhere to make a line
@@ -4163,7 +4163,7 @@ cat lots of colours => rainbow, art
 cat many colours => rainbow, art
 cat all the colours => rainbow, art
 
-## dialect = 105
+## dialect = 104
 # Everyday words from Britain and America for the same thing: "petrol" and "gasoline",
 # "trainers" and "sneakers", "ladybird", "cuppa", "quid". Written before looking: 97 of
 # these 105 passed on the first run. Five that missed ("dosh", "mate", "chuffed", "uni",
@@ -4492,7 +4492,7 @@ cat floating => balloon, parachute, ghost, flying_saucer
 cat flying => rocket, airplane, money_with_wings, dove_of_peace, bat, flying_saucer, boom
 cat upside down => upside_down_face
 
-## scenes = 117
+## scenes = 116
 # What the cat is doing or has been through: "cat that just woke up", "cat seeing a ghost",
 # "cat taking a photo", "cat skydiving". Written before looking: 105 of these 117 passed on
 # the first run. Four of the misses were a verb that says little ("seeing", "saying",
@@ -6647,7 +6647,7 @@ cat thing your genes are made of => dna
 cat thing that turns in a machine => gear
 cat thing that needs charging => low_battery, battery, iphone
 
-## cues = 139
+## cues = 138
 # The short form of it, as typed on a small keyboard: "cat blast off", "cat wags its tail".
 # 122 of 139 at first.
 cat keeps time on your wrist => watch
@@ -7046,7 +7046,7 @@ cat how i feel on monday morning => weary, tired_face, face_with_bags_under_eyes
 cat how i feel when its payday => money_mouth_face, partying_face, star_struck, money_with_wings
 cat pov you just woke up from a nap => sleepy, dizzy_face, yawning_face, confused, woozy_face, tired_face, face_with_bags_under_eyes, sleeping
 
-## when3 = 90
+## when3 = 89
 # Written after both: 43 of 90 before any of it, 44 after. A list of what happens to people
 # finds what is on the list and little else. Its misses were written in as well: the
 # cat's own day (the vacuum, the bath, the empty bowl), chores, phones, school, presents.
@@ -7141,7 +7141,7 @@ cat when a bee lands on you => bee, fearful, scream, cold_sweat, anguished
 cat when you walk through a spider web => scream, spider, fearful, nauseated_face, anguished, confounded
 cat when it thunders => fearful, lightning, scream, anguished, cold_sweat, rain_cloud
 
-## when4 = 32
+## when4 = 33
 # Written last and left as it scored, to keep one honest measure of a moment nobody listed:
 # 31 of 80 before the sayings, 32 after. To be read as "a search that tells what happened
 # finds a fitting face about four times in ten, unless it is one of the few hundred moments
@@ -7812,10 +7812,12 @@ cat the hole thing => 100
 cat grate job => +1, 100, trophy, first_place_medal
 cat bawling => sob
 
-## meant = 46
+## meant = 47
 # The other side of it: such a word used for what it means ("cat in mourning", "cat knew
 # it", "cat pause"), which is how it is nearly always used. 46 of 60 before the table and
 # 46 after; the misses have other causes (a past tense the search does not know as one).
+# 47 once it knew them (tools/forms.txt): "the road ahead" is found, and "flew away" has its
+# image fourth, as "fly away" has.
 cat in mourning => sob, cry, pensive, disappointed, wilted_flower, broken_heart
 cat mourning a loss => sob, cry, pensive, disappointed, wilted_flower, broken_heart
 cat flew away => bird, airplane, butterfly, flying_saucer, parachute
@@ -7876,3 +7878,94 @@ cat pray => pray
 cat hole => hole
 cat peace => dove_of_peace, yin_yang
 cat piece => jigsaw
+
+## irregular = 71
+# A form of a word that no ending gives away: "ate", "slept", "mice", "saddest". The apps
+# knew "eats" and "eating" for "eat", and nothing of "ate". 88 lines were written before
+# looking, each beside the same search with the plain word ("cat slept all day", "cat sleep
+# all day"), and 60 found their image. Fourteen do not find it with the plain word either
+# ("cat fall over", "cat draw"), which says nothing about forms, and are left out. Of the 74
+# here, 58 passed before the table of forms (tools/forms.txt) and 71 with it. The misses:
+# "has eaten" has its image fourth, as "eat" has; "written" and "grown" are left to be words
+# of their own, as every form is that is met describing something (a "grown" cat is no
+# seedling), and that rule costs these two.
+# Five older checks were lost to the table and two gained. A word now leads to all the forms
+# of what it leads to, and some of those lead astray: "soccer" is "foot", and so the paw
+# prints called "feet"; "sworn" is "swear", which is also to curse; "forget" finds the image
+# that says "forgot" and its neighbours fill the first places; "eating" finds the shark that
+# has "eaten" a cat, level with the plate it pushes to fourth; "worn" is a little like
+# "eaten", and so "eat".
+cat has eaten => yum, drooling_face, knife_fork_plate
+cat drank too much => woozy_face, beverage_box
+cat slept all day => sleeping, sleepy
+cat overslept => sleeping, alarm_clock, sleepy
+cat woke up => yawning_face, sun_with_face, alarm_clock
+cat has woken => yawning_face, sun_with_face, alarm_clock
+cat ran away => athletic_shoe, racehorse
+cat fell asleep => sleeping, sleepy
+cat swam => fish, shark, ocean
+cat has swum => fish, shark, ocean
+cat threw up => nauseated_face, face_vomiting
+cat won => trophy, first_place_medal, crown
+cat bought it => gift, money_with_wings, package
+cat paid => money_with_wings, money_mouth_face, package
+cat hid => face_with_peeking_eye, see_no_evil
+cat froze => cold_face, ice_cube, snowman_without_snow
+cat blew a kiss => kissing_heart
+cat shook its head => head_shaking_vertically
+cat knew it => nerd_face, bulb, smirk
+cat wrote it down => pencil2, lower_left_crayon
+cat grew => seedling
+cat fought => boxing_glove, rage, boom
+cat wept => cry, sob
+cat spoke => speech_balloon, speaking_head_in_silhouette
+cat has spoken => speech_balloon, speaking_head_in_silhouette
+cat burnt => fire, hot_face
+cat was fed => knife_fork_plate, poultry_leg, yum
+cat swore => face_with_symbols_on_mouth, rage
+cat stank => nauseated_face, hankey
+cat shone => sun_with_face, star, star2
+cat dreamt => sleeping, face_in_clouds
+cat taught => mortar_board, books, nerd_face
+cat sped off => rocket, racehorse
+cat has written => pencil2, lower_left_crayon
+cat has grown => seedling
+cat went to bed => sleeping, sleepy
+cat felt it => smiling_face_with_3_hearts, pleading_face, face_holding_back_tears
+cat with mice => mouse, mouse_trap
+cat and geese => goose
+cat and wolves => wolf
+cat and knives => knife_fork_plate
+cat and cacti => cactus
+cat and octopi => octopus
+cat and snowmen => snowman_without_snow
+cat and firemen => rotating_light, fire
+cat and policemen => rotating_light
+cat with dice => game_die
+cat saddest => cry, sob, pensive
+cat sadder => cry, sob, pensive
+cat happiest => smile, grinning, blush
+cat happier => smile, grinning, blush
+cat angriest => rage, angry, triumph
+cat angrier => rage, angry, triumph
+cat sleepiest => sleeping, sleepy, yawning_face
+cat sleepier => sleeping, sleepy, yawning_face
+cat hungrier => drooling_face, yum, knife_fork_plate
+cat hungriest => drooling_face, yum, knife_fork_plate
+cat coldest => cold_face, snowman_without_snow, ice_cube
+cat hottest => hot_face, fire, sun_with_face
+cat hotter => hot_face, fire, sun_with_face
+cat fastest => rocket, racehorse
+cat slowest => turtle, snail, sloth
+cat richest => money_mouth_face, money_with_wings
+cat smartest => nerd_face, bulb, mortar_board
+cat sickest => face_with_thermometer, nauseated_face, mask
+cat grumpiest => unamused, rage, angry
+cat quietest => shushing_face, zipper_mouth_face, no_mouth
+cat coolest => sunglasses, cold_face
+cat weirdest => zany_face, alien, clown_face
+cat laziest => sloth, sleeping, yawning_face
+cat cleanest => bubbles, star2
+cat brightest => sun_with_face, bulb, star
+cat luckiest => slot_machine, star, game_die
+cat sweetest => cupcake, candy

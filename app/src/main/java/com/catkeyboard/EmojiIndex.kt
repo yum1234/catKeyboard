@@ -37,6 +37,7 @@ class EmojiIndex private constructor(
     groups: List<List<String>>, // tools/synonyms.txt
     private val related: ByteArray, // sorted "word:same;kind of;looser;definition;goes with;images;said the same\n"
     private val alike: Array<IntArray>, // per description: the descriptions of the images most like it
+    private val formOf: Map<String, List<String>>, // "ate" -> eat: forms that no ending gives away
 ) {
     private class Term(val word: String, val alts: HashMap<Int, Int>, var small: Boolean = false)
     private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean, val small: Boolean)
@@ -134,10 +135,10 @@ class EmojiIndex private constructor(
         }
 
         val forms = HashMap<String, ArrayList<Int>>()
-        for ((i, w) in vocab.withIndex()) for ((k, q) in keys(w)) forms.getOrPut(k) { ArrayList() }.apply { add(i); add(q) }
+        for ((i, w) in vocab.withIndex()) for ((k, q) in keysOf(w)) forms.getOrPut(k) { ArrayList() }.apply { add(i); add(q) }
         for ((k, list) in forms) byKey[k] = list.toIntArray()
         val same = HashMap<String, HashSet<String>>()
-        for (g in groups) for (w in g) for ((k, q) in keys(w)) {
+        for (g in groups) for (w in g) for ((k, q) in keysOf(w)) {
             if (q >= STEM) same.getOrPut(k) { HashSet() }.addAll(g.filter { it != w })
         }
         synonyms.putAll(same)
@@ -295,7 +296,7 @@ class EmojiIndex private constructor(
 
     /** True for a word that the index or a list has, in some form. */
     private fun own(w: String) =
-        family(w, 100, HashMap()) || keys(w).any { it.value >= STEM && relatedTo(it.key) != null }
+        family(w, 100, HashMap()) || keysOf(w).any { it.value >= STEM && relatedTo(it.key) != null }
 
     /** True if [w] is how a word of the index begins: it may still be being typed. */
     private fun starts(w: String): Boolean {
@@ -339,6 +340,17 @@ class EmojiIndex private constructor(
         }
     }
 
+    /**
+     * [keys], and the words that [w] is a form of in a way no ending gives away: "ate" is
+     * "eat" as surely as "eats" is, and "mice" are "mouse".
+     */
+    private fun keysOf(w: String): Map<String, Int> {
+        val whole = formOf[w] ?: return keys(w)
+        val out = LinkedHashMap(keys(w))
+        for (v in whole) for (k in listOf(v, american(v))) if ((out[k] ?: 0) < STEM) out[k] = STEM
+        return out
+    }
+
     /** Adds the words that are forms of [w], and of words meaning the same. False if there are none. */
     private fun family(w: String, quality: Int, alts: HashMap<Int, Int>): Boolean {
         var found = false
@@ -349,11 +361,11 @@ class EmojiIndex private constructor(
             }
             found = true
         }
-        for ((k, q) in keys(w)) {
+        for ((k, q) in keysOf(w)) {
             byKey[k]?.let { add(it, q, quality) }
             if (q < STEM) continue
             for (other in synonyms[k] ?: continue) {
-                for ((k2, q2) in keys(other)) byKey[k2]?.let { add(it, q2, quality * SYNONYM / 100) }
+                for ((k2, q2) in keysOf(other)) byKey[k2]?.let { add(it, q2, quality * SYNONYM / 100) }
             }
         }
         return found
@@ -539,7 +551,7 @@ class EmojiIndex private constructor(
         var listed = false // some list has the word, if only the word vectors
         var small = false // said about no image: "now", "honestly"
         var plain = false // a common word, so not another word misspelt: "less" is not "legs"
-        val forms = keys(w).entries.filter { it.value >= STEM }
+        val forms = keysOf(w).entries.filter { it.value >= STEM }
             .sortedWith(compareBy({ -it.value }, { american(it.key) != it.key }, { it.key }))
         for ((k, q) in forms) {
             val entry = relatedTo(k) ?: continue
@@ -962,7 +974,7 @@ class EmojiIndex private constructor(
 
     /** A word, then the words it may be a form of: "blowing" -> blowing, blow, blowe. */
     private fun endings(w: String): List<Pair<String, Int>> = listOf(w to 100) +
-        keys(w).entries.filter { it.key != w && it.value >= STEM }
+        keysOf(w).entries.filter { it.key != w && it.value >= STEM }
             .sortedWith(compareBy({ -it.value }, { it.key })).map { it.key to it.value }
 
     /** How well each emoji fits a term (0 to 80), and how well each description does (0 to 100). */
@@ -1465,7 +1477,7 @@ class EmojiIndex private constructor(
         }
 
         fun load(input: InputStream): EmojiIndex = DataInputStream(input.buffered()).use { d ->
-            check(d.readInt() == 0x434B4236) { "Not a catKeyboard index" } // "CKB6"
+            check(d.readInt() == 0x434B4237) { "Not a catKeyboard index" } // "CKB7"
             val dates = Array(d.readUnsignedShort()) { d.readUTF() }
             val count = d.readUnsignedShort()
             val codes = ArrayList<String>(count)
@@ -1489,9 +1501,15 @@ class EmojiIndex private constructor(
             val groups = List(d.readUnsignedShort()) { words(d.readUTF()) }
             val related = ByteArray(d.readInt()).also { d.readFully(it) }
             val alike = Array(captionRows.size) { IntArray(d.readUnsignedByte()) { d.readUnsignedShort() } }
+            // One line for each form that no ending gives away: the form, then what it is a form of.
+            val formOf = HashMap<String, List<String>>()
+            for (line in String(ByteArray(d.readInt()).also { d.readFully(it) }, Charsets.US_ASCII).lineSequence()) {
+                val parts = line.split(' ')
+                if (parts.size > 1) formOf[parts[0]] = parts.drop(1)
+            }
             EmojiIndex(
                 dates, codes.toTypedArray(), names.toTypedArray(), keywords, left, right, date,
-                captionRows, captionTexts, groups, related, alike,
+                captionRows, captionTexts, groups, related, alike, formOf,
             )
         }
     }

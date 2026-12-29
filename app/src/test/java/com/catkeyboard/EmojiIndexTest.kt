@@ -174,6 +174,28 @@ class EmojiIndexTest {
         assertTrue(place("cat knew it", "1f60f") in 0..2)
     }
 
+    @Test fun aFormThatNoEndingGivesAway() {
+        // "Ate" is "eat" as surely as "eats" is, and "mice" are "mouse": forms.txt has the
+        // forms that follow no rule, and the "-er" and "-est" of a describing word.
+        assertEquals(0, place("cat won", "1f3c6"))
+        assertEquals(0, place("cat slept all day", "1f634"))
+        assertEquals(0, place("cat went to bed", "1f634"))
+        assertEquals(0, place("cat found it", "1f50e"))
+        assertEquals(0, place("cat froze", "1f976"))
+        assertEquals(0, place("cat with mice", "1f42d"))
+        assertEquals(0, place("cat and geese", "1fabf"))
+        assertEquals(0, place("cat and cacti", "1f335"))
+        assertEquals(0, place("cat slowest", "1f422"))
+        assertEquals(0, place("cat coldest", "1f976"))
+        // A form that says what state a thing is in is left to mean that: dying is not the
+        // die of a game, nor "lit" a light, nor "gone" to go, nor "best" merely good.
+        assertEquals(0, place("cat dying", "1f923"))
+        assertFalse(place("cat dying", "1f3b2") in 0..9)
+        assertTrue(place("cat lit", "1f525") in 0..2)
+        assertTrue(place("cat gone", "1fae5") in 0..2)
+        assertTrue(place("cat best", "1f947") in 0..2)
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -578,7 +600,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 62)
+        assertTrue(expected.size >= 63)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

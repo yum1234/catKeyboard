@@ -191,6 +191,28 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue((0...2).contains(place("cat knew it", "1f60f")))
     }
 
+    func testAFormThatNoEndingGivesAway() {
+        // "Ate" is "eat" as surely as "eats" is, and "mice" are "mouse": forms.txt has the
+        // forms that follow no rule, and the "-er" and "-est" of a describing word.
+        XCTAssertEqual(place("cat won", "1f3c6"), 0)
+        XCTAssertEqual(place("cat slept all day", "1f634"), 0)
+        XCTAssertEqual(place("cat went to bed", "1f634"), 0)
+        XCTAssertEqual(place("cat found it", "1f50e"), 0)
+        XCTAssertEqual(place("cat froze", "1f976"), 0)
+        XCTAssertEqual(place("cat with mice", "1f42d"), 0)
+        XCTAssertEqual(place("cat and geese", "1fabf"), 0)
+        XCTAssertEqual(place("cat and cacti", "1f335"), 0)
+        XCTAssertEqual(place("cat slowest", "1f422"), 0)
+        XCTAssertEqual(place("cat coldest", "1f976"), 0)
+        // A form that says what state a thing is in is left to mean that: dying is not the
+        // die of a game, nor "lit" a light, nor "gone" to go, nor "best" merely good.
+        XCTAssertEqual(place("cat dying", "1f923"), 0)
+        XCTAssertFalse((0...9).contains(place("cat dying", "1f3b2")))
+        XCTAssertTrue((0...2).contains(place("cat lit", "1f525")))
+        XCTAssertTrue((0...2).contains(place("cat gone", "1fae5")))
+        XCTAssertTrue((0...2).contains(place("cat best", "1f947")))
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -607,7 +629,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 62)
+        XCTAssertGreaterThanOrEqual(expected.count, 63)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

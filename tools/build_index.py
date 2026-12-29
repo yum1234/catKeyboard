@@ -6,7 +6,7 @@ The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings ar
 + ASCII). The last part, which images are like which, is worked out here from the other
 files. Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
 associations.txt, facts.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt, common.txt,
-opposites.txt and homophones.txt from this folder.
+opposites.txt, homophones.txt and forms.txt from this folder.
 """
 import itertools
 import json
@@ -35,6 +35,7 @@ ALIKE = 1  # the vectors' closest words go with the "kind of" words
 COMMON_WORDS = Path(__file__).with_name("common.txt")
 HOMOPHONES = Path(__file__).with_name("homophones.txt")
 OPPOSITES = Path(__file__).with_name("opposites.txt")
+FORMS = Path(__file__).with_name("forms.txt")
 LIKE = 30  # how many images are listed as like each described image, for "show similar"
 # What makes two described images alike, and how much each counts: being of a kind (a group of
 # kinds.txt, or the group Unicode puts the emoji in), then the words they share.
@@ -124,7 +125,7 @@ rows = sorted(combos.values())
 dates = sorted({r[2] for r in rows})
 date_index = {d: i for i, d in enumerate(dates)}
 
-out = bytearray(b"CKB6")
+out = bytearray(b"CKB7")
 out += struct.pack(">H", len(dates)) + b"".join(text(d) for d in dates)
 out += struct.pack(">H", len(emojis))
 for e in emojis:
@@ -542,9 +543,17 @@ for i in captions:
                    spot[j]) for j in captions if j != i)[:LIKE]
     near = [k for score, k in near if score < 0]
     out += bytes([len(near)]) + struct.pack(f">{len(near)}H", *near)
+
+# Forms of a word that no ending gives away (forms.txt: "ate" is "eat", "mice" are "mouse",
+# "saddest" is "sad"), one to a line: the form, then the words it is a form of. The apps take
+# such a form as they take "eats" and "eating".
+forms = [line.replace(":", "") for line in (FORMS.read_text(encoding="utf-8").splitlines() if FORMS.exists() else ())
+         if line and not line.startswith("#")]
+blob = "".join(line + "\n" for line in forms).encode("ascii")
+out += struct.pack(">I", len(blob)) + blob
 OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(facts)} with facts, {len(groups)} synonym groups, "
       f"{sayings} sayings ({skipped} more left out: one word that a description already has), "
       f"{len(small)} of small talk, {opposites} opposites, {plain} plain words, {len(sounds)} said like another and {misheard} sayings with one, "
-      f"{len(related)} related words and phrases, {len(out) / 1024:.0f} KB")
+      f"{len(related)} related words and phrases, {len(forms)} forms, {len(out) / 1024:.0f} KB")

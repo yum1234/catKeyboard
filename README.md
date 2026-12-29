@@ -72,6 +72,9 @@ description of what it looks like, so these all work:
 - the wrong one of two words that sound the same: `cat good mourning`, `cat peak a boo`,
   `cat bare with me`, `cat heart brake`, `cat waist basket`. A word that means something
   itself still means that first: `cat in mourning` is the crying cat
+- a form of a word that follows no rule: `cat slept all day`, `cat went to bed`,
+  `cat found it`, `cat with mice`, `cat froze`, `cat saddest`. A form that says what state
+  something is in still means that: `cat gone` is not `cat go`, nor `cat dying` a die
 - the way you would say it: `the one with the blue halo`, `cat kinda looked sad`,
   `show me the angry one`, `cat obviously blushing lol`, `cat sleepy right now`. Small talk is
   left out when something else describes the image; alone it means what it always did, so
@@ -196,6 +199,11 @@ Everything the search knows is in text files in `tools/`:
   [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), whose licence is in
   `app/src/main/assets/CMUDICT-LICENSE.txt`. Each saying is also packed with one word
   swapped for a common word that sounds like it (1,800 more)
+- `forms.txt`: 3,800 forms of a word that no ending gives away ("ate: eat", "mice: mouse",
+  "saddest: sad"), which the search takes as it takes "eats" and "eating". Written by
+  `word_forms.py` from WordNet's lists of such forms and its counts of how often each word
+  was met in each sense. A form that is as often a word of its own ("left", "ground"), or
+  that is met describing something ("gone", "broken", "best"), is left out
 - `common.txt`: 15,700 common English words, so that one the other lists have nothing for
   ("less", "using", "mainly") is known to be a word and not a misspelling of one. Written by
   `common_words.py` from the word order of the GloVe vectors, which are in the public
@@ -208,11 +216,11 @@ images have counts for most. Thirty are listed for each described image.
 
 After editing, download [metadata.json](https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/app/metadata.json)
 (about 100 MB) and run `python tools/build_index.py metadata.json`. If you added words that
-are new to the index, also run `wordnet_related.py` and `vector_related.py` (each says at
-the top where to get its data) and then `build_index.py` again, so those lists can point
-at the new words.
+are new to the index, also run `wordnet_related.py`, `vector_related.py` and
+`word_forms.py` (each says at the top where to get its data) and then `build_index.py`
+again, so those lists can point at the new words.
 
-`tools/search_checks.txt` holds about 7,400 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 7,500 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -396,5 +404,17 @@ the NEW sign and `cat pause` paws, 2 of 60 searches where the word typed is the 
 (`meant`), and words are meant as typed far more often than not. So a word that means
 anything itself means that first, and the 20 left are mostly that: "soar throat" is about
 flying.
+A form of a word that no ending gives away ("ate", "slept", "mice", "saddest") found its
+image 60 times in 88 when first written, each line beside the same search with the plain
+word. Fourteen do not find it with the plain word either; of the 74 left, 58 passed
+(`irregular`), and 71 with a table of such forms. Of 239 pairs of a form and its word
+("flew" and "fly"), the word's first image was among the form's first three for 139 before
+and 204 after. Taking every form for its word did more harm than good, though: "best"
+became merely good and lost its medal, "gone" became "go" and a traffic light, "dying" the
+die of a game, "lit" a lamp. So a form that is met describing something is left to mean
+what it says, which costs "has written" and "has grown". Five older checks were lost and
+two gained, since a word now leads to every form of what it leads to: "soccer" to "foot"
+and so to the paw prints called "feet", "sworn" to "swear" and so to cursing. The 1,803
+real misspellings are found as often as before (1,212).
 
 The images are Google's artwork; this project has no license to redistribute them.

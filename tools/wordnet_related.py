@@ -61,8 +61,8 @@ after over under again further once here there when where why how all few own sa
 def read_index(path):
     """Vocabulary of the search: emoji names and keywords, caption words, synonym words."""
     b = path.read_bytes()
-    if b[:4] != b"CKB6":
-        sys.exit("kitchen.bin is not a CKB6 index: run build_index.py first")
+    if b[:4] != b"CKB7":
+        sys.exit("kitchen.bin is not a CKB7 index: run build_index.py first")
     pos = 4
 
     def u16():

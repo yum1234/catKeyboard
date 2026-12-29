@@ -121,6 +121,7 @@ final class EmojiIndex {
     private let captionRows: [Int] // rows that have their own description
     private let related: [UInt8] // sorted "word:same;kind of;looser;definition;goes with;images;said the same\n"
     private let alike: [[Int]] // per description: the descriptions of the images most like it
+    private let formOf: [String: [String]] // "ate" -> eat: forms that no ending gives away
 
     private let nameKey: [[String]]
     private let nameWords: [Set<String>]
@@ -185,7 +186,7 @@ final class EmojiIndex {
 
     init(data: Data) throws {
         var r = Reader(bytes: [UInt8](data))
-        guard r.u32() == 0x434B_4236 else { throw BadIndex() } // "CKB6"
+        guard r.u32() == 0x434B_4237 else { throw BadIndex() } // "CKB7"
         let dateCount = r.u16()
         dates = (0..<dateCount).map { _ in r.string() }
         let emojiCount = r.u16()
@@ -220,6 +221,14 @@ final class EmojiIndex {
             alike.append(near)
         }
         self.alike = alike
+        // One line for each form that no ending gives away: the form, then what it is a form of.
+        var formOf: [String: [String]] = [:]
+        let formsCount = r.u32()
+        for line in String(decoding: r.take(formsCount), as: UTF8.self).split(separator: "\n") {
+            let parts = line.split(separator: " ").map(String.init)
+            if parts.count > 1 { formOf[parts[0]] = Array(parts.dropFirst()) }
+        }
+        self.formOf = formOf
         if r.short { throw BadIndex() } // the file ends before what it says it has
 
         let nameKey = names.map { EmojiIndex.words($0).filter { !EmojiIndex.filler.contains($0) } }
@@ -268,7 +277,7 @@ final class EmojiIndex {
 
         var forms: [String: [Int]] = [:]
         for (i, w) in vocab.enumerated() {
-            for (k, q) in EmojiIndex.keys(w) {
+            for (k, q) in EmojiIndex.keys(w, formOf) {
                 forms[k, default: []].append(i)
                 forms[k, default: []].append(q)
             }
@@ -277,7 +286,7 @@ final class EmojiIndex {
         var same: [String: Set<String>] = [:]
         for group in groups {
             for w in group {
-                for (k, q) in EmojiIndex.keys(w) where q >= K.stem {
+                for (k, q) in EmojiIndex.keys(w, formOf) where q >= K.stem {
                     same[k, default: []].formUnion(group.filter { $0 != w })
                 }
             }
@@ -436,7 +445,7 @@ final class EmojiIndex {
     private func own(_ w: String) -> Bool {
         var none: [Int: Int] = [:]
         if family(w, 100, &none) { return true }
-        return EmojiIndex.keys(w).contains { $0.value >= K.stem && relatedTo($0.key) != nil }
+        return keysOf(w).contains { $0.value >= K.stem && relatedTo($0.key) != nil }
     }
 
     /// True if `w` is how a word of the index begins: it may still be being typed.
@@ -497,7 +506,7 @@ final class EmojiIndex {
     @discardableResult
     private func family(_ w: String, _ quality: Int, _ alts: inout [Int: Int]) -> Bool {
         var found = false
-        for (k, q) in EmojiIndex.keys(w) {
+        for (k, q) in keysOf(w) {
             if let list = byKey[k] {
                 add(list, q, quality, &alts)
                 found = true
@@ -505,7 +514,7 @@ final class EmojiIndex {
             if q < K.stem { continue }
             guard let others = synonyms[k] else { continue }
             for other in others {
-                for (k2, q2) in EmojiIndex.keys(other) {
+                for (k2, q2) in keysOf(other) {
                     if let list = byKey[k2] {
                         add(list, q2, quality * K.synonym / 100, &alts)
                         found = true
@@ -751,7 +760,7 @@ final class EmojiIndex {
         var listed = false // some list has the word, if only the word vectors
         var small = false // said about no image: "now", "honestly"
         var plain = false // a common word, so not another word misspelt: "less" is not "legs"
-        let forms = EmojiIndex.keys(w).filter { $0.value >= K.stem }.sorted { a, b in
+        let forms = keysOf(w).filter { $0.value >= K.stem }.sorted { a, b in
             if a.value != b.value { return a.value > b.value }
             let ownA = EmojiIndex.american(a.key) == a.key
             let ownB = EmojiIndex.american(b.key) == b.key
@@ -1205,7 +1214,7 @@ final class EmojiIndex {
     /// A word, then the words it may be a form of: "blowing" -> blowing, blow, blowe.
     private func endings(_ w: String) -> [(word: String, quality: Int)] {
         var out: [(word: String, quality: Int)] = [(word: w, quality: 100)]
-        let forms = EmojiIndex.keys(w).sorted { a, b in
+        let forms = keysOf(w).sorted { a, b in
             a.value != b.value ? a.value > b.value : a.key < b.key
         }
         for form in forms where form.key != w && form.value >= K.stem {
@@ -1633,6 +1642,18 @@ final class EmojiIndex {
         }
         return out
     }
+
+    /// `keys`, and the words that `w` is a form of in a way no ending gives away: "ate" is
+    /// "eat" as surely as "eats" is, and "mice" are "mouse".
+    private static func keys(_ w: String, _ formOf: [String: [String]]) -> [String: Int] {
+        var out = keys(w)
+        for v in formOf[w] ?? [] {
+            for k in [v, american(v)] where out[k, default: 0] < K.stem { out[k] = K.stem }
+        }
+        return out
+    }
+
+    private func keysOf(_ w: String) -> [String: Int] { EmojiIndex.keys(w, formOf) }
 
     private static let ourEndings: Set<String> = ["", "s", "ed", "ing", "ful", "ite", "ites", "y", "less"]
     private static let iseEndings: Set<String> = ["e", "ed", "es", "ing", "er", "ers", "ation", "ations"]
