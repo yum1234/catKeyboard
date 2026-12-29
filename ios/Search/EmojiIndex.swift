@@ -33,6 +33,8 @@ final class EmojiIndex {
         let word: String
         var alts: [Int: Int]
         var small = false
+        /// Doubt said last that is an image too: it counts a little, as a word of position does.
+        var slight = false
     }
 
     private struct Alternatives {
@@ -61,6 +63,7 @@ final class EmojiIndex {
         static let heardKnown = 22 // ... when it means something itself: after all that it means
         static let next = 90 // how well each of those fits, as a percentage of the one before
         static let smallTalk = "-" // in front of the images of a saying that is said about no image
+        static let lastTalk = "--" // ... of one that is said about no image when it is said last
         static let opposite = "!" // in their place: the saying means what the opposite words listed mean
         static let plainWord = ["+"] // what a common word means the same as, if no list has it
         static let usualWord = "*" // leads what a common word means the same as, if a list has it
@@ -918,11 +921,12 @@ final class EmojiIndex {
 
     /// Adds the images a saying means, which come best first: each fits a little less than
     /// the one before ("very angry" is the red face first), unless "=" in front of it says
-    /// that it fits as well. A "-" in front of them all marks small talk, and is no image.
+    /// that it fits as well. A "-" in front of them all marks small talk, and is no image;
+    /// nor is "--", which marks doubt that is small talk when it is said last.
     private func addImages(_ images: [String], _ quality: Int, _ alts: inout [Int: Int]) {
         var fit = quality
         var first = true
-        for image in images where image != K.smallTalk {
+        for image in images where image != K.smallTalk && image != K.lastTalk {
             let tied = image.hasPrefix("=")
             if !first && !tied { fit = fit * K.next / 100 }
             first = false
@@ -1219,6 +1223,11 @@ final class EmojiIndex {
     /// The query as terms to look for; also splits "icecream" and joins "sun glasses". The
     /// words of small talk that were left out are added to `leftOut`.
     private func terms(_ words: [String], leftOut: inout Set<String>) -> [Term] {
+        var idle: Set<String> = []
+        return terms(words, leftOut: &leftOut, idle: &idle)
+    }
+
+    private func terms(_ words: [String], leftOut: inout Set<String>, idle: inout Set<String>) -> [Term] {
         let useful = EmojiIndex.useful(words)
         var out: [Term] = []
         var typed: [String] = [] // the word as typed that each term came from
@@ -1281,6 +1290,7 @@ final class EmojiIndex {
         var taken = [Bool](repeating: false, count: words.count)
         var spoken: Set<String> = [] // every word of the small talk, the filler ones too
         var claimed: Set<String> = [] // the words of sayings that mean something: the "x" of "x eyes"
+        var doubted: Set<String> = [] // the words of doubt said last that is an image as well
         for f in found {
             let places = f.at..<(f.at + f.size)
             if places.contains(where: { taken[$0] }) { continue }
@@ -1300,9 +1310,17 @@ final class EmojiIndex {
             }
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
-            let talk = images.first == K.smallTalk
+            let means = images.contains { $0 != K.smallTalk && $0 != K.lastTalk && $0 != K.opposite }
+            // Doubt said last ("cat with a hat i forget") is about the search. If it is an
+            // image too (the forgetful face), it counts a little, as a word of position does:
+            // "cat arms out dont know" is still the shrug. Anywhere else it is the
+            // description: "cat i forgot my keys".
+            let saidLast = images.first == K.lastTalk
+                && words[(f.at + f.size)...].allSatisfy { EmojiIndex.filler.contains($0) }
+            let doubt = saidLast && means
+            let talk = images.first == K.smallTalk || (saidLast && !means)
             if talk { spoken.formUnion(span) } else { claimed.formUnion(span) }
-            let means = images.contains { $0 != K.smallTalk && $0 != K.opposite }
+            if doubt { doubted.formUnion(span) }
             // "not awake", "doesnt care": what its words mean on their own is what is not meant.
             let denied = !alts.isEmpty && (span[0] == "not" || EmojiIndex.begunAs[span[0]] != nil
                 || (EmojiIndex.spelt[span[0]] != nil && span[1] == "not"))
@@ -1347,6 +1365,7 @@ final class EmojiIndex {
                 let key = span.joined(separator: "_")
                 out.append(Term(word: key, alts: alts, small: talk))
                 typed.append(key)
+                if doubt { doubted.insert(key) }
             }
         }
         // Between two names, a word for the mixing says nothing more: "cat x dog" is cat + dog.
@@ -1355,11 +1374,20 @@ final class EmojiIndex {
         for (n, w) in words.enumerated() where EmojiIndex.same.contains(w) || EmojiIndex.standsIn(words, n) {
             leftOut.insert(w)
         }
+        // The little words that no saying has say no more than "with" does: "cat holding a
+        // crown", "cat on a cloud" and "cat crown or something" name both halves of an image.
+        for w in words where EmojiIndex.filler.contains(w) && !claimed.contains(w) { idle.insert(w) }
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
-        if out.contains(where: { !$0.small && !EmojiIndex.cats.contains($0.word) && !EmojiIndex.weak.contains($0.word) }) {
+        let described = out.indices.contains { (k: Int) -> Bool in
+            !out[k].small && !EmojiIndex.cats.contains(out[k].word) && !EmojiIndex.weak.contains(out[k].word)
+                && !doubted.contains(typed[k])
+        }
+        if described {
             leftOut.formUnion(spoken)
+            leftOut.formUnion(doubted)
             for k in out.indices where out[k].small { leftOut.insert(typed[k]) }
+            for k in out.indices where doubted.contains(typed[k]) { out[k].slight = true }
             out.removeAll { $0.small }
         }
         return out
@@ -1626,22 +1654,23 @@ final class EmojiIndex {
     private func scoreDescription(_ words: [String], _ best: inout [Int]) -> [Int]? {
         let useful = EmojiIndex.useful(words)
         var leftOut: Set<String> = []
-        let terms = self.terms(words, leftOut: &leftOut)
+        var idle: Set<String> = []
+        let terms = self.terms(words, leftOut: &leftOut, idle: &idle)
         let scores = terms.map { termScores($0.alts) }
         // "Cat dressed as a martian": how the cat came to be the thing says little when the
         // thing is said too, so the alien comes before every cat in a costume.
         let asIf = EmojiIndex.asIf(words)
         let told = terms.contains { (t: Term) -> Bool in
-            !t.small && !EmojiIndex.cats.contains(t.word) && !EmojiIndex.weak.contains(t.word)
+            !t.small && !t.slight && !EmojiIndex.cats.contains(t.word) && !EmojiIndex.weak.contains(t.word)
                 && !asIf.contains(t.word) && !EmojiIndex.asIfGlue.contains(t.word)
         }
         let faint: Set<String> = told ? asIf : []
-        let weights = terms.map { faint.contains($0.word) ? 1 : weight($0) }
+        let weights = terms.map { $0.slight || faint.contains($0.word) ? 1 : weight($0) }
         let total = weights.reduce(0, +)
         // Words like "on" and "behind" help the order but an image need not have them, and
         // nor need it have a colour, which is easily misremembered.
         let loose = terms.map {
-            EmojiIndex.weak.contains($0.word) || EmojiIndex.hues.contains($0.word) || faint.contains($0.word)
+            $0.slight || EmojiIndex.weak.contains($0.word) || EmojiIndex.hues.contains($0.word) || faint.contains($0.word)
         }
         let strongCount = loose.filter { !$0 }.count
         let need = strongCount == 0 ? terms.count : strongCount
@@ -1733,6 +1762,7 @@ final class EmojiIndex {
         // crown" is cat + crown, but "cat on the house" is not cat + house.
         let said = Set(words.filter { !EmojiIndex.glue.contains($0) })
         let rest = said.subtracting(leftOut) // small talk may be there too: "cat crown i think"
+        let named = rest.subtracting(idle) // ... and little words: "cat holding a crown"
         let part = nameWords.map { !$0.isEmpty && $0.isSubset(of: said) }
         // A word for mixing with one name only is a word like any other: "cat half".
         let mixed = said.contains { EmojiIndex.mixing.contains($0) && leftOut.contains($0) }
@@ -1740,7 +1770,7 @@ final class EmojiIndex {
             let l = left[i]
             let r = right[i]
             if mixed && l == r { continue }
-            if part[l] && part[r] && rest.isSubset(of: nameWords[l].union(nameWords[r])) {
+            if part[l] && part[r] && named.isSubset(of: nameWords[l].union(nameWords[r])) {
                 best[i] = max(best[i], K.wholePair)
             }
         }
@@ -1748,7 +1778,7 @@ final class EmojiIndex {
             // "cat dressed as a ghost" is cat + ghost, whether or not it looks dressed up. A
             // name may have a little word of its own: "face in clouds".
             let around = rest.subtracting(asIf)
-            let thing = around.subtracting(EmojiIndex.asIfGlue)
+            let thing = around.subtracting(EmojiIndex.asIfGlue).subtracting(idle)
             let part3 = nameWords.map { $0.isSubset(of: around) && !$0.isDisjoint(with: thing) }
             for i in best.indices {
                 let l = left[i]
@@ -1766,7 +1796,7 @@ final class EmojiIndex {
         for (n, meant) in slips { wrong[useful[n]] = meant }
         guard !wrong.isEmpty, wrong.keys.allSatisfy({ rest.contains($0) }) else { return catAlone }
         let allowed = said.subtracting(wrong.keys).union(wrong.values.flatMap { $0.keys })
-        let exact = rest.subtracting(wrong.keys)
+        let exact = rest.subtracting(wrong.keys).subtracting(idle)
         let part2 = nameWords.map { !$0.isEmpty && $0.isSubset(of: allowed) }
         for i in best.indices {
             let l = left[i]

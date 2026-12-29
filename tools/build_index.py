@@ -318,9 +318,14 @@ for said, _, targets in lines:
 # Small talk: a line that points at "-" lists what is said about no image ("right now", "i
 # think"). The apps leave those out of a search when something else in it describes the image.
 small = {"_".join(split(saying)) for said, _, targets in lines if targets.split() == ["-"] for saying in each(said)}
-lines = [line for line in lines if line[2].split() != ["-"]]
+# Doubt said last: a line that points at "--" lists what is said about no image only at the
+# end of a search ("cat with a hat i forget"); anywhere else it is the description, if it
+# means an image on another line ("cat i forgot my keys").
+said_last = {"_".join(split(saying)) for said, _, targets in lines if targets.split() == ["--"] for saying in each(said)}
+said_last -= small
+lines = [line for line in lines if line[2].split() not in (["-"], ["--"])]
 # Each saying is also there as the other person says it, unless that is a saying already.
-written_sayings = small | {"_".join(split(saying)) for said, _, _ in lines for saying in each(said)}
+written_sayings = small | said_last | {"_".join(split(saying)) for said, _, _ in lines for saying in each(said)}
 
 
 def every(said):
@@ -412,9 +417,10 @@ for key, found in places.items():
         words.append(("=" if place == last else "") + word)
         last = place
     related[key][5] = " ".join(words)
-for key in small - {""}:  # "-" goes in front of the images, if the saying also means some
-    tiers = related.setdefault(key, [""] * 6)
-    tiers[5] = f"- {tiers[5]}".strip()
+for mark, keys in (("-", small), ("--", said_last)):  # in front of the images, if the saying also means some
+    for key in keys - {""}:
+        tiers = related.setdefault(key, [""] * 6)
+        tiers[5] = f"{mark} {tiers[5]}".strip()
 common = {word for line in (COMMON_WORDS.read_text(encoding="utf-8").splitlines() if COMMON_WORDS.exists() else ())
           if not line.startswith("#") for word in line.split()}
 # What "not" in front of a word means. A saying may say so ("not smiling"), and then "not smile"

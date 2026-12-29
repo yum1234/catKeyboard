@@ -59,6 +59,13 @@ description of what it looks like, so these all work:
   `cat sleeping on a cloud`, `cat sleeping with a dog`, `cat riding a tornado`,
   `cat stuck in a box` show the cat made with that thing and the cats that are doing
   that, and no image without a cat in it
+- the words that only join the cat to the thing: `cat holding a crown`, `cat has a crown`,
+  `cat on a cloud` show what `cat crown` and `cat cloud` show, the crown and the cloud first
+- not being sure, said any way: `cat with a hat or something similar`,
+  `pretty sure it was a cat with a hat`, `i dont remember exactly but cat with a hat`,
+  `cat with a hat if i remember right`, `um cat with a hat i forget what its called`,
+  `wait no cat with a hat` all show what `cat with a hat` shows. Said alone the doubt is
+  still an image: `cat i forget` is the thinking cat, `cat not sure` the shrug
 - what the keys cannot type (they are a to z, space and "+"): `cat s o s`, `cat u f o`,
   `cat z z z`, `cat number three`, `cat x mas`, `cat six pack`, `cat question mark`
 - a word that ends in "-less" or "-ful": `cat speechless`, `cat clueless`, `cat heartless`,
@@ -700,5 +707,55 @@ before: "champange" is lost, since "cat champagne" now shows the cats with bubbl
 the bottle with paw prints that the misspelling still shows first, and "bellefull" is
 gained. Of 1,470 half-typed names 1,356 are found, as before. Searches that do not say
 "cat" are not touched.
+
+**Not being sure.** A search for something half remembered says so: "cat with a hat or
+something", "i think it was", "if i remember right", "um", "wait no". Those words are
+about the search and not the image, but each was read as a description: "cat with a hat
+i dont remember exactly" showed three thinking cats before any hat, and "wait no cat
+with a hat" clocks and a stop sign. They are now small talk, as "please" and "right now"
+already were: left out when something else in the search describes the image. That is
+2,600 more wordings, from a few dozen lines of `sayings.txt`. Doubt that is an
+image when said alone ("cat i forget" is the thinking cat, "cat not sure" the shrug) is
+on a line of its own, marked `--`: it is small talk only when it is said last, so
+"cat i forgot my keys" is still about the keys; and said last it counts a little and is
+not needed, so that "cat arms out dont know" is still the shrug first. To measure it, one
+search was taken from every 40th line of the check file (179 of them; the image wanted is
+on the first screen for 177 and first for 149) and said in 40 wordings, four times over.
+The first 40 wordings were written before the list: the image was on the first screen for
+6,961 of the 7,160 and first for 5,311, and is for 7,059 and 5,911 (the plain searches:
+7,080 and 5,960); the 22 that still lose it are all "not exactly ... but close". The
+second 40 were written before the list too, but the list was written knowing them: 6,730
+and 4,054 before, 7,080 and 5,963 now. The fair measure is the other two sets, each
+written after the list was closed and tried once before anything was added for it: on
+the third the image was first for 4,593 before, 5,153 on that first run, and 5,803 once
+its wordings were listed; on the fourth (pauses, corrections, requests, where it was
+seen) for 4,329, then 4,534, and 5,846 now. So the list does what it lists, and a
+wording it lacks is helped by an eighth to two fifths of what it loses. What is still
+read wrongly: "one of those" (the number one), "to my recollection", a bare "right" at
+the end. "need", "want" and "well" were tried as small talk and taken out again: "cat
+when you need a favor" is the pleading face, and "cat well d" is on its way to "well
+done".
+
+**The little words between two names.** "cat crown" names both halves of an image, and
+that image comes first. "cat holding a crown" did not count as that, since "holding" is
+neither name: the crown was third, and for "cat on a cloud" the cloud was fourth. Words
+that the search already treats as saying nothing by themselves (holding, has, wearing,
+on, in, or, something, i, it, was) no longer stop a search from being the two names,
+unless a saying claims them: "cat on fire" is still the cat in flames and "cat on the
+house" the FREE sign. On the 2,680 "cat doing something with a thing" searches of the
+last round the image is first for 1,673 where it was for 1,638, sooner for 35 and later
+for none. Over every search of the check file the two changes together lose no check and
+gain none; of 1,803 real misspellings 1,209 are found and of 1,470 half-typed names
+1,356, both as before, and the sayings typed one, two or three letters short are found
+as often as before (233 of 269 for one letter). Of the 7,847 searches the check file had,
+the first ten are no longer the same for 11: the image wanted comes sooner for four and
+later for three, of which one is on a first screen, "cat hands up dont know", where the
+shrug is third and was first, since "dont know" said last now counts only a little.
+While a search is being typed (every eighth of 71,481 beginnings) the first ten are the
+same for 8,757 of 8,935; outside the new check lines the image comes later for 44, for
+39 of them by one place: a search that so far is "cat" and little words ("cat when
+they") now has the plain cat first, as "cat" has. Four leave the first screen, two of
+them by that one place and two because "er" and "um" are for one keystroke no longer the
+beginning of "erupting" and "umbrella".
 
 The images are Google's artwork; this project has no license to redistribute them.

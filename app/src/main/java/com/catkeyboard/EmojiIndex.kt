@@ -40,7 +40,10 @@ class EmojiIndex private constructor(
     private val formOf: Map<String, List<String>>, // "ate" -> eat: forms that no ending gives away
     private val madeFrom: Map<String, List<String>>, // "judgment" -> judge: words made from a word of the index
 ) {
-    private class Term(val word: String, val alts: HashMap<Int, Int>, var small: Boolean = false)
+    private class Term(val word: String, val alts: HashMap<Int, Int>, var small: Boolean = false) {
+        /** Doubt said last that is an image too: it counts a little, as a word of position does. */
+        var slight = false
+    }
     private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean, val small: Boolean)
 
     private val nameKey = names.map { n -> words(n).filter { it !in FILLER } }
@@ -706,13 +709,14 @@ class EmojiIndex private constructor(
     /**
      * Adds the images a saying means, which come best first: each fits a little less than
      * the one before ("very angry" is the red face first), unless "=" in front of it says
-     * that it fits as well. A "-" in front of them all marks small talk, and is no image.
+     * that it fits as well. A "-" in front of them all marks small talk, and is no image;
+     * nor is "--", which marks doubt that is small talk when it is said last.
      */
     private fun addImages(images: List<String>, quality: Int, alts: HashMap<Int, Int>) {
         var fit = quality
         var first = true
         for (image in images) {
-            if (image == SMALL_TALK) continue
+            if (image == SMALL_TALK || image == LAST_TALK) continue
             if (!first && !image.startsWith("=")) fit = fit * NEXT / 100
             first = false
             family(image.removePrefix("="), fit, alts)
@@ -937,7 +941,11 @@ class EmojiIndex private constructor(
      * The query as terms to look for; also splits "icecream" and joins "sun glasses". The
      * words of small talk that were left out are added to [leftOut].
      */
-    private fun terms(words: List<String>, leftOut: MutableSet<String>? = null): List<Term> {
+    private fun terms(
+        words: List<String>,
+        leftOut: MutableSet<String>? = null,
+        idle: MutableSet<String>? = null,
+    ): List<Term> {
         val useful = useful(words)
         val out = ArrayList<Term>()
         val typed = ArrayList<String>() // the word as typed that each term came from
@@ -988,6 +996,7 @@ class EmojiIndex private constructor(
         val taken = BooleanArray(words.size)
         val spoken = HashSet<String>() // every word of the small talk, the filler ones too
         val claimed = HashSet<String>() // the words of sayings that mean something: the "x" of "x eyes"
+        val doubted = HashSet<String>() // the words of doubt said last that is an image as well
         for (f in found) {
             val places = f.at until f.at + f.size
             if (places.any { taken[it] }) continue
@@ -1006,9 +1015,17 @@ class EmojiIndex private constructor(
             }
             // A saying that means certain images: those fit each of its words fully, and
             // images that only fit the words as they stand fit them less.
-            val talk = images.firstOrNull() == SMALL_TALK
+            val means = images.any { it != SMALL_TALK && it != LAST_TALK && it != OPPOSITE }
+            // Doubt said last ("cat with a hat i forget") is about the search. If it is an
+            // image too (the forgetful face), it counts a little, as a word of position does:
+            // "cat arms out dont know" is still the shrug. Anywhere else it is the
+            // description: "cat i forgot my keys".
+            val saidLast = images.firstOrNull() == LAST_TALK &&
+                (f.at + f.size until words.size).all { words[it] in FILLER }
+            val doubt = saidLast && means
+            val talk = images.firstOrNull() == SMALL_TALK || saidLast && !means
             if (talk) spoken += span else claimed += span
-            val means = images.any { it != SMALL_TALK && it != OPPOSITE }
+            if (doubt) doubted += span
             // "not awake", "doesnt care": what its words mean on their own is what is not meant.
             val denied = alts.isNotEmpty() &&
                 (span[0] == "not" || span[0] in BEGUN_AS || (span[0] in SPELT && span[1] == "not"))
@@ -1051,6 +1068,7 @@ class EmojiIndex private constructor(
                 val key = span.joinToString("_")
                 out += Term(key, alts, talk)
                 typed += key
+                if (doubt) doubted += key
             }
         }
         // Between two names, a word for the mixing says nothing more: "cat x dog" is cat + dog.
@@ -1060,13 +1078,21 @@ class EmojiIndex private constructor(
                 if (w in MIXING && w !in claimed || w in SAME || standsIn(words, n)) leftOut += w
             }
         }
+        // The little words that no saying has say no more than "with" does: "cat holding a
+        // crown", "cat on a cloud" and "cat crown or something" name both halves of an image.
+        if (idle != null) for (w in words) if (w in FILLER && w !in claimed) idle += w
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
-        if (out.any { !it.small && it.word !in CATS && it.word !in WEAK }) {
+        val described = out.indices.any { k ->
+            !out[k].small && out[k].word !in CATS && out[k].word !in WEAK && typed[k] !in doubted
+        }
+        if (described) {
             if (leftOut != null) {
                 leftOut += spoken
+                leftOut += doubted
                 for ((k, t) in out.withIndex()) if (t.small) leftOut += typed[k]
             }
+            for ((k, t) in out.withIndex()) if (typed[k] in doubted) t.slight = true
             out.removeAll { it.small }
         }
         return out
@@ -1308,18 +1334,21 @@ class EmojiIndex private constructor(
     private fun scoreDescription(words: List<String>, best: IntArray): IntArray? {
         val useful = useful(words)
         val leftOut = HashSet<String>()
-        val terms = terms(words, leftOut)
+        val idle = HashSet<String>()
+        val terms = terms(words, leftOut, idle)
         val scores = terms.map { termScores(it.alts) }
         // "Cat dressed as a martian": how the cat came to be the thing says little when the
         // thing is said too, so the alien comes before every cat in a costume.
         val asIf = asIf(words)
-        val told = terms.any { !it.small && it.word !in CATS && it.word !in WEAK && it.word !in asIf && it.word !in AS_IF_GLUE }
+        val told = terms.any {
+            !it.small && !it.slight && it.word !in CATS && it.word !in WEAK && it.word !in asIf && it.word !in AS_IF_GLUE
+        }
         val faint = if (told) asIf else emptySet()
-        val weights = IntArray(terms.size) { if (terms[it].word in faint) 1 else weight(terms[it]) }
+        val weights = IntArray(terms.size) { if (terms[it].slight || terms[it].word in faint) 1 else weight(terms[it]) }
         val total = weights.sum()
         // Words like "on" and "behind" help the order but an image need not have them, and
         // nor need it have a colour, which is easily misremembered.
-        val loose = BooleanArray(terms.size) { terms[it].word.let { w -> w in WEAK || w in HUES || w in faint } }
+        val loose = BooleanArray(terms.size) { terms[it].slight || terms[it].word.let { w -> w in WEAK || w in HUES || w in faint } }
         val need = loose.count { !it }.let { if (it == 0) terms.size else it }
         val counted = BooleanArray(terms.size) { !loose[it] || need == terms.size }
         // The whole query names one emoji, e.g. "four leaf clover". A name misspelt is still
@@ -1419,7 +1448,7 @@ class EmojiIndex private constructor(
             val l = left[i]
             val r = right[i]
             if (mixed && l == r) continue
-            if (part[l] && part[r] && rest.all { it in nameWords[l] || it in nameWords[r] }) {
+            if (part[l] && part[r] && rest.all { it in idle || it in nameWords[l] || it in nameWords[r] }) {
                 best[i] = maxOf(best[i], WHOLE_PAIR)
             }
         }
@@ -1427,7 +1456,7 @@ class EmojiIndex private constructor(
             // "cat dressed as a ghost" is cat + ghost, whether or not it looks dressed up. A
             // name may have a little word of its own: "face in clouds".
             val around = rest.filter { it !in asIf }.toSet()
-            val thing = around.filter { it !in AS_IF_GLUE }.toSet()
+            val thing = around.filter { it !in AS_IF_GLUE && it !in idle }.toSet()
             val part3 = BooleanArray(names.size) { e -> around.containsAll(nameWords[e]) && nameWords[e].any { it in thing } }
             for (i in best.indices) {
                 val l = left[i]
@@ -1443,7 +1472,7 @@ class EmojiIndex private constructor(
         val wrong = slips.mapKeys { useful[it.key] }
         if (wrong.isEmpty() || !rest.containsAll(wrong.keys)) return catAlone
         val allowed = said - wrong.keys + wrong.values.flatMap { it.keys }
-        val exact = rest.filter { it !in wrong }
+        val exact = rest.filter { it !in wrong && it !in idle }
         val part2 = BooleanArray(names.size) { nameWords[it].isNotEmpty() && allowed.containsAll(nameWords[it]) }
         for (i in best.indices) {
             val l = left[i]
@@ -1520,6 +1549,7 @@ class EmojiIndex private constructor(
         private const val HEARD_KNOWN = 22 // ... when it means something itself: after all that it means
         private const val NEXT = 90 // how well each of those fits, as a percentage of the one before
         private const val SMALL_TALK = "-" // in front of the images of a saying that is said about no image
+        private const val LAST_TALK = "--" // ... of one that is said about no image when it is said last
         private const val OPPOSITE = "!" // in their place: the saying means what the opposite words listed mean
         private val PLAIN_WORD = listOf("+") // what a common word means the same as, if no list has it
         private const val USUAL_WORD = "*" // leads what a common word means the same as, if a list has it

@@ -3,6 +3,7 @@ package com.catkeyboard
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -412,6 +413,51 @@ class EmojiIndexTest {
         assertEquals(0, place("big cat", "1f42f"))
         // A search that does not say "cat" is as it was.
         assertTrue(index.search("sleeping pizza").take(10).none { it.uses(cat) })
+    }
+
+    @Test fun doubtIsAboutTheSearchNotTheImage() {
+        // Said by someone not sure of what they describe: the search is what it was without
+        // it. ("right" was an arrow, "similar" a question mark, "i forget" a forgetful face.)
+        val plain = index.search("cat with a hat").take(10)
+        val unsure = listOf(
+            "cat with a hat if i remember right", "cat with a hat or something similar",
+            "pretty sure it was a cat with a hat", "i dont remember exactly but cat with a hat",
+            "from what i remember cat with a hat", "i want to say cat with a hat",
+            "cat with a hat cant think of the name", "cat with a hat whatever its called",
+            "cat with a hat more or less", "cat with a hat roughly", "cat with a hat iirc",
+        )
+        for (q in unsure) assertEquals(q, plain, index.search(q).take(10))
+        assertEquals(index.search("cat sad").take(10), index.search("cat sad i forget the rest").take(10))
+        // Doubt that is an image on its own is left out only when it is said last ...
+        for (q in listOf("cat with a hat i forget", "cat with a hat i dont know", "cat with a hat not sure")) {
+            assertEquals(q, plain, index.search(q).take(10))
+        }
+        // ... and is the description alone, or before what it is about.
+        assertEquals(0, place("cat i forget", "1f914"))
+        assertEquals(0, place("cat cant remember", "1f914"))
+        assertEquals(0, place("cat i dont know", "1f937"))
+        assertEquals(0, place("cat not sure", "1f937"))
+        assertEquals(0, place("cat for sure", "1f4af"))
+        assertNotEquals(index.search("cat my keys").take(3), index.search("cat i forgot my keys").take(3))
+        // What the image is about is not doubt: the bare "forgot" and "remember" stay.
+        assertEquals(0, place("cat forgot my password", "1f512"))
+        assertTrue(place("cat forgot my password", "1f914") in 0..2)
+    }
+
+    @Test fun theLittleWordsSayNoMoreThanWith() {
+        // "Cat with a crown" was the crown first, and "cat holding a crown" a tulip and a
+        // pineapple (its leaves are a "crown") before it: only "a", "the", "with" and "and"
+        // could stand between the names of both halves of an image.
+        val crown = index.search("cat crown").take(10)
+        val said = listOf(
+            "cat holding a crown", "cat has a crown", "cat wearing a crown",
+            "cat crown or something", "i think it was a cat crown",
+        )
+        for (q in said) assertEquals(q, crown, index.search(q).take(10))
+        assertEquals(0, place("cat on a cloud", "2601-fe0f"))
+        // A saying keeps its little words: "on the house" is free, not a house.
+        assertEquals(0, place("cat on the house", "1f193"))
+        assertEquals(0, place("cat on fire", "1f525"))
     }
 
     @Test fun theKeyBesideTheRightOne() {
@@ -861,7 +907,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 72)
+        assertTrue(expected.size >= 73)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

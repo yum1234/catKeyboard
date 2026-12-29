@@ -433,6 +433,55 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertFalse(index.search("sleeping pizza").prefix(10).contains { uses($0, cat) })
     }
 
+    func testDoubtIsAboutTheSearchNotTheImage() {
+        // Said by someone not sure of what they describe: the search is what it was without
+        // it. ("right" was an arrow, "similar" a question mark, "i forget" a forgetful face.)
+        let plain = Array(index.search("cat with a hat").prefix(10))
+        let unsure = [
+            "cat with a hat if i remember right", "cat with a hat or something similar",
+            "pretty sure it was a cat with a hat", "i dont remember exactly but cat with a hat",
+            "from what i remember cat with a hat", "i want to say cat with a hat",
+            "cat with a hat cant think of the name", "cat with a hat whatever its called",
+            "cat with a hat more or less", "cat with a hat roughly", "cat with a hat iirc",
+        ]
+        for q in unsure {
+            XCTAssertEqual(Array(index.search(q).prefix(10)), plain, q)
+        }
+        XCTAssertEqual(Array(index.search("cat sad i forget the rest").prefix(10)), Array(index.search("cat sad").prefix(10)))
+        // Doubt that is an image on its own is left out only when it is said last ...
+        for q in ["cat with a hat i forget", "cat with a hat i dont know", "cat with a hat not sure"] {
+            XCTAssertEqual(Array(index.search(q).prefix(10)), plain, q)
+        }
+        // ... and is the description alone, or before what it is about.
+        XCTAssertEqual(place("cat i forget", "1f914"), 0)
+        XCTAssertEqual(place("cat cant remember", "1f914"), 0)
+        XCTAssertEqual(place("cat i dont know", "1f937"), 0)
+        XCTAssertEqual(place("cat not sure", "1f937"), 0)
+        XCTAssertEqual(place("cat for sure", "1f4af"), 0)
+        XCTAssertNotEqual(Array(index.search("cat i forgot my keys").prefix(3)), Array(index.search("cat my keys").prefix(3)))
+        // What the image is about is not doubt: the bare "forgot" and "remember" stay.
+        XCTAssertEqual(place("cat forgot my password", "1f512"), 0)
+        XCTAssertTrue((0...2).contains(place("cat forgot my password", "1f914")))
+    }
+
+    func testTheLittleWordsSayNoMoreThanWith() {
+        // "Cat with a crown" was the crown first, and "cat holding a crown" a tulip and a
+        // pineapple (its leaves are a "crown") before it: only "a", "the", "with" and "and"
+        // could stand between the names of both halves of an image.
+        let crown = Array(index.search("cat crown").prefix(10))
+        let said = [
+            "cat holding a crown", "cat has a crown", "cat wearing a crown",
+            "cat crown or something", "i think it was a cat crown",
+        ]
+        for q in said {
+            XCTAssertEqual(Array(index.search(q).prefix(10)), crown, q)
+        }
+        XCTAssertEqual(place("cat on a cloud", "2601-fe0f"), 0)
+        // A saying keeps its little words: "on the house" is free, not a house.
+        XCTAssertEqual(place("cat on the house", "1f193"), 0)
+        XCTAssertEqual(place("cat on fire", "1f525"), 0)
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -892,7 +941,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 72)
+        XCTAssertGreaterThanOrEqual(expected.count, 73)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }
