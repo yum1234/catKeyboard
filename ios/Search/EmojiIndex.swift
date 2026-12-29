@@ -483,21 +483,62 @@ final class EmojiIndex {
     }
 
     /// A word with the space bar hit in the middle of it, or for a key of the row above it, as
-    /// the word it was: "smi le" is "smile", "ca dy" is "candy", "ba g" is "bag" or "bang".
+    /// the word it was: "smi le" is "smile", "ca dy" is "candy", "ba g" is "bag" or "bang". And
+    /// two words with the space bar hit a keystroke too soon or too late, as `shifted` has them.
     private func rejoined(_ ws: [String]) -> [String] {
         var out: [String] = []
         var i = 0
         while i < ws.count {
             var w = i + 1 < ws.count ? pieced(ws[i], ws[i + 1], last: i + 2 == ws.count) : nil
             // "cat s ile" is "cat smile", not "cats ile".
+            var held = false
             if w != nil && i + 2 < ws.count && standing(ws[i], piece: true) > 0 && standing(ws[i + 2], piece: true) == 0
                 && pieced(ws[i + 1], ws[i + 2], last: i + 3 == ws.count) != nil {
                 w = nil
+                held = true
+            }
+            if w == nil && !held && i + 1 < ws.count,
+               let two = shifted(ws[i], ws[i + 1], last: i + 2 == ws.count, first: i == 0) {
+                out += two
+                i += 2
+                continue
             }
             out.append(w ?? ws[i])
             i += w != nil ? 2 : 1
         }
         return out
+    }
+
+    /// `a` and `b` with the space between them typed a keystroke too soon or too late, as the
+    /// two words they were: "ca tsad" is "cat sad", "happyc at" is "happy cat". Nil if they are
+    /// not that. `last` says `b` ends the search, `first` that `a` begins it.
+    private func shifted(_ a: String, _ b: String, last: Bool, first: Bool) -> [String]? {
+        if !(a + b).utf8.allSatisfy({ $0 >= 97 && $0 <= 122 }) { return nil }
+        func word(_ s: String) -> Bool {
+            EmojiIndex.filler.contains(s) && s.utf8.count >= 2 || s.utf8.count >= 3 && standing(s, piece: false) == 2
+        }
+        func none(_ s: String) -> Bool {
+            s.utf8.count >= 3 && !EmojiIndex.filler.contains(s) && standing(s, piece: true) == 0
+        }
+        let (head, rest) = (String(b.prefix(1)), String(b.dropFirst()))
+        // Most searches begin with "cat": "ca train" is a cat and rain, or a cat and a train.
+        if first && a == "ca" && head == "t" && word(rest) {
+            return ["cat", none(b) ? rest : rest + K.either + b]
+        }
+        // ... and "cats mile" is a cat's smile, if "mile" is no word of the index.
+        if first && a == "cats" && !EmojiIndex.filler.contains(b) && standing(b, piece: false) < 2
+            && side("s" + b, sure: true) {
+            return ["cat", standing(b, piece: true) == 0 ? "s" + b : b + K.either + "s" + b]
+        }
+        // Not onto "cat", which "cats" says no more than; nor while the word may still be
+        // being typed: "cat sto" is not "cats to".
+        if !EmojiIndex.cats.contains(a) && none(b) && !(last && (starts(b) || begins(Array(b.utf8))))
+            && word(a + head) && word(rest) {
+            return [a + head, rest]
+        }
+        let (most, end) = (String(a.dropLast()), String(a.suffix(1)))
+        if none(a) && word(most) && word(end + b) { return [most, end + b] }
+        return nil
     }
 
     /// A word no list has that says by its ending what is missing, as the words for that:
@@ -1607,17 +1648,24 @@ final class EmojiIndex {
         }
     }
 
-    /// The one word of `useful` that is no word: where it stands, and the words of the index it
-    /// may have been with how sure each is ("eyws" may be "eyes"). Nil if there is not just one,
-    /// or it is how a word of the index begins.
+    /// The one word of `useful` that is no word or one of several: where it stands, and the
+    /// words of the index it may have been with how sure each is ("eyws" may be "eyes"). Nil if
+    /// there is not just one, or it is how a word of the index begins.
     private func mended(_ useful: [String]) -> (at: Int, meant: [String: Int])? {
         var at = -1
-        for n in useful.indices where !alternatives(useful[n], last: n == useful.count - 1).known {
+        for n in useful.indices
+        where useful[n].contains(K.either) || !alternatives(useful[n], last: n == useful.count - 1).known {
             if at >= 0 { return nil }
             at = n
         }
-        if at < 0 || at == useful.count - 1 && starts(useful[at]) { return nil } // it may still be being typed: "smil"
+        if at < 0 { return nil }
         var meant: [String: Int] = [:]
+        if useful[at].contains(K.either) {
+            // One of several words ("ba g" is "bag" or "bang"): each as if it had been typed.
+            for v in useful[at].components(separatedBy: K.either) where lexiconSet.contains(v) { meant[v] = 100 }
+            return (at, meant)
+        }
+        if at == useful.count - 1 && starts(useful[at]) { return nil } // it may still be being typed: "smil"
         for (id, q) in alternatives(useful[at], last: at == useful.count - 1).alts where q >= K.mended {
             let v = String(decoding: vocab[id], as: UTF8.self)
             if lexiconSet.contains(v) { meant[v] = q }

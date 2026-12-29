@@ -294,6 +294,28 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat suprize", "1f62e"), 0)
     }
 
+    func testTheSpaceBarAKeystrokeOff() {
+        // The space bar hit a keystroke too soon leaves the last letter of a word with the
+        // next one, and most searches begin with "cat": "ca tworried".
+        XCTAssertEqual(place("ca tworried", "1f61f"), 0)
+        XCTAssertEqual(place("ca tmask", "1f637"), 0)
+        XCTAssertEqual(place("ca tsos", "1f198"), 0)
+        XCTAssertEqual(place("ca thot spring", "2668-fe0f"), 0)
+        XCTAssertEqual(place("cat wit hhearts for eyes", "1f60d"), 0)
+        XCTAssertEqual(place("cat stuck ou ttongue closed eyes", "1f61d"), 0)
+        // ... and a keystroke too late leaves a word with the first letter of the next.
+        XCTAssertEqual(place("catw orried", "1f61f"), 0)
+        XCTAssertEqual(place("smilingc at with halo", "1f607"), 0)
+        XCTAssertEqual(place("cat goldc rown", "1f451"), 0)
+        // Where what was typed is a word too, it may be either: "ca train" is a cat and
+        // rain, or a cat and a train.
+        XCTAssertEqual(place("ca train", "1f327-fe0f"), 0)
+        XCTAssertEqual(place("ca train", "1f682"), 1)
+        // A word still being typed is left alone: "cat sto" is on its way to the stop sign
+        // and is not "cats to".
+        XCTAssertEqual(place("cat sto", "1f6d1"), 1)
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -753,7 +775,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 67)
+        XCTAssertGreaterThanOrEqual(expected.count, 68)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

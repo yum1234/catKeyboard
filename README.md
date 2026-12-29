@@ -75,6 +75,8 @@ description of what it looks like, so these all work:
   `cat + laughing on its side`. Only where each side names an emoji is it that pair first
 - the backspace key, above the right end of the space bar, hit for the space, so that the
   word before lost its last letter: `caworried`, `cat wearinsunglasses`, `cat smilinwith halo`
+- the space bar a keystroke too soon or too late: `ca tworried`, `cat wit hhearts for eyes`,
+  `cats mile`, `catw orried`
 - the key beside the right one: `cat dpg`, `cat pjg`, `cat nask`, `cat whape`. A name
   misspelt is still the name: `cat eyws` is the cat made with the eyes emoji, as `cat eyes`
   is, before every cat that has eyes
@@ -532,5 +534,20 @@ of 1,470 names cut short at every letter, 1,356 were on the first screen before 
 1,356 are after. Four older checks pass that did not, and none is lost. What is left is the
 slip that makes another word: "bat" typed "bar" is a bar, and about half of those 50
 searches are lost.
+
+The last slip of the space bar is one of timing: the space a keystroke too soon or too
+late, so that a letter lands on the wrong side of it, and "cat sad" comes out as "ca tsad"
+or "cats ad". These are in `mistimed`. Two neighbouring words of which one is no word are
+read with a letter moved across the space, where that gives two words; a search that
+begins "ca t" is "cat" and the rest; and "cats mile" is a cat's smile as well as what it
+says. Of 567 short searches with the space a keystroke too soon, 277 still found their
+image and 552 do now (first: 200, then 537, against 554 with the right keys); of 725 long
+ones 696, then 723. A keystroke too late, most still found it, because the stray letter
+only makes "cats" of "cat": 537 of the 567, and 556 now (first: 522, then 542), while the
+725 long ones are as they were, at 716. A search typed with the right keys is left alone:
+none of 7,000 older searches is read differently, and 2 of their 54,000 beginnings are
+("cats un", on the way to "cats under", is "cat sun" for one keystroke). No older check is
+lost, and the 1,803 real misspellings find what they found, 1,211. What is left is two
+words that stay two words: "cats nail" is a nail, not a snail.
 
 The images are Google's artwork; this project has no license to redistribute them.

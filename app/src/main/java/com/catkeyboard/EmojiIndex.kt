@@ -321,7 +321,8 @@ class EmojiIndex private constructor(
 
     /**
      * A word with the space bar hit in the middle of it, or for a key of the row above it, as
-     * the word it was: "smi le" is "smile", "ca dy" is "candy", "ba g" is "bag" or "bang".
+     * the word it was: "smi le" is "smile", "ca dy" is "candy", "ba g" is "bag" or "bang". And
+     * two words with the space bar hit a keystroke too soon or too late, as [shifted] has them.
      */
     private fun rejoined(ws: List<String>): List<String> {
         val out = ArrayList<String>()
@@ -329,13 +330,44 @@ class EmojiIndex private constructor(
         while (i < ws.size) {
             var w = if (i + 1 < ws.size) pieced(ws[i], ws[i + 1], i + 2 == ws.size) else null
             // "cat s ile" is "cat smile", not "cats ile".
-            if (w != null && i + 2 < ws.size && standing(ws[i], true) > 0 && standing(ws[i + 2], true) == 0 &&
+            val held = w != null && i + 2 < ws.size && standing(ws[i], true) > 0 && standing(ws[i + 2], true) == 0 &&
                 pieced(ws[i + 1], ws[i + 2], i + 3 == ws.size) != null
-            ) w = null
+            if (held) w = null
+            val two = if (w == null && !held && i + 1 < ws.size) shifted(ws[i], ws[i + 1], i + 2 == ws.size, i == 0) else null
+            if (two != null) {
+                out += two
+                i += 2
+                continue
+            }
             out += w ?: ws[i]
             i += if (w != null) 2 else 1
         }
         return out
+    }
+
+    /**
+     * [a] and [b] with the space between them typed a keystroke too soon or too late, as the
+     * two words they were: "ca tsad" is "cat sad", "happyc at" is "happy cat". Null if they
+     * are not that. [last] says [b] ends the search, [first] that [a] begins it.
+     */
+    private fun shifted(a: String, b: String, last: Boolean, first: Boolean): List<String>? {
+        if (!(a + b).all { it in 'a'..'z' }) return null
+        fun word(s: String) = s in FILLER && s.length >= 2 || s.length >= 3 && standing(s, false) == 2
+        fun none(s: String) = s.length >= 3 && s !in FILLER && standing(s, true) == 0
+        val rest = b.substring(1)
+        // Most searches begin with "cat": "ca train" is a cat and rain, or a cat and a train.
+        if (first && a == "ca" && b[0] == 't' && word(rest)) return listOf("cat", if (none(b)) rest else rest + EITHER + b)
+        // ... and "cats mile" is a cat's smile, if "mile" is no word of the index.
+        if (first && a == "cats" && b !in FILLER && standing(b, false) < 2 && side("s$b", true)) {
+            return listOf("cat", if (standing(b, true) == 0) "s$b" else b + EITHER + "s" + b)
+        }
+        // Not onto "cat", which "cats" says no more than; nor while the word may still be
+        // being typed: "cat sto" is not "cats to".
+        if (a !in CATS && none(b) && !(last && (starts(b) || begins(b))) && word(a + b[0]) && word(rest)) {
+            return listOf(a + b[0], rest)
+        }
+        if (none(a) && word(a.dropLast(1)) && word(a.last() + b)) return listOf(a.dropLast(1), a.last() + b)
+        return null
     }
 
     /**
@@ -1329,18 +1361,21 @@ class EmojiIndex private constructor(
     private class Slip(val at: Int, val meant: Map<String, Int>)
 
     /**
-     * The one word of [useful] that is no word, with the words of the index it may have been
-     * and how sure each is: "eyws" may be "eyes". Null if there is not just one such word, or
-     * it is how a word of the index begins.
+     * The one word of [useful] that is no word or one of several, with the words of the index
+     * it may have been and how sure each is: "eyws" may be "eyes". Null if there is not just
+     * one such word, or it is how a word of the index begins.
      */
     private fun mended(useful: List<String>): Slip? {
         var at = -1
         for (n in useful.indices) {
-            if (alternatives(useful[n], n == useful.size - 1).known) continue
+            if (EITHER !in useful[n] && alternatives(useful[n], n == useful.size - 1).known) continue
             if (at >= 0) return null
             at = n
         }
-        if (at < 0 || at == useful.size - 1 && starts(useful[at])) return null // it may still be being typed: "smil"
+        if (at < 0) return null
+        // One of several words ("ba g" is "bag" or "bang"): each as if it had been typed.
+        if (EITHER in useful[at]) return Slip(at, useful[at].split(EITHER).filter { it in lexiconSet }.associateWith { 100 })
+        if (at == useful.size - 1 && starts(useful[at])) return null // it may still be being typed: "smil"
         val meant = HashMap<String, Int>()
         for ((id, q) in alternatives(useful[at], at == useful.size - 1).alts) {
             if (q >= MENDED && vocab[id] in lexiconSet) meant[vocab[id]] = q

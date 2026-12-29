@@ -277,6 +277,28 @@ class EmojiIndexTest {
         assertEquals(0, place("cat suprize", "1f62e"))
     }
 
+    @Test fun theSpaceBarAKeystrokeOff() {
+        // The space bar hit a keystroke too soon leaves the last letter of a word with the
+        // next one, and most searches begin with "cat": "ca tworried".
+        assertEquals(0, place("ca tworried", "1f61f"))
+        assertEquals(0, place("ca tmask", "1f637"))
+        assertEquals(0, place("ca tsos", "1f198"))
+        assertEquals(0, place("ca thot spring", "2668-fe0f"))
+        assertEquals(0, place("cat wit hhearts for eyes", "1f60d"))
+        assertEquals(0, place("cat stuck ou ttongue closed eyes", "1f61d"))
+        // ... and a keystroke too late leaves a word with the first letter of the next.
+        assertEquals(0, place("catw orried", "1f61f"))
+        assertEquals(0, place("smilingc at with halo", "1f607"))
+        assertEquals(0, place("cat goldc rown", "1f451"))
+        // Where what was typed is a word too, it may be either: "ca train" is a cat and
+        // rain, or a cat and a train.
+        assertEquals(0, place("ca train", "1f327-fe0f"))
+        assertEquals(1, place("ca train", "1f682"))
+        // A word still being typed is left alone: "cat sto" is on its way to the stop sign
+        // and is not "cats to".
+        assertEquals(1, place("cat sto", "1f6d1"))
+    }
+
     @Test fun theKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -724,7 +746,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 67)
+        assertTrue(expected.size >= 68)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }
