@@ -143,6 +143,23 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat thingy that rings", "1f514"), 0)
     }
 
+    func testWhatHappenedSaidForHowItFeels() {
+        // The face is wanted, not the things in the words: no picture has a lego or a router.
+        XCTAssertEqual(place("cat when you step on lego", "1f631"), 0)
+        XCTAssertEqual(place("cat when the wifi goes down", "1f621"), 0)
+        XCTAssertEqual(place("cat when the vacuum comes out", "1f631"), 0)
+        XCTAssertEqual(place("cat when you need coffee", "2615"), 0)
+        // A saying written plainly is the same with another ending.
+        XCTAssertEqual(place("cat game crashes", "1f621"), 0)
+        XCTAssertEqual(place("cat when the game crashed", "1f621"), 0)
+        // "ate my leftovers" is also there as the other person says it ...
+        XCTAssertEqual(place("cat ate my leftovers", "1f621"), 0)
+        XCTAssertEqual(place("cat when someone ate your leftovers", "1f621"), 0)
+        // ... but two words are not: "im in" is a yes, and "you are in love" has no yes in it.
+        XCTAssertEqual(place("cat im in", "1f44d"), 0)
+        XCTAssertFalse((0...9).contains(place("cat when you are in love", "1f44d")))
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -559,7 +576,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 54)
+        XCTAssertGreaterThanOrEqual(expected.count, 58)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

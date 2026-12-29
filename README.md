@@ -33,6 +33,8 @@ description of what it looks like, so these all work:
 - what the thing does, when its name will not come: `cat thing that sticks to the fridge`
   (the magnet), `cat animal that hangs upside down`, `cat wags its tail`, `cat blast off`,
   `cat thingy you draw with`
+- what happened, for the face it calls for: `cat when you step on lego`, `cat when the wifi
+  goes down`, `cat left on read`, `cat its only tuesday`, `cat when the vacuum comes out`
 - memes: `cat this is fine`, `cat woman yelling at cat`, `cat one brain cell`,
   `cat hide the pain harold`, `cat caught in four k`
 - a person's words for the cat's parts: `cat hands on its face`, `cat finger on lips`,
@@ -153,9 +155,11 @@ Everything the search knows is in text files in `tools/`:
   `sayings.txt` to point at: "something on its head" is `@on_its_head`, every image where
   something is, each as good as the next
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 12,000 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 16,000 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
-  if it names several, they come in that order. A saying can be up to eight words long.
+  if it names several, they come in that order. A saying can be up to eight words long. One
+  of three words or more is also there as the other person says it: "ate your food" for
+  "ate my food".
   Its last lines list 200 words and phrases of small talk ("right now", "i think",
   "obviously", "lol"), which a search leaves out when something else in it describes the image
 - `related.txt`: for 100,000 dictionary words and phrases ("first aid"), the words above
@@ -193,7 +197,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 6,500 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 6,800 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -339,5 +343,14 @@ words were in (`whatsit3`) it was 53 of 71 before and 58 after: such words help,
 is still missed is each time some other thing nobody wrote down ("put in a toaster"). A
 word that joins the index this way is no longer looked up in the dictionary, which is why
 a fact may only use words the index already has.
+What happened, said for how it feels ("when you step on lego", "when the wifi goes down"),
+found a fitting face 48 times in 78 when first written (`when`): the words lead to the
+things in them, a newspaper for "bad news". Some 4,000 such moments and their other
+wordings are now in `sayings.txt`. That finds what is written down and little else. A
+second batch, written after the first sayings were in, went from 41 of 90 to 49; a third
+from 43 to 44; and a fourth, written last and kept as it scored (`when4`), from 31 of 80
+to 32. Making "when" prefer faces was tried and made all three earlier batches worse, as a
+wrong face then takes the place of a fitting thing. So a search that tells what happened
+finds a fitting face about four times in ten, unless the moment is one of those listed.
 
 The images are Google's artwork; this project has no license to redistribute them.

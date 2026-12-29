@@ -2,6 +2,7 @@ package com.catkeyboard
 
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -123,6 +124,23 @@ class EmojiIndexTest {
         // "draw" is also how an image is drawn, and a "ring" is also a halo.
         assertEquals(0, place("cat thing you draw with", "1f58d-fe0f"))
         assertEquals(0, place("cat thingy that rings", "1f514"))
+    }
+
+    @Test fun whatHappenedSaidForHowItFeels() {
+        // The face is wanted, not the things in the words: no picture has a lego or a router.
+        assertEquals(0, place("cat when you step on lego", "1f631"))
+        assertEquals(0, place("cat when the wifi goes down", "1f621"))
+        assertEquals(0, place("cat when the vacuum comes out", "1f631"))
+        assertEquals(0, place("cat when you need coffee", "2615"))
+        // A saying written plainly is the same with another ending.
+        assertEquals(0, place("cat game crashes", "1f621"))
+        assertEquals(0, place("cat when the game crashed", "1f621"))
+        // "ate my leftovers" is also there as the other person says it ...
+        assertEquals(0, place("cat ate my leftovers", "1f621"))
+        assertEquals(0, place("cat when someone ate your leftovers", "1f621"))
+        // ... but two words are not: "im in" is a yes, and "you are in love" has no yes in it.
+        assertEquals(0, place("cat im in", "1f44d"))
+        assertFalse(place("cat when you are in love", "1f44d") in 0..9)
     }
 
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
@@ -529,7 +547,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 54)
+        assertTrue(expected.size >= 58)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

@@ -59,6 +59,23 @@ def each(said):
     return [" ".join(words) for words in itertools.product(*(part.split(",") for part in said.split("*")))]
 
 
+# A saying from the other side: whoever asks "when someone ate your food" means "ate my food",
+# and "you are so tired" is "im so tired". Not for two words: "i do" is a wedding and "you do"
+# is the start of anything, as "im in" is a yes and "you are in" is not.
+OTHER = {"my": "your", "your": "my", "i": "you", "me": "you", "im": "youre", "ive": "youve",
+         "myself": "yourself", "yourself": "myself"}
+
+
+def other_side(saying):
+    """The saying as the other person would say it, or nothing if it is the same either way."""
+    words = " ".join(split(saying)).replace("i am ", "im ").split()
+    turned = [OTHER.get(w, w) for w in words]
+    if turned == words or len(words) < 3:
+        return []
+    said = " ".join(turned)
+    return [said] + ([said.replace("youre", "you are")] if "youre" in turned else [])
+
+
 def text(s):
     # An accented letter is kept as the letter: "crêpe" is "crepe", not "crpe".
     b = unicodedata.normalize("NFKD", s).encode("ascii", "ignore")
@@ -290,6 +307,21 @@ for said, _, targets in lines:
 # think"). The apps leave those out of a search when something else in it describes the image.
 small = {"_".join(split(saying)) for said, _, targets in lines if targets.split() == ["-"] for saying in each(said)}
 lines = [line for line in lines if line[2].split() != ["-"]]
+# Each saying is also there as the other person says it, unless that is a saying already.
+written_sayings = small | {"_".join(split(saying)) for said, _, _ in lines for saying in each(said)}
+
+
+def every(said):
+    out = each(said)
+    for saying in each(said):
+        for turned in other_side(saying):
+            key = "_".join(split(turned))
+            if key not in written_sayings and key not in related and len(split(turned)) <= PHRASE_WORDS:
+                written_sayings.add(key)
+                out.append(turned)
+    return out
+
+
 unknown = sorted({t for _, _, targets in lines for t in targets.split() if t[0] not in "=@"} - vocabulary)
 if unknown:
     sys.exit(f"sayings.txt points at words the index does not have: {' '.join(unknown)}")
@@ -316,7 +348,7 @@ for said, _, targets in lines:
     if "@" in targets:  # a whole group of images, each as good as the next
         if any(t[0] != "@" for t in targets.split()):
             sys.exit(f"sayings.txt mixes groups with other things for: {said[:60]}")
-        for saying in each(said):
+        for saying in every(said):
             key = "_".join(split(saying))
             related.setdefault(key, [""] * 6)
             for t in targets.split():
@@ -342,7 +374,7 @@ for said, _, targets in lines:
         targets = sorted(targets, key=lambda t: described.get(t, 0))
         first, rest = targets[:1], targets[1:]
     rest = [t for t in rest if described.get(t, 0) <= COMMON]
-    for saying in each(said):
+    for saying in every(said):
         key = "_".join(split(saying))
         plain = "_" not in key and key in described
         if not key or (plain and not exact):
