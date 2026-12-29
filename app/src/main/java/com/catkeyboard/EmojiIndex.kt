@@ -35,7 +35,7 @@ class EmojiIndex private constructor(
     private val captionRows: IntArray, // rows that have their own description
     captionTexts: List<String>, // "what is seen; other words for it; what it brings to mind"
     groups: List<List<String>>, // tools/synonyms.txt
-    private val related: ByteArray, // sorted "word:same;kind of;looser;definition;goes with\n"
+    private val related: ByteArray, // sorted "word:same;kind of;looser;definition;goes with;images;said the same\n"
     private val alike: Array<IntArray>, // per description: the descriptions of the images most like it
 ) {
     private class Term(val word: String, val alts: HashMap<Int, Int>, var small: Boolean = false)
@@ -467,6 +467,21 @@ class EmojiIndex private constructor(
         if (quality >= SOUND_NEAR) addImages(relatedTo(v)?.getOrNull(IMAGES) ?: emptyList(), quality, alts) // a close fix
     }
 
+    /**
+     * Adds the words that are said just like the one typed, each as if it had been typed:
+     * "flew" may be "flu", "stake" the "steak" a saying has images for. A word that means
+     * something itself means that first: "pear" is seldom "pair", nor "knew" "new".
+     */
+    private fun addHeard(entry: List<List<String>>, known: Boolean, scale: Int, alts: HashMap<Int, Int>) {
+        val same = entry.getOrNull(SAME_SOUND) ?: return
+        val means = known || (0..IMAGES).any { entry[it].isNotEmpty() && entry[it] != PLAIN_WORD }
+        val quality = (if (means) HEARD_KNOWN else HEARD) * scale / 100
+        for (v in same) {
+            family(v, quality, alts)
+            addImages(relatedTo(v)?.getOrNull(IMAGES) ?: emptyList(), quality, alts)
+        }
+    }
+
     /** Adds what a dictionary entry leads to. */
     private fun addRelated(entry: List<List<String>>, tiers: IntArray, scale: Int, alts: HashMap<Int, Int>) {
         for ((tier, targets) in entry.withIndex()) {
@@ -539,6 +554,7 @@ class EmojiIndex private constructor(
             real = entry.take(4).any { it.isNotEmpty() } || entry.size > IMAGES && entry[IMAGES].isNotEmpty()
             val tiers = if (known) RELATED_KNOWN else RELATED
             addRelated(entry, tiers, q, alts)
+            addHeard(entry, known, q, alts)
             small = entry.getOrNull(IMAGES)?.firstOrNull() == SMALL_TALK
             if (entry.getOrNull(IMAGES).isNullOrEmpty()) {
                 // "legends" has a line of its own, but the saying is for "legend".
@@ -1126,6 +1142,9 @@ class EmojiIndex private constructor(
         private val PHRASE = intArrayOf(60, 45, 30, 22, 0, 100) // ... for a phrase, which has fewer meanings
         private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
         private const val IMAGES = 5 // the part of a dictionary line with the images a saying names
+        private const val SAME_SOUND = 6 // the part with the words that are said just like the word (homophones.txt)
+        private const val HEARD = 55 // such a word, "flu" for "flew", when nothing else is known of the word typed
+        private const val HEARD_KNOWN = 22 // ... when it means something itself: after all that it means
         private const val NEXT = 90 // how well each of those fits, as a percentage of the one before
         private const val SMALL_TALK = "-" // in front of the images of a saying that is said about no image
         private const val OPPOSITE = "!" // in their place: the saying means what the opposite words listed mean

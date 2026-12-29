@@ -5,8 +5,8 @@ Source: https://raw.githubusercontent.com/xsalazar/emoji-kitchen-backend/main/ap
 The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings are u16 length
 + ASCII). The last part, which images are like which, is worked out here from the other
 files. Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
-associations.txt, facts.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt, common.txt
-and opposites.txt from this folder.
+associations.txt, facts.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt, common.txt,
+opposites.txt and homophones.txt from this folder.
 """
 import itertools
 import json
@@ -33,6 +33,7 @@ RELATED = Path(__file__).with_name("related.txt")
 NEARBY = Path(__file__).with_name("nearby.txt")
 ALIKE = 1  # the vectors' closest words go with the "kind of" words
 COMMON_WORDS = Path(__file__).with_name("common.txt")
+HOMOPHONES = Path(__file__).with_name("homophones.txt")
 OPPOSITES = Path(__file__).with_name("opposites.txt")
 LIKE = 30  # how many images are listed as like each described image, for "show similar"
 # What makes two described images alike, and how much each counts: being of a kind (a group of
@@ -237,15 +238,16 @@ groups = [" ".join(line.split()) for line in SYNONYMS.read_text(encoding="utf-8"
 out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 
 # Words related to words and phrases the index does not know, as sorted lines the apps search
-# in place: "word:same;kind of;looser;definition;goes with;images". A phrase has "_" between
-# its words. The first four come from the dictionary (related.txt), the fifth from word vectors
-# (nearby.txt), the last from sayings.txt: the own words of the images a saying means, best
+# in place: "word:same;kind of;looser;definition;goes with;images;said the same". A phrase has
+# "_" between its words. The first four come from the dictionary (related.txt), the fifth from
+# word vectors (nearby.txt), the sixth from sayings.txt: the own words of the images a saying means, best
 # first, with "=" in front of one that is as good as the one before it, and "-" before them
 # all if the saying is small talk; "!" alone there says that the phrase ("not awake") means
 # whatever the words listed as the same ("asleep") mean, which the apps then look up as if
 # they had been typed. A common word (common.txt) that the dictionary and the
 # sayings have nothing for gets "+" as what it means the same as, which tells the apps that
 # it is a word: "less" and "using" are then not taken for "legs" and "sing" misspelt.
+# A seventh part, where there is one, has the words that are said just like the word.
 related = {}
 unsure = set()
 # A word that says by its ending what is missing ("wingless", "cloudless") is no word for that
@@ -431,6 +433,50 @@ for line in OPPOSITES.read_text(encoding="utf-8").splitlines() if OPPOSITES.exis
     if others:
         related[key] = [" ".join(others), "", "", "", "", "!"]
         opposites += 1
+# A real word that is said just like a word the index has (homophones.txt: "thrown" for
+# "throne", "waist" for "waste") is no misspelling for the apps to mend, so the word it sounds
+# like is the seventh part of its line. Only for a word some list has: any other is found by
+# its sound in the apps already.
+def stems(w):
+    """What a word may be a regular form of: "rapping" -> rapp, rappe, rap."""
+    out = []
+    for end in ("s", "es", "ed", "d", "ing"):
+        stem = w[:-len(end)]
+        if w.endswith(end) and len(stem) > 2:
+            out += [stem, stem + "e"] if end == "ing" else [stem]
+            if end in ("ed", "ing") and stem[-1] == stem[-2]:
+                out.append(stem[:-1])
+    return out
+
+
+sounds = dict(line.split(": ") for line in (HOMOPHONES.read_text(encoding="utf-8").splitlines() if HOMOPHONES.exists() else ())
+              if not line.startswith("#"))
+sounds = {word: same for word, same in sounds.items() if word in vocabulary or word in related or word in common}
+# A saying with such a word in place of one of its own is still that saying: "peak a boo",
+# "good mourning", "bare with me". Not small talk, which would take a real word out of a search.
+heard = {}  # a word of the index -> the words that are said like it
+for word, same in sounds.items():
+    if word in common or word in vocabulary:  # a word that is typed: "bare", not "khat" for "cat"
+        for other in same.split():
+            heard.setdefault(other, []).append(word)
+misheard = 0
+for key in sorted(k for k in written_sayings - small if "_" in k and k in related):
+    words = key.split("_")
+    for n, w in enumerate(words):
+        for other in heard.get(w, ()):
+            turned = "_".join(words[:n] + [other] + words[n + 1:])
+            if turned not in related:
+                related[turned] = list(related[key])
+                misheard += 1
+# A word with a line of its own takes the sounds of the word it is a form of, which the apps
+# would not come to: "rapping" is a knock to the dictionary, and "wrapping" to whoever says it.
+for word in [w for w in related if len(w) > 4 and "_" not in w and w not in sounds]:
+    same = next((sounds[stem] for stem in stems(word) if stem in sounds), "")
+    if same:
+        sounds[word] = same
+for word, same in sounds.items():
+    related.setdefault(word, [""] * 6).append(same)
+
 plain = 0
 for word in sorted(common - vocabulary):
     if missing(word) in shown and word not in related:
@@ -500,5 +546,5 @@ OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(facts)} with facts, {len(groups)} synonym groups, "
       f"{sayings} sayings ({skipped} more left out: one word that a description already has), "
-      f"{len(small)} of small talk, {opposites} opposites, {plain} plain words, "
+      f"{len(small)} of small talk, {opposites} opposites, {plain} plain words, {len(sounds)} said like another and {misheard} sayings with one, "
       f"{len(related)} related words and phrases, {len(out) / 1024:.0f} KB")

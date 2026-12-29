@@ -7141,11 +7141,12 @@ cat when a bee lands on you => bee, fearful, scream, cold_sweat, anguished
 cat when you walk through a spider web => scream, spider, fearful, nauseated_face, anguished, confounded
 cat when it thunders => fearful, lightning, scream, anguished, cold_sweat, rain_cloud
 
-## when4 = 31
+## when4 = 32
 # Written last and left as it scored, to keep one honest measure of a moment nobody listed:
 # 31 of 80 before the sayings, 32 after. To be read as "a search that tells what happened
 # finds a fitting face about four times in ten, unless it is one of the few hundred moments
-# written down". (31 again since the dictionary was made anew for the words added since.)
+# written down". (31 since the dictionary was made anew for the words added since, and 32
+# again by chance: "see the beach" may now be the sea.)
 cat when the waiter says enjoy your meal and you say you too => flushed, grimacing, melting_face, face_with_peeking_eye, sweat_smile, see_no_evil
 cat when you hold the door and nobody says thank you => unamused, face_with_rolling_eyes, expressionless, angry, triumph
 cat when someone sneezes on you => nauseated_face, confounded, mask, grimacing, face_vomiting, sneezing_face
@@ -7723,3 +7724,155 @@ cat slide => roller_coaster, carousel_horse
 cat ferris wheel => roller_coaster, carousel_horse
 cat waterslide => roller_coaster, ocean
 cat dodgems => roller_coaster, carousel_horse, taxi, truck
+## heard = 56
+# The wrong one of two words that are said the same: "on a thrown", "waist basket", "egg
+# yoke". A real word is no misspelling to mend, so each went by what the word typed means.
+# 93 lines were written first, and 48 found their image. Seventeen of them do not find it
+# spelt right either ("cat peace sign", "cat flea market") or were puns of mine ("bawl"
+# for a ball) and say nothing about sounds; of the 76 here, 46 passed. Sayings with a
+# sound-alike swapped in ("peak a boo") make it 52 and a table of words said the same
+# (homophones.txt) 56. The rest lose to what the word typed means itself, which comes
+# first on purpose ("soar" is flying before it is "sore"), or are no sound-alikes at all
+# ("quite" for "quiet"). Letting a sound-alike count as much as the dictionary's own
+# meaning for the word finds 59, and loses two of the lines in the next section.
+cat bare => bear
+cat teddy bare => bear
+cat polar bare => bear, cold_face, snowman_without_snow
+cat on a thrown => crown
+cat king on his thrown => crown
+cat waist basket => wastebasket
+cat peak a boo => face_with_peeking_eye, see_no_evil
+cat sneak peak => face_with_peeking_eye, eyes, eye
+cat stake dinner => poultry_leg, knife_fork_plate
+cat juicy stake => poultry_leg, knife_fork_plate
+cat egg yoke => fried_egg
+cat runny yoke => fried_egg
+cat flower pedals => rose, tulip, hibiscus, cherry_blossom, blossom, wilted_flower, white_flower
+cat world piece => dove_of_peace, earth_africa
+cat has the flew => face_with_thermometer, sneezing_face, mask
+cat high heals => high_heel
+cat marshal arts => martial_arts_uniform
+cat feat => footprints
+cat smelly feat => footprints
+cat slay bells => bell
+cat soar throat => face_with_thermometer, mask, sneezing_face
+cat good mourning => sun_with_face, sunrise_over_mountains, coffee, city_sunrise
+cat big mussels => muscle
+cat flexing mussels => muscle
+cat bunny hare => rabbit
+cat son glasses => sunglasses
+cat sonny day => sun_with_face, partly_sunny
+cat son shine => sun_with_face
+cat see creature => whale, shark, fish, octopus, crab
+cat deep blue see => ocean
+cat flour pot => tulip, rose, bouquet, blossom, hibiscus, seedling
+cat bunch of flours => bouquet
+cat riding a hoarse => racehorse, carousel_horse
+cat wags its tale => dog, poodle
+cat fluffy tale => fox_face, raccoon, poodle, rabbit
+cat paw prince => footprints
+cat dear in headlights => deer
+cat rain dear => deer
+cat role the dice => game_die
+cat sausage role => hotdog
+cat bread role => bread
+cat bunch of rows => rose, bouquet
+cat number won => first_place_medal, trophy
+cat cup of tee => coffee
+cat new shoos => athletic_shoe, high_heel, ballet_shoes
+cat pop idle => microphone
+cat heart brake => broken_heart
+cat in the dessert => cactus, hot_face, sun_with_face
+cat yummy desert => cupcake, birthday, candy, fortune_cookie
+cat struck by lightening => lightning
+cat be quite => shushing_face, zipper_mouth_face
+cat gold metal => first_place_medal
+cat hot chilly => hot_pepper
+cat chess bored => chess_pawn
+cat preying hands => pray
+cat little angle => innocent
+cat office stationary => pencil2, linked_paperclips, scissors
+cat broken hart => broken_heart, mending_heart
+cat reign cloud => rain_cloud
+cat rein drops => rain_cloud, umbrella
+cat slice of bred => bread
+cat lions main => lion_face
+cat in so much pane => confounded, persevere, weary, tired_face, sob, face_with_head_bandage
+cat poring rain => rain_cloud, umbrella
+cat sunny whether => sun_with_face, partly_sunny
+cat sale boat => ocean
+cat guerrilla => monkey_face
+cat film real => film_frames, clapper
+cat lifting waits => muscle
+cat knight sky => milky_way, star2, last_quarter_moon_with_face
+cat good knight => sleeping, sleepy, last_quarter_moon_with_face
+cat cant bare it => bear, persevere, confounded, tired_face, weary
+cat mousse => mouse
+cat the hole thing => 100
+cat grate job => +1, 100, trophy, first_place_medal
+cat bawling => sob
+
+## meant = 46
+# The other side of it: such a word used for what it means ("cat in mourning", "cat knew
+# it", "cat pause"), which is how it is nearly always used. 46 of 60 before the table and
+# 46 after; the misses have other causes (a past tense the search does not know as one).
+cat in mourning => sob, cry, pensive, disappointed, wilted_flower, broken_heart
+cat mourning a loss => sob, cry, pensive, disappointed, wilted_flower, broken_heart
+cat flew away => bird, airplane, butterfly, flying_saucer, parachute
+cat thrown out => wastebasket
+cat thrown away => wastebasket
+cat sitting idle => sleeping, yawning_face, sleepy, sloth
+cat waits for you => alarm_clock, watch
+cat won the game => trophy, first_place_medal, partying_face
+cat won => trophy, first_place_medal
+cat heals => mending_heart, face_with_head_bandage, stethoscope
+cat hoarse voice => mask, face_with_thermometer, microphone, speaking_head_in_silhouette
+cat preying on a mouse => mouse, mouse_trap
+cat brave knight => crown
+cat for sale => money_with_wings, money_mouth_face
+cat heavy metal music => notes, headphones, microphone
+cat made of metal => robot_face, gear, chains
+cat chilly outside => cold_face, snowman_without_snow, ice_cube
+cat long reign => crown
+cat tall tale => lying_face
+cat tells a tale => books, lying_face, speech_balloon
+cat ate too much => drooling_face, face_vomiting, nauseated_face, yum, hotdog, poultry_leg
+cat knows the answer => nerd_face, bulb, smirk, 100
+cat knew it => smirk, face_with_raised_eyebrow, nerd_face, unamused
+cat whether or not => shrug, thinking_face
+cat rode a horse => racehorse, carousel_horse
+cat the road ahead => taxi, truck, vertical_traffic_light
+cat feat of strength => muscle
+cat a great feat => trophy, muscle, first_place_medal
+cat soaring high => bird, airplane, rocket, flying_saucer
+cat sole survivor => skull
+cat whole pizza => pizza
+cat bored to tears => yawning_face, sleeping, unamused, sob
+cat on the board => chess_pawn
+cat rain or shine => rain_cloud, umbrella, sun_with_face, partly_sunny
+cat tee shirt => shirt
+cat current events => newspaper
+cat brake hard => octagonal_sign, taxi, truck
+cat in a daze => dizzy_face, woozy_face, dizzy
+cat stares at you => eyes, flushed, neutral_face, eye
+cat bare feet => footprints
+cat plain face => neutral_face, no_mouth, expressionless
+cat weak => tired_face, weary, sleepy, low_battery
+cat hear me out => speaking_head_in_silhouette, speech_balloon
+cat sea monster => octopus, dragon, shark, whale
+cat sees you => eyes, eye, face_with_peeking_eye
+cat night owl => owl
+cat nose => dog, pig, clown_face
+cat tail => fox_face, raccoon, dog
+cat flower => rose, tulip, hibiscus, cherry_blossom, blossom, bouquet
+cat hair => poodle, lion_face
+cat meet me => people_hugging, hugging_face
+cat pause => octagonal_sign
+cat a pair => two_hearts, cherries
+cat waste => wastebasket
+cat steal => raccoon, disguised_face
+cat break => broken_heart, coffee
+cat pray => pray
+cat hole => hole
+cat peace => dove_of_peace, yin_yang
+cat piece => jigsaw

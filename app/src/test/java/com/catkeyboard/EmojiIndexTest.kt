@@ -158,6 +158,22 @@ class EmojiIndexTest {
         assertEquals(0, place("cat sparrow", "1f426"))
     }
 
+    @Test fun aWordThatIsSaidLikeTheOneMeant() {
+        // A real word is no misspelling to mend, but it may be the wrong one of two that sound
+        // the same. A saying with such a word in it is still that saying.
+        assertEquals(0, place("cat good mourning", "1f31e"))
+        assertEquals(0, place("cat peak a boo", "1fae3"))
+        assertEquals(0, place("cat bare with me", "1f43b"))
+        assertEquals(0, place("cat heart brake", "1f494"))
+        assertEquals(0, place("cat waist basket", "1f5d1-fe0f"))
+        assertTrue(place("cat high heals", "1f460") in 0..2)
+        // A word that means something itself means that first: mourning is grief before it
+        // is the morning, and a pear a fruit before it is a pair.
+        assertEquals(0, place("cat in mourning", "1f62d"))
+        assertFalse(place("cat mourning", "1f31e") in 0..9)
+        assertTrue(place("cat knew it", "1f60f") in 0..2)
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -562,7 +578,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 60)
+        assertTrue(expected.size >= 62)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

@@ -69,6 +69,9 @@ description of what it looks like, so these all work:
   `cat brrrr`, or a missed space bar: `cat bluehalo`, `catonfire`
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
+- the wrong one of two words that sound the same: `cat good mourning`, `cat peak a boo`,
+  `cat bare with me`, `cat heart brake`, `cat waist basket`. A word that means something
+  itself still means that first: `cat in mourning` is the crying cat
 - the way you would say it: `the one with the blue halo`, `cat kinda looked sad`,
   `show me the angry one`, `cat obviously blushing lol`, `cat sleepy right now`. Small talk is
   left out when something else describes the image; alone it means what it always did, so
@@ -187,6 +190,12 @@ Everything the search knows is in text files in `tools/`:
   has words the first list lacks ("vacay", "delish", "dorks"). A word the vectors put very
   close ("brekkie" and "breakfast", "wierd" and "weird") counts as nearly the same word,
   the others as loosely going with it
+- `homophones.txt`: for 2,000 words, the words above that are said just the same ("thrown:
+  throne", "yoke: yolk", "mourning: morning"). A real word is no misspelling to mend, so
+  this is how the wrong one of two is found. Written by `sounds_alike.py` from the
+  [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), whose licence is in
+  `app/src/main/assets/CMUDICT-LICENSE.txt`. Each saying is also packed with one word
+  swapped for a common word that sounds like it (1,800 more)
 - `common.txt`: 15,700 common English words, so that one the other lists have nothing for
   ("less", "using", "mainly") is known to be a word and not a misspelling of one. Written by
   `common_words.py` from the word order of the GloVe vectors, which are in the public
@@ -203,7 +212,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 7,300 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 7,400 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -375,5 +384,17 @@ kinds that are not on that list, written afterwards and kept as it scored (`kind
 was 134 of 177 before and 133 after: three kinds in four are found, and nothing here
 carries over to a kind nobody listed. Making the dictionary anew for the words added
 since it was last made also lost three older checks.
+The wrong one of two words that sound the same ("on a thrown", "egg yoke", "good mourning")
+found its image 48 times in 93 when first written. Seventeen of those lines do not find it
+when spelt right either, or were puns of mine, and say nothing about sounds; of the 76
+left, 46 passed (`heard`). Packing each saying with a sound-alike swapped in brings that
+to 52, and a table of words said the same to 56, at no cost to any older check; seven
+more of the 1,803 real misspellings are found as well (1,212), being words themselves
+("bare" for bear, "waist" for waste). The table could do more: letting a sound-alike count
+as much as what the dictionary says the word means finds 59, but then `cat knew it` shows
+the NEW sign and `cat pause` paws, 2 of 60 searches where the word typed is the word meant
+(`meant`), and words are meant as typed far more often than not. So a word that means
+anything itself means that first, and the 20 left are mostly that: "soar throat" is about
+flying.
 
 The images are Google's artwork; this project has no license to redistribute them.

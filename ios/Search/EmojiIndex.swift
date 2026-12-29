@@ -54,6 +54,9 @@ final class EmojiIndex {
         static let phrase = [60, 45, 30, 22, 0, 100] // ... for a phrase, which has fewer meanings
         static let literal = 60 // scales the plain meaning of words typed as a saying
         static let images = 5 // the part of a dictionary line with the images a saying names
+        static let sameSound = 6 // the part with the words that are said just like the word (homophones.txt)
+        static let heard = 55 // such a word, "flu" for "flew", when nothing else is known of the word typed
+        static let heardKnown = 22 // ... when it means something itself: after all that it means
         static let next = 90 // how well each of those fits, as a percentage of the one before
         static let smallTalk = "-" // in front of the images of a saying that is said about no image
         static let opposite = "!" // in their place: the saying means what the opposite words listed mean
@@ -116,7 +119,7 @@ final class EmojiIndex {
     private let right: [Int]
     private let date: [Int]
     private let captionRows: [Int] // rows that have their own description
-    private let related: [UInt8] // sorted "word:same;kind of;looser;definition;goes with\n"
+    private let related: [UInt8] // sorted "word:same;kind of;looser;definition;goes with;images;said the same\n"
     private let alike: [[Int]] // per description: the descriptions of the images most like it
 
     private let nameKey: [[String]]
@@ -633,6 +636,21 @@ final class EmojiIndex {
         }
     }
 
+    /// Adds the words that are said just like the one typed, each as if it had been typed:
+    /// "flew" may be "flu", "stake" the "steak" a saying has images for. A word that means
+    /// something itself means that first: "pear" is seldom "pair", nor "knew" "new".
+    private func addHeard(_ entry: [[String]], _ known: Bool, _ scale: Int, _ alts: inout [Int: Int]) {
+        guard entry.count > K.sameSound else { return }
+        let means = known || (0...K.images).contains { !entry[$0].isEmpty && entry[$0] != K.plainWord }
+        let quality = (means ? K.heardKnown : K.heard) * scale / 100
+        for v in entry[K.sameSound] {
+            family(v, quality, &alts)
+            if let line = relatedTo(v), line.count > K.images {
+                addImages(line[K.images], quality, &alts)
+            }
+        }
+    }
+
     /// Adds what a dictionary entry leads to.
     private func addRelated(_ entry: [[String]], _ tiers: [Int], _ scale: Int, _ alts: inout [Int: Int]) {
         for (tier, targets) in entry.enumerated() where tier < tiers.count && tiers[tier] > 0 {
@@ -752,6 +770,7 @@ final class EmojiIndex {
             real = entry.prefix(4).contains { !$0.isEmpty } || (entry.count > K.images && !entry[K.images].isEmpty)
             let tiers = known ? K.relatedKnown : K.related
             addRelated(entry, tiers, form.value, &alts)
+            addHeard(entry, known, form.value, &alts)
             small = entry.count > K.images && entry[K.images].first == K.smallTalk
             if entry.count <= K.images || entry[K.images].isEmpty {
                 // "legends" has a line of its own, but the saying is for "legend".

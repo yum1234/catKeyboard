@@ -175,6 +175,22 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat sparrow", "1f426"), 0)
     }
 
+    func testAWordThatIsSaidLikeTheOneMeant() {
+        // A real word is no misspelling to mend, but it may be the wrong one of two that sound
+        // the same. A saying with such a word in it is still that saying.
+        XCTAssertEqual(place("cat good mourning", "1f31e"), 0)
+        XCTAssertEqual(place("cat peak a boo", "1fae3"), 0)
+        XCTAssertEqual(place("cat bare with me", "1f43b"), 0)
+        XCTAssertEqual(place("cat heart brake", "1f494"), 0)
+        XCTAssertEqual(place("cat waist basket", "1f5d1-fe0f"), 0)
+        XCTAssertTrue((0...2).contains(place("cat high heals", "1f460")))
+        // A word that means something itself means that first: mourning is grief before it
+        // is the morning, and a pear a fruit before it is a pair.
+        XCTAssertEqual(place("cat in mourning", "1f62d"), 0)
+        XCTAssertFalse((0...9).contains(place("cat mourning", "1f31e")))
+        XCTAssertTrue((0...2).contains(place("cat knew it", "1f60f")))
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -591,7 +607,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 60)
+        XCTAssertGreaterThanOrEqual(expected.count, 62)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }
