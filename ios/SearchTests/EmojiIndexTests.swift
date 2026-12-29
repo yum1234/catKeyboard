@@ -281,6 +281,49 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat e i e i o", "1f69c"), 0)
     }
 
+    func testTheBackspaceKeyForTheSpaceBar() {
+        // The backspace key is above the right end of the space bar. Hit for the space, it
+        // takes the last letter of the word before: "cat worried" comes out as "caworried".
+        XCTAssertEqual(place("caworried", "1f61f"), 0)
+        XCTAssertEqual(place("cawith heart eyes", "1f60d"), 0)
+        XCTAssertEqual(place("cat wearinsunglasses", "1f60e"), 0)
+        XCTAssertEqual(place("cat smilinwith halo", "1f607"), 0)
+        // The word may have been one of several: a gold crown, or a golf one.
+        XCTAssertEqual(place("cat golcrown", "1f451"), 1)
+        // One word misspelt stays one word: a "suprize" is no "sun prize".
+        XCTAssertEqual(place("cat suprize", "1f62e"), 0)
+    }
+
+    func testTheKeyBesideTheRightOne() {
+        // A finger on the key beside the right one: of the words one slip away, the one such
+        // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
+        XCTAssertEqual(place("cat nask", "1f637"), 0)
+        XCTAssertEqual(place("cat lpck", "1f512"), 0)
+        XCTAssertEqual(place("cat whape", "1f433"), 0)
+        // In a word of three letters only such a slip is mended, where any other would leave
+        // too many words it might have been.
+        XCTAssertEqual(place("cat dpg", "1f436"), 0)
+        XCTAssertEqual(place("cat pjg", "1f437"), 0)
+        XCTAssertEqual(place("cat ckw", "1f42e"), 0)
+        XCTAssertEqual(place("cat iwl", "1f989"), 0)
+        XCTAssertEqual(place("cat fpx", "1f98a"), 0)
+        XCTAssertEqual(place("cat yuj", "1f60b"), 0)
+    }
+
+    func testANameMisspelt() {
+        // "cat eyes" is the image made of the cat and the eyes, before every image that has
+        // eyes; and so is "cat eyws".
+        XCTAssertEqual(place("cat eyws", "1f440"), 0)
+        XCTAssertEqual(place("cat smild", "1f604"), 0)
+        XCTAssertEqual(place("cat blueh", "1f60a"), 0)
+        XCTAssertEqual(place("cat crowh", "1f451"), 0)
+        XCTAssertEqual(place("cat cloue", "2601-fe0f"), 0)
+        XCTAssertEqual(place("cat crystl ball", "1f52e"), 0)
+        // Not while the word may still be being typed: "half smil" is on its way to the
+        // half smile, which is a smirk.
+        XCTAssertEqual(place("cat half smil", "1f60f"), 0)
+    }
+
     func testAPlusInADescription() throws {
         // "cat + fire" is the image made of those two. But the "+" key is beside the space
         // bar, and what follows it may say what the image looks like and name no emoji.
@@ -710,7 +753,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 66)
+        XCTAssertGreaterThanOrEqual(expected.count, 67)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

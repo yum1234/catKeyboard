@@ -67,6 +67,7 @@ final class EmojiIndex {
         static let aboveSpace = Array("cvbnm".utf8) // the keys right above the space bar
         static let missedKeys = ["", "c", "v", "b", "n", "m"] // what a space in a word may stand for
         static let either = "|" // between the words that the pieces of one may have been
+        static let droppedMost = 4 // words that a word with its last letter lost may have been
         static let unwanted = 50 // how well an image must fit what was not wanted to be marked down
         static let unwantedMost = 40 // ... unless more than this share of the descriptions do, in percent
         static let broad = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less
@@ -74,6 +75,9 @@ final class EmojiIndex {
         static let typoReal = 60 // scales a spelling fix that is less certain
         static let typo1 = 55 // one slip
         static let typo2 = 40 // two slips
+        static let nextKey = 5 // more for one slip onto the key beside the right one
+        static let shortSlip = 50 // ... in a word of three letters, where only such a slip is mended
+        static let mended = 50 // how sure a misspelt name has to be to count as the name
         static let soundNear = 50 // sounds the same and is spelt nearly the same
         static let soundFar = 40 // sounds the same
         static let soundAlmost = 35 // sounds nearly the same
@@ -392,7 +396,7 @@ final class EmojiIndex {
         if typed.isEmpty { return [] }
         // What the words describe, whatever stands between them: "cat + laughing on its side"
         // names no emoji, and the "+" key is right beside the space bar.
-        let described = lacking(typed.flatMap { $0 }).flatMap { apart($0) }
+        let described = lacking(typed.flatMap { $0 }).enumerated().flatMap { apart($0.element, first: $0.offset == 0) }
         var best = [Int](repeating: 0, count: left.count)
         if let cut = unwanted(described) {
             // "hat not cowboy": hats, with the cowboy's sent to the end
@@ -402,7 +406,9 @@ final class EmojiIndex {
             scoreDescription(described, &best)
         }
         if typed.count > 1 {
-            let sides = typed.map { side in side.flatMap { apart($0) } }
+            let sides = typed.enumerated().map { n, side in
+                side.enumerated().flatMap { apart($0.element, first: n == 0 && $0.offset == 0) }
+            }
             scorePair(sides[0], sides[1], &best)
         }
 
@@ -507,8 +513,9 @@ final class EmojiIndex {
         return (rest.isEmpty ? ["cat"] : rest) + gone.flatMap { ["without", String($0.dropLast(4))] }
     }
 
-    /// A word typed without its spaces, as the words it was: "bluehalo" is "blue halo".
-    private func apart(_ w: String) -> [String] {
+    /// A word typed without its spaces, as the words it was: "bluehalo" is "blue halo". `first`
+    /// says that it begins the search.
+    private func apart(_ w: String, first: Bool) -> [String] {
         let letters = Array(w.utf8)
         if letters.count < 5 || !letters.allSatisfy({ $0 >= 97 && $0 <= 122 }) || own(w) || starts(w)
             || begins(letters) {
@@ -519,6 +526,12 @@ final class EmojiIndex {
             let b = String(decoding: letters[k...], as: UTF8.self)
             if relatedTo(a + "_" + b) != nil { return [a, b] }
         }
+        // Most searches begin with "cat": with its "t" taken by the backspace key, which is
+        // above the right end of the space bar, it is "ca" and the next word in one: "casad".
+        let rest = String(decoding: letters[2...], as: UTF8.self)
+        if first && w.hasPrefix("ca") && (EmojiIndex.filler.contains(rest) || side(rest, sure: true)) {
+            return ["cat", rest]
+        }
         let two = halves(letters)
         // Two words of the index around a key of the row above the space bar say more than a
         // likeness to one word does: "catbfish" is "cat fish", "highvfive" is "high five".
@@ -526,7 +539,7 @@ final class EmojiIndex {
         // With a word that sounds like it, or is one slip away, it is more likely one word misspelt.
         if alternatives(w, last: true).alts.values.contains(where: { $0 >= K.soundNear }) { return [w] }
         if !two.isEmpty { return evenest(two) ?? missed(letters, sure: false) ?? [w] }
-        return missed(letters, sure: false) ?? evenest(thirds(letters)) ?? [w]
+        return missed(letters, sure: false) ?? evenest(thirds(letters)) ?? dropped(w, letters) ?? [w]
     }
 
     /// True for a word that the index or a list has, in some form.
@@ -559,22 +572,53 @@ final class EmojiIndex {
         s.utf8.count >= 3 && (EmojiIndex.filler.contains(s) || lexiconSet.contains(s))
     }
 
+    /// True for what may stand beside a space that was missed: a word of the index, a form of
+    /// one, or a little word; if `sure`, a word of the index of three letters or more and no
+    /// little word.
+    private func side(_ s: String, sure: Bool) -> Bool {
+        if sure { return s.utf8.count >= 3 && !EmojiIndex.filler.contains(s) && standing(s, piece: false) == 2 }
+        return s.utf8.count >= 2 && (EmojiIndex.filler.contains(s) || standing(s, piece: false) == 2)
+    }
+
     /// `letters` as two words with a key of the row above the space bar typed for the space
-    /// between them: "catbsad" is "cat sad". Each is a word of the index, a form of one, or a
-    /// little word; if `sure`, a word of the index of three letters or more and no little word.
+    /// between them: "catbsad" is "cat sad". `sure` is how `side` is to judge the two.
     private func missed(_ letters: [UInt8], sure: Bool) -> [String]? {
         let n = letters.count
-        func side(_ s: String) -> Bool {
-            if sure { return s.utf8.count >= 3 && !EmojiIndex.filler.contains(s) && standing(s, piece: false) == 2 }
-            return s.utf8.count >= 2 && (EmojiIndex.filler.contains(s) || standing(s, piece: false) == 2)
-        }
         var found: [[String]] = []
         for k in stride(from: 1, to: n - 2, by: 1) where K.aboveSpace.contains(letters[k]) {
             let a = String(decoding: letters[..<k], as: UTF8.self)
             let b = String(decoding: letters[(k + 1)...], as: UTF8.self)
-            if side(a) && side(b) { found.append([a, b]) }
+            if side(a, sure: sure) && side(b, sure: sure) { found.append([a, b]) }
         }
         return evenest(found)
+    }
+
+    /// `w` as two words with the backspace key, above the right end of the space bar, hit for
+    /// the space between them, so that the first lost its last letter: "golcrown" is "gold
+    /// crown" or "golf crown". Nil if it is as likely one word misspelt.
+    private func dropped(_ w: String, _ letters: [UInt8]) -> [String]? {
+        var found: [(whole: [String], rest: String)] = []
+        for k in stride(from: 2, to: letters.count - 2, by: 1) {
+            let a = String(decoding: letters[..<k], as: UTF8.self)
+            let b = String(decoding: letters[k...], as: UTF8.self)
+            if !side(b, sure: true) { continue }
+            var whole = ["cat"] // the word most searches have
+            if a != "ca" {
+                whole = "abcdefghijklmnopqrstuvwxyz".map { a + String($0) }
+                    .filter { EmojiIndex.filler.contains($0) || k >= 3 && standing($0, piece: false) == 2 }
+            }
+            if !whole.isEmpty && whole.count <= K.droppedMost { found.append((whole, b)) }
+        }
+        func key(_ p: (whole: [String], rest: String)) -> Int {
+            (p.whole == ["cat"] ? 0 : 1_000) + abs(p.whole[0].utf8.count - p.rest.utf8.count)
+        }
+        guard let best = found.min(by: { key($0) < key($1) }) else { return nil }
+        // A word two slips away that is not the one cut off: more likely that word misspelt.
+        let said = best.whole.map { Array($0.utf8) }
+        if alternatives(w, last: true).alts.contains(where: { $0.value >= K.typo2 && !said.contains(vocab[$0.key]) }) {
+            return nil
+        }
+        return [best.whole.joined(separator: K.either), best.rest]
     }
 
     /// `letters` as two words of the index, every way there is.
@@ -1006,10 +1050,27 @@ final class EmojiIndex {
                 }
             }
             if near.isEmpty {
-                let q = best == 1 ? K.typo1 : K.typo2
-                for v in closest { mend(v, real ? q * K.typoReal / 100 : q, &alts) }
+                for v in closest {
+                    // The likeliest slip is the key next to the one meant: "nask" is "mask" before "nasa".
+                    let q = best > 1 ? K.typo2 : EmojiIndex.oneKeyOff(w, v) ? K.typo1 + K.nextKey : K.typo1
+                    mend(v, real ? q * K.typoReal / 100 : q, &alts)
+                }
             }
             for (v, q) in sounds { mend(v, q, &alts) }
+        }
+        if bytes.count == 3 && !known && !listed && !plain && !usual && bytes.allSatisfy({ $0 >= 97 && $0 <= 122 })
+            && !(last && starts(w)) {
+            // Three letters that no list has ("sry" is one that some do): a word of the index
+            // with one key beside the right one.
+            let letters = Array(w)
+            for j in letters.indices {
+                for c in EmojiIndex.beside[letters[j], default: ""] {
+                    var other = letters
+                    other[j] = c
+                    let v = String(other)
+                    if lexiconSet.contains(v) { mend(v, K.shortSlip, &alts) }
+                }
+            }
         }
         known = known || real
         if bytes.count >= 2 {
@@ -1436,10 +1497,17 @@ final class EmojiIndex {
         let strongCount = loose.filter { !$0 }.count
         let need = strongCount == 0 ? terms.count : strongCount
         let counted = loose.map { !$0 || need == terms.count }
-        // The whole query names one emoji, e.g. "four leaf clover".
+        // The whole query names one emoji, e.g. "four leaf clover". A name misspelt is still
+        // the name: "eyws" is the eyes emoji, as "eyes" is.
         let phrase = words.joined(separator: " ")
+        let slip = mended(useful)
         let whole: [Int] = names.indices.map { (i: Int) -> Int in
-            if nameKey[i] == useful { return K.wholeName }
+            let key = nameKey[i]
+            if key == useful { return K.wholeName }
+            if let slip = slip, key.count == useful.count,
+               key.indices.allSatisfy({ $0 == slip.at || key[$0] == useful[$0] }), let q = slip.meant[key[slip.at]] {
+                return K.wholeName - (100 - q) / 10
+            }
             if useful.count > 1 && phrases[i].contains(phrase) { return K.wholePhrase }
             return 0
         }
@@ -1520,6 +1588,41 @@ final class EmojiIndex {
                 best[i] = max(best[i], K.wholePair)
             }
         }
+        // A name misspelt is still the name: "cat eyws" is cat + eyes, before every image that
+        // has eyes.
+        guard let one = slip, rest.contains(useful[one.at]) else { return }
+        let wrong = useful[one.at]
+        for (v, q) in one.meant {
+            let said2 = said.subtracting([wrong]).union([v])
+            let rest2 = rest.subtracting([wrong]).union([v])
+            let part2 = nameWords.map { !$0.isEmpty && $0.isSubset(of: said2) }
+            for i in best.indices {
+                let l = left[i]
+                let r = right[i]
+                if !part2[l] || !part2[r] || mixed && l == r { continue }
+                if rest2.isSubset(of: nameWords[l].union(nameWords[r])) {
+                    best[i] = max(best[i], K.wholePair - (100 - q) / 10)
+                }
+            }
+        }
+    }
+
+    /// The one word of `useful` that is no word: where it stands, and the words of the index it
+    /// may have been with how sure each is ("eyws" may be "eyes"). Nil if there is not just one,
+    /// or it is how a word of the index begins.
+    private func mended(_ useful: [String]) -> (at: Int, meant: [String: Int])? {
+        var at = -1
+        for n in useful.indices where !alternatives(useful[n], last: n == useful.count - 1).known {
+            if at >= 0 { return nil }
+            at = n
+        }
+        if at < 0 || at == useful.count - 1 && starts(useful[at]) { return nil } // it may still be being typed: "smil"
+        var meant: [String: Int] = [:]
+        for (id, q) in alternatives(useful[at], last: at == useful.count - 1).alts where q >= K.mended {
+            let v = String(decoding: vocab[id], as: UTF8.self)
+            if lexiconSet.contains(v) { meant[v] = q }
+        }
+        return (at, meant)
     }
 
     // MARK: - Words
@@ -1667,6 +1770,14 @@ final class EmojiIndex {
 
     /// Letters that sound the same at the start of a word.
     private static let sounds: [Character: String] = ["k": "c", "c": "ks", "s": "cz", "z": "s", "j": "g", "g": "j"]
+
+    /// True if `b` is `a` with one letter typed on the key beside the right one.
+    private static func oneKeyOff(_ a: String, _ b: String) -> Bool {
+        let (x, y) = (Array(a), Array(b))
+        if x.count != y.count { return false }
+        let off = x.indices.filter { x[$0] != y[$0] }
+        return off.count == 1 && beside[x[off[0]], default: ""].contains(y[off[0]])
+    }
 
     /// The words `w` would be if only its start went wrong: a key beside the right one, a letter
     /// that sounds the same, the first letter missed or doubled, the first two swapped.

@@ -3676,14 +3676,16 @@ cat go away => octagonal_sign, angry, right_anger_bubble
 cat wasnt me => innocent, shrug
 cat without a mouth => no_mouth
 
-## joined = 45
+## joined = 47
 # A missed space bar. The first 21 lines were tried by hand; the other 34 are lines of looks
 # and glimpse with one space left out that did not pass before a word typed without its
 # space was put back as the words it was. With one space left out of every line of those two
-# sections, 691 of 725 passed before and 715 after. The ten that still fail: a part of one or
+# sections, 691 of 725 passed before and 715 after. Ten still failed: a part of one or
 # two letters ("x", "a", "up"), a part that is another form of a word the index has
 # ("colored", "bony", "leathery"), or a real word that is one slip away or sounds the same
-# ("catfist" is nearly "catfish").
+# ("catfist" is nearly "catfish"). Two of the ten pass since a joined word may be two words
+# of which the first lost its last letter (see "fingers"): "rainbowcolored" is read as
+# "rainbows colored", and "whitebony" as "white ebony", which is right only by luck.
 cat partyhat => partying_face
 cat redrose => rose
 sadcat => cry, disappointed_relieved, white_frowning_face
@@ -5406,16 +5408,16 @@ cat purring => relieved, relaxed, smiling_face_with_3_hearts
 cat hissing => angry, rage, snake
 cat making biscuits => bread
 
-## babytalk = 73
+## babytalk = 75
 # Baby talk and the "-y" words of chat: "owie", "booboo", "tummy ache", "spoopy", "nosy",
 # "gobsmacked", "chatterbox". 100 were written and 25 were already in this file; of the 75
 # left, 48 passed on the first run and 51 with the wider word list alone. Eight guesses were
 # wrong and are put right here: "snotty" is the sleepy cat, which has the snot bubble;
 # "sniffly" the crying ones; "miffed" the huffing face; "zonked", "psyched" and "glam" had
 # good answers the guess did not list; "brainfart" and "cutiepie" already had sayings that
-# say otherwise. With those, 55 of 75 before and 73 now. "derpface" and "grumpface" are
-# still not read as "derp face" and "grump face": a joined word is only taken apart into
-# words the descriptions use.
+# say otherwise. With those, 55 of 75 before and 73 then. "derpface" and "grumpface" were
+# not read as "derp face" and "grump face": a joined word is only taken apart into words
+# the descriptions use. They pass since "fingers", as "derpy face" and "grumpy face".
 cat nommy => yum
 cat scrummy => yum, drooling_face
 cat yucky => nauseated_face, face_vomiting
@@ -8182,7 +8184,7 @@ cat toughness => muscle
 # "looks" and "glimpse" with a space for a letter, and every 23rd of "looks" and "glimpse"
 # with a "+" for a space. Over all such lines:
 #   a letter for a space   725 long searches: 616 found before, 719 after (first: 461, 659;
-#                          668 with the right keys); 567 short ones: 108 before, 558 after
+#                          668 with the right keys); 567 short ones: 108 before, 557 after
 #   a space for a letter   350 short searches: 179 before, 328 after; 583 long: 571, 581
 #   a "+" for a space      725 long searches: 74 before, 725 after (first: 64, 667); 567
 #                          short ones with it after the first word: 518 before, 567 after
@@ -8376,3 +8378,151 @@ cat between two rackets leaves + wreath => tennis
 red stub + cat => admission_tickets
 cat blue overalls + holding spanner => hammer_and_wrench
 red sign help + letters => sos
+
+## fingers = 122
+# Two more slips of the finger. The backspace key is above the right end of the space bar:
+# hit for the space, it takes the last letter typed and "cat sad" comes out as "casad". And
+# a finger lands on the key beside the right one: "dog" comes out as "dpg", "mask" as "nask".
+# No lines were written for this: they are older lines that pass as written, with one slip
+# made by rule (the place and the key from the line's number): every 19th of "terse" and
+# "names" and every 29th of "looks" and "glimpse" with the backspace key for a space, then
+# every 11th of "terse" and "names" and every 31st of "looks" and "glimpse" with one letter
+# typed on a neighbouring key. Over all such lines:
+#   backspace for a space  567 short searches: 262 found before, 531 after (first: 216, 517;
+#                          554 with the right keys); 725 long ones: 626 before, 693 after
+#   the key beside         560 short searches: 464 before, 525 after (first: 442, 502; 547
+#                          with the right keys), and 499 of the 510 where the slip left no
+#                          word; three-letter words: 11 of 43 before, 27 after; 725 long
+#                          searches: 713 before, 715 after
+# Of the 128 here, 109 passed before and 122 pass now. What is left: a slip that makes
+# another word is that word ("gem" typed "gen", "daisy" typed "raisy"), three letters that
+# some list has are left as they are ("noy", as "sry" is "sorry"), and "cano mouth" is a
+# canoe before it is "cat no mouth".
+cat shocked hands oface => scream
+cashivering => cold_face
+caglass => bubbles, crystal_ball, gem, mag_right, dna, microscope
+cafloral crown => tulip
+camoo => cow
+cain bread => bread
+cat travebag => luggage
+cadrained => low_battery
+castonks => chart_with_upwards_trend
+cachat bubble => speech_balloon
+cat partyinface => partying_face
+cano mouth => no_mouth
+cat pleadinface => pleading_face
+casweat => sweat
+cat facvomiting => face_vomiting
+cat jaco lantern => jack_o_lantern
+cacupid => cupid
+caraised hands => raised_hands
+cainfinity => infinity
+caocean => ocean
+cadog => dog
+cadeer => deer
+casnail => snail
+cafried egg => fried_egg
+catruck => truck
+catrophy => trophy
+cat gamdie => game_die
+caprinter => printer
+cawastebasket => wastebasket
+cat crazy eyes different sizes tonguout => zany_face
+caworried => worried
+cat face oa crescent moon => last_quarter_moon_with_face
+purplcat frowning => imp
+cat witone giant eye => eye
+caspinning in whirlwind => tornado
+green cat witshell => turtle
+cawith orange butterfly wings => butterfly
+cat holding fork anknife empty plate => knife_fork_plate
+cat on whitball => volleyball
+orange battercat => battery
+newspapecat photo => newspaper
+cat in speecbubble => speech_balloon
+cat eyes but nothing belothe nose => no_mouth
+cat clenched teeth showinawkward => grimacing
+cat brown swirpile => hankey
+cat drawinside orange head profile talking => speaking_head_in_silhouette
+cagrey stone statue => rock
+cat grefur hat striped tail => raccoon
+grey caeight legs => spider
+cat in blue paper cusprinkles => cupcake
+cat lying oblack and white ball => soccer
+red stucat => admission_tickets
+casitting on open pages => books
+cat iround talk bubble => speech_balloon
+cat half smipe => smirk
+cat nlt impressed => unamused
+cat half mooh => last_quarter_moon_with_face
+cat yroucho glasses => disguised_face
+cat bamg => boom
+cat ptofile talking => speaking_head_in_silhouette
+cat raisy => blossom
+cat tyunder => lightning
+cat rudoloh => deer
+cat mlnarch => butterfly
+cat muffon => cupcake
+cat skgline => city_sunrise
+cat pawh => chess_pawn
+cat hacjer => computer
+cat plumbef => hammer_and_wrench
+cat voye => ballot_box_with_ballot
+cat balancs => yin_yang
+cat noy => joy
+cat partying fxce => partying_face
+cat imnocent => innocent
+cat shushing fzce => shushing_face
+cat vace exhaling => face_exhaling
+cat face qith diagonal mouth => face_with_diagonal_mouth
+cat explodijg head => exploding_head
+cat soeepy => sleepy
+cat face witb bags under eyes => face_with_bags_under_eyes
+cat clown facs => clown_face
+cat eyws => eyes
+cat bibbles => bubbles
+cat lobe letter => love_letter
+cat musclw => muscle
+cat radioacfive sign => radioactive_sign
+cat speech baoloon => speech_balloon
+cat cactis => cactus
+cat sunrise lver mountains => sunrise_over_mountains
+cat kion face => lion_face
+cat raxcoon => raccoon
+cat deef => deer
+cat penyuin => penguin
+cat ladybuf => ladybug
+cat hot oepper => hot_pepper
+cat fieh cake => fish_cake
+cat fuelpjmp => fuelpump
+cat hpuse => house
+cat socxer => soccer
+cat sart => dart
+cat frame eith picture => frame_with_picture
+cat bqttery => battery
+cat gen => gem
+cat linled paperclips => linked_paperclips
+cat alarm click => alarm_clock
+cat smiling roxy cheeks => blush, relaxed
+cat slught frown => slightly_frowning_face
+cat blue ftozen teeth chattering => cold_face
+cat pokinf out of hole in ground => hole
+cat holding flowers hsppy => bouquet
+cat face brown mobkey ears => monkey_face
+cat white uood orange beak => goose
+cat yellow with hokes => cheese_wedge
+cat in gift box red now => gift
+yellow ceayon cat => lower_left_crayon
+yellow note cat drawing paper coip => linked_paperclips
+lettets up made of cats => up
+cat eyes closed looking doen sad => pensive
+cat top of head blowjng off mushroom cloud => exploding_head
+cat greg head big black eyes => alien
+cat white bkny head hollow eyes => skull
+cat spinning in a grey fjnnel => tornado
+cat green hood bulgkng eyes => frog
+cat holding peelwd orange segments => tangerine
+cat straw hat pitchforl => tractor
+cat karate kick white rpbe => martial_arts_uniform
+cat faceted blur crystal => gem
+red sogn help letters => sos

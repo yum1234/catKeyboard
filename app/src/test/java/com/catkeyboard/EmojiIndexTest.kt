@@ -264,6 +264,49 @@ class EmojiIndexTest {
         assertEquals(0, place("cat e i e i o", "1f69c"))
     }
 
+    @Test fun theBackspaceKeyForTheSpaceBar() {
+        // The backspace key is above the right end of the space bar. Hit for the space, it
+        // takes the last letter of the word before: "cat worried" comes out as "caworried".
+        assertEquals(0, place("caworried", "1f61f"))
+        assertEquals(0, place("cawith heart eyes", "1f60d"))
+        assertEquals(0, place("cat wearinsunglasses", "1f60e"))
+        assertEquals(0, place("cat smilinwith halo", "1f607"))
+        // The word may have been one of several: a gold crown, or a golf one.
+        assertEquals(1, place("cat golcrown", "1f451"))
+        // One word misspelt stays one word: a "suprize" is no "sun prize".
+        assertEquals(0, place("cat suprize", "1f62e"))
+    }
+
+    @Test fun theKeyBesideTheRightOne() {
+        // A finger on the key beside the right one: of the words one slip away, the one such
+        // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
+        assertEquals(0, place("cat nask", "1f637"))
+        assertEquals(0, place("cat lpck", "1f512"))
+        assertEquals(0, place("cat whape", "1f433"))
+        // In a word of three letters only such a slip is mended, where any other would leave
+        // too many words it might have been.
+        assertEquals(0, place("cat dpg", "1f436"))
+        assertEquals(0, place("cat pjg", "1f437"))
+        assertEquals(0, place("cat ckw", "1f42e"))
+        assertEquals(0, place("cat iwl", "1f989"))
+        assertEquals(0, place("cat fpx", "1f98a"))
+        assertEquals(0, place("cat yuj", "1f60b"))
+    }
+
+    @Test fun aNameMisspelt() {
+        // "cat eyes" is the image made of the cat and the eyes, before every image that has
+        // eyes; and so is "cat eyws".
+        assertEquals(0, place("cat eyws", "1f440"))
+        assertEquals(0, place("cat smild", "1f604"))
+        assertEquals(0, place("cat blueh", "1f60a"))
+        assertEquals(0, place("cat crowh", "1f451"))
+        assertEquals(0, place("cat cloue", "2601-fe0f"))
+        assertEquals(0, place("cat crystl ball", "1f52e"))
+        // Not while the word may still be being typed: "half smil" is on its way to the
+        // half smile, which is a smirk.
+        assertEquals(0, place("cat half smil", "1f60f"))
+    }
+
     @Test fun aPlusInADescription() {
         // "cat + fire" is the image made of those two. But the "+" key is beside the space
         // bar, and what follows it may say what the image looks like and name no emoji.
@@ -681,7 +724,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 66)
+        assertTrue(expected.size >= 67)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

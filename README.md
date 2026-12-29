@@ -73,6 +73,11 @@ description of what it looks like, so these all work:
   fit two words mean either: `cat ba g` is a bag or a bang
 - a "+" where a space was meant, or before a description: `cat sad eyes + closed`,
   `cat + laughing on its side`. Only where each side names an emoji is it that pair first
+- the backspace key, above the right end of the space bar, hit for the space, so that the
+  word before lost its last letter: `caworried`, `cat wearinsunglasses`, `cat smilinwith halo`
+- the key beside the right one: `cat dpg`, `cat pjg`, `cat nask`, `cat whape`. A name
+  misspelt is still the name: `cat eyws` is the cat made with the eyes emoji, as `cat eyes`
+  is, before every cat that has eyes
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
 - the wrong one of two words that sound the same: `cat good mourning`, `cat peak a boo`,
@@ -239,7 +244,7 @@ are new to the index, also run `wordnet_related.py`, `vector_related.py` and
 `word_forms.py` (each says at the top where to get its data) and then `build_index.py`
 again, so those lists can point at the new words.
 
-`tools/search_checks.txt` holds about 7,800 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 8,000 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -474,7 +479,7 @@ as written were given one such slip each by rule (`spacebar` has every 12th, 6th
 them). With a letter where a space was meant ("catbsad"), 616 of 725 still found their
 image, and 719 once a word no list has is read as two words around a letter of that row;
 the image was first for 461 before and 659 after, against 668 with the right keys. Short
-searches have fewer other words to go by: of 567, 108 found it before and 558 after. Two
+searches have fewer other words to go by: of 567, 108 found it before and 557 after. Two
 words of the index around such a letter are taken before a likeness to one word or a way
 to cut three words out ("catcrabbit" is not "cat crab bit"), which three real misspellings
 in 42,000 are the worse for ("meloncholy" becomes a melon). With a
@@ -498,5 +503,34 @@ most, and "cat + laughing on its side" found nothing either, since no emoji is c
 that. Now every search is read as a description, and the pairs whose sides each name an
 emoji are put before the rest: 725 of 725, the image first for 667 against 668 without
 the "+", and 567 of 567 short searches where 518 passed. "cat + fire" is what it was.
+Two more slips came from looking at the keyboard itself, and are in `fingers`. Its
+backspace key is above the right end of the space bar and a quarter as wide as the bar:
+hit for the space, it deletes the letter before, and "cat sad" comes out as "casad". Of
+567 short searches given that slip by rule, 262 still found their image and 531 do now
+(first: 216, then 517, against 554 with the right keys); of 725 long ones 626, then 693. A
+search that begins with "ca" and a word of the index is "cat" and that word, and a word no
+list has may be two words of which the first lost its last letter ("wearinsunglasses";
+"golcrown" is a gold crown or a golf one). The second is only done when that first word
+had four letters or more and no word of the index is two slips away: without those two
+conditions 6 of 1,803 real misspellings stopped finding their image ("suprize" became a
+sun and a prize), and with them 1 does. It still cuts 229 of 42,000 real misspellings in
+two, most of them words no list has that were two words to begin with ("homsick",
+"needlwork"), but none of the 7,000 older searches or of their 53,600 beginnings, apart
+from four joined words that it reads better than before ("derpface" as "derpy face").
+And a finger lands on the key beside the right one. Of 560 short searches
+with one letter moved to a neighbouring key, 464 still found their image and 525 do now
+(first: 442, then 502, against 547), and 499 of the 510 where the slip left no word. Three
+things did that. Among the words one slip away, the one that a neighbouring key gives
+counts for a little more: "nask" is "mask" before it is "nasa". Three letters that no list
+has are tried with each letter's neighbours ("dpg", "pjg", "ckw"), where no slip at all
+was mended in so short a word: 11 of 43 before, 27 after. And a misspelt name is still the
+name: "cat eyes" was always the image made of the cat and the eyes emoji, before every cat
+that has eyes, but "cat eyws" was any cat with eyes, and that image came 86th. That last
+rule is not about keys, and the 1,803 real misspellings show it: 1,211 find their image
+where 1,208 did (5 gained, 2 lost). A word that may still be being typed is left alone:
+of 1,470 names cut short at every letter, 1,356 were on the first screen before and
+1,356 are after. Four older checks pass that did not, and none is lost. What is left is the
+slip that makes another word: "bat" typed "bar" is a bar, and about half of those 50
+searches are lost.
 
 The images are Google's artwork; this project has no license to redistribute them.
