@@ -38,6 +38,7 @@ class EmojiIndex private constructor(
     private val related: ByteArray, // sorted "word:same;kind of;looser;definition;goes with;images;said the same\n"
     private val alike: Array<IntArray>, // per description: the descriptions of the images most like it
     private val formOf: Map<String, List<String>>, // "ate" -> eat: forms that no ending gives away
+    private val madeFrom: Map<String, List<String>>, // "judgment" -> judge: words made from a word of the index
 ) {
     private class Term(val word: String, val alts: HashMap<Int, Int>, var small: Boolean = false)
     private class Alternatives(val alts: HashMap<Int, Int>, val known: Boolean, val small: Boolean)
@@ -342,12 +343,22 @@ class EmojiIndex private constructor(
 
     /**
      * [keys], and the words that [w] is a form of in a way no ending gives away: "ate" is
-     * "eat" as surely as "eats" is, and "mice" are "mouse".
+     * "eat" as surely as "eats" is, and "mice" are "mouse". A word made from another
+     * ("judgment" from "judge", "pride" and "proud") is a looser form of it, as "sleepy" is
+     * of "sleep", and so are its own forms: "judgments".
      */
     private fun keysOf(w: String): Map<String, Int> {
-        val whole = formOf[w] ?: return keys(w)
-        val out = LinkedHashMap(keys(w))
-        for (v in whole) for (k in listOf(v, american(v))) if ((out[k] ?: 0) < STEM) out[k] = STEM
+        val regular = keys(w)
+        val whole = formOf[w]
+        if (whole == null && regular.none { (k, q) -> q >= STEM && k in madeFrom }) return regular
+        val out = LinkedHashMap(regular)
+        fun add(v: String, q: Int) {
+            for (k in listOf(v, american(v))) if ((out[k] ?: 0) < q) out[k] = q
+        }
+        whole?.forEach { add(it, STEM) }
+        for ((k, q) in out.entries.toList()) {
+            if (q >= STEM) madeFrom[k]?.forEach { add(it, LOOSE * q / 100) }
+        }
         return out
     }
 
@@ -1505,15 +1516,19 @@ class EmojiIndex private constructor(
             val groups = List(d.readUnsignedShort()) { words(d.readUTF()) }
             val related = ByteArray(d.readInt()).also { d.readFully(it) }
             val alike = Array(captionRows.size) { IntArray(d.readUnsignedByte()) { d.readUnsignedShort() } }
-            // One line for each form that no ending gives away: the form, then what it is a form of.
+            // One line for each word that no ending gives away: the word, then what it is a
+            // form of ("ate eat") and, after a "~", what it is made from ("judgment ~judge").
             val formOf = HashMap<String, List<String>>()
+            val madeFrom = HashMap<String, List<String>>()
             for (line in String(ByteArray(d.readInt()).also { d.readFully(it) }, Charsets.US_ASCII).lineSequence()) {
                 val parts = line.split(' ')
-                if (parts.size > 1) formOf[parts[0]] = parts.drop(1)
+                val (made, forms) = parts.drop(1).partition { it.startsWith("~") }
+                if (forms.isNotEmpty()) formOf[parts[0]] = forms
+                if (made.isNotEmpty()) madeFrom[parts[0]] = made.map { it.substring(1) }
             }
             EmojiIndex(
                 dates, codes.toTypedArray(), names.toTypedArray(), keywords, left, right, date,
-                captionRows, captionTexts, groups, related, alike, formOf,
+                captionRows, captionTexts, groups, related, alike, formOf, madeFrom,
             )
         }
     }

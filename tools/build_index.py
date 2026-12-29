@@ -6,7 +6,7 @@ The layout is read by EmojiIndex.kt and EmojiIndex.swift (big-endian, strings ar
 + ASCII). The last part, which images are like which, is worked out here from the other
 files. Also packs looks.txt, keywords.txt, captions.txt, colors.txt, kinds.txt,
 associations.txt, facts.txt, synonyms.txt, sayings.txt, related.txt, nearby.txt, common.txt,
-opposites.txt, homophones.txt and forms.txt from this folder.
+opposites.txt, homophones.txt, forms.txt and derived.txt from this folder.
 """
 import itertools
 import json
@@ -36,6 +36,7 @@ COMMON_WORDS = Path(__file__).with_name("common.txt")
 HOMOPHONES = Path(__file__).with_name("homophones.txt")
 OPPOSITES = Path(__file__).with_name("opposites.txt")
 FORMS = Path(__file__).with_name("forms.txt")
+DERIVED = Path(__file__).with_name("derived.txt")
 LIKE = 30  # how many images are listed as like each described image, for "show similar"
 # What makes two described images alike, and how much each counts: being of a kind (a group of
 # kinds.txt, or the group Unicode puts the emoji in), then the words they share.
@@ -552,14 +553,25 @@ for i in captions:
 
 # Forms of a word that no ending gives away (forms.txt: "ate" is "eat", "mice" are "mouse",
 # "saddest" is "sad"), one to a line: the form, then the words it is a form of. The apps take
-# such a form as they take "eats" and "eating".
-forms = [line.replace(":", "") for line in (FORMS.read_text(encoding="utf-8").splitlines() if FORMS.exists() else ())
-         if line and not line.startswith("#")]
-blob = "".join(line + "\n" for line in forms).encode("ascii")
+# such a form as they take "eats" and "eating". A word made from another (derived.txt:
+# "judgment" from "judge", "pride" and "proud") is on the same lines with "~" before the
+# other word, and is taken more loosely, as "sleepy" is for "sleep".
+def listed(path):
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else ()
+    return {word: rest.split() for word, _, rest in (line.partition(":") for line in lines
+                                                     if line and not line.startswith("#"))}
+
+
+forms = listed(FORMS)
+derived = listed(DERIVED)
+for word, bases in derived.items():
+    forms.setdefault(word, []).extend("~" + base for base in bases)
+blob = "".join(f"{word} {' '.join(bases)}\n" for word, bases in sorted(forms.items())).encode("ascii")
 out += struct.pack(">I", len(blob)) + blob
 OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(facts)} with facts, {len(groups)} synonym groups, "
       f"{sayings} sayings ({skipped} more left out: one word that a description already has), "
       f"{len(small)} of small talk, {opposites} opposites, {plain} plain words and {usual} more that are explained, {len(sounds)} said like another and {misheard} sayings with one, "
-      f"{len(related)} related words and phrases, {len(forms)} forms, {len(out) / 1024:.0f} KB")
+      f"{len(related)} related words and phrases, {len(forms) - len(derived.keys() - listed(FORMS).keys())} forms, "
+      f"{len(derived)} derived words, {len(out) / 1024:.0f} KB")

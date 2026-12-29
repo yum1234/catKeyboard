@@ -123,6 +123,7 @@ final class EmojiIndex {
     private let related: [UInt8] // sorted "word:same;kind of;looser;definition;goes with;images;said the same\n"
     private let alike: [[Int]] // per description: the descriptions of the images most like it
     private let formOf: [String: [String]] // "ate" -> eat: forms that no ending gives away
+    private let madeFrom: [String: [String]] // "judgment" -> judge: words made from a word of the index
 
     private let nameKey: [[String]]
     private let nameWords: [Set<String>]
@@ -222,14 +223,20 @@ final class EmojiIndex {
             alike.append(near)
         }
         self.alike = alike
-        // One line for each form that no ending gives away: the form, then what it is a form of.
+        // One line for each word that no ending gives away: the word, then what it is a
+        // form of ("ate eat") and, after a "~", what it is made from ("judgment ~judge").
         var formOf: [String: [String]] = [:]
+        var madeFrom: [String: [String]] = [:]
         let formsCount = r.u32()
         for line in String(decoding: r.take(formsCount), as: UTF8.self).split(separator: "\n") {
             let parts = line.split(separator: " ").map(String.init)
-            if parts.count > 1 { formOf[parts[0]] = Array(parts.dropFirst()) }
+            let forms = parts.dropFirst().filter { !$0.hasPrefix("~") }
+            let made = parts.dropFirst().filter { $0.hasPrefix("~") }.map { String($0.dropFirst()) }
+            if !forms.isEmpty { formOf[parts[0]] = forms }
+            if !made.isEmpty { madeFrom[parts[0]] = made }
         }
         self.formOf = formOf
+        self.madeFrom = madeFrom
         if r.short { throw BadIndex() } // the file ends before what it says it has
 
         let nameKey = names.map { EmojiIndex.words($0).filter { !EmojiIndex.filler.contains($0) } }
@@ -278,7 +285,7 @@ final class EmojiIndex {
 
         var forms: [String: [Int]] = [:]
         for (i, w) in vocab.enumerated() {
-            for (k, q) in EmojiIndex.keys(w, formOf) {
+            for (k, q) in EmojiIndex.keys(w, formOf, madeFrom) {
                 forms[k, default: []].append(i)
                 forms[k, default: []].append(q)
             }
@@ -287,7 +294,7 @@ final class EmojiIndex {
         var same: [String: Set<String>] = [:]
         for group in groups {
             for w in group {
-                for (k, q) in EmojiIndex.keys(w, formOf) where q >= K.stem {
+                for (k, q) in EmojiIndex.keys(w, formOf, madeFrom) where q >= K.stem {
                     same[k, default: []].formUnion(group.filter { $0 != w })
                 }
             }
@@ -1648,16 +1655,27 @@ final class EmojiIndex {
     }
 
     /// `keys`, and the words that `w` is a form of in a way no ending gives away: "ate" is
-    /// "eat" as surely as "eats" is, and "mice" are "mouse".
-    private static func keys(_ w: String, _ formOf: [String: [String]]) -> [String: Int] {
+    /// "eat" as surely as "eats" is, and "mice" are "mouse". A word made from another
+    /// ("judgment" from "judge", "pride" and "proud") is a looser form of it, as "sleepy" is
+    /// of "sleep", and so are its own forms: "judgments".
+    private static func keys(
+        _ w: String, _ formOf: [String: [String]], _ madeFrom: [String: [String]]
+    ) -> [String: Int] {
         var out = keys(w)
         for v in formOf[w] ?? [] {
             for k in [v, american(v)] where out[k, default: 0] < K.stem { out[k] = K.stem }
         }
+        for (k, q) in Array(out) where q >= K.stem {
+            for v in madeFrom[k] ?? [] {
+                for k2 in [v, american(v)] where out[k2, default: 0] < K.loose * q / 100 {
+                    out[k2] = K.loose * q / 100
+                }
+            }
+        }
         return out
     }
 
-    private func keysOf(_ w: String) -> [String: Int] { EmojiIndex.keys(w, formOf) }
+    private func keysOf(_ w: String) -> [String: Int] { EmojiIndex.keys(w, formOf, madeFrom) }
 
     private static let ourEndings: Set<String> = ["", "s", "ed", "ing", "ful", "ite", "ites", "y", "less"]
     private static let iseEndings: Set<String> = ["e", "ed", "es", "ing", "er", "ers", "ation", "ations"]

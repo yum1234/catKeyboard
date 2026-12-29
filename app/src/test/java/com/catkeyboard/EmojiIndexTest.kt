@@ -211,6 +211,26 @@ class EmojiIndexTest {
         assertTrue(place("cat presnt", "1f381") in 0..2)
     }
 
+    @Test fun aWordMadeFromAnother() {
+        // "Judgment" is made from "judge" and "confidence" goes with "confident", though no
+        // ending the search knows says so: derived.txt has such words, and their own forms.
+        assertEquals(0, place("cat judgment", "2696-fe0f"))
+        assertEquals(0, place("cat judgments", "2696-fe0f"))
+        assertEquals(0, place("cat argue", "1f5ef-fe0f"))
+        assertEquals(0, place("cat argued", "1f5ef-fe0f"))
+        assertEquals(0, place("cat confidence", "1f60e"))
+        assertEquals(0, place("cat intelligence", "1f913"))
+        assertEquals(0, place("cat curiosity", "1f9d0"))
+        assertEquals(0, place("cat invade", "1f47e"))
+        assertEquals(0, place("cat evolve", "1f9ec"))
+        assertEquals(0, place("cat skier", "1f3bf"))
+        assertTrue(place("cat traveler", "1f9f3") in 0..2)
+        // Not where the other word is a different thing: treatment is no treat to eat, and a
+        // pianist stays a musician, since no image has a cat at a piano.
+        assertEquals(0, place("cat treatment", "1f637"))
+        assertTrue(place("cat pianist", "1f3b6") in 0..9)
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -615,7 +635,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 64)
+        assertTrue(expected.size >= 65)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

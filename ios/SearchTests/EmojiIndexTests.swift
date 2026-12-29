@@ -228,6 +228,26 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue((0...2).contains(place("cat presnt", "1f381")))
     }
 
+    func testAWordMadeFromAnother() {
+        // "Judgment" is made from "judge" and "confidence" goes with "confident", though no
+        // ending the search knows says so: derived.txt has such words, and their own forms.
+        XCTAssertEqual(place("cat judgment", "2696-fe0f"), 0)
+        XCTAssertEqual(place("cat judgments", "2696-fe0f"), 0)
+        XCTAssertEqual(place("cat argue", "1f5ef-fe0f"), 0)
+        XCTAssertEqual(place("cat argued", "1f5ef-fe0f"), 0)
+        XCTAssertEqual(place("cat confidence", "1f60e"), 0)
+        XCTAssertEqual(place("cat intelligence", "1f913"), 0)
+        XCTAssertEqual(place("cat curiosity", "1f9d0"), 0)
+        XCTAssertEqual(place("cat invade", "1f47e"), 0)
+        XCTAssertEqual(place("cat evolve", "1f9ec"), 0)
+        XCTAssertEqual(place("cat skier", "1f3bf"), 0)
+        XCTAssertTrue((0...2).contains(place("cat traveler", "1f9f3")))
+        // Not where the other word is a different thing: treatment is no treat to eat, and a
+        // pianist stays a musician, since no image has a cat at a piano.
+        XCTAssertEqual(place("cat treatment", "1f637"), 0)
+        XCTAssertTrue((0...9).contains(place("cat pianist", "1f3b6")))
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -644,7 +664,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 64)
+        XCTAssertGreaterThanOrEqual(expected.count, 65)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

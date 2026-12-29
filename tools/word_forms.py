@@ -21,6 +21,16 @@ counts how often each word was met in each sense in a body of text, and that dec
 The "-er" and "-est" of a describing word are made by rule ("colder", "cutest") and left out
 where that is a word of its own ("number" is not more numb, a "dryer" not more dry) or the
 word seldom describes (a "gamer" is not more "game").
+
+It also writes tools/derived.txt: for a word the index has nothing for, the words of the
+index that WordNet says it is made from, or that are made from it, where no ending the apps
+know says so: "judgment: judge", "pride: proud", "argue: argument". Each line is
+"word: index word", and the apps take the word for a looser form of that one, as they take
+"sleepy" for "sleep". Only a word's two commonest meanings of a kind count on either side,
+and a word that is also a thing to see or touch is only taken as something done where the
+doing is tied to the thing: a "skier" goes with "ski", but "treatment" is not a "treat",
+nor "consolation" a "console". The index word has to be one that is said of
+a cat image: a "pianist" is left to mean a musician, since no image has a cat at a piano.
 """
 import sys
 from pathlib import Path
@@ -29,6 +39,7 @@ from wordnet_related import INDEX, STOP, read_index
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "forms.txt"
+DERIVED = HERE / "derived.txt"
 RELATED = HERE / "related.txt"
 COMMON = HERE / "common.txt"
 VOWELS = "aeiou"
@@ -40,6 +51,11 @@ KINDS = {"1": "noun", "2": "verb", "3": "adj", "4": "adv", "5": "adj"}
 # this many times as often, and at least OFTEN times: "saw" is "see" far more than a tool.
 FAR_MORE = 20
 OFTEN = 5
+SENSES = 2  # how many meanings of a word, commonest first, a derived word may be tied to
+# WordNet's numbers for its files of nouns that can be seen and touched: animals, things
+# made, parts of the body, food, things found, plants and what things are made of.
+SOLID = {5, 6, 8, 13, 17, 20, 27}
+LETTERS = {"noun": "n", "verb": "v", "adj": "a", "adv": "r"}
 
 
 def doubles(s):
@@ -77,6 +93,20 @@ def stems(w):
     return out
 
 
+def looser(w):
+    """What the apps take a word for more loosely, as keys() in EmojiIndex.kt does:
+    "sleepy" is "sleep", "happily" is "happy"."""
+    out = set()
+    n = len(w)
+    if n > 5 and w.endswith("ily"):
+        out.add(w[:-3] + "y")
+    elif n > 5 and w.endswith("ly"):
+        out.add(w[:-2])
+    if n > 4 and w.endswith("y") and w[-2] not in VOWELS:
+        out |= {w[:-1], undouble(w[:-1]), w[:-1] + "e"}
+    return out
+
+
 def degrees(w):
     """The "-er" and "-est" of a describing word: cute -> cuter, cutest; happy -> happier."""
     if w.endswith("e"):
@@ -89,15 +119,19 @@ def degrees(w):
 
 def main():
     wn = Path(sys.argv[1])
-    vocab, _, _ = read_index(INDEX)
+    of_cats = set()  # the words said of some cat image
+    vocab, _, _ = read_index(INDEX, of_cats)
     explained = {line.partition(":")[0] for line in RELATED.read_text(encoding="utf-8").splitlines()
                  if line and not line.startswith("#")}
     common = {w for line in COMMON.read_text(encoding="utf-8").splitlines() if not line.startswith("#") for w in line.split()}
     lemmas = {}  # word -> the kinds of word it is: noun, verb, adj, adv
+    senses = {}  # (word, kind) -> its meanings (WordNet's numbers for them), commonest first
     for pos in ("noun", "verb", "adj", "adv"):
         for line in (wn / f"index.{pos}").read_text(encoding="latin-1").splitlines():
             if not line.startswith(" "):
-                lemmas.setdefault(line.split(" ", 1)[0], set()).add(pos)
+                f = line.split()
+                lemmas.setdefault(f[0], set()).add(pos)
+                senses[f[0], pos] = f[-int(f[2]):]
 
     met = {}  # (word, kind) -> how often it was met as a word of its own
     for line in (wn / "index.sense").read_text(encoding="latin-1").splitlines():
@@ -180,6 +214,62 @@ def main():
     ]
     OUT.write_text("\n".join(header + lines) + "\n", encoding="utf-8")
     print(f"{len(lines)} forms -> {OUT} ({OUT.stat().st_size / 1024:.0f} KB)")
+
+    # Words made from other words: "judgment" from "judge", "pride" and "proud".
+    reached = {key for word in vocab for stem in stems(word) for key in {stem} | looser(stem)}
+
+    def has(w):
+        """True for a word the apps already take for a word of the index."""
+        return any(key in reached for stem in stems(w) for key in {stem} | looser(stem))
+
+    synsets = {}  # (kind, WordNet's number) -> its words, and what each is tied to
+    for pos in ("noun", "verb", "adj", "adv"):
+        for line in (wn / f"data.{pos}").read_text(encoding="latin-1").splitlines():
+            if line.startswith("  "):
+                continue
+            f = line.partition(" | ")[0].split()
+            count = int(f[3], 16)
+            words = [f[4 + 2 * n].lower().split("(")[0] for n in range(count)]
+            at = 4 + 2 * count
+            synsets[pos, f[0]] = (words, [f[at + 1 + 4 * n: at + 5 + 4 * n] for n in range(int(f[at]))], int(f[1]))
+    kinds = {"n": "noun", "v": "verb", "a": "adj", "s": "adj", "r": "adv"}
+
+    def pairs(pos, offset):
+        """What the words of a meaning are made from or into: (word, other word, its kind, its meaning)."""
+        words, ties, _ = synsets[pos, offset]
+        for symbol, to, to_kind, which in ties:
+            if symbol == "+" and which != "0000":
+                yield (words[int(which[:2], 16) - 1], synsets[kinds[to_kind], to][0][int(which[2:], 16) - 1],
+                       kinds[to_kind], to)
+
+    def meant(word, pos, offset):
+        """True if the word is searched in this meaning. A word that is also a thing to see
+        or touch is searched as something done only where the doing is tied to the thing:
+        to "ski" is to use a ski, but to "treat" someone is no treat to eat, and to
+        "console" them no games console."""
+        if pos != "verb" or "noun" not in lemmas[word]:
+            return True
+        if any(a == word and b == word and b_pos != "verb" and to in senses[word, b_pos][:SENSES]
+               for a, b, b_pos, to in pairs(pos, offset)):
+            return True
+        return synsets["noun", senses[word, "noun"][0]][2] not in SOLID
+
+    derived = {}  # word -> the index words it is made from, or that are made from it
+    for pos, offset in sorted(synsets):
+        for base, word, to_pos, to in pairs(pos, offset):
+            if not (plain(base) and plain(word)) or base == word or len(base) < 3 or len(word) < 4:
+                continue
+            if base not in of_cats or has(word):
+                continue  # not "pianist: piano", for the piano that no image has a cat with
+            if offset not in senses[base, pos][:SENSES] or to not in senses[word, to_pos][:SENSES]:
+                continue
+            if meant(base, pos, offset) and meant(word, to_pos, to) and base not in derived.setdefault(word, []):
+                derived[word].append(base)
+    lines = [f"{word}: {' '.join(bases)}" for word, bases in sorted(derived.items()) if bases]
+    header[1] = "# word: the words of the index it is made from, or that are made from it"
+    header[0] = "# Written by word_forms.py from WordNet 3.0. Do not edit by hand."
+    DERIVED.write_text("\n".join(header + lines) + "\n", encoding="utf-8")
+    print(f"{len(lines)} derived words -> {DERIVED} ({DERIVED.stat().st_size / 1024:.0f} KB)")
 
 
 if __name__ == "__main__":

@@ -1627,7 +1627,7 @@ cat fortune teller => crystal_ball
 cat ancient greece => amphora
 cat keyhole => lock
 
-## fresh2 = 282
+## fresh2 = 280
 # A second batch, written after associations.txt: harder words, sayings and names. 174
 # passed before word vectors (nearby.txt), 199 after, 206 with the dictionary's phrases and
 # 210 with group words (kinds.txt): up to there no word was added anywhere to make a line
@@ -1639,6 +1639,8 @@ cat keyhole => lock
 # for less when it fits a great many images. Do not fix a failure here by adding that one word
 # somewhere; fix the kind of failure, then write a new batch. (283 since the dictionary was
 # made anew for the words added since: "bloodcurdling" now leads to "chilling" before "awful".)
+# 280 since a word made from another is taken for it (see `derived`): "cat erased" is the
+# pencil's eraser before the cat rubbed out, "cat tree hugger" hugs before the sloth.
 cat conjurer => magic_wand
 cat jubilant => grinning, smiley, smile, grin, laughing, partying_face
 cat guffaw => joy, rolling_on_the_floor_laughing, laughing
@@ -8042,3 +8044,130 @@ cat hereditary => dna
 cat dispose => wastebasket
 cat melodic => notes
 cat decide => thinking_face
+
+## derived = 106
+# A word made from another, where no ending says so: "judgment" from "judge", "argue" and
+# "argument", "confidence" and "confident", "leadership", "traveler". The apps knew "sleepy"
+# for "sleep" and nothing of "pride" for "proud". 156 lines were written before looking, for
+# common words that WordNet ties to a word of the index, and 97 found their image. Each was
+# then run with the index word in its place ("cat leader" for "cat leadership"): 44 do not
+# find the image that way either, which says nothing about how words are made, and are left
+# out. Of the 112 here, 84 passed before a table of such words (tools/derived.txt) and 106
+# with it; of all 156, 115. Six of the 156 were lost, where the index word is said of
+# something else: a "cartoonist" is now the cats drawn as cartoons and not an artist, a
+# "documentary" a document, "religious" the yin and yang, "value" the medals that are
+# valuable, a "thriller" a thrill, and "ecstasy" the grinning cats (the one of the six that
+# is here, and missed). The other misses are words the table does not tie ("solution",
+# "imperial", "creator", "scenic", "spiritual"). Two older checks were lost in `fresh2`.
+cat leadership => crown
+cat judgment => scales
+cat argue => right_anger_bubble, rage, angry
+cat intelligence => nerd_face, bulb
+cat achieve => trophy, first_place_medal, dart
+cat violent => facepunch, rage
+cat confidence => sunglasses, smirk, muscle
+cat inflation => balloon, chart_with_upwards_trend, money_with_wings
+cat tour => luggage, camera, airplane
+cat performance => microphone, clapper, ballet_shoes
+cat writer => pencil2, books
+cat kingdom => crown
+cat approval => white_check_mark, ok
+cat solution => bulb, jigsaw, white_check_mark
+cat strategic => chess_pawn
+cat importance => exclamation
+cat creation => art, hammer_and_wrench
+cat economist => chart_with_upwards_trend, chart_with_downwards_trend, money_with_wings
+cat resident => house
+cat designer => art, pencil2
+cat spiritual => pray, yin_yang, innocent
+cat tension => grimacing, cold_sweat, worried
+cat imperial => crown
+cat attractive => heart_eyes, magnet, smiling_face_with_3_hearts
+cat completion => white_check_mark, trophy, mortar_board
+cat inspector => face_with_monocle, mag_right
+cat suspicion => face_with_raised_eyebrow, face_with_monocle, disguised_face
+cat hunger => drooling_face, yum, knife_fork_plate
+cat cautious => warning
+cat mixture => test_tube
+cat researcher => microscope, test_tube, mag_right
+cat legendary => trophy, star, crown
+cat fisher => fishing_pole_and_fish
+cat scholarship => mortar_board, books
+cat rider => racehorse, carousel_horse
+cat reader => books, newspaper
+cat expertise => nerd_face, mortar_board
+cat mysterious => crystal_ball, disguised_face, question
+cat migration => bird, goose, airplane
+cat buyer => money_with_wings
+cat bowler => bowling
+cat communicate => speech_balloon, speaking_head_in_silhouette, iphone
+cat creator => art, hammer_and_wrench
+cat medalist => first_place_medal, second_place_medal, third_place_medal
+cat mountainous => mountain, sunrise_over_mountains
+cat banker => money_mouth_face, money_with_wings
+cat theatrical => clapper
+cat innocence => innocent
+cat disastrous => tornado, volcano, boom
+cat novelist => books, pencil2
+cat correction => pencil2, white_check_mark
+cat disappearance => dotted_line_face, ghost
+cat urgency => rotating_light, alarm_clock, exclamation
+cat volcanic => volcano
+cat infectious => microbe, mask
+cat scenic => sunrise_over_mountains, mountain, frame_with_picture
+cat donate => gift_heart, gift, money_with_wings
+cat destructive => boom, tornado
+cat embarrassment => flushed, see_no_evil, melting_face
+cat hazardous => radioactive_sign, warning
+cat prediction => crystal_ball
+cat educate => mortar_board, books
+cat builder => hammer_and_wrench
+cat eternal => infinity
+cat victorious => trophy, first_place_medal, triumph
+cat viral => microbe, fire
+cat cooler => ice_cube, cold_face, sunglasses
+cat invade => space_invader, alien
+cat tidal => ocean
+cat traveler => luggage, airplane
+cat madness => zany_face, cyclone, rage
+cat energetic => lightning, battery, zany_face
+cat problematic => warning
+cat photographic => camera
+cat sadness => cry, sob, pensive
+cat doctoral => mortar_board, stethoscope
+cat skier => ski
+cat racer => racehorse
+cat astronomical => milky_way, star, flying_saucer
+cat atom => radioactive_sign, microscope, test_tube
+cat curiosity => face_with_monocle, mag_right, thinking_face
+cat consolation => people_hugging, hugging_face
+cat orbital => milky_way, earth_africa, flying_saucer
+cat evolve => dna
+cat attachment => linked_paperclips
+cat erase => pencil2
+cat neutrality => neutral_face
+cat notify => bell
+cat sickness => nauseated_face, face_with_thermometer, mask
+cat perfection => 100
+cat bacterial => microbe
+cat numerical => 100
+cat arrogance => smirk, sunglasses, triumph
+cat oceanic => ocean
+cat cinematic => film_frames, clapper
+cat poisonous => skull, snake, mushroom
+cat planetary => earth_africa, milky_way
+cat relaxation => relaxed, relieved, hotsprings
+cat ecstasy => star_struck, partying_face, joy
+cat visionary => crystal_ball, bulb, eyes
+cat medicinal => stethoscope
+cat listener => headphones
+cat contagious => microbe, mask
+cat stardom => star, star_struck
+cat insanity => zany_face, cyclone
+cat waiter => knife_fork_plate
+cat blindness => see_no_evil, sunglasses
+cat detonate => boom
+cat harmonious => notes, yin_yang, dove_of_peace
+cat nausea => nauseated_face, face_vomiting
+cat launcher => rocket
+cat toughness => muscle

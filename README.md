@@ -75,6 +75,10 @@ description of what it looks like, so these all work:
 - a form of a word that follows no rule: `cat slept all day`, `cat went to bed`,
   `cat found it`, `cat with mice`, `cat froze`, `cat saddest`. A form that says what state
   something is in still means that: `cat gone` is not `cat go`, nor `cat dying` a die
+- a word made from another: `cat judgment` is the judge's scales, `cat confidence` the
+  confident cat in sunglasses, `cat argue` the argument, `cat curiosity`, `cat invade`,
+  `cat skier`, `cat travelers`. Not where the other word is something else: `cat treatment`
+  is no treat to eat
 - the way you would say it: `the one with the blue halo`, `cat kinda looked sad`,
   `show me the angry one`, `cat obviously blushing lol`, `cat sleepy right now`. Small talk is
   left out when something else describes the image; alone it means what it always did, so
@@ -207,6 +211,11 @@ Everything the search knows is in text files in `tools/`:
   `word_forms.py` from WordNet's lists of such forms and its counts of how often each word
   was met in each sense. A form that is as often a word of its own ("left", "ground"), or
   that is met describing something ("gone", "broken", "best"), is left out
+- `derived.txt`: 1,400 words that are made from a word the cat images are described with,
+  or that it is made from, where no ending says so ("judgment: judge", "pride: proud",
+  "argue: argument"). The search takes such a word for a looser form of the other, as it
+  takes "sleepy" for "sleep". Also written by `word_forms.py`, from WordNet's ties between
+  a word and the words made from it, for the two commonest meanings on either side
 - `common.txt`: 15,700 common English words, so that one the other lists have nothing for
   ("less", "using", "mainly") is known to be a word and not a misspelling of one, and one
   they do have something for ("depth", "sink") is known not to be either. Written by
@@ -224,7 +233,7 @@ are new to the index, also run `wordnet_related.py`, `vector_related.py` and
 `word_forms.py` (each says at the top where to get its data) and then `build_index.py`
 again, so those lists can point at the new words.
 
-`tools/search_checks.txt` holds about 7,500 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 7,700 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -431,5 +440,27 @@ Reading a finished common word less as the start of a longer one ("monk" of "mon
 gained one line of those 73 and lost two, so it was left alone, as was asking every word
 of a search to fit an image at least a little before the image counts as fitting them
 all (6 older checks lost and 6 gained at the mildest setting, more lost beyond it).
+A word made from another that no ending gives away ("judgment" from "judge", "argue" and
+"argument", "confidence", "leadership") found its image 97 times in 156 when first written
+(`derived`). 44 of those lines do not find it with the other word either ("cat leader" for
+"cat leadership") and are left out; of the 112 left, 84 passed before a table of such words
+and 106 with it, and of all 156, 115. Of 423 pairs of a common word and the index word it
+is tied to, the index word's first image was among the word's first three for 188 before
+and 308 after. Six of the 156 were lost, where the other word is said of something else:
+a "cartoonist" is now the cats drawn as cartoons, not an artist, and a "documentary" a
+document. Two rules keep most of that out. A word is not tied to one that only an image
+without a cat is described with: `cat pianist` stays a musician, where "piano" would bring
+a cow at a keyboard. And a word that is also a thing to see or touch is taken as something
+done only where WordNet ties the doing to the thing: "skier" goes with "ski", but
+"treatment" not with "treat", which first showed candy. Two older checks were lost
+(`cat erased` is now the pencil's eraser before the cat rubbed out, and `cat tree hugger`
+the hugs before the animals that hug trees), and the misspellings put right are the same
+1,208. Two things were tried first and dropped. Reading a word that is mostly something
+done as that, and not as the thing it can also be ("refuse" is rubbish before it is to
+say no), made a batch of 63 such searches worse (26, then 20, and 24 with only the surest
+of a verb's meanings): WordNet gives a verb many meanings and many words for each. And the
+keywords that the emojilib project's contributors gave each emoji, 3,134 of them for the
+emojis of the cat images, already found their image 9 times in 10; the rest are words
+like "face" and "nature" that fit too many images to find one.
 
 The images are Google's artwork; this project has no license to redistribute them.

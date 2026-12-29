@@ -58,8 +58,9 @@ after over under again further once here there when where why how all few own sa
 """.split())
 
 
-def read_index(path):
-    """Vocabulary of the search: emoji names and keywords, caption words, synonym words."""
+def read_index(path, cat_words=None):
+    """Vocabulary of the search: emoji names and keywords, caption words, synonym words.
+    A set given as cat_words is filled with the words that are said of some cat image."""
     b = path.read_bytes()
     if b[:4] != b"CKB7":
         sys.exit("kitchen.bin is not a CKB7 index: run build_index.py first")
@@ -90,18 +91,30 @@ def read_index(path):
     vocab, specific, used = set(), set(), defaultdict(int)
     for _ in range(u16()):
         s()
-    for _ in range(u16()):
+    said = []  # for each emoji, the words of its name and keywords
+    cat = None
+    for e in range(u16()):
         s()
         name, keywords = s(), s()
         vocab.update(words(name), words(keywords))
         specific.update(words(name))
+        said.append(words(name) + words(keywords))
+        if name == "cat":
+            cat = e
     n = u32()
+    if cat_words is not None:
+        pairs = struct.unpack_from(f">{2 * n}H", b, pos)
+        for left, right in zip(pairs[:n], pairs[n:]):
+            if cat in (left, right):
+                cat_words.update(said[left], said[right])
     pos += 5 * n
     for _ in range(u32()):
         u32()
         w = words(s())
         vocab.update(w)
         specific.update(w)
+        if cat_words is not None:
+            cat_words.update(w)  # only the cat images are described
         for x in set(w):
             used[x] += 1
     for _ in range(u16()):
