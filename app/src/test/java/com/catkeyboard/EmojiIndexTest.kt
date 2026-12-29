@@ -231,6 +231,32 @@ class EmojiIndexTest {
         assertTrue(place("cat pianist", "1f3b6") in 0..9)
     }
 
+    @Test fun aSlipOfTheSpaceBar() {
+        // The keys c, v, b, n and m are right above the space bar. One of them typed for the
+        // space leaves two words with a letter between them ...
+        assertEquals(0, place("catnworried", "1f61f"))
+        assertEquals(0, place("cat withbhearts for eyes", "1f60d"))
+        assertEquals(0, place("cat insidebflames", "1f525"))
+        assertEquals(0, place("cat goldmcrown", "1f451"))
+        assertEquals(0, place("redbsos cat", "1f198"))
+        // ... and the space bar hit for one of them leaves a word in two pieces.
+        assertEquals(0, place("cat s ile", "1f604"))
+        assertEquals(0, place("cat ca dy", "1f36c"))
+        assertEquals(0, place("cat rai bow", "1f308"))
+        assertEquals(0, place("cat pu pkin", "1f383"))
+        assertEquals(0, place("cat mo key", "1f435"))
+        assertEquals(0, place("cat thu der", "1f329-fe0f"))
+        assertEquals(0, place("cat foot all", "1f3c8"))
+        // Pieces that fit two words mean either: a bag, or a bang.
+        assertEquals(0, place("cat ba g", "1fae9"))
+        assertEquals(1, place("cat ba g", "1f4a5"))
+        // Two words stay two, and so does a word with the start of the next: "cat hed" is on
+        // its way to the hedgehog and is not "catched", "or it" is not "orbit".
+        assertEquals(0, place("cat hed", "1f994"))
+        assertEquals(0, place("cat pic or it did not happen", "1f4f7"))
+        assertEquals(0, place("cat e i e i o", "1f69c"))
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -635,7 +661,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 65)
+        assertTrue(expected.size >= 66)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

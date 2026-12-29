@@ -248,6 +248,32 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue((0...9).contains(place("cat pianist", "1f3b6")))
     }
 
+    func testASlipOfTheSpaceBar() {
+        // The keys c, v, b, n and m are right above the space bar. One of them typed for the
+        // space leaves two words with a letter between them ...
+        XCTAssertEqual(place("catnworried", "1f61f"), 0)
+        XCTAssertEqual(place("cat withbhearts for eyes", "1f60d"), 0)
+        XCTAssertEqual(place("cat insidebflames", "1f525"), 0)
+        XCTAssertEqual(place("cat goldmcrown", "1f451"), 0)
+        XCTAssertEqual(place("redbsos cat", "1f198"), 0)
+        // ... and the space bar hit for one of them leaves a word in two pieces.
+        XCTAssertEqual(place("cat s ile", "1f604"), 0)
+        XCTAssertEqual(place("cat ca dy", "1f36c"), 0)
+        XCTAssertEqual(place("cat rai bow", "1f308"), 0)
+        XCTAssertEqual(place("cat pu pkin", "1f383"), 0)
+        XCTAssertEqual(place("cat mo key", "1f435"), 0)
+        XCTAssertEqual(place("cat thu der", "1f329-fe0f"), 0)
+        XCTAssertEqual(place("cat foot all", "1f3c8"), 0)
+        // Pieces that fit two words mean either: a bag, or a bang.
+        XCTAssertEqual(place("cat ba g", "1fae9"), 0)
+        XCTAssertEqual(place("cat ba g", "1f4a5"), 1)
+        // Two words stay two, and so does a word with the start of the next: "cat hed" is on
+        // its way to the hedgehog and is not "catched", "or it" is not "orbit".
+        XCTAssertEqual(place("cat hed", "1f994"), 0)
+        XCTAssertEqual(place("cat pic or it did not happen", "1f4f7"), 0)
+        XCTAssertEqual(place("cat e i e i o", "1f69c"), 0)
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -664,7 +690,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 65)
+        XCTAssertGreaterThanOrEqual(expected.count, 66)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

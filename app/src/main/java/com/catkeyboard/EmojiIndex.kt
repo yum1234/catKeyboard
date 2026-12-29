@@ -209,7 +209,7 @@ class EmojiIndex private constructor(
      */
     fun search(query: String, limit: Int = 400): List<Combo> {
         if (cache.size > 2000) cache.clear()
-        val typed = query.split('+').map { side -> spelled(words(side)).map { settle(it) } }
+        val typed = query.split('+').map { side -> rejoined(spelled(words(side)).map { settle(it) }) }
             .filter { it.isNotEmpty() }
         if (typed.isEmpty()) return emptyList()
         val sides = (if (typed.size == 1) listOf(lacking(typed[0])) else typed)
@@ -270,6 +270,72 @@ class EmojiIndex private constructor(
     }
 
     /**
+     * How surely [s] is a word: 2 for one of the index or a form of one, 1 for another real
+     * word, else 0. A [piece] of a search has to be a common word to count as one.
+     */
+    private fun standing(s: String, piece: Boolean): Int {
+        if (piece && s in FILLER) return 1
+        if (s in lexiconSet) return 2
+        if (s.length < 3) return 0
+        var best = 0
+        for ((k, q) in keysOf(s)) {
+            if (q < STEM) continue
+            if (k in lexiconSet) return 2
+            val entry = relatedTo(k) ?: continue
+            val common = entry[0] == PLAIN_WORD || entry[0].firstOrNull() == USUAL_WORD
+            val real = entry.take(4).any { it.isNotEmpty() } || entry.size > IMAGES && entry[IMAGES].isNotEmpty()
+            if (common || !piece && real) best = 1
+        }
+        return best
+    }
+
+    /**
+     * The words that [a] and [b] are the pieces of, if the space between them was typed in the
+     * middle of a word or for a key of the row above the space bar; null if they are two words.
+     * Several words it could be come with [EITHER] between them. [last] says [b] ends the search.
+     */
+    private fun pieced(a: String, b: String, last: Boolean): String? {
+        if (a.length + b.length < 3 || !(a + b).all { it in 'a'..'z' } || relatedTo(a + "_" + b) != null) return null
+        val sa = standing(a, true)
+        val sb = standing(b, true)
+        if (sa > 0 && (a in CATS || last && b.length == 1)) return null // a word and the start of the next
+        val found = LinkedHashMap<String, Int>()
+        for (key in MISSED_KEYS) {
+            val w = a + key + b
+            if (w.length >= 3 && w !in FILLER) found[w] = standing(w, false)
+        }
+        if (sa > 0 && (sb > 0 || last && starts(b))) {
+            // Two words, or a word and what may be the start of the next: they are pieces only
+            // of a word of the index, and only if it takes the missed key to make one.
+            val words = sb > 0 && (a in FILLER || b in FILLER)
+            if (a.length == 1 || words || a + b in FILLER || (found[a + b] ?: 0) > 0) return null
+            return found.filterValues { it == 2 }.keys.joinToString(EITHER).ifEmpty { null }
+        }
+        val top = found.values.maxOrNull() ?: 0
+        val need = if (last && b.length <= 2) 2 else maxOf(1, sa, sb) // the last word may be half typed
+        return if (top >= need) found.filterValues { it == top }.keys.joinToString(EITHER) else null
+    }
+
+    /**
+     * A word with the space bar hit in the middle of it, or for a key of the row above it, as
+     * the word it was: "smi le" is "smile", "ca dy" is "candy", "ba g" is "bag" or "bang".
+     */
+    private fun rejoined(ws: List<String>): List<String> {
+        val out = ArrayList<String>()
+        var i = 0
+        while (i < ws.size) {
+            var w = if (i + 1 < ws.size) pieced(ws[i], ws[i + 1], i + 2 == ws.size) else null
+            // "cat s ile" is "cat smile", not "cats ile".
+            if (w != null && i + 2 < ws.size && standing(ws[i], true) > 0 && standing(ws[i + 2], true) == 0 &&
+                pieced(ws[i + 1], ws[i + 2], i + 3 == ws.size) != null
+            ) w = null
+            out += w ?: ws[i]
+            i += if (w != null) 2 else 1
+        }
+        return out
+    }
+
+    /**
      * A word no list has that says by its ending what is missing, as the words for that:
      * "hatless cat" is "cat without hat". The ones a list has mean something else, or more:
      * "heartless", "speechless".
@@ -292,7 +358,7 @@ class EmojiIndex private constructor(
         }
         // With a word that sounds like it, or is one slip away, it is more likely one word misspelt.
         if (alternatives(w, true).alts.values.any { it >= SOUND_NEAR }) return listOf(w)
-        return parts(w) ?: listOf(w)
+        return parts(w) ?: missed(w) ?: listOf(w)
     }
 
     /** True for a word that the index or a list has, in some form. */
@@ -319,6 +385,16 @@ class EmojiIndex private constructor(
     }
 
     private fun word(s: String) = s.length >= 3 && (s in FILLER || s in lexiconSet)
+
+    /**
+     * [w] as two words with a key of the row above the space bar typed for the space between
+     * them: "catbsad" is "cat sad". Each is a word of the index, a form of one, or a little word.
+     */
+    private fun missed(w: String): List<String>? =
+        (1 until w.length - 2).filter { w[it] in ABOVE_SPACE }
+            .map { listOf(w.substring(0, it), w.substring(it + 1)) }
+            .filter { p -> p.all { it.length >= 2 && (it in FILLER || standing(it, false) == 2) } && p.any { it !in FILLER } }
+            .minByOrNull { p -> (if (p[0] == "cat") 0 else 1_000) + abs(p[0].length - p[1].length) }
 
     /**
      * [w] as two words of the index, or as three, where the middle one may be "on" or "of":
@@ -555,6 +631,12 @@ class EmojiIndex private constructor(
     private fun alternatives(w: String, last: Boolean): Alternatives {
         val cacheKey = if (last) w else "$w "
         cache[cacheKey]?.let { return it }
+        if (EITHER in w) { // one of several words: "ba g" is "bag" or "bang"
+            val each = w.split(EITHER).map { alternatives(it, false) }
+            val merged = HashMap<Int, Int>()
+            for (one in each) for ((v, q) in one.alts) if (q > (merged[v] ?: 0)) merged[v] = q
+            return Alternatives(merged, each.any { it.known }, false).also { cache[cacheKey] = it }
+        }
         val alts = HashMap<Int, Int>()
         var known = family(w, 100, alts)
         // The dictionary entry for the word itself, else for the word it is a form of.
@@ -1176,6 +1258,9 @@ class EmojiIndex private constructor(
         private const val OPPOSITE = "!" // in their place: the saying means what the opposite words listed mean
         private val PLAIN_WORD = listOf("+") // what a common word means the same as, if no list has it
         private const val USUAL_WORD = "*" // leads what a common word means the same as, if a list has it
+        private const val ABOVE_SPACE = "cvbnm" // the keys right above the space bar
+        private val MISSED_KEYS = listOf("") + ABOVE_SPACE.map { it.toString() } // what a space in a word may stand for
+        private const val EITHER = "|" // between the words that the pieces of one may have been
         private const val UNWANTED = 50 // how well an image must fit what was not wanted to be marked down
         private const val UNWANTED_MOST = 40 // ... unless more than this share of the descriptions do, in percent
         private const val BROAD = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less

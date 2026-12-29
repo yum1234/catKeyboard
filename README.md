@@ -67,6 +67,10 @@ description of what it looks like, so these all work:
 - the kind of image, or its feel: `cat animal`, `cat food`, `cat two cats`, `cat wholesome`
 - a slip of the thumb: `cat ballon`, `cat nalloon`, `cat mbrella`, `cat sun glasses`,
   `cat brrrr`, or a missed space bar: `cat bluehalo`, `catonfire`
+- the space bar and the letters right above it, one hit for the other: `catbsad`,
+  `cat withnhearts for eyes`, `redbsos cat` (a letter where the space was meant), `cat ca dy`,
+  `cat s ile`, `cat rai bow`, `cat foot all` (the space where a letter was meant). Pieces that
+  fit two words mean either: `cat ba g` is a bag or a bang
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
 - the wrong one of two words that sound the same: `cat good mourning`, `cat peak a boo`,
@@ -233,7 +237,7 @@ are new to the index, also run `wordnet_related.py`, `vector_related.py` and
 `word_forms.py` (each says at the top where to get its data) and then `build_index.py`
 again, so those lists can point at the new words.
 
-`tools/search_checks.txt` holds about 7,700 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 7,800 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -462,5 +466,24 @@ of a verb's meanings): WordNet gives a verb many meanings and many words for eac
 keywords that the emojilib project's contributors gave each emoji, 3,134 of them for the
 emojis of the cat images, already found their image 9 times in 10; the rest are words
 like "face" and "nature" that fit too many images to find one.
+The keyboard's bottom row of letters, z x c v b n m, is right above its space bar, and a
+thumb lands on one for the other. Nobody wrote searches for that: older searches that pass
+as written were given one such slip each by rule (`spacebar` has every 12th, 6th or 15th of
+them). With a letter where a space was meant ("catbsad"), 616 of 725 still found their
+image, and 719 once a word no list has is read as two words around a letter of that row;
+the image was first for 461 before and 657 after, against 668 with the right keys. With a
+space where a letter was meant ("ca dy"), 179 of 350 short searches still found it and 328
+do now (first: 141, then 315, against 343), and of 583 long ones 571, then 581: two
+neighbours of a search are put back together when one is no word and the two make one,
+with or without a letter of that row between them. Where they make several ("ba g" is
+"bag" or "bang", "glo e" a glove or a globe), the search is for any of them. The care
+went into what is not a slip. None of the 7,000 older searches is changed by it, and of
+their 53,600 beginnings, as they are while being typed, eight are (five of them foreign
+sayings half typed, "je t" before "je t'aime"). For that, two real words are only joined
+into a word the index has and never across a little word ("or it" is not "orbit"), the
+last word of a search may be the start of the next one ("cat with a hoo", on its way to a
+hoop, is not "achoo"), and nothing is joined to the word "cat" ("cat hed" is a hedgehog
+coming, not "catched"). No older check moved, and the misspellings put right are the same
+1,208. What is left: "din er" stays the diner it also spells, and "i jury" two words.
 
 The images are Google's artwork; this project has no license to redistribute them.

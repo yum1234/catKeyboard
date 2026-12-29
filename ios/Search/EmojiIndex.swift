@@ -62,6 +62,9 @@ final class EmojiIndex {
         static let opposite = "!" // in their place: the saying means what the opposite words listed mean
         static let plainWord = ["+"] // what a common word means the same as, if no list has it
         static let usualWord = "*" // leads what a common word means the same as, if a list has it
+        static let aboveSpace = Array("cvbnm".utf8) // the keys right above the space bar
+        static let missedKeys = ["", "c", "v", "b", "n", "m"] // what a space in a word may stand for
+        static let either = "|" // between the words that the pieces of one may have been
         static let unwanted = 50 // how well an image must fit what was not wanted to be marked down
         static let unwantedMost = 40 // ... unless more than this share of the descriptions do, in percent
         static let broad = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less
@@ -382,7 +385,7 @@ final class EmojiIndex {
         if cache.count > 2000 { cache.removeAll() }
         // By code point, as the Kotlin does: a "+" stays a "+" whatever mark follows it.
         var sides = query.unicodeScalars.split(separator: "+")
-            .map { spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).map { settle($0) } }
+            .map { rejoined(spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).map { settle($0) }) }
             .filter { !$0.isEmpty }
         if sides.isEmpty { return [] }
         if sides.count == 1 { sides[0] = lacking(sides[0]) }
@@ -419,6 +422,73 @@ final class EmojiIndex {
         }
     }
 
+    /// How surely `s` is a word: 2 for one of the index or a form of one, 1 for another real
+    /// word, else 0. A `piece` of a search has to be a common word to count as one.
+    private func standing(_ s: String, piece: Bool) -> Int {
+        if piece && EmojiIndex.filler.contains(s) { return 1 }
+        if lexiconSet.contains(s) { return 2 }
+        if s.utf8.count < 3 { return 0 }
+        var best = 0
+        for (k, q) in keysOf(s) where q >= K.stem {
+            if lexiconSet.contains(k) { return 2 }
+            guard let entry = relatedTo(k) else { continue }
+            let common = entry[0] == K.plainWord || entry[0].first == K.usualWord
+            let real = entry.prefix(4).contains { !$0.isEmpty } || entry.count > K.images && !entry[K.images].isEmpty
+            if common || !piece && real { best = 1 }
+        }
+        return best
+    }
+
+    /// The words that `a` and `b` are the pieces of, if the space between them was typed in the
+    /// middle of a word or for a key of the row above the space bar; nil if they are two words.
+    /// Several words it could be come with `K.either` between them. `last` says `b` ends the search.
+    private func pieced(_ a: String, _ b: String, last: Bool) -> String? {
+        let (countA, countB) = (a.utf8.count, b.utf8.count)
+        if countA + countB < 3 || !(a + b).utf8.allSatisfy({ $0 >= 97 && $0 <= 122 }) || relatedTo(a + "_" + b) != nil {
+            return nil
+        }
+        let sa = standing(a, piece: true)
+        let sb = standing(b, piece: true)
+        if sa > 0 && (EmojiIndex.cats.contains(a) || last && countB == 1) { return nil } // a word and the start of the next
+        var found: [(word: String, standing: Int)] = []
+        for key in K.missedKeys {
+            let w = a + key + b
+            if w.utf8.count >= 3 && !EmojiIndex.filler.contains(w) { found.append((w, standing(w, piece: false))) }
+        }
+        func either(_ wanted: Int) -> String? {
+            let words = found.filter { $0.standing == wanted }.map { $0.word }
+            return words.isEmpty ? nil : words.joined(separator: K.either)
+        }
+        if sa > 0 && (sb > 0 || last && starts(b)) {
+            // Two words, or a word and what may be the start of the next: they are pieces only
+            // of a word of the index, and only if it takes the missed key to make one.
+            let words = sb > 0 && (EmojiIndex.filler.contains(a) || EmojiIndex.filler.contains(b))
+            let whole = EmojiIndex.filler.contains(a + b) || found.contains { $0.word == a + b && $0.standing > 0 }
+            return countA == 1 || words || whole ? nil : either(2)
+        }
+        let top = found.map { $0.standing }.max() ?? 0
+        let need = last && countB <= 2 ? 2 : max(1, sa, sb) // the last word may be half typed
+        return top >= need ? either(top) : nil
+    }
+
+    /// A word with the space bar hit in the middle of it, or for a key of the row above it, as
+    /// the word it was: "smi le" is "smile", "ca dy" is "candy", "ba g" is "bag" or "bang".
+    private func rejoined(_ ws: [String]) -> [String] {
+        var out: [String] = []
+        var i = 0
+        while i < ws.count {
+            var w = i + 1 < ws.count ? pieced(ws[i], ws[i + 1], last: i + 2 == ws.count) : nil
+            // "cat s ile" is "cat smile", not "cats ile".
+            if w != nil && i + 2 < ws.count && standing(ws[i], piece: true) > 0 && standing(ws[i + 2], piece: true) == 0
+                && pieced(ws[i + 1], ws[i + 2], last: i + 3 == ws.count) != nil {
+                w = nil
+            }
+            out.append(w ?? ws[i])
+            i += w != nil ? 2 : 1
+        }
+        return out
+    }
+
     /// A word no list has that says by its ending what is missing, as the words for that:
     /// "hatless cat" is "cat without hat". The ones a list has mean something else, or more:
     /// "heartless", "speechless".
@@ -446,7 +516,7 @@ final class EmojiIndex {
         }
         // With a word that sounds like it, or is one slip away, it is more likely one word misspelt.
         if alternatives(w, last: true).alts.values.contains(where: { $0 >= K.soundNear }) { return [w] }
-        return parts(letters) ?? [w]
+        return parts(letters) ?? missed(letters) ?? [w]
     }
 
     /// True for a word that the index or a list has, in some form.
@@ -477,6 +547,26 @@ final class EmojiIndex {
 
     private func isWord(_ s: String) -> Bool {
         s.utf8.count >= 3 && (EmojiIndex.filler.contains(s) || lexiconSet.contains(s))
+    }
+
+    /// `letters` as two words with a key of the row above the space bar typed for the space
+    /// between them: "catbsad" is "cat sad". Each is a word of the index, a form of one, or a
+    /// little word.
+    private func missed(_ letters: [UInt8]) -> [String]? {
+        let n = letters.count
+        func side(_ s: String) -> Bool {
+            s.utf8.count >= 2 && (EmojiIndex.filler.contains(s) || standing(s, piece: false) == 2)
+        }
+        var best: [String]?
+        var bestKey = Int.max
+        for k in stride(from: 1, to: n - 2, by: 1) where K.aboveSpace.contains(letters[k]) {
+            let a = String(decoding: letters[..<k], as: UTF8.self)
+            let b = String(decoding: letters[(k + 1)...], as: UTF8.self)
+            if !side(a) || !side(b) || EmojiIndex.filler.contains(a) && EmojiIndex.filler.contains(b) { continue }
+            let key = (a == "cat" ? 0 : 1_000) + abs(k - (n - k - 1))
+            if key < bestKey { (best, bestKey) = ([a, b], key) }
+        }
+        return best
     }
 
     /// `letters` as two words of the index, or as three, where the middle one may be "on" or
@@ -760,6 +850,14 @@ final class EmojiIndex {
     private func alternatives(_ w: String, last: Bool) -> Alternatives {
         let cacheKey = last ? w : w + " "
         if let hit = cache[cacheKey] { return hit }
+        if w.contains(K.either) { // one of several words: "ba g" is "bag" or "bang"
+            let each = w.components(separatedBy: K.either).map { alternatives($0, last: false) }
+            var merged: [Int: Int] = [:]
+            for one in each { for (v, q) in one.alts where q > merged[v, default: 0] { merged[v] = q } }
+            let result = Alternatives(alts: merged, known: each.contains { $0.known }, small: false)
+            cache[cacheKey] = result
+            return result
+        }
         let bytes = Array(w.utf8)
         var alts: [Int: Int] = [:]
         var known = family(w, 100, &alts)
