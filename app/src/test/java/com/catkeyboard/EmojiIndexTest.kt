@@ -196,6 +196,21 @@ class EmojiIndexTest {
         assertTrue(place("cat best", "1f947") in 0..2)
     }
 
+    @Test fun aCommonWordIsNoMisspelling() {
+        // A common word that a list explains is the word that was meant: "hell" is not
+        // "hello", a sink is not sick, depth not death, nor a president a present.
+        assertEquals(0, place("cat hell", "1f525"))
+        assertEquals(0, place("cat famed", "1f929"))
+        assertFalse(place("cat sink", "1f922") in 0..9)
+        assertFalse(place("cat depth", "1f480") in 0..9)
+        assertFalse(place("cat president", "1f381") in 0..9)
+        assertTrue(place("cat president", "1f451") in 0..2)
+        assertFalse(place("cat smog", "1f60f") in 0..9)
+        // What is no word is still mended.
+        assertEquals(0, place("cat sikc", "1f922"))
+        assertTrue(place("cat presnt", "1f381") in 0..2)
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -600,7 +615,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 63)
+        assertTrue(expected.size >= 64)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

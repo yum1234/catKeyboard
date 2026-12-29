@@ -213,6 +213,21 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue((0...2).contains(place("cat best", "1f947")))
     }
 
+    func testACommonWordIsNoMisspelling() {
+        // A common word that a list explains is the word that was meant: "hell" is not
+        // "hello", a sink is not sick, depth not death, nor a president a present.
+        XCTAssertEqual(place("cat hell", "1f525"), 0)
+        XCTAssertEqual(place("cat famed", "1f929"), 0)
+        XCTAssertFalse((0...9).contains(place("cat sink", "1f922")))
+        XCTAssertFalse((0...9).contains(place("cat depth", "1f480")))
+        XCTAssertFalse((0...9).contains(place("cat president", "1f381")))
+        XCTAssertTrue((0...2).contains(place("cat president", "1f451")))
+        XCTAssertFalse((0...9).contains(place("cat smog", "1f60f")))
+        // What is no word is still mended.
+        XCTAssertEqual(place("cat sikc", "1f922"), 0)
+        XCTAssertTrue((0...2).contains(place("cat presnt", "1f381")))
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -629,7 +644,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 63)
+        XCTAssertGreaterThanOrEqual(expected.count, 64)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

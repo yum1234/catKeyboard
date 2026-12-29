@@ -82,6 +82,9 @@ description of what it looks like, so these all work:
 - a word it has nothing for: `cat less angry` shows the angry cats and `cat using a phone` the
   phones. A common word that says nothing about any image is left out, where it used to be
   taken for another word misspelt ("legs", "sing")
+- a common word that looks like one the images have: `cat hell` is the fire and not "hello",
+  `cat sink` is not the sick cats, `cat depth` not death, nor `cat president` a present. What
+  is no word is still put right: `cat sikc`, `cat presnt`
 - what you have not finished typing: the keyboard searches at every letter, and `cat cant wai`
   already shows the cat that cannot wait, `cat knock on woo` the wood, `cat rocke` the rocket
   and `cat stallio` the horse. A finished word is left alone: `cat pal` is not `cat palace`
@@ -205,7 +208,8 @@ Everything the search knows is in text files in `tools/`:
   was met in each sense. A form that is as often a word of its own ("left", "ground"), or
   that is met describing something ("gone", "broken", "best"), is left out
 - `common.txt`: 15,700 common English words, so that one the other lists have nothing for
-  ("less", "using", "mainly") is known to be a word and not a misspelling of one. Written by
+  ("less", "using", "mainly") is known to be a word and not a misspelling of one, and one
+  they do have something for ("depth", "sink") is known not to be either. Written by
   `common_words.py` from the word order of the GloVe vectors, which are in the public
   domain, and the words of WordNet
 
@@ -416,5 +420,16 @@ what it says, which costs "has written" and "has grown". Five older checks were 
 two gained, since a word now leads to every form of what it leads to: "soccer" to "foot"
 and so to the paw prints called "feet", "sworn" to "swear" and so to cursing. The 1,803
 real misspellings are found as often as before (1,212).
+A common word used to be tried as a misspelling of a word the images have, and for 1,915
+common words that changed what was shown: "sink" brought the sick cats, "president" a
+present, "depth" a skull. Of 54 such searches written before looking (`realword`), 30
+found their image; 35 do now that a common word a list explains is left as it is, and none
+was lost. A second batch of 73 went from 44 to 46. The cost is 4 of the 1,212 misspellings
+that were put right, which are words themselves ("dare" for "dark", "reed" for "read"), and
+one older check: `cat crow` shows the bird fourth, behind the crown that "crow" begins.
+Reading a finished common word less as the start of a longer one ("monk" of "monkey")
+gained one line of those 73 and lost two, so it was left alone, as was asking every word
+of a search to fit an image at least a little before the image counts as fitting them
+all (6 older checks lost and 6 gained at the mildest setting, more lost beyond it).
 
 The images are Google's artwork; this project has no license to redistribute them.

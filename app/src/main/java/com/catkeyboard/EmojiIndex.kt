@@ -499,7 +499,7 @@ class EmojiIndex private constructor(
         for ((tier, targets) in entry.withIndex()) {
             if (tier >= tiers.size || tiers[tier] == 0) continue
             val quality = tiers[tier] * scale / 100
-            if (tier == IMAGES) addImages(targets, quality, alts) else for (t in targets) kin(t, quality, alts)
+            if (tier == IMAGES) addImages(targets, quality, alts) else for (t in targets) if (t != USUAL_WORD) kin(t, quality, alts)
         }
     }
 
@@ -551,10 +551,12 @@ class EmojiIndex private constructor(
         var listed = false // some list has the word, if only the word vectors
         var small = false // said about no image: "now", "honestly"
         var plain = false // a common word, so not another word misspelt: "less" is not "legs"
+        var usual = false // a common word that a list explains, and as little a misspelling
         val forms = keysOf(w).entries.filter { it.value >= STEM }
             .sortedWith(compareBy({ -it.value }, { american(it.key) != it.key }, { it.key }))
         for ((k, q) in forms) {
             val entry = relatedTo(k) ?: continue
+            usual = entry[0].firstOrNull() == USUAL_WORD
             if (entry[0] == PLAIN_WORD) {
                 plain = true
                 // Nothing more on its line: the word it is a form of may have one.
@@ -604,9 +606,10 @@ class EmojiIndex private constructor(
             listed = true
             if (alts.isEmpty()) small = true // it says nothing about any image: left out like small talk
         }
-        if (!known && !plain && w.length >= 4) {
+        if (!known && !plain && !usual && w.length >= 4) {
             // Not a word the index has: try it as a misspelling. A real but unlisted word
-            // ("moose") is less likely to be a slip for a listed one ("mouse").
+            // ("moose") is less likely to be a slip for a listed one ("mouse"), and a common
+            // one is none: "depth" is not "death", nor a "president" a "present".
             val limit = if (w.length < 6) 1 else 2
             var best = limit + 1
             val closest = ArrayList<String>()
@@ -1161,6 +1164,7 @@ class EmojiIndex private constructor(
         private const val SMALL_TALK = "-" // in front of the images of a saying that is said about no image
         private const val OPPOSITE = "!" // in their place: the saying means what the opposite words listed mean
         private val PLAIN_WORD = listOf("+") // what a common word means the same as, if no list has it
+        private const val USUAL_WORD = "*" // leads what a common word means the same as, if a list has it
         private const val UNWANTED = 50 // how well an image must fit what was not wanted to be marked down
         private const val UNWANTED_MOST = 40 // ... unless more than this share of the descriptions do, in percent
         private const val BROAD = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less

@@ -7228,7 +7228,7 @@ cat when you finally sneeze => sneezing_face, relieved, face_exhaling
 cat when the hiccups wont stop => weary, confounded, unamused, persevere, rage
 cat when you yawn and someone yawns back => yawning_face, sleepy, joy, laughing
 
-## kinds_of = 300
+## kinds_of = 299
 # The wrong name for the right kind of thing: an everyday name that no image has ("peach",
 # "jaguar", "sweater"), wanting any image of that kind among the first three. Written before
 # looking, 330 lines: 223 on the first run. 26 lines were then taken out, their word having
@@ -7236,7 +7236,8 @@ cat when you yawn and someone yawns back => yawning_face, sleepy, joy, laughing
 # were too narrow (a cricket is an insect, a turkey is dinner, the lab coat is a coat). Putting
 # the food before the plant it grows on and a real word's meaning before its look-alikes
 # made it 234 of the 330; the rest took a list (sayings.txt, "the wrong name"), so this is
-# no longer a measure.
+# no longer a measure. "cat crow" was lost later, to the crown that "crow" begins (see
+# `realword`): the bird is fourth.
 cat apple => cherries, mango, lemon, tangerine, banana, pineapple, strawberry, watermelon, avocado
 cat pear => cherries, mango, lemon, tangerine, banana, pineapple, strawberry, watermelon, avocado
 cat peach => cherries, mango, lemon, tangerine, banana, pineapple, strawberry, watermelon, avocado
@@ -7969,3 +7970,75 @@ cat cleanest => bubbles, star2
 cat brightest => sun_with_face, bulb, star
 cat luckiest => slot_machine, star, game_die
 cat sweetest => cupcake, candy
+
+## realword = 35
+# A common word is the word that was meant, not a slip for one the images have. Any word the
+# index did not have was tried as a misspelling, one the dictionary explains at a lower
+# strength, and for 1,915 common words that changed what was shown: "sink" brought the sick
+# cats ("sick"), "president" a present, "depth" a skull ("death"), "sacred" the scared one.
+# These 54 lines were written before looking, one for about every ninth such word that an
+# image could be named for, and 30 found it. With no mending of a common word that a list
+# explains (build_index.py marks it with "*"), 35 do and none is lost: "hell" was "hello" and
+# "help", "compete" "complete", "famed" "faded" and "framed", "smog" "smug", "catering"
+# "cheering". The 19 that still miss do so for what the lists say of the word, not for a
+# mend: "meet" leads nowhere near a hug, and a "palace" is a house before it is a crown.
+# The cost, counted on the 1,803 real misspellings of the benchmark: 1,212 were put right
+# before and 1,208 after, since a few are words themselves ("dare" for "dark", "reed" for
+# "read", "roes" for "rose"). One older check was lost: "crow" is no longer "crown" misspelt
+# but still how "crown" begins, which now counts for a little more than it did (`kinds_of`).
+# Reading a finished common word less as the start of a longer one ("monk" of "monkey") was
+# tried on 73 more lines written before looking: one gained, two lost, so it was left alone.
+cat meet => people_hugging, hugging_face
+cat budget => money_with_wings, money_mouth_face, chart_with_downwards_trend
+cat prison => chains, lock
+cat product => package
+cat defeat => disappointed, pensive, sob
+cat palace => crown
+cat weak => low_battery, tired_face, weary
+cat compete => trophy, first_place_medal
+cat plastic => recycle
+cat invest => chart_with_upwards_trend, money_with_wings, money_mouth_face
+cat bomber => airplane, boom
+cat harbor => ocean
+cat solar => sun_with_face
+cat jailed => chains, lock
+cat visual => eye, eyes
+cat destination => airplane, luggage
+cat hell => smiling_imp, imp, fire
+cat rent => house, money_with_wings
+cat ankle => athletic_shoe, footprints, ice_skate
+cat bedroom => sleeping, sleepy, house
+cat canyon => mountain
+cat loyalty => dog, saluting_face
+cat grenade => boom
+cat upbeat => smile, grinning, partying_face
+cat grim => skull, pensive, disappointed
+cat monk => pray
+cat genius => nerd_face, bulb
+cat bother => unamused, face_with_rolling_eyes, rage
+cat terrific => star_struck, partying_face, 100
+cat pier => ocean, fishing_pole_and_fish
+cat doomed => skull, fearful, scream
+cat hollow => hole
+cat hurry => athletic_shoe, alarm_clock, rocket
+cat catering => knife_fork_plate
+cat fastball => baseball
+cat concerto => notes
+cat mitt => baseball, softball
+cat grueling => weary, tired_face, sweat
+cat ignite => fire
+cat farce => clown_face
+cat diva => crown, microphone
+cat smog => cloud
+cat chew => yum, drooling_face, biting_lip
+cat gallon => fuelpump
+cat drilling => hammer_and_wrench
+cat descent => parachute, chart_with_downwards_trend
+cat clergy => pray
+cat famed => star, star2, star_struck
+cat detection => mag_right
+cat concealed => disguised_face, face_with_peeking_eye
+cat hereditary => dna
+cat dispose => wastebasket
+cat melodic => notes
+cat decide => thinking_face

@@ -248,6 +248,8 @@ out += struct.pack(">H", len(groups)) + b"".join(text(g) for g in groups)
 # they had been typed. A common word (common.txt) that the dictionary and the
 # sayings have nothing for gets "+" as what it means the same as, which tells the apps that
 # it is a word: "less" and "using" are then not taken for "legs" and "sing" misspelt.
+# A common word that they do have something for gets "*" in front of what it means the same
+# as, and is as little taken for another: "depth" is not "death", nor "hell" "hello".
 # A seventh part, where there is one, has the words that are said just like the word.
 related = {}
 unsure = set()
@@ -478,7 +480,7 @@ for word in [w for w in related if len(w) > 4 and "_" not in w and w not in soun
 for word, same in sounds.items():
     related.setdefault(word, [""] * 6).append(same)
 
-plain = 0
+plain = usual = 0
 for word in sorted(common - vocabulary):
     if missing(word) in shown and word not in related:
         continue  # "hatless": the apps read it as "without a hat"
@@ -486,6 +488,10 @@ for word in sorted(common - vocabulary):
     if (word in unsure or not any(tiers[:4])) and not tiers[5]:
         tiers[0] = "+"
         plain += 1
+    else:
+        # One that a list explains is as little a misspelling: a "president" is no "present".
+        tiers[0] = f"* {tiers[0]}".strip()
+        usual += 1
 if "--loose" in sys.argv:
     print("\n".join(loose))
 blob = "".join(f"{word}:{';'.join(related[word]).rstrip(';')}\n" for word in sorted(related)).encode("ascii")
@@ -555,5 +561,5 @@ OUT.write_bytes(out)
 print(f"{len(emojis)} emojis, {len(rows)} combinations, {len(captions)} captions, "
       f"{len(associations)} with associations, {len(facts)} with facts, {len(groups)} synonym groups, "
       f"{sayings} sayings ({skipped} more left out: one word that a description already has), "
-      f"{len(small)} of small talk, {opposites} opposites, {plain} plain words, {len(sounds)} said like another and {misheard} sayings with one, "
+      f"{len(small)} of small talk, {opposites} opposites, {plain} plain words and {usual} more that are explained, {len(sounds)} said like another and {misheard} sayings with one, "
       f"{len(related)} related words and phrases, {len(forms)} forms, {len(out) / 1024:.0f} KB")

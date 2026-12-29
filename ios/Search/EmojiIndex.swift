@@ -61,6 +61,7 @@ final class EmojiIndex {
         static let smallTalk = "-" // in front of the images of a saying that is said about no image
         static let opposite = "!" // in their place: the saying means what the opposite words listed mean
         static let plainWord = ["+"] // what a common word means the same as, if no list has it
+        static let usualWord = "*" // leads what a common word means the same as, if a list has it
         static let unwanted = 50 // how well an image must fit what was not wanted to be marked down
         static let unwantedMost = 40 // ... unless more than this share of the descriptions do, in percent
         static let broad = 15 // a related word fitting more than this share of the descriptions, in percent, counts for less
@@ -667,7 +668,7 @@ final class EmojiIndex {
             if tier == K.images {
                 addImages(targets, quality, &alts)
             } else {
-                for target in targets { kin(target, quality, &alts) }
+                for target in targets where target != K.usualWord { kin(target, quality, &alts) }
             }
         }
     }
@@ -760,6 +761,7 @@ final class EmojiIndex {
         var listed = false // some list has the word, if only the word vectors
         var small = false // said about no image: "now", "honestly"
         var plain = false // a common word, so not another word misspelt: "less" is not "legs"
+        var usual = false // a common word that a list explains, and as little a misspelling
         let forms = keysOf(w).filter { $0.value >= K.stem }.sorted { a, b in
             if a.value != b.value { return a.value > b.value }
             let ownA = EmojiIndex.american(a.key) == a.key
@@ -768,6 +770,7 @@ final class EmojiIndex {
         }
         for form in forms {
             guard let entry = relatedTo(form.key) else { continue }
+            usual = entry[0].first == K.usualWord
             if entry[0] == K.plainWord {
                 plain = true
                 // Nothing more on its line: the word it is a form of may have one.
@@ -817,9 +820,10 @@ final class EmojiIndex {
             listed = true
             if alts.isEmpty { small = true } // it says nothing about any image: left out like small talk
         }
-        if !known && !plain && bytes.count >= 4 {
+        if !known && !plain && !usual && bytes.count >= 4 {
             // Not a word the index has: try it as a misspelling. A real but unlisted word
-            // ("moose") is less likely to be a slip for a listed one ("mouse").
+            // ("moose") is less likely to be a slip for a listed one ("mouse"), and a common
+            // one is none: "depth" is not "death", nor a "president" a "present".
             let limit = bytes.count < 6 ? 1 : 2
             var best = limit + 1
             var closest: [String] = []
