@@ -212,17 +212,20 @@ class EmojiIndex private constructor(
         val typed = query.split('+').map { side -> rejoined(spelled(words(side)).map { settle(it) }) }
             .filter { it.isNotEmpty() }
         if (typed.isEmpty()) return emptyList()
-        val sides = (if (typed.size == 1) listOf(lacking(typed[0])) else typed)
-            .map { side -> side.flatMap { apart(it) } }
+        // What the words describe, whatever stands between them: "cat + laughing on its side"
+        // names no emoji, and the "+" key is right beside the space bar.
+        val described = lacking(typed.flatten()).flatMap { apart(it) }
         val best = IntArray(left.size)
-        val cut = if (sides.size == 1) unwanted(sides[0]) else null
-        when {
-            sides.size > 1 -> scorePair(sides[0], sides[1], best)
-            cut == null -> scoreDescription(sides[0], best)
-            else -> { // "hat not cowboy": hats, with the cowboy's sent to the end
-                scoreDescription(cut.wanted, best)
-                if (!markDown(best, cut.groups)) scoreDescription(sides[0], best)
-            }
+        val cut = unwanted(described)
+        if (cut == null) {
+            scoreDescription(described, best)
+        } else { // "hat not cowboy": hats, with the cowboy's sent to the end
+            scoreDescription(cut.wanted, best)
+            if (!markDown(best, cut.groups)) scoreDescription(described, best)
+        }
+        if (typed.size > 1) {
+            val sides = typed.map { side -> side.flatMap { apart(it) } }
+            scorePair(sides[0], sides[1], best)
         }
 
         // Pack (score desc, Gboard rank asc, position) into longs to sort without boxing.
@@ -356,9 +359,14 @@ class EmojiIndex private constructor(
             val (a, b) = w.substring(0, k) to w.substring(k)
             if (relatedTo(a + "_" + b) != null) return listOf(a, b)
         }
+        val two = halves(w)
+        // Two words of the index around a key of the row above the space bar say more than a
+        // likeness to one word does: "catbfish" is "cat fish", "highvfive" is "high five".
+        if (two.isEmpty()) missed(w, true)?.let { return it }
         // With a word that sounds like it, or is one slip away, it is more likely one word misspelt.
         if (alternatives(w, true).alts.values.any { it >= SOUND_NEAR }) return listOf(w)
-        return parts(w) ?: missed(w) ?: listOf(w)
+        if (two.isNotEmpty()) return evenest(two) ?: missed(w, false) ?: listOf(w)
+        return missed(w, false) ?: evenest(thirds(w)) ?: listOf(w)
     }
 
     /** True for a word that the index or a list has, in some form. */
@@ -388,34 +396,41 @@ class EmojiIndex private constructor(
 
     /**
      * [w] as two words with a key of the row above the space bar typed for the space between
-     * them: "catbsad" is "cat sad". Each is a word of the index, a form of one, or a little word.
+     * them: "catbsad" is "cat sad". Each is a word of the index, a form of one, or a little
+     * word; if [sure], a word of the index of three letters or more and no little word.
      */
-    private fun missed(w: String): List<String>? =
-        (1 until w.length - 2).filter { w[it] in ABOVE_SPACE }
-            .map { listOf(w.substring(0, it), w.substring(it + 1)) }
-            .filter { p -> p.all { it.length >= 2 && (it in FILLER || standing(it, false) == 2) } && p.any { it !in FILLER } }
-            .minByOrNull { p -> (if (p[0] == "cat") 0 else 1_000) + abs(p[0].length - p[1].length) }
+    private fun missed(w: String, sure: Boolean): List<String>? {
+        fun side(s: String) =
+            if (sure) s.length >= 3 && s !in FILLER && standing(s, false) == 2
+            else s.length >= 2 && (s in FILLER || standing(s, false) == 2)
+        return evenest(
+            (1 until w.length - 2).filter { w[it] in ABOVE_SPACE }
+                .map { listOf(w.substring(0, it), w.substring(it + 1)) }
+                .filter { p -> p.all { side(it) } },
+        )
+    }
 
-    /**
-     * [w] as two words of the index, or as three, where the middle one may be "on" or "of":
-     * "cat" and a word if that is one way, else the most even.
-     */
-    private fun parts(w: String): List<String>? {
-        val n = w.length
-        var found = (3..n - 3).filter { word(w.substring(0, it)) && word(w.substring(it)) }
+    /** [w] as two words of the index, every way there is. */
+    private fun halves(w: String) =
+        (3..w.length - 3).filter { word(w.substring(0, it)) && word(w.substring(it)) }
             .map { listOf(w.substring(0, it), w.substring(it)) }
-        if (found.isEmpty()) {
-            found = (3..n - 5).filter { word(w.substring(0, it)) }.flatMap { i ->
-                (i + 2..n - 3).filter { j ->
-                    val middle = w.substring(i, j)
-                    word(w.substring(j)) && (word(middle) || j - i == 2 && middle in FILLER)
-                }.map { j -> listOf(w.substring(0, i), w.substring(i, j), w.substring(j)) }
-            }
-        }
-        return found.filter { p -> p.any { it !in FILLER } }.minByOrNull { p ->
-            (if (p[0] == "cat") 0 else 1_000) + p.maxOf { it.length } - p.minOf { it.length }
+
+    /** [w] as three words of the index, where the middle one may be "on" or "of". */
+    private fun thirds(w: String): List<List<String>> {
+        val n = w.length
+        return (3..n - 5).filter { word(w.substring(0, it)) }.flatMap { i ->
+            (i + 2..n - 3).filter { j ->
+                val middle = w.substring(i, j)
+                word(w.substring(j)) && (word(middle) || j - i == 2 && middle in FILLER)
+            }.map { j -> listOf(w.substring(0, i), w.substring(i, j), w.substring(j)) }
         }
     }
+
+    /** Of the ways to cut a word in pieces: "cat" and a word if that is one, else the most even. */
+    private fun evenest(found: List<List<String>>) =
+        found.filter { p -> p.any { it !in FILLER } }.minByOrNull { p ->
+            (if (p[0] == "cat") 0 else 1_000) + p.maxOf { it.length } - p.minOf { it.length }
+        }
 
     /**
      * [keys], and the words that [w] is a form of in a way no ending gives away: "ate" is
@@ -1100,14 +1115,17 @@ class EmojiIndex private constructor(
 
     // ---- scoring ----------------------------------------------------------------------------
 
+    /** "cat + fire": the images made of an emoji that [a] names and one that [b] names go first. */
     private fun scorePair(a: List<String>, b: List<String>, best: IntArray) {
         val sa = phraseScores(a)
         val sb = phraseScores(b)
         for (i in best.indices) {
             val l = left[i]
             val r = right[i]
-            if (sa[l] > 0 && sb[r] > 0) best[i] = maxOf(best[i], sa[l] + sb[r])
-            if (sa[r] > 0 && sb[l] > 0) best[i] = maxOf(best[i], sa[r] + sb[l])
+            var pair = 0
+            if (sa[l] >= SIDE_NAMES && sb[r] >= SIDE_NAMES) pair = sa[l] + sb[r]
+            if (sa[r] >= SIDE_NAMES && sb[l] >= SIDE_NAMES) pair = maxOf(pair, sa[r] + sb[l])
+            if (pair > 0) best[i] = PAIR_FIRST + pair
         }
     }
 
@@ -1117,7 +1135,7 @@ class EmojiIndex private constructor(
         val useful = useful(words)
         val per = terms(words).map { termScores(it.alts).first }
         return IntArray(names.size) { i ->
-            if (nameKey[i] == useful) return@IntArray 200
+            if (nameKey[i] == useful) return@IntArray SIDE_NAMES + 80
             var total = 0
             for (e in per) {
                 if (e[i] == 0) {
@@ -1127,7 +1145,7 @@ class EmojiIndex private constructor(
                 total += e[i]
             }
             val score = total / per.size
-            if (phrase in phrases[i]) maxOf(score, 120) else score
+            if (phrase in phrases[i]) maxOf(score, SIDE_NAMES) else score
         }
     }
 
@@ -1258,6 +1276,8 @@ class EmojiIndex private constructor(
         private const val OPPOSITE = "!" // in their place: the saying means what the opposite words listed mean
         private val PLAIN_WORD = listOf("+") // what a common word means the same as, if no list has it
         private const val USUAL_WORD = "*" // leads what a common word means the same as, if a list has it
+        private const val SIDE_NAMES = 120 // how well a side of "cat + fire" fits an emoji whose name or keyword it is
+        private const val PAIR_FIRST = 50_000 // more than any description scores: such a pair comes before them
         private const val ABOVE_SPACE = "cvbnm" // the keys right above the space bar
         private val MISSED_KEYS = listOf("") + ABOVE_SPACE.map { it.toString() } // what a space in a word may stand for
         private const val EITHER = "|" // between the words that the pieces of one may have been

@@ -62,6 +62,8 @@ final class EmojiIndex {
         static let opposite = "!" // in their place: the saying means what the opposite words listed mean
         static let plainWord = ["+"] // what a common word means the same as, if no list has it
         static let usualWord = "*" // leads what a common word means the same as, if a list has it
+        static let sideNames = 120 // how well a side of "cat + fire" fits an emoji whose name or keyword it is
+        static let pairFirst = 50_000 // more than any description scores: such a pair comes before them
         static let aboveSpace = Array("cvbnm".utf8) // the keys right above the space bar
         static let missedKeys = ["", "c", "v", "b", "n", "m"] // what a space in a word may stand for
         static let either = "|" // between the words that the pieces of one may have been
@@ -384,21 +386,24 @@ final class EmojiIndex {
     func search(_ query: String, limit: Int = 400) -> [Combo] {
         if cache.count > 2000 { cache.removeAll() }
         // By code point, as the Kotlin does: a "+" stays a "+" whatever mark follows it.
-        var sides = query.unicodeScalars.split(separator: "+")
+        let typed = query.unicodeScalars.split(separator: "+")
             .map { rejoined(spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).map { settle($0) }) }
             .filter { !$0.isEmpty }
-        if sides.isEmpty { return [] }
-        if sides.count == 1 { sides[0] = lacking(sides[0]) }
-        sides = sides.map { side in side.flatMap { apart($0) } }
+        if typed.isEmpty { return [] }
+        // What the words describe, whatever stands between them: "cat + laughing on its side"
+        // names no emoji, and the "+" key is right beside the space bar.
+        let described = lacking(typed.flatMap { $0 }).flatMap { apart($0) }
         var best = [Int](repeating: 0, count: left.count)
-        if sides.count > 1 {
-            scorePair(sides[0], sides[1], &best)
-        } else if let cut = unwanted(sides[0]) {
+        if let cut = unwanted(described) {
             // "hat not cowboy": hats, with the cowboy's sent to the end
             scoreDescription(cut.wanted, &best)
-            if !markDown(&best, cut.groups) { scoreDescription(sides[0], &best) }
+            if !markDown(&best, cut.groups) { scoreDescription(described, &best) }
         } else {
-            scoreDescription(sides[0], &best)
+            scoreDescription(described, &best)
+        }
+        if typed.count > 1 {
+            let sides = typed.map { side in side.flatMap { apart($0) } }
+            scorePair(sides[0], sides[1], &best)
         }
 
         // Pack (score desc, Gboard rank asc, position) into one number to sort on.
@@ -514,9 +519,14 @@ final class EmojiIndex {
             let b = String(decoding: letters[k...], as: UTF8.self)
             if relatedTo(a + "_" + b) != nil { return [a, b] }
         }
+        let two = halves(letters)
+        // Two words of the index around a key of the row above the space bar say more than a
+        // likeness to one word does: "catbfish" is "cat fish", "highvfive" is "high five".
+        if two.isEmpty, let sure = missed(letters, sure: true) { return sure }
         // With a word that sounds like it, or is one slip away, it is more likely one word misspelt.
         if alternatives(w, last: true).alts.values.contains(where: { $0 >= K.soundNear }) { return [w] }
-        return parts(letters) ?? missed(letters) ?? [w]
+        if !two.isEmpty { return evenest(two) ?? missed(letters, sure: false) ?? [w] }
+        return missed(letters, sure: false) ?? evenest(thirds(letters)) ?? [w]
     }
 
     /// True for a word that the index or a list has, in some form.
@@ -551,48 +561,56 @@ final class EmojiIndex {
 
     /// `letters` as two words with a key of the row above the space bar typed for the space
     /// between them: "catbsad" is "cat sad". Each is a word of the index, a form of one, or a
-    /// little word.
-    private func missed(_ letters: [UInt8]) -> [String]? {
+    /// little word; if `sure`, a word of the index of three letters or more and no little word.
+    private func missed(_ letters: [UInt8], sure: Bool) -> [String]? {
         let n = letters.count
         func side(_ s: String) -> Bool {
-            s.utf8.count >= 2 && (EmojiIndex.filler.contains(s) || standing(s, piece: false) == 2)
+            if sure { return s.utf8.count >= 3 && !EmojiIndex.filler.contains(s) && standing(s, piece: false) == 2 }
+            return s.utf8.count >= 2 && (EmojiIndex.filler.contains(s) || standing(s, piece: false) == 2)
         }
-        var best: [String]?
-        var bestKey = Int.max
+        var found: [[String]] = []
         for k in stride(from: 1, to: n - 2, by: 1) where K.aboveSpace.contains(letters[k]) {
             let a = String(decoding: letters[..<k], as: UTF8.self)
             let b = String(decoding: letters[(k + 1)...], as: UTF8.self)
-            if !side(a) || !side(b) || EmojiIndex.filler.contains(a) && EmojiIndex.filler.contains(b) { continue }
-            let key = (a == "cat" ? 0 : 1_000) + abs(k - (n - k - 1))
-            if key < bestKey { (best, bestKey) = ([a, b], key) }
+            if side(a) && side(b) { found.append([a, b]) }
         }
-        return best
+        return evenest(found)
     }
 
-    /// `letters` as two words of the index, or as three, where the middle one may be "on" or
-    /// "of": "cat" and a word if that is one way, else the most even.
-    private func parts(_ letters: [UInt8]) -> [String]? {
+    /// `letters` as two words of the index, every way there is.
+    private func halves(_ letters: [UInt8]) -> [[String]] {
+        let n = letters.count
+        var found: [[String]] = []
+        for k in stride(from: 3, through: n - 3, by: 1) {
+            let a = String(decoding: letters[..<k], as: UTF8.self)
+            let b = String(decoding: letters[k...], as: UTF8.self)
+            if isWord(a) && isWord(b) { found.append([a, b]) }
+        }
+        return found
+    }
+
+    /// `letters` as three words of the index, where the middle one may be "on" or "of".
+    private func thirds(_ letters: [UInt8]) -> [[String]] {
         let n = letters.count
         func text(_ from: Int, _ to: Int) -> String {
             String(decoding: letters[from..<to], as: UTF8.self)
         }
         var found: [[String]] = []
-        for k in stride(from: 3, through: n - 3, by: 1) {
-            let (a, b) = (text(0, k), text(k, n))
-            if isWord(a) && isWord(b) { found.append([a, b]) }
-        }
-        if found.isEmpty {
-            for i in stride(from: 3, through: n - 5, by: 1) {
-                let a = text(0, i)
-                if !isWord(a) { continue }
-                for j in stride(from: i + 2, through: n - 3, by: 1) {
-                    let (middle, b) = (text(i, j), text(j, n))
-                    if isWord(b) && (isWord(middle) || j - i == 2 && EmojiIndex.filler.contains(middle)) {
-                        found.append([a, middle, b])
-                    }
+        for i in stride(from: 3, through: n - 5, by: 1) {
+            let a = text(0, i)
+            if !isWord(a) { continue }
+            for j in stride(from: i + 2, through: n - 3, by: 1) {
+                let (middle, b) = (text(i, j), text(j, n))
+                if isWord(b) && (isWord(middle) || j - i == 2 && EmojiIndex.filler.contains(middle)) {
+                    found.append([a, middle, b])
                 }
             }
         }
+        return found
+    }
+
+    /// Of the ways to cut a word in pieces: "cat" and a word if that is one, else the most even.
+    private func evenest(_ found: [[String]]) -> [String]? {
         func key(_ p: [String]) -> Int {
             let lengths = p.map { $0.utf8.count }
             return (p[0] == "cat" ? 0 : 1_000) + lengths.max()! - lengths.min()!
@@ -1367,14 +1385,17 @@ final class EmojiIndex {
 
     // MARK: - Scoring
 
+    /// "cat + fire": the images made of an emoji that `a` names and one that `b` names go first.
     private func scorePair(_ a: [String], _ b: [String], _ best: inout [Int]) {
         let sa = phraseScores(a)
         let sb = phraseScores(b)
         for i in best.indices {
             let l = left[i]
             let r = right[i]
-            if sa[l] > 0 && sb[r] > 0 { best[i] = max(best[i], sa[l] + sb[r]) }
-            if sa[r] > 0 && sb[l] > 0 { best[i] = max(best[i], sa[r] + sb[l]) }
+            var pair = 0
+            if sa[l] >= K.sideNames && sb[r] >= K.sideNames { pair = sa[l] + sb[r] }
+            if sa[r] >= K.sideNames && sb[l] >= K.sideNames { pair = max(pair, sa[r] + sb[l]) }
+            if pair > 0 { best[i] = K.pairFirst + pair }
         }
     }
 
@@ -1385,7 +1406,7 @@ final class EmojiIndex {
         var leftOut: Set<String> = []
         let per = terms(words, leftOut: &leftOut).map { termScores($0.alts).emoji }
         return names.indices.map { (i: Int) -> Int in
-            if nameKey[i] == useful { return 200 }
+            if nameKey[i] == useful { return K.sideNames + 80 }
             var total = 0
             for e in per {
                 if e[i] == 0 {
@@ -1395,7 +1416,7 @@ final class EmojiIndex {
                 total += e[i]
             }
             let score = total / per.count
-            return phrases[i].contains(phrase) ? max(score, 120) : score
+            return phrases[i].contains(phrase) ? max(score, K.sideNames) : score
         }
     }
 

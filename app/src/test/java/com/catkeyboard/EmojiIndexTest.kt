@@ -43,7 +43,7 @@ class EmojiIndexTest {
     }
 
     @Test fun nonsenseAndBlankFindNothing() {
-        for (q in listOf("", " ", "+", "zzzzqq", "cat + zzzzqq")) assertTrue(index.search(q).isEmpty())
+        for (q in listOf("", " ", "+", "zzzzqq")) assertTrue(index.search(q).isEmpty())
     }
 
     @Test fun findKeepsOrder() {
@@ -239,6 +239,13 @@ class EmojiIndexTest {
         assertEquals(0, place("cat insidebflames", "1f525"))
         assertEquals(0, place("cat goldmcrown", "1f451"))
         assertEquals(0, place("redbsos cat", "1f198"))
+        // Two words of the index around such a key say more than a likeness to one word or a
+        // way to cut three words out: not "cat crab bit", nor the saying one slip from "catdog".
+        assertEquals(0, place("catcrabbit", "1f430"))
+        assertEquals(0, place("catbrobot face", "1f916"))
+        assertEquals(0, place("catmdog", "1f436"))
+        assertEquals(0, place("catbfish", "1f41f"))
+        assertEquals(0, place("catonfire", "1f525"))
         // ... and the space bar hit for one of them leaves a word in two pieces.
         assertEquals(0, place("cat s ile", "1f604"))
         assertEquals(0, place("cat ca dy", "1f36c"))
@@ -255,6 +262,19 @@ class EmojiIndexTest {
         assertEquals(0, place("cat hed", "1f994"))
         assertEquals(0, place("cat pic or it did not happen", "1f4f7"))
         assertEquals(0, place("cat e i e i o", "1f69c"))
+    }
+
+    @Test fun aPlusInADescription() {
+        // "cat + fire" is the image made of those two. But the "+" key is beside the space
+        // bar, and what follows it may say what the image looks like and name no emoji.
+        assertEquals(0, place("cat + laughing on its side", "1f923"))
+        assertEquals(0, place("cat + dark shades", "1f60e"))
+        assertEquals(0, place("cat peaceful + eyes closed", "1f60c"))
+        assertEquals(index.search("cat zzzzqq"), index.search("cat + zzzzqq"))
+        // Where each side names an emoji, that pair still comes before all the words describe.
+        val top = index.search("lion + fire").first()
+        assertTrue(top.uses("1f981") && top.uses(fire))
+        assertEquals(0, place("cat + heart eyes", "1f60d"))
     }
 
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(

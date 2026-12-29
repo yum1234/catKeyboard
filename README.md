@@ -71,6 +71,8 @@ description of what it looks like, so these all work:
   `cat withnhearts for eyes`, `redbsos cat` (a letter where the space was meant), `cat ca dy`,
   `cat s ile`, `cat rai bow`, `cat foot all` (the space where a letter was meant). Pieces that
   fit two words mean either: `cat ba g` is a bag or a bang
+- a "+" where a space was meant, or before a description: `cat sad eyes + closed`,
+  `cat + laughing on its side`. Only where each side names an emoji is it that pair first
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
 - the wrong one of two words that sound the same: `cat good mourning`, `cat peak a boo`,
@@ -471,8 +473,11 @@ thumb lands on one for the other. Nobody wrote searches for that: older searches
 as written were given one such slip each by rule (`spacebar` has every 12th, 6th or 15th of
 them). With a letter where a space was meant ("catbsad"), 616 of 725 still found their
 image, and 719 once a word no list has is read as two words around a letter of that row;
-the image was first for 461 before and 657 after, against 668 with the right keys. Short
-searches have fewer other words to go by: of 567, 108 found it before and 549 after. With a
+the image was first for 461 before and 659 after, against 668 with the right keys. Short
+searches have fewer other words to go by: of 567, 108 found it before and 558 after. Two
+words of the index around such a letter are taken before a likeness to one word or a way
+to cut three words out ("catcrabbit" is not "cat crab bit"), which three real misspellings
+in 42,000 are the worse for ("meloncholy" becomes a melon). With a
 space where a letter was meant ("ca dy"), 179 of 350 short searches still found it and 328
 do now (first: 141, then 315, against 343), and of 583 long ones 571, then 581: two
 neighbours of a search are put back together when one is no word and the two make one,
@@ -486,5 +491,12 @@ last word of a search may be the start of the next one ("cat with a hoo", on its
 hoop, is not "achoo"), and nothing is joined to the word "cat" ("cat hed" is a hedgehog
 coming, not "catched"). No older check moved, and the misspellings put right are the same
 1,208. What is left: "din er" stays the diner it also spells, and "i jury" two words.
+The "+" key is beside the space bar too, and a search with a "+" in it used to mean one
+thing only: an image made of an emoji that each side names. A description with one typed
+for a space ("cat sad eyes + closed") found its image for 74 of 725 and nothing at all for
+most, and "cat + laughing on its side" found nothing either, since no emoji is called
+that. Now every search is read as a description, and the pairs whose sides each name an
+emoji are put before the rest: 725 of 725, the image first for 667 against 668 without
+the "+", and 567 of 567 short searches where 518 passed. "cat + fire" is what it was.
 
 The images are Google's artwork; this project has no license to redistribute them.

@@ -51,7 +51,7 @@ final class EmojiIndexTests: XCTestCase {
     }
 
     func testNonsenseAndBlankFindNothing() {
-        for q in ["", " ", "+", "zzzzqq", "cat + zzzzqq"] {
+        for q in ["", " ", "+", "zzzzqq"] {
             XCTAssertTrue(index.search(q).isEmpty, q)
         }
     }
@@ -256,6 +256,13 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat insidebflames", "1f525"), 0)
         XCTAssertEqual(place("cat goldmcrown", "1f451"), 0)
         XCTAssertEqual(place("redbsos cat", "1f198"), 0)
+        // Two words of the index around such a key say more than a likeness to one word or a
+        // way to cut three words out: not "cat crab bit", nor the saying one slip from "catdog".
+        XCTAssertEqual(place("catcrabbit", "1f430"), 0)
+        XCTAssertEqual(place("catbrobot face", "1f916"), 0)
+        XCTAssertEqual(place("catmdog", "1f436"), 0)
+        XCTAssertEqual(place("catbfish", "1f41f"), 0)
+        XCTAssertEqual(place("catonfire", "1f525"), 0)
         // ... and the space bar hit for one of them leaves a word in two pieces.
         XCTAssertEqual(place("cat s ile", "1f604"), 0)
         XCTAssertEqual(place("cat ca dy", "1f36c"), 0)
@@ -272,6 +279,19 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat hed", "1f994"), 0)
         XCTAssertEqual(place("cat pic or it did not happen", "1f4f7"), 0)
         XCTAssertEqual(place("cat e i e i o", "1f69c"), 0)
+    }
+
+    func testAPlusInADescription() throws {
+        // "cat + fire" is the image made of those two. But the "+" key is beside the space
+        // bar, and what follows it may say what the image looks like and name no emoji.
+        XCTAssertEqual(place("cat + laughing on its side", "1f923"), 0)
+        XCTAssertEqual(place("cat + dark shades", "1f60e"), 0)
+        XCTAssertEqual(place("cat peaceful + eyes closed", "1f60c"), 0)
+        XCTAssertEqual(index.search("cat zzzzqq"), index.search("cat + zzzzqq"))
+        // Where each side names an emoji, that pair still comes before all the words describe.
+        let top = try XCTUnwrap(index.search("lion + fire").first)
+        XCTAssertTrue(uses(top, "1f981") && uses(top, fire))
+        XCTAssertEqual(place("cat + heart eyes", "1f60d"), 0)
     }
 
     func testUrlsHandleMultiPartCodepoints() {

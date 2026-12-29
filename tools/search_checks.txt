@@ -8172,20 +8172,23 @@ cat nausea => nauseated_face, face_vomiting
 cat launcher => rocket
 cat toughness => muscle
 
-## spacebar = 153
+## spacebar = 184
 # A slip of the space bar. The keyboard's bottom row of letters, z x c v b n m, is right above
-# it, so a thumb that lands high types "catbsad" for "cat sad", and one that lands low types
-# "ca dy" for "candy". No lines were written for this: they are older lines that pass as
-# written, with one slip made by rule (the place and the key from the line's number), every
-# 12th of "looks" and "glimpse" with a letter for a space, and every 6th of "terse" and
-# "names" and every 15th of "looks" and "glimpse" with a space for a letter. Over all such
-# lines, a letter for a space kept 616 of 725 searches before and 719 after (first place: 461
-# and 657, against 668 with the right keys), and of 567 short ones ("terse", "names") 108
-# before and 549 after; a space for a letter kept 179 of 350 short
-# searches before and 328 after, and 571 and 581 of 583 long ones. Of the 156 here, 138
-# passed before and 153 pass now; the image was first for 90 and is for 140. What is left:
-# "din er" stays the diner it also spells, and two pieces that are both words stay two when
-# one is a little word ("i jury", "ten is"), or when the index lacks the word they make.
+# it and the "+" key right beside it, so a thumb that lands high types "catbsad" for "cat sad",
+# one that lands low types "ca dy" for "candy", and one that lands left types "cat + sad".
+# No lines were written for this: they are older lines that pass as written, with one slip
+# made by rule (the place and the key from the line's number): every 12th of "looks" and
+# "glimpse" with a letter for a space, every 6th of "terse" and "names" and every 15th of
+# "looks" and "glimpse" with a space for a letter, and every 23rd of "looks" and "glimpse"
+# with a "+" for a space. Over all such lines:
+#   a letter for a space   725 long searches: 616 found before, 719 after (first: 461, 659;
+#                          668 with the right keys); 567 short ones: 108 before, 558 after
+#   a space for a letter   350 short searches: 179 before, 328 after; 583 long: 571, 581
+#   a "+" for a space      725 long searches: 74 before, 725 after (first: 64, 667); 567
+#                          short ones with it after the first word: 518 before, 567 after
+# Of the 187 here, 143 passed before and 184 pass now. What is left: "din er" stays the
+# diner it also spells, and two pieces that are both words stay two when one is a little
+# word ("i jury", "ten is"), or when the index lacks the word they make.
 catbpuckering lips => kissing
 catmwith teary shiny eyes => face_holding_back_tears
 catvstraight lines for eyes => expressionless
@@ -8342,3 +8345,34 @@ three cats in a row ja kpot => slot_machine
 cash with wi gs => money_with_wings
 cat between broken yellow li ks => chains
 cat under propped up carton sti k => mouse_trap
+cat smiling with one + tear => smiling_face_with_tear
+cat hiding face peeking with + one eye => face_with_peeking_eye
+cat + open mouth frown => frowning, anguished
+cat red sweating + tongue out too hot => hot_face
+purple cat + evil grin => smiling_imp
+cat + with lipstick marks => kiss
+pink flower + outline cat drawing => white_flower
+blue + cat earth on head => earth_africa
+cat riding + horse => racehorse
+cat yellow black + stripes antennae => bee
+white swirl + circle pink cat => fish_cake
+city + buildings sunset tiny cat => city_sunrise
+cat karate + kick => martial_arts_uniform
+cat behind laptop + green code => computer
+graph going + up red cat => chart_with_upwards_trend
+cat + recycling arrows => recycle
+cat stars + where eyes should be => star_struck
+cat + hiding behind paws one eye showing => face_with_peeking_eye
+cat x for + eyes => dizzy_face
+cat + fake nose moustache and glasses => disguised_face
+cat + sparkle twinkles grinning => sparkling_heart
+cat arms out + dont know => shrug
+cat rising + behind dark hills orange sky => sunrise_over_mountains
+cat black white + spotted suit horns => cow
+cat blue hood water + spout => whale
+dark brown cat inside green + fruit pit => avocado
+yellow cab + with cat face => taxi
+cat between two rackets leaves + wreath => tennis
+red stub + cat => admission_tickets
+cat blue overalls + holding spanner => hammer_and_wrench
+red sign help + letters => sos
