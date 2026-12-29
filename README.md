@@ -471,7 +471,8 @@ thumb lands on one for the other. Nobody wrote searches for that: older searches
 as written were given one such slip each by rule (`spacebar` has every 12th, 6th or 15th of
 them). With a letter where a space was meant ("catbsad"), 616 of 725 still found their
 image, and 719 once a word no list has is read as two words around a letter of that row;
-the image was first for 461 before and 657 after, against 668 with the right keys. With a
+the image was first for 461 before and 657 after, against 668 with the right keys. Short
+searches have fewer other words to go by: of 567, 108 found it before and 549 after. With a
 space where a letter was meant ("ca dy"), 179 of 350 short searches still found it and 328
 do now (first: 141, then 315, against 343), and of 583 long ones 571, then 581: two
 neighbours of a search are put back together when one is no word and the two make one,

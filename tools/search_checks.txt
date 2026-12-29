@@ -8180,7 +8180,8 @@ cat toughness => muscle
 # 12th of "looks" and "glimpse" with a letter for a space, and every 6th of "terse" and
 # "names" and every 15th of "looks" and "glimpse" with a space for a letter. Over all such
 # lines, a letter for a space kept 616 of 725 searches before and 719 after (first place: 461
-# and 657, against 668 with the right keys); a space for a letter kept 179 of 350 short
+# and 657, against 668 with the right keys), and of 567 short ones ("terse", "names") 108
+# before and 549 after; a space for a letter kept 179 of 350 short
 # searches before and 328 after, and 571 and 581 of 583 long ones. Of the 156 here, 138
 # passed before and 153 pass now; the image was first for 90 and is for 140. What is left:
 # "din er" stays the diner it also spells, and two pieces that are both words stay two when
