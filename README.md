@@ -50,7 +50,11 @@ description of what it looks like, so these all work:
   `cat holding a thing`, `cat some kind of hat`, `cat stuff coming out of its nose`,
   `cat on top of something`, `cat weird eyes`, `cat with writing on it`, `just a paw`
 - the mix, said in words: `cat plus dog`, `half cat half fish`, `cat x ghost`,
-  `cat frog hybrid`, `cat turned into a frog` are what `cat + dog` and the rest are
+  `cat frog hybrid`, `cat turned into a frog` are what `cat + dog` and the rest are. So
+  is the cat made to be the other thing, however that is put: `cat dressed as a ghost`,
+  `cat in a frog costume`, `cat pretending to be a dog`, `cat that looks like a rock`,
+  `rock shaped cat`, `frog but its a cat`; and the thing need not be an emoji's own name:
+  `cat dressed as a martian`, `cat in a tuxedo suit`
 - what the keys cannot type (they are a to z, space and "+"): `cat s o s`, `cat u f o`,
   `cat z z z`, `cat number three`, `cat x mas`, `cat six pack`, `cat question mark`
 - a word that ends in "-less" or "-ful": `cat speechless`, `cat clueless`, `cat heartless`,
@@ -615,5 +619,40 @@ of their 65,753 half-typed beginnings 37 do, and none that was on the first scre
 it. No older check was lost, the 1,803 real misspellings find the same 1,211, and
 half-typed names are on the first screen for 1,356 of 1,470 as before. `novowels` has a
 sample: 42 of 58 before, 55 now.
+
+An image here is a cat mixed with something, and the plainest way to ask for one is to
+say the cat is that thing: "cat dressed as a ghost", "cat in a frog costume", "cat
+pretending to be a dog", "cat that looks like a rock". Forty-five such ways of putting it
+were tried on the names of 67 things that have a cat image, each of which is first for
+"cat" and its name alone (`saidasone` has a sample). The words for mixing from before
+("mixed with", "hybrid", "turned into") put the image first 67 times in 67, and most
+others did nearly as well, but "cat dressed as a" found it on the first screen 42 times
+in 67 and first 27 times, "dressed up as" 24 and 19, "in a ... costume" first 27 times:
+"dressed" is read as every cat in a costume, a kind the ghost is not listed under, and a
+word like "as" or "looks" between the two names kept them from counting as the names of
+both halves. Three things changed. A word that says the two are one thing ("as", "like",
+"looks", "shaped", "made of", "but its a", "the ... one") is left out when the rest is
+the two names. A word for the cat made to be the thing ("dressed as", "disguised as",
+"pretending to be", "acting like", "cosplaying", and "costume", "suit" or "outfit" after
+the thing) is left out the same way. And when the thing is said too, such a word counts
+for little, as a word of position does, so that the thing need not be an emoji's name:
+"cat dressed as a martian" is the alien, "cat in a tuxedo suit" the penguin. Over all 45
+ways the image was on the first screen for 2,812 of 3,015 and is for 3,005, and first for
+2,288 and now 2,951 (76% to 98%). Nine of them tried on 150 searches of one word that is
+not a name ("martian", "toadstool", "moo"): on the first screen 957 of 1,350 before and
+1,331 now, first 573 and 1,003. What is kept as it was: "cat dressed up" with nothing
+named is every cat that is dressed up and not the UP! sign, "acting up" likewise, and
+after a word that only describes the clothes ("cute costume", "new outfit", "dressed
+nicely", "feathered suit") nothing is named. Of the 7,613 searches in the check file 698
+have such a word: the first ten are the same for 683, the wanted image comes sooner for
+three ("cat as a mountain" from third to first) and later for none. While a search is
+being typed (66,056 beginnings, 8,125 with such a word) the first ten are the same for
+7,952, and no wanted image joins or leaves the first screen; it comes later for 95, by
+one place for 91 of them, because "cat shaped" or "frog but" with nothing after it now
+shows first what "cat" or "frog" alone shows (the others: "pink heart shape" first to
+third, "cat pretending t" second to eighth for one keystroke). No older check was lost.
+Of 1,803 real misspellings 1,209 are found where 1,211 were, and both are the yardstick
+moving: "cat version" and "cat shape" now show the double cat first, as "cat" does, and
+the misspelt "verison" and "shapp" show what they did.
 
 The images are Google's artwork; this project has no license to redistribute them.

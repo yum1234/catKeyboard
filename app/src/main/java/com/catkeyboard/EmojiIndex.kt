@@ -1045,7 +1045,12 @@ class EmojiIndex private constructor(
             }
         }
         // Between two names, a word for the mixing says nothing more: "cat x dog" is cat + dog.
-        if (leftOut != null) for (w in words) if (w in MIXING && w !in claimed) leftOut += w
+        // So does a word that says the two are one thing: "cat that looks like a rock".
+        if (leftOut != null) {
+            for ((n, w) in words.withIndex()) {
+                if (w in MIXING && w !in claimed || w in SAME || standsIn(words, n)) leftOut += w
+            }
+        }
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
         if (out.any { !it.small && it.word !in CATS && it.word !in WEAK }) {
@@ -1278,11 +1283,16 @@ class EmojiIndex private constructor(
         val leftOut = HashSet<String>()
         val terms = terms(words, leftOut)
         val scores = terms.map { termScores(it.alts) }
-        val weights = IntArray(terms.size) { weight(terms[it]) }
+        // "Cat dressed as a martian": how the cat came to be the thing says little when the
+        // thing is said too, so the alien comes before every cat in a costume.
+        val asIf = asIf(words)
+        val told = terms.any { !it.small && it.word !in CATS && it.word !in WEAK && it.word !in asIf && it.word !in AS_IF_GLUE }
+        val faint = if (told) asIf else emptySet()
+        val weights = IntArray(terms.size) { if (terms[it].word in faint) 1 else weight(terms[it]) }
         val total = weights.sum()
         // Words like "on" and "behind" help the order but an image need not have them, and
         // nor need it have a colour, which is easily misremembered.
-        val loose = BooleanArray(terms.size) { terms[it].word in WEAK || terms[it].word in HUES }
+        val loose = BooleanArray(terms.size) { terms[it].word.let { w -> w in WEAK || w in HUES || w in faint } }
         val need = loose.count { !it }.let { if (it == 0) terms.size else it }
         val counted = BooleanArray(terms.size) { !loose[it] || need == terms.size }
         // The whole query names one emoji, e.g. "four leaf clover". A name misspelt is still
@@ -1380,6 +1390,20 @@ class EmojiIndex private constructor(
             if (mixed && l == r) continue
             if (part[l] && part[r] && rest.all { it in nameWords[l] || it in nameWords[r] }) {
                 best[i] = maxOf(best[i], WHOLE_PAIR)
+            }
+        }
+        if (asIf.isNotEmpty()) {
+            // "cat dressed as a ghost" is cat + ghost, whether or not it looks dressed up. A
+            // name may have a little word of its own: "face in clouds".
+            val around = rest.filter { it !in asIf }.toSet()
+            val thing = around.filter { it !in AS_IF_GLUE }.toSet()
+            val part3 = BooleanArray(names.size) { e -> around.containsAll(nameWords[e]) && nameWords[e].any { it in thing } }
+            for (i in best.indices) {
+                val l = left[i]
+                val r = right[i]
+                if (l != r && part3[l] && part3[r] && thing.all { it in nameWords[l] || it in nameWords[r] }) {
+                    best[i] = maxOf(best[i], WHOLE_PAIR)
+                }
             }
         }
         // A name misspelt is still the name: "cat eyws" is cat + eyes, before every image that
@@ -1698,8 +1722,50 @@ class EmojiIndex private constructor(
         private val MIXING = (
             "plus x mixed mix mixing combined combo combination merged fused fusion blended blend " +
                 "mashup mashed crossover hybrid meets half part together edition turned turning turns " +
-                "into became becomes times collab remix"
+                "into became becomes times collab remix crossed"
             ).split(' ').toSet()
+
+        // Words that say the two are one thing: "cat that looks like a rock", "pizza shaped
+        // cat", "cat made of cheese", "frog but its a cat".
+        private val SAME = (
+            "as like looks looking is its that thing kind sort emoji sticker being version shaped " +
+                "shape themed theme style styled but made of"
+            ).split(' ').toSet()
+
+        // ... and for the cat made to be the other thing: "cat dressed as a ghost", "cat in a
+        // frog costume", "cat pretending to be a dog". They say little beside the thing itself.
+        private val AS_IF_AS = setOf("dressed", "disguised") // with "as" or "like" after: "dressed up as a bee"
+        private val AS_IF_ALONE = setOf("pretending", "acting", "cosplaying", "cosplay", "imitating")
+        private val AS_IF_KIND = setOf("costume", "costumed", "outfit", "suit", "onesie") // after the thing: "bee costume"
+        private val AS_IF_GLUE = setOf("as", "like", "to", "be", "in", "wearing")
+
+        // ... but not after a word that only describes the costume: "cute costume", "new outfit".
+        private val DESCRIBING = (
+            "new cool free nice cute funny scary spooky fancy silly pretty little big tiny small old " +
+                "good bad great best weird ugly adorable lovely fun warm cosy cozy matching same full whole " +
+                "round square long plain soft furry fluffy fuzzy shiny sparkly puffy padded hooded feathered " +
+                "striped spotted colourful colorful bright dark light"
+            ).split(' ').toSet()
+
+        /** The words of a search that say the cat is made to be the thing named beside them. */
+        private fun asIf(words: List<String>): Set<String> {
+            val out = HashSet<String>()
+            for ((n, w) in words.withIndex()) {
+                if (w in AS_IF_AS) {
+                    val k = if (words.getOrNull(n + 1) == "up") n + 2 else n + 1
+                    if (words.size > k + 1 && (words[k] == "as" || words[k] == "like")) {
+                        out += w
+                        if (k == n + 2) out += "up"
+                    }
+                } else if (w in AS_IF_KIND) {
+                    val b = words.getOrNull(n - 1) ?: continue
+                    if (b !in FILLER && b !in CATS && b !in HUES && b !in WEAK && b !in DESCRIBING) out += w
+                } else if (w in AS_IF_ALONE && words.getOrNull(n + 1) != "up") { // "acting up" is something else
+                    out += w
+                }
+            }
+            return out
+        }
 
         /**
          * Position words, and words that say little by themselves ("shaped like a loaf",

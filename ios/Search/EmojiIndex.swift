@@ -1340,6 +1340,10 @@ final class EmojiIndex {
         }
         // Between two names, a word for the mixing says nothing more: "cat x dog" is cat + dog.
         for w in words where EmojiIndex.mixing.contains(w) && !claimed.contains(w) { leftOut.insert(w) }
+        // So does a word that says the two are one thing: "cat that looks like a rock".
+        for (n, w) in words.enumerated() where EmojiIndex.same.contains(w) || EmojiIndex.standsIn(words, n) {
+            leftOut.insert(w)
+        }
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
         if out.contains(where: { !$0.small && !EmojiIndex.cats.contains($0.word) && !EmojiIndex.weak.contains($0.word) }) {
@@ -1595,11 +1599,21 @@ final class EmojiIndex {
         var leftOut: Set<String> = []
         let terms = self.terms(words, leftOut: &leftOut)
         let scores = terms.map { termScores($0.alts) }
-        let weights = terms.map { weight($0) }
+        // "Cat dressed as a martian": how the cat came to be the thing says little when the
+        // thing is said too, so the alien comes before every cat in a costume.
+        let asIf = EmojiIndex.asIf(words)
+        let told = terms.contains { (t: Term) -> Bool in
+            !t.small && !EmojiIndex.cats.contains(t.word) && !EmojiIndex.weak.contains(t.word)
+                && !asIf.contains(t.word) && !EmojiIndex.asIfGlue.contains(t.word)
+        }
+        let faint: Set<String> = told ? asIf : []
+        let weights = terms.map { faint.contains($0.word) ? 1 : weight($0) }
         let total = weights.reduce(0, +)
         // Words like "on" and "behind" help the order but an image need not have them, and
         // nor need it have a colour, which is easily misremembered.
-        let loose = terms.map { EmojiIndex.weak.contains($0.word) || EmojiIndex.hues.contains($0.word) }
+        let loose = terms.map {
+            EmojiIndex.weak.contains($0.word) || EmojiIndex.hues.contains($0.word) || faint.contains($0.word)
+        }
         let strongCount = loose.filter { !$0 }.count
         let need = strongCount == 0 ? terms.count : strongCount
         let counted = loose.map { !$0 || need == terms.count }
@@ -1695,6 +1709,20 @@ final class EmojiIndex {
             if mixed && l == r { continue }
             if part[l] && part[r] && rest.isSubset(of: nameWords[l].union(nameWords[r])) {
                 best[i] = max(best[i], K.wholePair)
+            }
+        }
+        if !asIf.isEmpty {
+            // "cat dressed as a ghost" is cat + ghost, whether or not it looks dressed up. A
+            // name may have a little word of its own: "face in clouds".
+            let around = rest.subtracting(asIf)
+            let thing = around.subtracting(EmojiIndex.asIfGlue)
+            let part3 = nameWords.map { $0.isSubset(of: around) && !$0.isDisjoint(with: thing) }
+            for i in best.indices {
+                let l = left[i]
+                let r = right[i]
+                if l != r && part3[l] && part3[r] && thing.isSubset(of: nameWords[l].union(nameWords[r])) {
+                    best[i] = max(best[i], K.wholePair)
+                }
             }
         }
         // A name misspelt is still the name: "cat eyws" is cat + eyes, before every image that
@@ -1866,8 +1894,55 @@ final class EmojiIndex {
     private static let mixing = Set((
         "plus x mixed mix mixing combined combo combination merged fused fusion blended blend "
             + "mashup mashed crossover hybrid meets half part together edition turned turning turns "
-            + "into became becomes times collab remix"
+            + "into became becomes times collab remix crossed"
     ).split(separator: " ").map(String.init))
+
+    // Words that say the two are one thing: "cat that looks like a rock", "pizza shaped cat",
+    // "cat made of cheese", "frog but its a cat".
+    private static let same = Set((
+        "as like looks looking is its that thing kind sort emoji sticker being version shaped "
+            + "shape themed theme style styled but made of"
+    ).split(separator: " ").map(String.init))
+
+    // ... and for the cat made to be the other thing: "cat dressed as a ghost", "cat in a frog
+    // costume", "cat pretending to be a dog". They say little beside the thing itself.
+    private static let asIfAs: Set<String> = ["dressed", "disguised"] // with "as" or "like" after
+    private static let asIfAlone: Set<String> = ["pretending", "acting", "cosplaying", "cosplay", "imitating"]
+    private static let asIfKind: Set<String> = ["costume", "costumed", "outfit", "suit", "onesie"] // after the thing
+    private static let asIfGlue: Set<String> = ["as", "like", "to", "be", "in", "wearing"]
+
+    // ... but not after a word that only describes the costume: "cute costume", "new outfit".
+    private static let describing = Set((
+        "new cool free nice cute funny scary spooky fancy silly pretty little big tiny small old "
+            + "good bad great best weird ugly adorable lovely fun warm cosy cozy matching same full whole "
+            + "round square long plain soft furry fluffy fuzzy shiny sparkly puffy padded hooded feathered "
+            + "striped spotted colourful colorful bright dark light"
+    ).split(separator: " ").map(String.init))
+
+    /// The words of a search that say the cat is made to be the thing named beside them.
+    private static func asIf(_ words: [String]) -> Set<String> {
+        var out: Set<String> = []
+        for (n, w) in words.enumerated() {
+            let up = n + 1 < words.count && words[n + 1] == "up"
+            if asIfAs.contains(w) {
+                let k = up ? n + 2 : n + 1
+                if words.count > k + 1 && (words[k] == "as" || words[k] == "like") {
+                    out.insert(w)
+                    if up { out.insert("up") }
+                }
+            } else if asIfKind.contains(w) {
+                if n == 0 { continue }
+                let b = words[n - 1]
+                if !filler.contains(b) && !cats.contains(b) && !hues.contains(b) && !weak.contains(b)
+                    && !describing.contains(b) {
+                    out.insert(w)
+                }
+            } else if asIfAlone.contains(w) && !up { // "acting up" is something else
+                out.insert(w)
+            }
+        }
+        return out
+    }
 
     /// Position words, and words that say little by themselves ("shaped like a loaf",
     /// "saying thank you", "taking a photo"): they count a little, and an image is not

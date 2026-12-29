@@ -378,6 +378,34 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat txt", "1f4f1"), 0)
     }
 
+    func testMadeToBeTheOtherThing() {
+        // "Dressed as", "in a ... costume", "pretending to be": the cat mixed with the thing named,
+        // whether or not it looks dressed up there.
+        XCTAssertEqual(place("cat dressed as a ghost", "1f47b"), 0)
+        XCTAssertEqual(place("cat dressed up as a dragon", "1f409"), 0)
+        XCTAssertEqual(place("cat in a ghost costume", "1f47b"), 0)
+        XCTAssertEqual(place("cat disguised as a ghost", "1f47b"), 0)
+        XCTAssertEqual(place("cat acting like a dog", "1f436"), 0)
+        XCTAssertEqual(place("cat pretending to be a dog", "1f436"), 0)
+        // The thing need not be an emoji's own name.
+        XCTAssertEqual(place("cat dressed as a pumpkin", "1f383"), 0)
+        XCTAssertEqual(place("cat dressed as a martian", "1f47d"), 0)
+        XCTAssertEqual(place("cat in a tuxedo suit", "1f427"), 0)
+        // Words that say the two are one thing.
+        XCTAssertEqual(place("cat that looks like a rock", "1faa8"), 0)
+        XCTAssertEqual(place("the cat rock one", "1faa8"), 0)
+        XCTAssertEqual(place("rock shaped cat", "1faa8"), 0)
+        XCTAssertEqual(place("imp but its a cat", "1f47f"), 0)
+        // With nothing named, dressed up is every cat that is, and a word that only describes
+        // the clothes names nothing.
+        XCTAssertEqual(place("cat dressed up", "1f460"), 0)
+        XCTAssertEqual(place("cat in a costume", "2b50"), 0)
+        XCTAssertEqual(place("cat dressed nicely", "1fa70"), 0)
+        // "Up" after such a word is not the UP! sign.
+        XCTAssertGreaterThan(place("cat dressed up", "1f199"), 9)
+        XCTAssertGreaterThan(place("cat acting up", "1f199"), 9)
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -837,7 +865,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 70)
+        XCTAssertGreaterThanOrEqual(expected.count, 71)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

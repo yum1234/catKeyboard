@@ -361,6 +361,34 @@ class EmojiIndexTest {
         assertEquals(0, place("cat txt", "1f4f1"))
     }
 
+    @Test fun madeToBeTheOtherThing() {
+        // "Dressed as", "in a ... costume", "pretending to be": the cat mixed with the thing named,
+        // whether or not it looks dressed up there.
+        assertEquals(0, place("cat dressed as a ghost", "1f47b"))
+        assertEquals(0, place("cat dressed up as a dragon", "1f409"))
+        assertEquals(0, place("cat in a ghost costume", "1f47b"))
+        assertEquals(0, place("cat disguised as a ghost", "1f47b"))
+        assertEquals(0, place("cat acting like a dog", "1f436"))
+        assertEquals(0, place("cat pretending to be a dog", "1f436"))
+        // The thing need not be an emoji's own name.
+        assertEquals(0, place("cat dressed as a pumpkin", "1f383"))
+        assertEquals(0, place("cat dressed as a martian", "1f47d"))
+        assertEquals(0, place("cat in a tuxedo suit", "1f427"))
+        // Words that say the two are one thing.
+        assertEquals(0, place("cat that looks like a rock", "1faa8"))
+        assertEquals(0, place("the cat rock one", "1faa8"))
+        assertEquals(0, place("rock shaped cat", "1faa8"))
+        assertEquals(0, place("imp but its a cat", "1f47f"))
+        // With nothing named, dressed up is every cat that is, and a word that only describes
+        // the clothes names nothing.
+        assertEquals(0, place("cat dressed up", "1f460"))
+        assertEquals(0, place("cat in a costume", "2b50"))
+        assertEquals(0, place("cat dressed nicely", "1fa70"))
+        // "Up" after such a word is not the UP! sign.
+        assertTrue(place("cat dressed up", "1f199") > 9)
+        assertTrue(place("cat acting up", "1f199") > 9)
+    }
+
     @Test fun theKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -808,7 +836,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 70)
+        assertTrue(expected.size >= 71)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }
