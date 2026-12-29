@@ -81,6 +81,8 @@ description of what it looks like, so these all work:
   the wrong way round, a letter left out, a letter twice, two keys at once), and a little
   word too: `cat wiht sunglasses`, `cat witth a crown`. A name is still the name with a
   slip in each of its words: `cat herat eyrs`, `cat oepn muoth`
+- only the consonants of a word, as a text typed fast has them: `cat hrts`, `cat drgn`,
+  `cat hldng a blln`
 - the key beside the right one: `cat dpg`, `cat pjg`, `cat nask`, `cat whape`. A name
   misspelt is still the name: `cat eyws` is the cat made with the eyes emoji, as `cat eyes`
   is, before every cat that has eyes
@@ -591,5 +593,27 @@ string of letters on the way to one that some list has ("cat sr" before "cat sry
 none comes onto it. No older check was lost, the 1,803 real misspellings find 1,211 as
 before, the same ones, and of 1,470 half-typed names 1,356 are on the first screen as
 before.
+
+Two more ways of typing fast were measured the same way. A word stretched for feeling
+("saaaad", "yesss", "cuuute") needed nothing: 554 of 557 short searches with a vowel
+stretched and 557 of 560 with the last letter found their image. A word with only its
+consonants, as a text typed fast has them ("hrt", "drgn", "blln"), did: with the vowels
+after the first letter left out of one word, 319 of 452 short searches found their image.
+A word of five letters that loses two is within the two slips the search for misspellings
+allows, but "bnn" is no slip from "banana". Now a word with no vowel after its first
+letter is read as each word of the index that has those consonants, a doubled letter
+there twice or once ("blln", "bln"): 436 of 452 (first: 291, then 413; 442 typed right),
+and with doubled letters typed once, 288 then 407 of 437. A first try left alone every
+such word that some list has and found 418: many are in a list as the short name of
+something ("hrt" is a treatment, "llm" a degree, "snl" a show). Those now keep that
+meaning and get the word with those consonants ahead of it, unless they have a "y"
+("wry" and "pry" are words). What the letters are known to say stays first: "cat brb" is
+still the clock, "cat txt" the phone. Long descriptions say enough to survive one such
+word: 760 of 779 before, 775 now (first: 672, then 710; 725 typed right). Of the 7,555
+other searches of the check file 10 read differently and the wanted image moves in none;
+of their 65,753 half-typed beginnings 37 do, and none that was on the first screen leaves
+it. No older check was lost, the 1,803 real misspellings find the same 1,211, and
+half-typed names are on the first screen for 1,356 of 1,470 as before. `novowels` has a
+sample: 42 of 58 before, 55 now.
 
 The images are Google's artwork; this project has no license to redistribute them.

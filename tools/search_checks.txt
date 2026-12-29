@@ -8768,3 +8768,71 @@ cat clow => first: cow
 cat fried eggh => first: fried_egg
 cat beverage bhox => first: beverage_box
 cat iuce skate => first: ice_skate
+
+## novowels = 55
+# Only the consonants of a word, as a text typed fast has them: "hrt", "drgn", "blln". No
+# lines were written for this: every 8th line of "terse" and "names" that passes as
+# written, with the vowels after the first letter left out of one word (which, from the
+# line's number), and in every other one a doubled letter typed once as well ("bln").
+# Over all such lines: 319 of 452 before, 436 after (first: 291, 413; 442 typed right),
+# and with the doubled letter once 288, 407 of 437. In long descriptions ("looks",
+# "glimpse", "literal"): 760 of 779 before, 775 after (first: 672, 710).
+# Of the 58 here, 42 passed before and 55 pass now (first: 38, then 53).
+cat happy but cryng => smiling_face_with_tear, joy
+cat snrtng angry => triumph
+cat nose bubble slpng => sleepy
+cat hndkrchf => sneezing_face
+cat mrtn => alien
+cat prfct score => 100
+cat lpstck => kiss
+cat nmst => pray
+cat scclnt => cactus
+cat thndr => lightning
+cat chns new year => dragon
+cat etn => shark, bird
+cat wnts spicy => hot_pepper
+cat cndls => birthday
+cat rlwy => steam_locomotive
+cat glkpr => goal_net
+cat jckpt => slot_machine
+cat drnd => low_battery
+cat jggng => athletic_shoe
+cat pst it => linked_paperclips
+cat nclr => radioactive_sign
+cat grnnng => first: grinning
+cat str struck => first: star_struck
+cat stck out tongue => first: stuck_out_tongue
+cat rlvd => first: relieved
+cat unmsd => first: unamused
+cat wrd => first: worried
+cat cld sweat => first: cold_sweat
+cat expldng head => first: exploding_head
+cat dzzy face => first: dizzy_face
+cat lyng face => first: lying_face
+cat jck o lantern => first: jack_o_lantern
+cat mshrm => first: mushroom
+cat rvlvng hearts => first: revolving_hearts
+cat spkng head in silhouette => first: speaking_head_in_silhouette
+cat indx pointing at the viewer => first: index_pointing_at_the_viewer
+cat rdctv sign => first: radioactive_sign
+cat hbscs => first: hibiscus
+cat mntn => first: mountain
+cat vlcn => first: volcano
+cat mlky way => first: milky_way
+cat wlf => first: wolf
+cat rchrs => first: racehorse
+cat brd => first: bird
+cat fsh => first: fish
+cat ldybg => first: ladybug
+cat bnn => first: banana
+cat frd egg => first: fried_egg
+cat brthdy => first: birthday
+cat rtng light => first: rotating_light
+cat rckt => first: rocket
+cat gft => first: gift
+cat bsbll => first: baseball
+cat jgsw => first: jigsaw
+cat mcrphn => first: microphone
+cat bttry => first: battery
+cat shrt => first: shirt
+cat wtch => first: watch

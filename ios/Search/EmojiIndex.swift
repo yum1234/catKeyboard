@@ -77,6 +77,7 @@ final class EmojiIndex {
         static let typo2 = 40 // two slips
         static let nextKey = 5 // more for one slip onto the key beside the right one
         static let shortSlip = 50 // ... in a word of two or three letters, where only certain slips are mended
+        static let bare = 55 // only the consonants of a word: "hrt"
         static let shortTwice = 55 // a letter twice in a word of three: "saad"
         static let littleUnless = 50 // a little word misspelt, unless it is this surely another word
         static let mended = 50 // how sure a misspelt name has to be to count as the name
@@ -191,6 +192,26 @@ final class EmojiIndex {
             add(EmojiIndex.sound(v), v)
             // "ch" may be said "k": anchor, stomach
             if v.contains("ch") { add(EmojiIndex.sound(v.replacingOccurrences(of: "ch", with: "k")), v) }
+        }
+        return out
+    }()
+
+    /// The same words by their consonants ("hrt" for "heart", "blln" and "bln" for "balloon").
+    private lazy var byBare: [String: [String]] = {
+        var out: [String: [String]] = [:]
+        for (n, v) in self.lexicon.enumerated() {
+            let bytes = self.lexiconBytes[n]
+            if bytes.count < 4 || !bytes.allSatisfy({ $0 >= 97 && $0 <= 122 }) { continue }
+            var once: [UInt8] = [] // each doubled letter once: "balloon" is "balon"
+            var j = 0
+            while j < bytes.count {
+                once.append(bytes[j])
+                j += (j + 1 < bytes.count && bytes[j + 1] == bytes[j]) ? 2 : 1
+            }
+            let keys: Set<[UInt8]> = [EmojiIndex.bare(bytes), EmojiIndex.bare(once)]
+            for k in keys where k.count >= 3 && k.count < bytes.count {
+                out[String(decoding: k, as: UTF8.self), default: []].append(v)
+            }
         }
         return out
     }()
@@ -1150,6 +1171,13 @@ final class EmojiIndex {
                 }
             }
         }
+        if bytes.count >= 3 && !known && !plain && !usual && (!listed || !bytes.contains(121))
+            && bytes.allSatisfy({ $0 >= 97 && $0 <= 122 }) && EmojiIndex.bare(bytes) == bytes && !(last && starts(w)) {
+            // Only the consonants, as a text typed fast has them: "hrt", "drgn", "blln" or "bln".
+            // Some list has many such as the short name of something ("hrt" is a treatment,
+            // "llm" a degree): that is kept, and comes after.
+            for v in byBare[w] ?? [] { mend(v, K.bare, &alts) }
+        }
         known = known || real
         if bytes.count >= 2 {
             // A word still being typed that is no word yet: one it is most of is likelier than
@@ -1895,6 +1923,12 @@ final class EmojiIndex {
         if x.count != y.count { return false }
         let off = x.indices.filter { x[$0] != y[$0] }
         return off.count == 1 && beside[x[off[0]], default: ""].contains(y[off[0]])
+    }
+
+    /// A word without its vowels, but for the first letter: "heart" is "hrt".
+    private static func bare(_ w: [UInt8]) -> [UInt8] {
+        let vowels: Set<UInt8> = [97, 101, 105, 111, 117]
+        return Array(w.prefix(1)) + w.dropFirst().filter { !vowels.contains($0) }
     }
 
     /// The little words that are left out of a search: a misspelt one is one still.

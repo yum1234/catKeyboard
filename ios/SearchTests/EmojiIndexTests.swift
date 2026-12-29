@@ -356,6 +356,28 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat witth", "1fa84"), 0)
     }
 
+    func testOnlyTheConsonants() {
+        // A word with only its consonants, as a text typed fast has them.
+        XCTAssertEqual(place("cat drgn", "1f409"), 0)
+        XCTAssertEqual(place("cat pzz", "1f355"), 0)
+        XCTAssertEqual(place("cat fsh", "1f41f"), 0)
+        XCTAssertEqual(place("cat sml", "1f604"), 0)
+        XCTAssertEqual(place("cat bnn", "1f34c"), 0)
+        // A doubled letter may be there twice or once.
+        XCTAssertEqual(place("cat blln", "1f388"), 0)
+        XCTAssertEqual(place("cat bln", "1f388"), 0)
+        // More than one word of a search may be so.
+        XCTAssertEqual(place("cat hldng a blln", "1f388"), 0)
+        XCTAssertEqual(place("cat wth hrts fr eys", "1f60d"), 0)
+        // Some list has many such letters as the short name of something, a degree or a show:
+        // here they are the llama and the pawn.
+        XCTAssertEqual(place("cat llm", "1f999"), 0)
+        XCTAssertEqual(place("cat pwn", "265f-fe0f"), 0)
+        // What the letters are known to say comes first still.
+        XCTAssertEqual(place("cat brb", "231a"), 0)
+        XCTAssertEqual(place("cat txt", "1f4f1"), 0)
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -815,7 +837,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 69)
+        XCTAssertGreaterThanOrEqual(expected.count, 70)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

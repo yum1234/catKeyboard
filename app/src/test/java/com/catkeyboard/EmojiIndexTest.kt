@@ -339,6 +339,28 @@ class EmojiIndexTest {
         assertEquals(0, place("cat witth", "1fa84"))
     }
 
+    @Test fun onlyTheConsonants() {
+        // A word with only its consonants, as a text typed fast has them.
+        assertEquals(0, place("cat drgn", "1f409"))
+        assertEquals(0, place("cat pzz", "1f355"))
+        assertEquals(0, place("cat fsh", "1f41f"))
+        assertEquals(0, place("cat sml", "1f604"))
+        assertEquals(0, place("cat bnn", "1f34c"))
+        // A doubled letter may be there twice or once.
+        assertEquals(0, place("cat blln", "1f388"))
+        assertEquals(0, place("cat bln", "1f388"))
+        // More than one word of a search may be so.
+        assertEquals(0, place("cat hldng a blln", "1f388"))
+        assertEquals(0, place("cat wth hrts fr eys", "1f60d"))
+        // Some list has many such letters as the short name of something, a degree or a show:
+        // here they are the llama and the pawn.
+        assertEquals(0, place("cat llm", "1f999"))
+        assertEquals(0, place("cat pwn", "265f-fe0f"))
+        // What the letters are known to say comes first still.
+        assertEquals(0, place("cat brb", "231a"))
+        assertEquals(0, place("cat txt", "1f4f1"))
+    }
+
     @Test fun theKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -786,7 +808,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 69)
+        assertTrue(expected.size >= 70)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

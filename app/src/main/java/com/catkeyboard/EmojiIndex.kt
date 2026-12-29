@@ -95,6 +95,18 @@ class EmojiIndex private constructor(
         out
     }
 
+    /** The same words by their consonants ("hrt" for "heart", "blln" and "bln" for "balloon"). */
+    private val byBare: Map<String, List<String>> by lazy {
+        val out = HashMap<String, ArrayList<String>>()
+        for (v in lexicon) {
+            if (v.length < 4 || !v.all { it in 'a'..'z' }) continue
+            for (k in setOf(bare(v), bare(once(v)))) {
+                if (k.length in 3 until v.length) out.getOrPut(k) { ArrayList() } += v
+            }
+        }
+        out
+    }
+
     init {
         val emojiWords = HashMap<String, HashMap<Int, Int>>()
         for (i in names.indices) {
@@ -879,6 +891,14 @@ class EmojiIndex private constructor(
                 }
             }
         }
+        if (w.length >= 3 && !known && !plain && !usual && (!listed || 'y' !in w) && w.all { it in 'a'..'z' } &&
+            bare(w) == w && !(last && starts(w))
+        ) {
+            // Only the consonants, as a text typed fast has them: "hrt", "drgn", "blln" or "bln".
+            // Some list has many such as the short name of something ("hrt" is a treatment,
+            // "llm" a degree): that is kept, and comes after.
+            for (v in byBare[w] ?: emptyList()) mend(v, BARE, alts)
+        }
         known = known || real
         if (w.length >= 2) {
             // A word still being typed that is no word yet: one it is most of is likelier than
@@ -1458,6 +1478,7 @@ class EmojiIndex private constructor(
         private const val TYPO1 = 55 // one slip
         private const val TYPO2 = 40 // two slips
         private const val NEXT_KEY = 5 // more for one slip onto the key beside the right one
+        private const val BARE = 55 // only the consonants of a word: "hrt"
         private const val SHORT_SLIP = 50 // ... in a word of two or three letters, where only certain slips are mended
         private const val SHORT_TWICE = 55 // a letter twice in a word of three: "saad"
         private const val LITTLE_UNLESS = 50 // a little word misspelt, unless it is this surely another word
@@ -1526,6 +1547,20 @@ class EmojiIndex private constructor(
             if (a.length != b.length) return false
             val off = a.indices.filter { a[it] != b[it] }
             return off.size == 1 && b[off[0]] in (BESIDE[a[off[0]]] ?: "")
+        }
+
+        /** A word without its vowels, but for the first letter: "heart" is "hrt". */
+        private fun bare(w: String): String = w.take(1) + w.drop(1).filter { it !in "aeiou" }
+
+        /** A word with each doubled letter once: "balloon" is "balon". */
+        private fun once(w: String): String {
+            val out = StringBuilder()
+            var j = 0
+            while (j < w.length) {
+                out.append(w[j])
+                j += if (j + 1 < w.length && w[j + 1] == w[j]) 2 else 1
+            }
+            return out.toString()
         }
 
         /**
