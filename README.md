@@ -55,6 +55,10 @@ description of what it looks like, so these all work:
   `cat in a frog costume`, `cat pretending to be a dog`, `cat that looks like a rock`,
   `rock shaped cat`, `frog but its a cat`; and the thing need not be an emoji's own name:
   `cat dressed as a martian`, `cat in a tuxedo suit`
+- what the cat is doing with a thing, whether or not the image shows it doing that:
+  `cat sleeping on a cloud`, `cat sleeping with a dog`, `cat riding a tornado`,
+  `cat stuck in a box` show the cat made with that thing and the cats that are doing
+  that, and no image without a cat in it
 - what the keys cannot type (they are a to z, space and "+"): `cat s o s`, `cat u f o`,
   `cat z z z`, `cat number three`, `cat x mas`, `cat six pack`, `cat question mark`
 - a word that ends in "-less" or "-ful": `cat speechless`, `cat clueless`, `cat heartless`,
@@ -654,5 +658,47 @@ third, "cat pretending t" second to eighth for one keystroke). No older check wa
 Of 1,803 real misspellings 1,209 are found where 1,211 were, and both are the yardstick
 moving: "cat version" and "cat shape" now show the double cat first, as "cat" does, and
 the misspelt "verison" and "shapp" show what they did.
+
+A search that says "cat" is for an image with a cat in it, and for one kind of search
+that was not what it got: what the cat is doing with something. Forty such phrasings
+("cat sleeping on a", "cat riding a", "cat stuck in a", "cat with a ... on its head")
+were tried on the names of the same 67 things (`catdoing` has a sample). The cat made
+with the thing was on the first screen for 2,408 of the 2,680 searches, and of the 26,800
+images on those first screens 10,071 had no cat in them; for 182 searches the first image
+had none. The cause was twofold. "Cat sleeping" was read as the saying "cat nap", and
+what a saying means fits each of its words, so a pizza asleep fitted "cat" too and
+counted as every word of "cat sleeping on a pizza"; "cat stuck" did the same with trees.
+Now the cat of a saying is still a cat: only the images the saying names fit the word as
+a cat does. And
+an image that fitted the other words well had nothing held against it for having no cat:
+the paw prints asleep were first for "cat sleeping with a dog", since "cat" and "dog"
+both find the paw prints, and the cat made with the dog was fiftieth. Now, in a search
+that says "cat", an image counts half unless it has the cat emoji (a lion or the paw
+prints, which the word also finds, are no cat) and fits something else that was said.
+That last part is there because a first try without it lost three real misspellings:
+no cat is made with a ring, so "cat marrage" should show the rings as "cat marriage"
+does, and not the cats that fit nothing in the keyboard's own order. The rule is applied
+after what is not wanted has been sent to the end ("cat devil without the smile"), so
+that stays at the end. The cat made with the thing is now on the first screen for 2,529
+of the 2,680 and first for 1,638 where it was for 1,528; 2,066 images without a cat are
+left on those screens, none of them first: "cat sleeping on a cloud" has the sleeping cat
+first and the cloud fifth, where they were 76th and 86th; "cat sleeping with a dog" has
+the dog first; and "cat soccer field", noticed long ago, has the ball first, not tenth.
+What is left is the pose: "cat sitting in a" anything is every sitting cat before the
+thing. Of the 7,612 searches in the check file that say "cat" (the 99 new ones among
+them) the first ten are the same for 5,530; the wanted image comes sooner for 53, nine of
+them onto the first screen, and later for one, by one place: in "cat portrait gold
+border" the word "cat" used to count for less in every cat but the framed one, which
+"cat portrait" names, and no longer does. None leaves the first screen. The images with
+no cat on those first screens were 14,242 of 76,120 and are 7,469, and one is first for 2
+searches where it was for 23. While a search is being typed (68,543 beginnings; every
+sixth of those that say "cat", 9,966) the first ten are the same for 7,517, the wanted
+image comes sooner for 250 and later for 7, each by one place, 47 come onto the first
+screen and none leaves it. Five older checks are gained ("cat worn by royalty", "cat when
+you miss the penalty") and none lost. Of 1,803 real misspellings 1,209 are found, as
+before: "champange" is lost, since "cat champagne" now shows the cats with bubbles before
+the bottle with paw prints that the misspelling still shows first, and "bellefull" is
+gained. Of 1,470 half-typed names 1,356 are found, as before. Searches that do not say
+"cat" are not touched.
 
 The images are Google's artwork; this project has no license to redistribute them.

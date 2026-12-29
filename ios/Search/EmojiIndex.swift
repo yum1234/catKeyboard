@@ -53,6 +53,8 @@ final class EmojiIndex {
         static let relatedKnown = [38, 30, 0, 0, 0, 100]
         static let phrase = [60, 45, 30, 22, 0, 100] // ... for a phrase, which has fewer meanings
         static let literal = 60 // scales the plain meaning of words typed as a saying
+        static let noCat = 50 // in a search that says "cat": scales all but the cats that fit more of it
+        static let imageMark: UInt8 = 48 // "0" begins the word that stands for one image in a saying
         static let images = 5 // the part of a dictionary line with the images a saying names
         static let sameSound = 6 // the part with the words that are said just like the word (homophones.txt)
         static let heard = 55 // such a word, "flu" for "flew", when nothing else is known of the word typed
@@ -195,6 +197,9 @@ final class EmojiIndex {
         }
         return out
     }()
+
+    /// The emojis that are a cat, by their place in `names`.
+    private lazy var isCat: [Bool] = self.names.map { EmojiIndex.cats.contains($0) }
 
     /// The same words by their consonants ("hrt" for "heart", "blln" and "bln" for "balloon").
     private lazy var byBare: [String: [String]] = {
@@ -421,13 +426,15 @@ final class EmojiIndex {
         // names no emoji, and the "+" key is right beside the space bar.
         let described = lacking(typed.flatMap { $0 }).enumerated().flatMap { apart($0.element, first: $0.offset == 0) }
         var best = [Int](repeating: 0, count: left.count)
+        var alone: [Int]?
         if let cut = unwanted(described) {
             // "hat not cowboy": hats, with the cowboy's sent to the end
-            scoreDescription(cut.wanted, &best)
-            if !markDown(&best, cut.groups) { scoreDescription(described, &best) }
+            alone = scoreDescription(cut.wanted, &best)
+            if !markDown(&best, cut.groups) { alone = scoreDescription(described, &best) }
         } else {
-            scoreDescription(described, &best)
+            alone = scoreDescription(described, &best)
         }
+        if let alone = alone { catsFirst(&best, alone) }
         if typed.count > 1 {
             let sides = typed.enumerated().map { n, side in
                 side.enumerated().flatMap { apart($0.element, first: n == 0 && $0.offset == 0) }
@@ -1323,12 +1330,16 @@ final class EmojiIndex {
             for k in out.indices where span.contains(typed[k]) {
                 used = true
                 out[k].small = talk
+                // The cat of a saying is still a cat: "cat nap" is a cat asleep, and an image
+                // with no cat in it is not all of "cat sleeping on a pizza". Only the images
+                // a saying names fit the word as a cat does.
+                let own = EmojiIndex.cats.contains(out[k].word)
                 if denied {
                     out[k].alts.removeAll()
-                } else if means {
+                } else if means && !own {
                     for v in Array(out[k].alts.keys) { out[k].alts[v] = out[k].alts[v]! * K.literal / 100 }
                 }
-                for (v, q) in alts where q > out[k].alts[v, default: 0] {
+                for (v, q) in alts where q > out[k].alts[v, default: 0] && (!own || vocab[v].first == K.imageMark) {
                     out[k].alts[v] = q
                 }
             }
@@ -1591,10 +1602,28 @@ final class EmojiIndex {
         }
     }
 
+    /// A search that says "cat" is for an image with a cat in it: one without counts for less,
+    /// however well it fits the other words. (Not the lion, nor the paw prints, which the word
+    /// "cat" also finds.) Nor does a cat that fits nothing else that was said come before an
+    /// image of what was said: "cat marriage" has no cat with a ring to show. `alone` is what
+    /// the word "cat" alone gives each described image.
+    private func catsFirst(_ best: inout [Int], _ alone: [Int]) {
+        var fits = [Bool](repeating: false, count: best.count)
+        for k in captionRows.indices {
+            let i = captionRows[k]
+            fits[i] = (isCat[left[i]] || isCat[right[i]]) && best[i] > alone[k]
+        }
+        for i in best.indices where !fits[i] {
+            best[i] = best[i] * K.noCat / 100
+        }
+    }
+
     /// Each term counts in proportion to its weight, up to 1000 in all. On top: `all` when
     /// every term fits, `caption` when the image's own description has them all, `adjacent`
     /// when two neighbouring query words are neighbours in the description ("blue hat").
-    private func scoreDescription(_ words: [String], _ best: inout [Int]) {
+    /// Gives back what the word "cat" alone gives each described image, for `catsFirst`, or
+    /// nil if the words do not say "cat".
+    private func scoreDescription(_ words: [String], _ best: inout [Int]) -> [Int]? {
         let useful = EmojiIndex.useful(words)
         var leftOut: Set<String> = []
         let terms = self.terms(words, leftOut: &leftOut)
@@ -1677,9 +1706,11 @@ final class EmojiIndex {
                 }
             }
         }
+        var alone = [Int](repeating: 0, count: captionRows.count)
         for k in captionRows.indices {
             let i = captionRows[k]
             var sum = 0
+            var cat = 0
             var matched = 0
             var inCaption = 0
             for t in terms.indices {
@@ -1687,6 +1718,7 @@ final class EmojiIndex {
                 let s = max(c, scores[t].emoji[left[i]], scores[t].emoji[right[i]])
                 if s == 0 { continue }
                 sum += s * weights[t]
+                if EmojiIndex.cats.contains(terms[t].word) { cat += s * weights[t] }
                 if !counted[t] { continue }
                 matched += 1
                 if c > 0 { inCaption += 1 }
@@ -1694,6 +1726,7 @@ final class EmojiIndex {
             var score = sum * 10 / total + adjacent[k] * K.adjacent
             if matched == need { score += K.all + (inCaption == need ? K.caption : 0) }
             best[i] = max(best[i], score)
+            alone[k] = cat * 10 / total
         }
 
         // The query is the names of both halves of an image and nothing more: "cat with a
@@ -1725,11 +1758,13 @@ final class EmojiIndex {
                 }
             }
         }
+        let saysCat = terms.contains(where: { (t: Term) -> Bool in EmojiIndex.cats.contains(t.word) && !t.alts.isEmpty })
+        let catAlone: [Int]? = saysCat ? alone : nil
         // A name misspelt is still the name: "cat eyws" is cat + eyes, before every image that
         // has eyes.
         var wrong: [String: [String: Int]] = [:]
         for (n, meant) in slips { wrong[useful[n]] = meant }
-        guard !wrong.isEmpty, wrong.keys.allSatisfy({ rest.contains($0) }) else { return }
+        guard !wrong.isEmpty, wrong.keys.allSatisfy({ rest.contains($0) }) else { return catAlone }
         let allowed = said.subtracting(wrong.keys).union(wrong.values.flatMap { $0.keys })
         let exact = rest.subtracting(wrong.keys)
         let part2 = nameWords.map { !$0.isEmpty && $0.isSubset(of: allowed) }
@@ -1747,6 +1782,7 @@ final class EmojiIndex {
             }
             if off >= 0 { best[i] = max(best[i], K.wholePair - off) }
         }
+        return catAlone
     }
 
     /// The words of `useful` that are no words, or one of several: where each stands, with the

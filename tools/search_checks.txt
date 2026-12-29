@@ -4167,7 +4167,7 @@ cat lots of colours => rainbow, art
 cat many colours => rainbow, art
 cat all the colours => rainbow, art
 
-## dialect = 104
+## dialect = 105
 # Everyday words from Britain and America for the same thing: "petrol" and "gasoline",
 # "trainers" and "sneakers", "ladybird", "cuppa", "quid". Written before looking: 97 of
 # these 105 passed on the first run. Five that missed ("dosh", "mate", "chuffed", "uni",
@@ -6651,7 +6651,7 @@ cat thing your genes are made of => dna
 cat thing that turns in a machine => gear
 cat thing that needs charging => low_battery, battery, iphone
 
-## cues = 138
+## cues = 139
 # The short form of it, as typed on a small keyboard: "cat blast off", "cat wags its tail".
 # 122 of 139 at first.
 cat keeps time on your wrist => watch
@@ -7050,7 +7050,7 @@ cat how i feel on monday morning => weary, tired_face, face_with_bags_under_eyes
 cat how i feel when its payday => money_mouth_face, partying_face, star_struck, money_with_wings
 cat pov you just woke up from a nap => sleepy, dizzy_face, yawning_face, confused, woozy_face, tired_face, face_with_bags_under_eyes, sleeping
 
-## when3 = 89
+## when3 = 90
 # Written after both: 43 of 90 before any of it, 44 after. A list of what happens to people
 # finds what is on the list and little else. Its misses were written in as well: the
 # cat's own day (the vacuum, the bath, the empty bowl), chores, phones, school, presents.
@@ -7145,7 +7145,7 @@ cat when a bee lands on you => bee, fearful, scream, cold_sweat, anguished
 cat when you walk through a spider web => scream, spider, fearful, nauseated_face, anguished, confounded
 cat when it thunders => fearful, lightning, scream, anguished, cold_sweat, rain_cloud
 
-## when4 = 33
+## when4 = 35
 # Written last and left as it scored, to keep one honest measure of a moment nobody listed:
 # 31 of 80 before the sayings, 32 after. To be read as "a search that tells what happened
 # finds a fitting face about four times in ten, unless it is one of the few hundred moments
@@ -8984,3 +8984,112 @@ cat that looks like a peekaboo => face_with_peeking_eye
 cat dressed up as a surfing => ocean
 cat disguised as a dustbin => wastebasket
 cat dressed as a amethyst => gem
+
+## catdoing = 96
+# What the cat is doing with a thing, said of the cat image made with that thing whether or
+# not it shows that: every 27th of 40 such phrasings on the names of 67 things (2,680
+# searches; made by rule, so "a alien" and "a up" are in it). The image is on the first
+# screen for 2,408 of them before and 2,529 after two rules: the cat of a saying is still
+# a cat ("cat sleeping" was read as "cat nap", which a pizza asleep fitted in full), and
+# in a search that says "cat" an image counts half unless it has the cat and fits
+# something else that was said. Of these 99, 90 before.
+# Left: "sitting in a" (every sitting cat comes first) and the UP! sign.
+cat throwing a sun with face => sun_with_face
+cat hugging a alien => alien
+cat holding a imp => imp
+cat chasing a imp => imp
+cat looking at a dizzy => dizzy
+cat with a star => star
+cat kissing a star => star
+cat carrying a hole => hole
+cat has a gift heart => gift_heart
+cat licking a gift heart => gift_heart
+cat using a revolving hearts => revolving_hearts
+cat and a mending heart => mending_heart
+cat biting a mending heart => mending_heart
+cat sitting on a speaking head in silhouette => speaking_head_in_silhouette
+cat eating a facepunch => facepunch
+cat standing on a facepunch => facepunch
+cat sitting in a question => question
+cat wearing a mobile phone off => mobile_phone_off
+cat flying a mobile phone off => mobile_phone_off
+cat sleeping on a recycle => recycle
+cat riding a up => up
+cat driving a up => up
+cat hiding in a right anger bubble => right_anger_bubble
+cat playing with a rose => rose
+cat stealing a rose => rose
+cat peeking out of a cherry blossom => cherry_blossom
+cat next to a cactus => cactus
+cat touching a cactus => cactus
+cat stuck in a rock => rock
+cat inside a cyclone => cyclone
+cat pointing at a cyclone => cyclone
+cat with a partly sunny on its head => partly_sunny
+cat on a umbrella => umbrella
+cat giving a umbrella => umbrella
+cat with monkey face eyes => monkey_face
+cat in a dog => dog
+cat showing a dog => dog
+cat with a panda face in its mouth => panda_face
+cat under a raccoon => raccoon
+cat jumping over a raccoon => raccoon
+cat throwing a dragon => dragon
+cat hugging a poodle => poodle
+cat holding a llama => llama
+cat chasing a llama => llama
+cat looking at a owl => owl
+cat with a dove of peace => dove_of_peace
+cat kissing a dove of peace => dove_of_peace
+cat carrying a whale => whale
+cat has a scorpion => scorpion
+cat licking a scorpion => scorpion
+cat using a bee => bee
+cat and a cherries => cherries
+cat biting a cherries => cherries
+cat sitting on a pineapple => pineapple
+cat eating a hot pepper => hot_pepper
+cat standing on a hot pepper => hot_pepper
+cat sitting in a bread => bread
+cat wearing a pizza => pizza
+cat flying a pizza => pizza
+cat sleeping on a fortune cookie => fortune_cookie
+cat riding a ice cube => ice_cube
+cat driving a ice cube => ice_cube
+cat hiding in a octagonal sign => octagonal_sign
+cat playing with a truck => truck
+cat stealing a truck => truck
+cat peeking out of a flying saucer => flying_saucer
+cat next to a carousel horse => carousel_horse
+cat touching a carousel horse => carousel_horse
+cat stuck in a balloon => balloon
+cat inside a first place medal => first_place_medal
+cat pointing at a first place medal => first_place_medal
+cat with a soccer on its head => soccer
+cat on a volleyball => volleyball
+cat giving a volleyball => volleyball
+cat with ski eyes => ski
+cat in a fishing pole and fish => fishing_pole_and_fish
+cat showing a fishing pole and fish => fishing_pole_and_fish
+cat with a chess pawn in its mouth => chess_pawn
+cat under a black joker => black_joker
+cat jumping over a black joker => black_joker
+cat throwing a lower left crayon => lower_left_crayon
+cat hugging a clapper => clapper
+cat holding a fax => fax
+cat chasing a fax => fax
+cat looking at a computer => computer
+cat with a bulb => bulb
+cat kissing a bulb => bulb
+cat carrying a gem => gem
+cat has a stethoscope => stethoscope
+cat licking a stethoscope => stethoscope
+cat using a hammer and wrench => hammer_and_wrench
+cat and a wastebasket => wastebasket
+cat biting a wastebasket => wastebasket
+cat sitting on a chart with downwards trend => chart_with_downwards_trend
+cat eating a ballot box with ballot => ballot_box_with_ballot
+cat standing on a ballot box with ballot => ballot_box_with_ballot
+cat sitting in a mag right => mag_right
+cat wearing a lock => lock
+cat flying a lock => lock

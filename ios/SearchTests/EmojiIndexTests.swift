@@ -406,6 +406,33 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertGreaterThan(place("cat acting up", "1f199"), 9)
     }
 
+    func testASearchForACatIsForAnImageWithACat() {
+        // Images that fit the other words and have no cat used to fill the first screen: a
+        // pizza asleep, the paw prints asleep (which "cat" and "dog" both find).
+        XCTAssertEqual(place("cat sleeping on a pizza", "1f355"), 0)
+        XCTAssertEqual(place("cat sleeping on a pizza", "1f634"), 1)
+        XCTAssertEqual(place("cat sleeping with a dog", "1f436"), 0)
+        XCTAssertEqual(place("cat sleeping in a taxi", "1f695"), 0)
+        XCTAssertTrue((0...9).contains(place("cat sleeping on a cloud", "2601-fe0f")))
+        XCTAssertTrue((0...9).contains(place("cat sleeping on a rock", "1faa8")))
+        XCTAssertTrue((0...9).contains(place("cat riding a tornado", "1f32a-fe0f")))
+        XCTAssertEqual(place("cat soccer field", "26bd"), 0)
+        XCTAssertEqual(place("cat striped in many colours", "1f42f"), 0)
+        let searches = [
+            "cat sleeping on a pizza", "cat sleeping on a cloud", "cat stuck in a tornado",
+            "cat riding a tornado", "cat sleeping with a dog", "kitten sleeping on a pizza",
+        ]
+        for q in searches {
+            XCTAssertTrue(index.search(q).prefix(10).allSatisfy { uses($0, cat) }, q)
+        }
+        // The cat of a saying is still a cat, and the saying means what it did.
+        XCTAssertEqual(place("cat nap", "1f634"), 0)
+        XCTAssertEqual(place("cool cat", "1f60e"), 0)
+        XCTAssertEqual(place("big cat", "1f42f"), 0)
+        // A search that does not say "cat" is as it was.
+        XCTAssertFalse(index.search("sleeping pizza").prefix(10).contains { uses($0, cat) })
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -865,7 +892,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 71)
+        XCTAssertGreaterThanOrEqual(expected.count, 72)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

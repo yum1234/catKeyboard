@@ -389,6 +389,31 @@ class EmojiIndexTest {
         assertTrue(place("cat acting up", "1f199") > 9)
     }
 
+    @Test fun aSearchForACatIsForAnImageWithACat() {
+        // Images that fit the other words and have no cat used to fill the first screen: a
+        // pizza asleep, the paw prints asleep (which "cat" and "dog" both find).
+        assertEquals(0, place("cat sleeping on a pizza", "1f355"))
+        assertEquals(1, place("cat sleeping on a pizza", "1f634"))
+        assertEquals(0, place("cat sleeping with a dog", "1f436"))
+        assertEquals(0, place("cat sleeping in a taxi", "1f695"))
+        assertTrue(place("cat sleeping on a cloud", "2601-fe0f") in 0..9)
+        assertTrue(place("cat sleeping on a rock", "1faa8") in 0..9)
+        assertTrue(place("cat riding a tornado", "1f32a-fe0f") in 0..9)
+        assertEquals(0, place("cat soccer field", "26bd"))
+        assertEquals(0, place("cat striped in many colours", "1f42f"))
+        val searches = listOf(
+            "cat sleeping on a pizza", "cat sleeping on a cloud", "cat stuck in a tornado",
+            "cat riding a tornado", "cat sleeping with a dog", "kitten sleeping on a pizza",
+        )
+        for (q in searches) assertTrue(q, index.search(q).take(10).all { it.uses(cat) })
+        // The cat of a saying is still a cat, and the saying means what it did.
+        assertEquals(0, place("cat nap", "1f634"))
+        assertEquals(0, place("cool cat", "1f60e"))
+        assertEquals(0, place("big cat", "1f42f"))
+        // A search that does not say "cat" is as it was.
+        assertTrue(index.search("sleeping pizza").take(10).none { it.uses(cat) })
+    }
+
     @Test fun theKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -836,7 +861,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 71)
+        assertTrue(expected.size >= 72)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

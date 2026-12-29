@@ -95,6 +95,9 @@ class EmojiIndex private constructor(
         out
     }
 
+    /** The emojis that are a cat, by their place in [names]. */
+    private val isCat: BooleanArray by lazy { BooleanArray(names.size) { names[it] in CATS } }
+
     /** The same words by their consonants ("hrt" for "heart", "blln" and "bln" for "balloon"). */
     private val byBare: Map<String, List<String>> by lazy {
         val out = HashMap<String, ArrayList<String>>()
@@ -229,12 +232,14 @@ class EmojiIndex private constructor(
         val described = lacking(typed.flatten()).flatMapIndexed { i, w -> apart(w, i == 0) }
         val best = IntArray(left.size)
         val cut = unwanted(described)
+        var alone: IntArray?
         if (cut == null) {
-            scoreDescription(described, best)
+            alone = scoreDescription(described, best)
         } else { // "hat not cowboy": hats, with the cowboy's sent to the end
-            scoreDescription(cut.wanted, best)
-            if (!markDown(best, cut.groups)) scoreDescription(described, best)
+            alone = scoreDescription(cut.wanted, best)
+            if (!markDown(best, cut.groups)) alone = scoreDescription(described, best)
         }
+        if (alone != null) catsFirst(best, alone)
         if (typed.size > 1) {
             val sides = typed.mapIndexed { n, side -> side.flatMapIndexed { i, w -> apart(w, n == 0 && i == 0) } }
             scorePair(sides[0], sides[1], best)
@@ -1031,12 +1036,16 @@ class EmojiIndex private constructor(
                 if (typed[k] !in span) continue
                 used = true
                 t.small = talk
+                // The cat of a saying is still a cat: "cat nap" is a cat asleep, and an image
+                // with no cat in it is not all of "cat sleeping on a pizza". Only the images
+                // a saying names fit the word as a cat does.
+                val own = t.word in CATS
                 if (denied) {
                     t.alts.clear()
-                } else if (means) {
+                } else if (means && !own) {
                     for (e in t.alts.entries) e.setValue(e.value * LITERAL / 100)
                 }
-                for ((v, q) in alts) if (q > (t.alts[v] ?: 0)) t.alts[v] = q
+                for ((v, q) in alts) if (q > (t.alts[v] ?: 0) && (!own || vocab[v].startsWith(IMAGE_MARK))) t.alts[v] = q
             }
             if (means && !used) { // "as if": no word of it counts on its own
                 val key = span.joinToString("_")
@@ -1274,11 +1283,29 @@ class EmojiIndex private constructor(
     }
 
     /**
+     * A search that says "cat" is for an image with a cat in it: one without counts for less,
+     * however well it fits the other words. (Not the lion, nor the paw prints, which the word
+     * "cat" also finds.) Nor does a cat that fits nothing else that was said come before an
+     * image of what was said: "cat marriage" has no cat with a ring to show. [alone] is what
+     * the word "cat" alone gives each described image.
+     */
+    private fun catsFirst(best: IntArray, alone: IntArray) {
+        val fits = BooleanArray(best.size)
+        for (k in captionRows.indices) {
+            val i = captionRows[k]
+            fits[i] = (isCat[left[i]] || isCat[right[i]]) && best[i] > alone[k]
+        }
+        for (i in best.indices) if (!fits[i]) best[i] = best[i] * NO_CAT / 100
+    }
+
+    /**
      * Each term counts in proportion to its weight, up to 1000 in all. On top: [ALL] when
      * every term fits, [CAPTION] when the image's own description has them all, [ADJACENT]
      * when two neighbouring query words are neighbours in the description ("blue hat").
+     * Gives back what the word "cat" alone gives each described image, for [catsFirst], or
+     * null if the words do not say "cat".
      */
-    private fun scoreDescription(words: List<String>, best: IntArray) {
+    private fun scoreDescription(words: List<String>, best: IntArray): IntArray? {
         val useful = useful(words)
         val leftOut = HashSet<String>()
         val terms = terms(words, leftOut)
@@ -1358,9 +1385,11 @@ class EmojiIndex private constructor(
                 }
             }
         }
+        val alone = IntArray(captionRows.size)
         for (k in captionRows.indices) {
             val i = captionRows[k]
             var sum = 0
+            var cat = 0
             var matched = 0
             var inCaption = 0
             for (t in terms.indices) {
@@ -1368,6 +1397,7 @@ class EmojiIndex private constructor(
                 val s = maxOf(c, scores[t].first[left[i]], scores[t].first[right[i]])
                 if (s == 0) continue
                 sum += s * weights[t]
+                if (terms[t].word in CATS) cat += s * weights[t]
                 if (!counted[t]) continue
                 matched++
                 if (c > 0) inCaption++
@@ -1375,6 +1405,7 @@ class EmojiIndex private constructor(
             var score = sum * 10 / total + adjacent[k] * ADJACENT
             if (matched == need) score += ALL + if (inCaption == need) CAPTION else 0
             best[i] = maxOf(best[i], score)
+            alone[k] = cat * 10 / total
         }
 
         // The query is the names of both halves of an image and nothing more: "cat with a
@@ -1406,10 +1437,11 @@ class EmojiIndex private constructor(
                 }
             }
         }
+        val catAlone = if (terms.any { it.word in CATS && it.alts.isNotEmpty() }) alone else null
         // A name misspelt is still the name: "cat eyws" is cat + eyes, before every image that
         // has eyes.
         val wrong = slips.mapKeys { useful[it.key] }
-        if (wrong.isEmpty() || !rest.containsAll(wrong.keys)) return
+        if (wrong.isEmpty() || !rest.containsAll(wrong.keys)) return catAlone
         val allowed = said - wrong.keys + wrong.values.flatMap { it.keys }
         val exact = rest.filter { it !in wrong }
         val part2 = BooleanArray(names.size) { nameWords[it].isNotEmpty() && allowed.containsAll(nameWords[it]) }
@@ -1425,6 +1457,7 @@ class EmojiIndex private constructor(
             }
             if (off >= 0) best[i] = maxOf(best[i], WHOLE_PAIR - off)
         }
+        return catAlone
     }
 
     /**
@@ -1479,6 +1512,8 @@ class EmojiIndex private constructor(
         private val RELATED_KNOWN = intArrayOf(38, 30, 0, 0, 0, 100)
         private val PHRASE = intArrayOf(60, 45, 30, 22, 0, 100) // ... for a phrase, which has fewer meanings
         private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
+        private const val NO_CAT = 50 // in a search that says "cat": scales all but the cats that fit more of it
+        private const val IMAGE_MARK = '0' // begins the word that stands for one image in a saying
         private const val IMAGES = 5 // the part of a dictionary line with the images a saying names
         private const val SAME_SOUND = 6 // the part with the words that are said just like the word (homophones.txt)
         private const val HEARD = 55 // such a word, "flu" for "flew", when nothing else is known of the word typed
