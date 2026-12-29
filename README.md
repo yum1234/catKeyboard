@@ -35,6 +35,8 @@ description of what it looks like, so these all work:
   `cat thingy you draw with`
 - what happened, for the face it calls for: `cat when you step on lego`, `cat when the wifi
   goes down`, `cat left on read`, `cat its only tuesday`, `cat when the vacuum comes out`
+- the wrong name for the right kind of thing, when no image has that name: `cat jaguar`
+  (the tiger and the lion), `cat peach`, `cat lettuce`, `cat sparrow`, `cat boat`, `cat tuna`
 - memes: `cat this is fine`, `cat woman yelling at cat`, `cat one brain cell`,
   `cat hide the pain harold`, `cat caught in four k`
 - a person's words for the cat's parts: `cat hands on its face`, `cat finger on lips`,
@@ -155,7 +157,7 @@ Everything the search knows is in text files in `tools/`:
   `sayings.txt` to point at: "something on its head" is `@on_its_head`, every image where
   something is, each as good as the next
 - `synonyms.txt`: groups of words that mean the same, mostly slang and names
-- `sayings.txt`: 16,000 sayings, names and titles and the image each one means ("pooh" is
+- `sayings.txt`: 16,800 sayings, names and titles and the image each one means ("pooh" is
   the bear). The image a saying means comes first, ahead of images that only fit its words;
   if it names several, they come in that order. A saying can be up to eight words long. One
   of three words or more is also there as the other person says it: "ate your food" for
@@ -166,7 +168,11 @@ Everything the search knows is in text files in `tools/`:
   that mean the same or name the kind of thing it is. Written by `wordnet_related.py` from
   [WordNet](https://wordnet.princeton.edu/), whose licence is in
   `app/src/main/assets/WORDNET-LICENSE.txt`. A definition stops counting where it turns to
-  what the word is not: "hatless: not wearing a hat" is no word for a hat
+  what the word is not: "hatless: not wearing a hat" is no word for a hat. WordNet lists
+  the plant before what is picked from it wherever it has no count of which is meant more
+  (444 words of 444), and where it has one the food is the commoner (38 of 49), so there the
+  food goes first: a "peach" is a fruit before it is a tree, a "tuna" a fish before it is
+  a prickly pear
 - `opposites.txt`: the opposites WordNet gives for 1,500 common words that say how something
   is ("awake: asleep"), which is what "not" in front of the word then means. Written by
   `wordnet_opposites.py`. A line in `sayings.txt` for the same words comes first, where the
@@ -197,7 +203,7 @@ are new to the index, also run `wordnet_related.py` and `vector_related.py` (eac
 the top where to get its data) and then `build_index.py` again, so those lists can point
 at the new words.
 
-`tools/search_checks.txt` holds about 6,800 searches and the image each should find, with the
+`tools/search_checks.txt` holds about 7,300 searches and the image each should find, with the
 number that pass in each section. Both test suites run them, so a change that makes search
 worse fails the build. Most sections pass in full only because their misses were then used
 to improve the search. The honest numbers are how each batch scored when it was first
@@ -352,5 +358,22 @@ from 43 to 44; and a fourth, written last and kept as it scored (`when4`), from 
 to 32. Making "when" prefer faces was tried and made all three earlier batches worse, as a
 wrong face then takes the place of a fitting thing. So a search that tells what happened
 finds a fitting face about four times in ten, unless the moment is one of those listed.
+The wrong name for the right kind of thing ("peach", "jaguar", "sweater", for an image of
+that kind) found one 223 times in 330 when first written (`kinds_of`). Two causes were
+general. The dictionary took a food for the plant it grows on, which changed 330 words
+("onion" was a bulb, "peanut" a pod, "tuna" a cactus); and a real word lost to another
+word that only begins the same ("sparrow" to "sparkle"), which now counts for less than
+the word's own meaning, at no cost to real misspellings. Together 234 of 330. Two other
+ideas failed and are not in: putting whatever can be pictured ahead of a word's other
+meanings is right for only 37% of the words whose commonest meaning is known ("emperor"
+became a grape, "gore" a piece of cloth), and choosing the meaning by word vectors picks
+the known one 55% of the time, against 33% by chance. The rest took a list: of 1,600
+everyday names of kinds tried, three in four already found their kind, and 300 that did
+not ("lettuce" is slang for money, a "jaguar" being a big cat found two cats) are now in
+`sayings.txt`, with 70 instruments that point at the one most like them. A batch on
+kinds that are not on that list, written afterwards and kept as it scored (`kinds_of2`),
+was 134 of 177 before and 133 after: three kinds in four are found, and nothing here
+carries over to a kind nobody listed. Making the dictionary anew for the words added
+since it was last made also lost three older checks.
 
 The images are Google's artwork; this project has no license to redistribute them.

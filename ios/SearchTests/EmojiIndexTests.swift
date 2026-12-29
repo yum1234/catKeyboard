@@ -160,6 +160,21 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertFalse((0...9).contains(place("cat when you are in love", "1f44d")))
     }
 
+    func testTheWrongNameForTheRightKind() {
+        // A name no image has finds the images of its kind: the big cats, the vegetables.
+        XCTAssertEqual(place("cat jaguar", "1f42f"), 0)
+        XCTAssertEqual(place("cat gazelle", "1f98c"), 0)
+        XCTAssertEqual(place("cat boat", "1f30a"), 0)
+        XCTAssertTrue((0...5).contains(place("cat lettuce", "1f955")))
+        // The dictionary lists the plant before what is picked from it: a peach is a fruit
+        // before it is a tree, and a tuna a fish before it is a prickly pear.
+        XCTAssertTrue((0...9).contains(place("cat peach", "1f352")))
+        XCTAssertEqual(place("cat tuna", "1f41f"), 0)
+        // A word the dictionary explains is that before it is another word with a new ending:
+        // a sparrow is a bird, not a sparkle.
+        XCTAssertEqual(place("cat sparrow", "1f426"), 0)
+    }
+
     func testUrlsHandleMultiPartCodepoints() {
         XCTAssertEqual(
             "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
@@ -576,7 +591,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 58)
+        XCTAssertGreaterThanOrEqual(expected.count, 60)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

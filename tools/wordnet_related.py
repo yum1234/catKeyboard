@@ -23,6 +23,7 @@ SENSES = 2  # how many of a word's meanings to use, most common first
 PROMINENT = 3  # a target must have the shared meaning among this many of its own
 MOST = 6  # targets kept per group
 PHRASE = 4  # longest phrase kept, in words
+FOOD, PLANT = 13, 20  # WordNet's numbers for its files of nouns for food and for plants
 COMMON_LOOSE = 40  # a word in this many descriptions says too little to be a looser match
 COMMON_DEFINITION = 10  # ... or to be picked out of a definition
 COMMON_DESCRIBING = 30  # ... unless it defines a describing word: "inconsolable: sad beyond comforting"
@@ -41,6 +42,7 @@ region time day one two man woman male female adult child nature color colour si
 small large big little long short old new young good bad high low up down out off over under back front top
 bottom left right first last other same different many much more most some any all each every no not very
 head face hand foot leg arm eye mouth nose ear hair skin air water land ground earth world life home house
+measure goods
 """.split())
 TAXON = set("""genus family order class suborder subclass subfamily phylum division tribe superfamily kingdom
 subkingdom superorder subphylum subdivision superclass""".split())
@@ -130,7 +132,7 @@ def main():
         return reachable[lemma]
 
     senses = defaultdict(dict)  # pos -> lemma -> [synset offset], most common meaning first
-    synsets = {}  # (pos, offset) -> (lemmas, [(symbol, pos, offset)], definition)
+    synsets = {}  # (pos, offset) -> (lemmas, [(symbol, pos, offset)], definition, WordNet's file number)
     named = set()  # meanings that are one particular person or place ("Jersey", "Garland")
     for pos_name, pos in (("noun", "n"), ("verb", "v"), ("adj", "a"), ("adv", "r")):
         for line in (wn / f"index.{pos_name}").read_text(encoding="latin-1").splitlines():
@@ -152,9 +154,26 @@ def main():
             for i in range(n_ptr):
                 sym, off, ppos, _ = f[p + 1 + 4 * i: p + 5 + 4 * i]
                 ptrs.append((sym, "a" if ppos == "s" else ppos, off))
-            synsets[(pos, f[0])] = (lemmas, ptrs, gloss.split(";")[0])
+            synsets[(pos, f[0])] = (lemmas, ptrs, gloss.split(";")[0], int(f[1]))
             if any(sym == "@i" for sym, _, _ in ptrs):
                 named.add((pos, f[0]))
+
+    # WordNet lists a word's meanings by how often each was found in a small set of texts. For the many found
+    # in none it lists the plant before what is picked from it, every time (444 words of 444): "peach" is the
+    # tree, then a beauty, and only then the fruit. Where both were found the food was the commoner of the two
+    # for 38 words of 49, so of meanings found nowhere the food goes ahead of the plant.
+    found = set()  # (lemma, synset offset) of the noun meanings found in the tagged texts
+    for line in (wn / "index.sense").read_text(encoding="latin-1").splitlines():
+        key, offset, _, count = line.split()
+        lemma, _, rest = key.partition("%")
+        if rest[0] == "1" and int(count):
+            found.add((lemma, offset))
+    for lemma, offsets in senses["n"].items():
+        kinds = [None if (lemma, o) in found else synsets[("n", o)][3] for o in offsets]
+        if PLANT in kinds and FOOD in kinds[kinds.index(PLANT):]:
+            at = kinds.index(PLANT)
+            foods = [o for o, k in zip(offsets[at:], kinds[at:]) if k == FOOD]
+            senses["n"][lemma] = offsets[:at] + foods + [o for o in offsets[at:] if o not in foods]
 
     def prominent(lemma, pos, offset):
         return offset in senses[pos].get(lemma, ())[:PROMINENT]
@@ -165,6 +184,9 @@ def main():
     def single(pos, offset):
         """Known one-word names for this meaning."""
         return [l for l in synsets[(pos, offset)][0] if prominent(l, pos, offset) and usable(l)]
+
+    def linked(pos, offset, symbols):
+        return [(p, o) for sym, p, o in synsets[(pos, offset)][1] if sym in symbols]
 
     def phrases(pos, offset):
         """Last word of each known phrase for this meaning: "killer_whale" counts as "whale"."""
@@ -183,9 +205,6 @@ def main():
             if prominent(lemma, pos, offset) and usable(head):
                 out.append(head)
         return out
-
-    def linked(pos, offset, symbols):
-        return [(p, o) for sym, p, o in synsets[(pos, offset)][1] if sym in symbols]
 
     def described(word, common):
         """The word of a definition as the descriptions spell it: "volcanos" -> "volcano"."""

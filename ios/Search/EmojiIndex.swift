@@ -71,6 +71,7 @@ final class EmojiIndex {
         static let soundLong = 3 // sounds in a word before sounding the same is enough
         static let soundAlmostLong = 4
         static let root = 40 // same beginning, a different short ending
+        static let rootReal = 24 // ... for a word the dictionary explains: after its looser meanings
         static let prefix = 35 // the word being typed starts a longer word
         static let prefixInner = 15 // ... but it is not the last word, so it was finished
         static let nearly = 70 // the word being typed, not yet a word, is all but nearlyLeft letters of one
@@ -875,7 +876,9 @@ final class EmojiIndex {
                         }
                     }
                 } else if has == nil && bytes.count >= 4 && c >= 4 && bytes.count - c <= 3 && v.count - c <= 3 {
-                    alts[id] = K.root
+                    // A word the dictionary explains is less likely another word's form:
+                    // a "sweater" is clothing before it is "sweat" with another ending.
+                    alts[id] = real && !plain ? K.rootReal : K.root
                 }
             }
         }

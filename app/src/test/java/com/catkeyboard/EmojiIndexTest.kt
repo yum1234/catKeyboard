@@ -143,6 +143,21 @@ class EmojiIndexTest {
         assertFalse(place("cat when you are in love", "1f44d") in 0..9)
     }
 
+    @Test fun theWrongNameForTheRightKind() {
+        // A name no image has finds the images of its kind: the big cats, the vegetables.
+        assertEquals(0, place("cat jaguar", "1f42f"))
+        assertEquals(0, place("cat gazelle", "1f98c"))
+        assertEquals(0, place("cat boat", "1f30a"))
+        assertTrue(place("cat lettuce", "1f955") in 0..5)
+        // The dictionary lists the plant before what is picked from it: a peach is a fruit
+        // before it is a tree, and a tuna a fish before it is a prickly pear.
+        assertTrue(place("cat peach", "1f352") in 0..9)
+        assertEquals(0, place("cat tuna", "1f41f"))
+        // A word the dictionary explains is that before it is another word with a new ending:
+        // a sparrow is a bird, not a sparkle.
+        assertEquals(0, place("cat sparrow", "1f426"))
+    }
+
     @Test fun urlsHandleMultiPartCodepoints() = assertEquals(
         "https://www.gstatic.com/android/keyboard/emojikitchen/20201001/u2764-ufe0f/u2764-ufe0f_u1f431.png",
         Combo("2764-fe0f", cat, "20201001", "").url,
@@ -547,7 +562,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 58)
+        assertTrue(expected.size >= 60)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

@@ -1366,3 +1366,66 @@ ghost stories, scary story, scary stories, horror story, campfire story, urban l
 group project, a group project, group work, group assignment, group presentation, the group project, all the work, do all the work, did all the work, doing all the work, carry the group, carried the group, carrying the team, carry the team, carried the team, nobody helps, no one helps, nobody else helps, did it all myself, do everything myself, do it all myself, pick a partner, find a partner, pair up, random groups, assigned groups, assigned seats, seating plan, new seating plan: =weary =unamused =face_with_rolling_eyes =tired_face =face_exhaling =rage
 extra homework, more homework, so much homework, too much homework, homework over the weekend, homework on the weekend, weekend homework, holiday homework, summer homework, summer reading, gives homework, give homework, gives us homework, gave us homework, assigns homework, ten page essay, page essay, essay due, write an essay, writing an essay, word count, essay is due, long assignment, another assignment, three tests, two tests in one day, tests in one day, detention, got detention, get detention, lunch detention, stay after class, stay behind, kept behind: =weary =sob =rage =unamused =books =tired_face
 class ends early, class ended early, class end early, ends early, end early, ended early, let us out early, lets us out early, out early, early dismissal, dismissed early, no class, no class today, no lecture, cancelled lecture, recess, summer break starts, spring break, winter break, half term, school holidays, holidays start, holidays begin, last exam, final exam done, exams finished, finished my exams, finished exams: =partying_face =star_struck =raised_hands =relieved =sunglasses =grinning
+
+# ---- the wrong name for the right kind of thing: "jaguar" for the big cats, "lettuce" for the vegetables ----
+# Only the everyday names that did not already find their kind: the dictionary knows most (three in four
+# of some 1,600 tried), but takes "lettuce" and "kale" for money, "worm" for "word" misspelt, and a
+# "jaguar", being a big cat, for a picture with two cats in it.
+lettuce, kale, spinach, chard, watercress, corn, maize, greens, cress, endive, leafy greens, vegetable patch: @vegetable
+apple, fig: @fruit
+jaguar, panther, cheetah, bobcat, big cat, sabertooth, snow leopard, black panther, liger, caracal, serval: =tiger =lion_face
+zebra, centaur: =racehorse =carousel_horse
+gazelle, impala, springbok, oryx, gnu: =deer
+bison, buffalo, oxen, yak: =cow
+sheep: =goat =llama
+beaver, chinchilla: =mouse
+ferret, stoat, badger, wolverine, mongoose, meerkat: =raccoon =fox_face
+clam, mussel, scallop, conch: @sea_creature
+manta ray, nemo: =fish =shark
+worm, leech, larva, grub, lice, horsefly, housefly, fruit fly: @bug
+newt, monitor lizard, axolotl: @reptile
+frogspawn: =frog
+adder: =snake
+trex, t rex, triceratops, brontosaurus, pterodactyl: =dragon
+poppy, carnation, lily, forget me not, gladiolus, freesia: @flower
+shrub, bush, hedge, moss, fern, weeds, reed, vine, bracken, lichen, undergrowth, foliage, hedgerow, creeper, topiary: =seedling =cactus =evergreen_tree
+sweater, jumper, cardigan, pullover, tunic, tank top, pjs, nightgown, bathrobe, swimsuit, leotard, turtleneck, long sleeve, singlet, camisole, nightie, nightshirt, knitwear: =shirt
+drill, chainsaw, rake, crowbar, chisel, pliers, hacksaw, handsaw, power tool, trowel, tool belt, tool shed, allen key, sawing, drilling: =hammer_and_wrench =gear
+pruners: =scissors
+digger, sports car, dump truck, garbage truck, juggernaut, school bus: =truck =taxi =tractor
+glider, spitfire, concorde: =airplane =parachute
+satellite, lander, space station, tardis: =rocket =flying_saucer
+boat, ship, sailboat, raft, dinghy, rowboat, tugboat, steamboat, speedboat, gondola, barge, lifeboat, sailing, cruise ship, submarine, galleon, schooner, catamaran, battleship, warship, tanker, freighter, rowing boat, houseboat, motorboat, longboat, ocean liner, titanic, trawler, pedalo, seafaring, on a boat, ferry, fishing boat, canoe, kayak, yacht: =ocean =fishing_pole_and_fish
+handball, netball, five a side, water polo: =soccer =football =volleyball =basketball
+ping pong, racquetball, pickleball: =tennis
+lacrosse, hurling: =ice_skate =goal_net
+billiards, croquet, petanque, boules, shuffleboard: =bowling
+iced coffee, cold brew, earl grey: =coffee =beverage_box
+iced tea, fizzy pop, oj, fanta, ginger ale: =beverage_box =coffee
+mousse, sorbet, gelato, meringue, eclair, churro, chocolate bar, cream puff, panna cotta, jelly beans, treacle, banoffee: @dessert
+steak, cutlet, kebab, meatloaf, nuggets, carvery, schnitzel, pastrami, pulled pork, rotisserie: =poultry_leg =hotdog
+pho, pad thai, soba: =spaghetti
+hoagie, whopper, big mac: =hotdog =bread =pizza
+crumpet, pitta, crusty bread, french stick: =bread
+frittata, quiche, soft boiled, hard boiled, shakshuka: =fried_egg
+string cheese, dairylea, cheese and crackers: =cheese_wedge
+tablet, mousepad, pendrive, flash drive, thumb drive, hard disk: =computer =floppy_disk
+mp3 player, cassette, boombox, hifi, earpiece, discman, turntable, record player: =headphones =notes
+console, nintendo, joystick, ps5, fortnite, esports, twitch streamer: =space_invader
+fitbit: =watch =alarm_clock
+snapshot, selfie stick, dashcam: =camera
+wallet, coins, debit card, crypto, gold bar, dime, nickel, nest egg, windfall: =money_with_wings =money_mouth_face
+hail, sleet, deluge, pitter patter, bucketing down, tipping down: =rain_cloud =umbrella
+minus degrees: =snowman_without_snow =cold_face =ice_cube
+dust devil, tropical storm: =tornado =cyclone =wind_blowing_face
+gloomy sky, grey sky, gray sky: =face_in_clouds =cloud
+equator: =earth_africa =milky_way
+interstellar, starfield, telescope, observatory, light year, light years, spiral galaxy, wormhole, space time: =milky_way =star2
+asteroid, meteorite, meteor shower: =star2 =milky_way =rock
+# An instrument that has no picture, by the one most like it that has.
+cello, viola, fiddle, double bass, contrabass, string quartet, stradivarius: violin
+harp, ukulele, mandolin, lute, sitar, lyre, zither, bass guitar, electric guitar, acoustic guitar, strumming, balalaika, bouzouki: guitar
+clarinet, oboe, bassoon, piccolo, bagpipe, bagpipes, panpipes, tin whistle, woodwind, pan flute, fife, ocarina, kazoo: flute
+trombone, tuba, bugle, cornet, french horn, flugelhorn, euphonium, sousaphone, brass band, vuvuzela, fanfare: trumpet
+tambourine, cymbal, cymbals, bongo, bongos, snare, timpani, drumkit, drum kit, percussion, djembe, tabla, kettledrum, drumroll, steel drum, conga, drummer: drum
+xylophone, marimba, harpsichord, synth, synthesizer, pipe organ, grand piano, keytar, glockenspiel, vibraphone, pianist, clavichord, melodica: piano

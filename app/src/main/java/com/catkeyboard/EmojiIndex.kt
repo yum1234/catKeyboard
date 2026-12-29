@@ -661,7 +661,9 @@ class EmojiIndex private constructor(
                     }
                 } else if (has == null && w.length >= 4) {
                     val c = commonPrefix(w, v)
-                    if (c >= 4 && w.length - c <= 3 && v.length - c <= 3) alts[id] = ROOT
+                    // A word the dictionary explains is less likely another word's form:
+                    // a "sweater" is clothing before it is "sweat" with another ending.
+                    if (c >= 4 && w.length - c <= 3 && v.length - c <= 3) alts[id] = if (real && !plain) ROOT_REAL else ROOT
                 }
             }
         }
@@ -1141,6 +1143,7 @@ class EmojiIndex private constructor(
         private const val SOUND_LONG = 3 // sounds in a word before sounding the same is enough
         private const val SOUND_ALMOST_LONG = 4
         private const val ROOT = 40 // same beginning, a different short ending
+        private const val ROOT_REAL = 24 // ... for a word the dictionary explains: after its looser meanings
         private const val PREFIX = 35 // the word being typed starts a longer word
         private const val PREFIX_INNER = 15 // ... but it is not the last word, so it was finished
         private const val NEARLY = 70 // the word being typed, not yet a word, is all but NEARLY_LEFT letters of one

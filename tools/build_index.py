@@ -275,6 +275,12 @@ for path, first in ((RELATED, 0), (NEARBY, 4)):
                 if path == NEARBY and stem in shown:
                     continue
                 rest = ";".join(" ".join(w for w in tier.split() if not form_of(w, stem)) for tier in rest.split(";"))
+                # One explained only by another such word ("wingless: flightless") is left to the apps,
+                # which read it as "without wings" when what is missing is something a picture shows.
+                if stem in shown and all(missing(w) for w in rest.replace(";", " ").split()):
+                    if "--loose" in sys.argv and rest.strip("; "):
+                        print("left to the apps:", word, rest)
+                    continue
                 if not rest.strip("; "):
                     continue
             tiers = related.setdefault(word, [""] * 6)
