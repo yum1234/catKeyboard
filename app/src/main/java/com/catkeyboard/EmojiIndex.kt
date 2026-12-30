@@ -736,10 +736,22 @@ class EmojiIndex private constructor(
         return out
     }
 
-    /** Adds the word a misspelling was meant to be, and the images a saying means by it. */
+    /**
+     * Adds the word a misspelling was meant to be and whatever else that word means, as much
+     * less surely as the fix is unsure: "rythm" is rhythm, and so a beat. The images a
+     * saying means by the word are only for a close fix: "wissle" is a whistle before it is
+     * "wise" with two slips, and the light bulb that goes with wise.
+     */
     private fun mend(v: String, quality: Int, alts: HashMap<Int, Int>) {
-        family(v, quality, alts)
-        if (quality >= SOUND_NEAR) addImages(relatedTo(v)?.getOrNull(IMAGES) ?: emptyList(), quality, alts) // a close fix
+        val known = family(v, quality, alts)
+        val close = quality >= SOUND_NEAR
+        if (close) addImages(relatedTo(v)?.getOrNull(IMAGES) ?: emptyList(), quality, alts)
+        if (!known) return // only a list has it ("yoghurt"): it would be looked at as a misspelling in turn
+        for ((id, q) in alternatives(v, false).alts) {
+            if (!close && vocab[id][0] == IMAGE_MARK) continue
+            val q2 = q * quality / 100
+            if (q2 > 0 && q2 > (alts[id] ?: 0)) alts[id] = q2
+        }
     }
 
     /**

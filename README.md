@@ -116,6 +116,8 @@ description of what it looks like, so these all work:
   the first three sad cats, then the rest of the cars
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
+- a word spelt wrong that no image is named for: `cat rythm` is the beating heart that
+  `cat rhythm` is, `cat saftey` the lock, `cat archetect` the house
 - the wrong one of two words that sound the same: `cat good mourning`, `cat peak a boo`,
   `cat bare with me`, `cat heart brake`, `cat waist basket`. A word that means something
   itself still means that first: `cat in mourning` is the crying cat
@@ -940,5 +942,21 @@ again. With those four the image is on the first screen for 344 of 376 short sea
 where it was for 185. No older check search is read differently; of their beginnings,
 152 are, all on the way through a space typed too soon ("ca tw" for "cat w"), sooner
 for 142 and later for 5, two onto the first screen and none off it.
+
+**What a misspelt word stands for.** A word spelt wrong was mended to the word of the
+index it was meant to be, and to no more. "rhythm" finds the beating heart because the
+dictionary says a rhythm is a beat; "rythm" was put right, and stopped at a word that no
+image is named for. So did "saftey" (safety, and so the lock), "champange", "brittish"
+and "calulate": the search showed the cats it shows for a word that says nothing. A
+mended word now means what the right word means too, as much less surely as the fix is
+unsure. The images a saying gives a word stay with a close fix, as they were: a first try
+gave them to every fix, and "wissle" became "wise" with two slips and its light bulb
+before it was a whistle, which lost a check. Of the 1,803 real misspellings 1,265 find
+their image on the first screen where 1,213 did (of the 370 from Wikipedia's list, 344
+where 324 did); 54 are found that were not, and two no longer are ("hapr" was never read
+as happy, only shown the grinning cat every empty search shows; "syrap" is as near to
+"strap" and "scrap"). Words of the index were also misspelt by rule, 195 of them four
+ways each (a letter left out, a letter twice, two the wrong way round, the wrong vowel):
+683 of 726 find their image where 639 did, and one is lost. No check section moved.
 
 The images are Google's artwork; this project has no license to redistribute them.

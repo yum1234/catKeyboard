@@ -565,6 +565,23 @@ class EmojiIndexTest {
         assertTrue(index.search("cat act").first().uses("1f3ac"))
     }
 
+    @Test fun aMisspeltWordMeansWhatTheWordMeans() {
+        // A misspelling was mended to the word of the index it was meant to be, and to no
+        // more: not to what that word leads to. "rhythm" is a beat, and "rythm" was nothing.
+        assertEquals(0, place("cat saftey", "1f512")) // the lock, as for "safety"
+        assertEquals(0, place("cat rythm", "1f493")) // the beating heart
+        assertEquals(0, place("cat with a rythm", "1f493"))
+        for ((wrong, right, same) in listOf(
+            Triple("cat rythm", "cat rhythm", 3),
+            Triple("cat brittish", "cat british", 4),
+            Triple("cat champange", "cat champagne", 5),
+            Triple("cat calulate", "cat calculate", 10),
+        )) assertEquals(wrong, index.search(right).take(same), index.search(wrong).take(same))
+        assertEquals(index.search("cat license").take(3).toSet(), index.search("cat lisence").take(3).toSet())
+        // The word as it should be is still surer than the word with a slip in it.
+        assertNotEquals(index.search("cat rhythm").take(10), index.search("cat rythm").take(10))
+    }
+
     @Test fun wordsGivenUpForOthersShowTheImageTheNextTime() {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.

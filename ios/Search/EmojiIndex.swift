@@ -962,11 +962,21 @@ final class EmojiIndex {
         return out
     }
 
-    /// Adds the word a misspelling was meant to be, and the images a saying means by it.
+    /// Adds the word a misspelling was meant to be and whatever else that word means, as much
+    /// less surely as the fix is unsure: "rythm" is rhythm, and so a beat. The images a
+    /// saying means by the word are only for a close fix: "wissle" is a whistle before it is
+    /// "wise" with two slips, and the light bulb that goes with wise.
     private func mend(_ v: String, _ quality: Int, _ alts: inout [Int: Int]) {
-        family(v, quality, &alts)
-        if quality >= K.soundNear, let entry = relatedTo(v), entry.count > K.images { // a close fix
+        let known = family(v, quality, &alts)
+        let close = quality >= K.soundNear
+        if close, let entry = relatedTo(v), entry.count > K.images {
             addImages(entry[K.images], quality, &alts)
+        }
+        if !known { return } // only a list has it ("yoghurt"): it would be looked at as a misspelling in turn
+        for (id, q) in alternatives(v, last: false).alts {
+            if !close && vocab[id].first == K.imageMark { continue }
+            let q2 = q * quality / 100
+            if q2 > 0 && q2 > alts[id, default: 0] { alts[id] = q2 }
         }
     }
 

@@ -595,6 +595,28 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue(uses(try XCTUnwrap(index.search("cat act").first), "1f3ac"))
     }
 
+    func testAMisspeltWordMeansWhatTheWordMeans() {
+        // A misspelling was mended to the word of the index it was meant to be, and to no
+        // more: not to what that word leads to. "rhythm" is a beat, and "rythm" was nothing.
+        XCTAssertEqual(place("cat saftey", "1f512"), 0) // the lock, as for "safety"
+        XCTAssertEqual(place("cat rythm", "1f493"), 0) // the beating heart
+        XCTAssertEqual(place("cat with a rythm", "1f493"), 0)
+        for (wrong, right, same) in [
+            ("cat rythm", "cat rhythm", 3),
+            ("cat brittish", "cat british", 4),
+            ("cat champange", "cat champagne", 5),
+            ("cat calulate", "cat calculate", 10),
+        ] {
+            XCTAssertEqual(Array(index.search(wrong).prefix(same)), Array(index.search(right).prefix(same)), wrong)
+        }
+        XCTAssertEqual(
+            Set(index.search("cat lisence").prefix(3).map { $0.id }),
+            Set(index.search("cat license").prefix(3).map { $0.id })
+        )
+        // The word as it should be is still surer than the word with a slip in it.
+        XCTAssertNotEqual(Array(index.search("cat rythm").prefix(10)), Array(index.search("cat rhythm").prefix(10)))
+    }
+
     func testWordsGivenUpForOthersShowTheImageTheNextTime() throws {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
