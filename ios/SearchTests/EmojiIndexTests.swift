@@ -658,6 +658,23 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat with a big frown", "2639-fe0f"), 0)
     }
 
+    func testWhereItWasOrHowItWasThereIsNotNeeded() {
+        // No description says "background", "corner" or "far away" of these, and the frame and
+        // the joker, which have such a word, came before them.
+        XCTAssertEqual(place("cat with a balloon in the background", "1f388"), 0)
+        XCTAssertEqual(place("cat with a ghost in the corner", "1f47b"), 0)
+        XCTAssertEqual(place("cat with a rocket far away", "1f680"), 0)
+        XCTAssertEqual(place("cat with hearts all over", "1f970"), 0)
+        // What the cat has, said as what it shows.
+        XCTAssertEqual(place("cat showing a trophy", "1f3c6"), 0)
+        XCTAssertEqual(place("cat sporting a crown", "1f451"), 0)
+        // How it is there.
+        XCTAssertEqual(place("cat with balloons floating around", "1f388"), 0)
+        // Alone, such a word still finds what has it: the eyes looking left, the joker's corner.
+        XCTAssertEqual(place("cat left", "1f440"), 0)
+        XCTAssertEqual(place("cat in the corner", "1f0cf"), 0)
+    }
+
     func testWordsGivenUpForOthersShowTheImageTheNextTime() throws {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
@@ -1143,7 +1160,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 90)
+        XCTAssertGreaterThanOrEqual(expected.count, 91)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

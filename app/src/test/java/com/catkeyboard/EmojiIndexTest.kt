@@ -621,6 +621,23 @@ class EmojiIndexTest {
         assertEquals(0, place("cat with a big frown", "2639-fe0f"))
     }
 
+    @Test fun whereItWasOrHowItWasThereIsNotNeeded() {
+        // No description says "background", "corner" or "far away" of these, and the frame and
+        // the joker, which have such a word, came before them.
+        assertEquals(0, place("cat with a balloon in the background", "1f388"))
+        assertEquals(0, place("cat with a ghost in the corner", "1f47b"))
+        assertEquals(0, place("cat with a rocket far away", "1f680"))
+        assertEquals(0, place("cat with hearts all over", "1f970"))
+        // What the cat has, said as what it shows.
+        assertEquals(0, place("cat showing a trophy", "1f3c6"))
+        assertEquals(0, place("cat sporting a crown", "1f451"))
+        // How it is there.
+        assertEquals(0, place("cat with balloons floating around", "1f388"))
+        // Alone, such a word still finds what has it: the eyes looking left, the joker's corner.
+        assertEquals(0, place("cat left", "1f440"))
+        assertEquals(0, place("cat in the corner", "1f0cf"))
+    }
+
     @Test fun wordsGivenUpForOthersShowTheImageTheNextTime() {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
@@ -1094,7 +1111,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 90)
+        assertTrue(expected.size >= 91)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

@@ -92,6 +92,10 @@ description of what it looks like, so these all work:
   `cat with two balloons`, `cat with a cute ghost` are the ghost and the balloon, whether
   or not their descriptions say huge, two or cute. Where a description does say it, that
   image still comes first: `cat with a big frown`
+- where on the image it was, that the cat shows it, or how it was there:
+  `cat with a balloon in the background`, `cat with a ghost in the corner`,
+  `cat with hearts all over`, `cat with a rocket far away`, `cat showing a trophy`,
+  `cat sporting a crown`, `cat with balloons floating around`
 - saying no: `cat not ok` (not the OK sign), `cat not talking`, `cat cant wait`,
   `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiles`,
   `cat doesnt care`, `cat did not know`, `cat couldnt sleep`
@@ -1085,5 +1089,34 @@ face that has no eyebrows), which only "big" had kept third, and it is left fail
 ones measured: 153 on the first screen and 82 first before, 163 and 138 since. What is
 still not first is mostly a rare word again, which keeps its weight: "cat with a tiny
 crown" shows three images that are tiny before the crown.
+
+**Where it was, and how it was there.** The same 68 lines in more wordings showed a second
+kind that loses the image: where on the image the thing was, that the cat "shows" it, and
+how the thing is there. Of 68, "cat with X on both sides" kept 26, "far away" 27, "sticking
+out" 28, "all over" 29, "cat showing X" 32, "in the middle" 34, "at the bottom" 35, "all
+around" 36, "hanging off" 37, "flying around" 39, "floating around" 40, "in the centre" 44,
+"everywhere" 46, "in the background" 47, "on the right" 50, "cat sporting a X" 53,
+"displaying" 56, "featuring" 59, "on the left" 62, "in the corner" 63. The words are in a
+few descriptions each ("background" in the framed picture's, "corner" in the joker's), and
+those images came first whatever else was said.
+
+Each group of words was given the standing of words the search already treats that way,
+and tried alone on the check lines that have one of them:
+
+| words | now | check lines with one | lost | first before | after |
+|---|---|---|---|---|---|
+| everywhere, background, middle, corner, side(s), bottom, left, right, centre | count for little, as "on" and "behind" do | 84 | 0 | 78 | 78 |
+| all, both, close, far, away | the same | 52 | 0 | 44 | 45 |
+| showing, sporting, featuring, displaying | say nothing, as "with" and "has" do | 27 | 0 | 18 | 20 |
+| floating, flying, hanging, sticking | need not be in the image, as a size need not | 59 | 0 | 48 | 49 |
+
+With all four, the twenty wordings above keep 61 ("sticking out") to 68 of the 68. A line
+that such a word had helped can move down the first screen: the candy described with a twist
+"on each side" went from first to seventh, the fortune cookie "showing" its paper slip from
+first to sixth. Alone, the words still find what has them (`cat left` is the eyes looking
+left). Not mended: "cat with X up close" keeps 32 of 68, because UP is an emoji's name. The
+section `whereabouts` is 141 such searches on other lines than the 68, every 19th passing
+two-word line in 23 wordings in turn, sense or no sense ("cat with railroad all around"):
+91 on the first screen and 39 first before, 140 and 116 since.
 
 The images are Google's artwork; this project has no license to redistribute them.

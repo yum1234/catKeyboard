@@ -7149,9 +7149,10 @@ cat when a bee lands on you => bee, fearful, scream, cold_sweat, anguished
 cat when you walk through a spider web => scream, spider, fearful, nauseated_face, anguished, confounded
 cat when it thunders => fearful, lightning, scream, anguished, cold_sweat, rain_cloud
 
-## when4 = 38
+## when4 = 39
 # (38 since "whole" is a word an image need not have, see adjthing: "cat when you eat the whole
-# pizza". No saying was written for it.)
+# pizza". No saying was written for it. 39 since "showing" says nothing, see whereabouts: for
+# "cat when your show gets a new season" the images that show something no longer come first.)
 # Written last and left as it scored, to keep one honest measure of a moment nobody listed:
 # 31 of 80 before the sayings, 32 after. To be read as "a search that tells what happened
 # finds a fitting face about four times in ten, unless it is one of the few hundred moments
@@ -10903,3 +10904,153 @@ cat with a lovely recycle => recycle
 cat with an adorable up => up
 cat with a fancy up => up
 cat with a silly up => up
+
+## whereabouts = 140
+# Where on the image the thing was, that the cat shows it, or how it is there: "cat with X
+# all over", "X in the background", "X on the left", "cat showing X", "X floating around".
+# Made by rule: every 19th passing two-word line "cat X" of this file, said in 23 such ways
+# in turn, sense or no sense. Before the words of place were ones that count for little (as
+# "on" and "behind" do), "showing" and the like words that say nothing, and "floating",
+# "flying", "hanging", "sticking" words an image need not have, 91 of the 141 were on the
+# first screen and 39 first; 140 and 116 since. The one that fails is the puma.
+cat with puking all over => face_vomiting
+cat with freezing all around => cold_face
+cat with wtf everywhere => face_with_raised_eyebrow, confused, interrobang, question
+cat with meat in the background => poultry_leg
+cat in the middle of painting => frame_with_picture, art
+cat with cryng in the middle => cry, sob, joy
+cat with blep at the bottom => stuck_out_tongue, stuck_out_tongue_closed_eyes, stuck_out_tongue_winking_eye, yum
+cat with covid in the corner => mask
+cat with circus on the side => clown_face
+cat with frosty on each side => snowman_without_snow, cold_face
+cat with slug on both sides => snail
+cat with condo on the left => house
+cat with save on the right => floppy_disk
+cat with vote in the centre => ballot_box_with_ballot
+cat with spewing far away => face_vomiting
+cat showing amen => pray
+cat sporting a spectrum => rainbow
+cat featuring cluck => chicken
+cat displaying macaroni => spaghetti
+cat with shuttle floating around => rocket
+cat with archery flying around => dart
+cat with earbuds sticking out => headphones
+cat with senorita hanging off => high_heel
+cat with tabloid all over => newspaper
+cat with mutation all around => radioactive_sign
+cat with upturned everywhere => upside_down_face
+cat with imploring in the background => pleading_face
+cat in the middle of puddle => melting_face
+cat with cranium in the middle => skull
+cat with knuckles at the bottom => facepunch
+cat with decaying in the corner => wilted_flower
+cat with blindfold on the side => see_no_evil
+cat with groomed on each side => poodle
+cat with pest on both sides => cockroach
+cat with prophecy on the left => fortune_cookie, crystal_ball
+cat with holiday on the right => luggage
+cat with wax in the centre => lower_left_crayon
+cat with attraction far away => magnet
+cat showing guffaw => joy, rolling_on_the_floor_laughing, laughing
+cat sporting a clenched => grimacing
+cat featuring jilted => broken_heart
+cat displaying hanami => cherry_blossom
+cat with loyal floating around => dog
+cat with nesting flying around => bird
+cat with sourdough sticking out => bread
+cat with downhill hanging off => ski
+cat with sprint all over => athletic_shoe
+cat with rofl all around => rolling_on_the_floor_laughing
+cat with tipsy everywhere => woozy_face
+cat with shifty in the background => eyes
+cat in the middle of woof => dog
+cat with scorpio in the middle => scorpion
+cat with merch at the bottom => shirt
+cat with sinosaur in the corner => dragon
+cat with congratulations on the side => confetti_ball, partying_face
+cat with sosidge on each side => hotdog
+cat with holloween on both sides => ghost, jack_o_lantern
+cat with fotograf on the left => camera, frame_with_picture
+cat with bruh on the right => expressionless, unamused, face_with_raised_eyebrow
+cat with tgif in the centre => partying_face, mirror_ball
+cat with ugh far away => confounded, face_with_rolling_eyes, unamused
+cat showing idc => shrug, unamused, face_with_rolling_eyes
+cat sporting a stfu => zipper_mouth_face, shushing_face
+cat featuring muah => kiss, kissing_heart, kissing
+cat displaying legend => trophy, crown, first_place_medal
+cat with dang floating around => confounded, persevere, face_with_symbols_on_mouth
+cat with naughty flying around => smiling_imp, smirk, imp
+cat with goldmedal sticking out => first_place_medal
+cat with hic hanging off => woozy_face
+cat with hurray all over => partying_face, raised_hands, confetti_ball
+cat with railroad all around => steam_locomotive
+cat with peckish everywhere => yum, drooling_face
+cat with exam in the background => pencil2, books, 100
+cat in the middle of singing => microphone, notes
+cat with spying in the middle => face_with_monocle, mag_right, eyes, disguised_face, face_with_peeking_eye
+cat with flexing at the bottom => muscle
+cat with zoo in the corner => lion_face, tiger, monkey_face, panda_face, koala, penguin, flamingo, llama
+cat with italy on the side => pizza, spaghetti
+cat with religion on each side => pray, innocent, dove_of_peace, yin_yang
+cat with wet on both sides => rain_cloud, ocean, bubbles, sweat
+cat with wild on the left => tiger, lion_face, wolf, zany_face
+cat with heartless on the right => cold_face
+cat with hurrican in the centre => cyclone, tornado
+cat with delish far away => yum, drooling_face
+cat showing birdie => bird
+cat sporting a derpy => zany_face, woozy_face
+cat featuring sniffly => cry, sob, sneezing_face
+cat displaying dorky => nerd_face
+cat with flirty floating around => wink, kissing_heart, smirk
+cat with copycat flying around => cat
+cat with nye sticking out => fireworks, mirror_ball, confetti_ball, partying_face
+cat with habibi hanging off => heart_eyes, smiling_face_with_3_hearts, kissing_heart, cupid, love_letter, two_hearts, sparkling_heart, revolving_hearts, gift_heart, heartpulse, heartbeat, hearts
+cat with gesundheit all over => sneezing_face
+cat with chien all around => dog
+cat with chic everywhere => sunglasses, high_heel
+cat with formaggio in the background => cheese_wedge
+cat in the middle of calor => hot_face, fire, sun_with_face, sweat
+cat with regalo in the middle => gift, gift_heart
+cat with merde at the bottom => hankey
+cat with seethe in the corner => rage, triumph, angry
+cat with motionless on the side => rock, sleeping, ice_cube, cold_face, mountain, skull
+cat with senseless on each side => dizzy_face, woozy_face, clown_face, confused, shrug
+cat with spiteful on both sides => imp, smiling_imp, rage, angry, face_with_symbols_on_mouth
+cat with wonderful on the left => star_struck, heart_eyes, grinning, smiley, +1, 100, raised_hands, partying_face, sparkling_heart, star2
+cat with lawful on the right => scales
+cat with unfaithful in the centre => lying_face, broken_heart, smirk, snake, disguised_face, smiling_imp
+cat with greatful far away => pray, hugging_face, bouquet, people_hugging
+cat showing oho => smirk, face_with_raised_eyebrow, open_mouth, face_with_monocle
+cat sporting a biblethump => sob, cry, face_holding_back_tears, pleading_face
+cat featuring easel => art
+cat displaying kiwi => cherries, mango, lemon, tangerine, banana, pineapple, strawberry, watermelon, avocado
+cat with cabbage floating around => carrot, pea_pod, hot_pepper, tomato, avocado, mushroom, jack_o_lantern
+cat with puma flying around => lion_face, tiger, cat
+cat with falcon sticking out => bird, chicken, goose, dove_of_peace, owl, flamingo, penguin
+cat with eel hanging off => whale, shark, fish, crab, octopus, fishing_pole_and_fish
+cat with alligator all over => turtle, snake, frog, dragon
+cat with poppy all around => rose, tulip, hibiscus, cherry_blossom, blossom, bouquet, white_flower, wilted_flower
+cat with hedge everywhere => evergreen_tree, seedling, cactus, wood, hedgehog
+cat with slippers in the background => athletic_shoe, high_heel, ballet_shoes, ice_skate
+cat in the middle of subway => truck, tractor, taxi, steam_locomotive, airplane, rocket, flying_saucer, ocean
+cat with soda in the middle => coffee, beverage_box, amphora, ice_cube, ocean
+cat with fries at the bottom => pizza, hotdog, spaghetti, bread, fried_egg, poultry_leg, fish_cake, knife_fork_plate, cheese_wedge
+cat with phone in the corner => iphone, computer, pager, fax, battery, low_battery, printer, floppy_disk, headphones, mobile_phone_off
+cat with wardrobe on the side => house, shirt
+cat with karate on each side => martial_arts_uniform, boxing_glove
+cat with bruise on both sides => face_with_head_bandage
+cat with backpack on the left => luggage
+cat with ladle on the right => knife_fork_plate, fried_egg
+cat with dodgems in the centre => roller_coaster, carousel_horse, taxi, truck
+cat with overslept far away => sleeping, alarm_clock, sleepy
+cat showing angriest => rage, angry, triumph
+cat sporting a cleanest => bubbles, star2
+cat featuring grueling => weary, tired_face, sweat
+cat displaying intelligence => nerd_face, bulb
+cat with educate floating around => mortar_board, books
+cat with consolation flying around => people_hugging, hugging_face
+cat with medicinal sticking out => stethoscope
+cat with rudoloh hanging off => deer
+cat with ladybuf all over => ladybug
+cat with avvocado all around => avocado
+cat with jckpt everywhere => slot_machine

@@ -2167,7 +2167,9 @@ final class EmojiIndex {
             + "can could would should will get gets got going being been were have had about im "
             // said while describing, and about no image: "kinda looked like", "it wore"
             + "kinda sorta quite basically literally actually probably looked seems seemed wore "
-            + "sticker where"
+            + "sticker where "
+            // what the cat has, said as what it shows: "cat showing its teeth", "cat sporting a hat"
+            + "showing sporting featuring displaying"
     ).split(separator: " ").map(String.init))
 
     /// Words that begin what the image is not: "hat not cowboy", "smiling without teeth".
@@ -2241,7 +2243,9 @@ final class EmojiIndex {
     private static let vague = Set((
         "big large huge giant gigantic enormous massive humongous colossal oversized small little tiny mini lil teeny itty "
             + "whole real single dark round long shiny bright fat strange odd weird funny crazy cool pretty scary good great nice cute "
-            + "lovely adorable fancy silly special new old toy two three four five six couple half"
+            + "lovely adorable fancy silly special new old toy two three four five six couple half "
+            // how the thing is there: "hearts floating around", "tongue sticking out"
+            + "floating flying hanging sticking"
     ).split(separator: " ").map(String.init))
 
     /// Words that may sit between the names of two emojis.
@@ -2308,7 +2312,10 @@ final class EmojiIndex {
         "inside into onto under underneath over above behind around beside next near front "
             + "top through out off across along among between below beneath within toward towards "
             + "upon against beyond shaped shape themed theme style styled version "
-            + "saying says said taking doing getting feeling feels making seeing coming"
+            + "saying says said taking doing getting feeling feels making seeing coming "
+            // where on the image, or how much of it: "hearts all over", "a star in the corner"
+            + "everywhere background middle corner side sides bottom left right centre center "
+            + "all both close far away"
     ).split(separator: " ").map(String.init))
 
     private static let vowels = Set("aeiou".utf8)
