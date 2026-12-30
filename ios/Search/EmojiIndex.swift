@@ -64,6 +64,7 @@ final class EmojiIndex {
         static let coverAt = 3 // the place it is moved up to
         static let coverMost = 2 // how many are moved up at most
         static let imageMark: UInt8 = 48 // "0" begins the word that stands for one image in a saying
+        static let cacheMost = 400 // typed words kept with what they may stand for, about 10 KB each
         static let images = 5 // the part of a dictionary line with the images a saying names
         static let sameSound = 6 // the part with the words that are said just like the word (homophones.txt)
         static let heard = 55 // such a word, "flu" for "flew", when nothing else is known of the word typed
@@ -423,11 +424,17 @@ final class EmojiIndex {
         return nil
     }
 
+    /// Lets go of what was worked out for the words typed so far; it is worked out again
+    /// when they are typed again. Call it where the searches run.
+    func forget() {
+        cache.removeAll()
+    }
+
     /// "cat + fire" needs one emoji matching each side. Anything else is read as a description
     /// of the picture ("cat with a smile"): images that fit every word come first, closest fit
     /// first, followed by images that fit only some of the words.
     func search(_ query: String, limit: Int = 400) -> [Combo] {
-        if cache.count > 2000 { cache.removeAll() }
+        if cache.count > K.cacheMost { cache.removeAll() }
         // By code point, as the Kotlin does: a "+" stays a "+" whatever mark follows it.
         let sides = query.unicodeScalars.split(separator: "+")
             .map { little(rejoined(spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).map { settle($0) })) }

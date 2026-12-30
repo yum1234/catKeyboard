@@ -24,6 +24,11 @@ final class ImageStore {
         thumbs.object(forKey: combo.fileName as NSString)
     }
 
+    /// Lets go of the small versions in memory; the files stay.
+    func forget() {
+        thumbs.removeAllObjects()
+    }
+
     /// Calls back on the main queue with the PNG file, or nil if it couldn't be downloaded.
     /// Call it on the main queue.
     func png(_ combo: Combo, completion: @escaping (URL?) -> Void) {

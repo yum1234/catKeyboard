@@ -198,6 +198,13 @@ sideloading tool such as AltStore or Sideloadly can sign and install with your A
 
 The search code exists twice, in `EmojiIndex.kt` and `EmojiIndex.swift`, with the same tests.
 
+The iOS keyboard is compiled and its search tested on GitHub's Macs; it has not been run on
+an iPhone. One thing to know before trying it: iOS closes a keyboard that takes too much
+memory, and does not say how much that is (reports range from about 50 to 80 MB). On the
+Mac that runs the tests the search index takes 33 MB, and what it keeps of the words typed
+is held to about 4 MB more (`AAMemoryTests` prints both figures in the workflow's log); the
+small images in the grid are held to 12 MB. A memory warning lets go of both.
+
 ## Improving search
 
 Everything the search knows is in text files in `tools/`:

@@ -226,7 +226,7 @@ class EmojiIndex private constructor(
      * first, followed by images that fit only some of the words.
      */
     fun search(query: String, limit: Int = 400): List<Combo> {
-        if (cache.size > 2000) cache.clear()
+        if (cache.size > CACHE_MOST) cache.clear()
         val sides = query.split('+').map { side -> little(rejoined(spelled(words(side)).map { settle(it) })) }
             .filter { it.isNotEmpty() }
         if (sides.isEmpty()) return emptyList()
@@ -1708,6 +1708,7 @@ class EmojiIndex private constructor(
         private const val COVER_AT = 3 // the place it is moved up to
         private const val COVER_MOST = 2 // how many are moved up at most
         private const val IMAGE_MARK = '0' // begins the word that stands for one image in a saying
+        private const val CACHE_MOST = 400 // typed words kept with what they may stand for, about 10 KB each
         private const val IMAGES = 5 // the part of a dictionary line with the images a saying names
         private const val SAME_SOUND = 6 // the part with the words that are said just like the word (homophones.txt)
         private const val HEARD = 55 // such a word, "flu" for "flew", when nothing else is known of the word typed

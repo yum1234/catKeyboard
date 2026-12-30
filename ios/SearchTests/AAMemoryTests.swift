@@ -39,11 +39,29 @@ final class AAMemoryTests: XCTestCase {
             for k in 1...text.count { _ = index.search(String(text.prefix(k))) }
         }
         let used = Self.footprint()
+        // ... and a long one: more words than are kept, so the most that is kept shows.
+        for text in [
+            "cat wearing a party hat", "cat with heart eyes", "cat crying a river", "purple cat with horns",
+            "cat in a spacesuit", "cat eating spaghetti", "cat holding a balloon", "frozen blue cat",
+            "cat with a monocle", "cat reading a newspaper", "cat under an umbrella", "cat on a skateboard",
+            "cat blowing a kiss", "cat with a bandage", "robot cat", "cat with a mustache",
+            "cat in a teacup", "cat made of cheese", "cat with rainbow", "cat in the moon",
+            "cat when the wifi goes down", "cat thing that sticks to the fridge", "cat good luck",
+            "cat brb", "cat on my way", "cat this is fine", "cat stuck in a box", "cat not awake",
+            "cat ballon", "cat mbrella", "upside down cat", "cat with a crown and a cape",
+            "cat laughing so hard it cries", "cat waving goodbye", "cat with a thermometer",
+            "cat zipping its mouth", "cat with dollar signs", "cat sneezing", "cat in a wizard hat",
+            "cat exploding head",
+        ] {
+            for k in 1...text.count { _ = index.search(String(text.prefix(k))) }
+        }
+        let long = Self.footprint()
         func mb(_ bytes: Int) -> String { String(format: "%.1f", Double(bytes) / 1_048_576) }
         print("MEMORY before \(mb(before.now)) MB; the index \(mb(loaded.now - before.now)) MB, " +
               "at most \(mb(loaded.peak - before.now)) MB while it was read; " +
               "after the first search \(mb(first.now - before.now)) MB; " +
-              "after 20 searches typed out \(mb(used.now - before.now)) MB, at most \(mb(used.peak - before.now)) MB")
+              "after 20 searches typed out \(mb(used.now - before.now)) MB; " +
+              "after 60, \(mb(long.now - before.now)) MB, at most \(mb(long.peak - before.now)) MB")
         XCTAssertGreaterThan(loaded.now, 0)
     }
     #endif

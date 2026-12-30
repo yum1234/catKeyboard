@@ -54,6 +54,13 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         DispatchQueue.global(qos: .utility).async { KeyboardViewController.store.trim() }
     }
 
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        // A keyboard that takes too much is closed without a word: give back what can be made again.
+        KeyboardViewController.store.forget()
+        KeyboardViewController.searchQueue.async { KeyboardViewController.index?.forget() }
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         showLetters(true)
