@@ -73,6 +73,8 @@ description of what it looks like, so these all work:
   the cat made with the rose, which came after every sitting cat
 - a search that is still being typed: at `happy cat w`, `happy cat wi` and `happy cat
   wit` the screen stays what `happy cat` found, until `with a b...` has something to add
+- one thing remembered wrongly: `happy cat with brown hair around its face` is the lion
+  cat, third; it was twelfth, after images that fit each word a little
 - what the keys cannot type (they are a to z, space and "+"): `cat s o s`, `cat u f o`,
   `cat z z z`, `cat number three`, `cat x mas`, `cat six pack`, `cat question mark`
 - a word that ends in "-less" or "-ful": `cat speechless`, `cat clueless`, `cat heartless`,
@@ -849,5 +851,39 @@ word was begun. Also tried: the beginnings as small talk in the sayings file, wi
 new rule. Two-word sayings then stopped being finished at that keystroke (46 of 152, "i
 wi" before "i wish"), so the rule is for the last word only and gives way to a saying.
 And "hold", "look" and "wear" as beginnings too, which lost "nothing to wear".
+
+**Every word, as surely as the worst of them.** An image that fits every word of a
+search gets a bonus over one that does not, and it was all or nothing: any fit counted,
+so a loose association with each word was as good as having them all. That came out
+while typing was looked at: with a letter added that nothing fits, some images came
+sooner, because no image had "every word" any more. With one thing remembered wrongly
+("brown hair around its face" for the mane) the right image fits all but that word well
+and came after images that fit each word a little. The bonus now goes by the worst fit
+among the words: in full from 40 in 100 (a synonym, a word of the same kind, a sure
+misspelling) and in proportion below that. Of the check file's searches the image is
+first for 7,608 where it was for 7,586, in the first three for 8,417 (8,404) and on the
+first screen for 8,720 (8,713); nine checks are gained and three lost ("cat one star",
+"cat chilly outside" and one of doubt, each to fourth place among images that fit as
+loosely). The descriptions with one thing wrong (`sight2`) are 48 of 49
+where they were 46, and the held-out moments (`when4`) 37 of 80. Wordings of a look and
+a thing ("happy cat with a rose", 5,360 searches) have the cat made with the thing first
+for 3,171 where they had it for 2,896, and on the first screen for 5,137 (5,130); the
+2,680 wordings of a cat and a thing have it first for 1,750 (1,673), sooner for 197 and
+later for 9. Half-typed names are on the first screen for 1,371 of 1,470 (1,356), real
+misspellings find the image for 1,213 of 1,803 (1,209), half-typed sayings are found as
+often. Over the check file the first ten are the same for 6,375 of 8,385 searches; the
+image comes sooner for 73 and later for 17, seven onto the first screen and none off
+it. While typing (every sixteenth of 80,467 beginnings) sooner for 189, later for 55,
+13 onto the first screen and 7 off it, four of those in searches with no "cat" in them
+yet ("cobal", "magni", "swirl mad"). For a number that owes nothing to any of this, 48
+more images (the cross, sad, scared, tired and ill faces) were described from the
+pictures, once as seen and once with one thing wrong, and run once with the bonus both
+ways: 48 of 48 and 44 first either way; with one thing wrong 46 of 48 either way, 27
+first before and 28 now (`sight4`, `sight5`). So faces, which differ in one detail,
+gain little; the gain is where a thing is named. Also tried: full from 50 or 60 (ten
+gained, five lost, and from 50 the sloth and the bat are no longer the first two for
+"animal that hangs upside down"); never less than a third or half of the bonus (five
+or six gained, four lost); and the same for the bonus an image gets when its own description has every
+word (four gained, eight lost). None of those is in.
 
 The images are Google's artwork; this project has no license to redistribute them.

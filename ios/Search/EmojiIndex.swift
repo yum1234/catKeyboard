@@ -116,6 +116,7 @@ final class EmojiIndex {
         static let group = 40
 
         static let all = 300
+        static let allSure = 40 // a word fits at least this well for the image to have it surely
         static let both = 50
         static let caption = 100
         static let adjacent = 40
@@ -1742,7 +1743,9 @@ final class EmojiIndex {
     }
 
     /// Each term counts in proportion to its weight, up to 1000 in all. On top: `all` when
-    /// every term fits, `caption` when the image's own description has them all, `adjacent`
+    /// every term fits, and less of it the less surely the worst of them does (a loose
+    /// association with each word is not the image that has them all); `caption` when the
+    /// image's own description has them all, `adjacent`
     /// when two neighbouring query words are neighbours in the description ("blue hat").
     /// Gives back what the word "cat" alone gives each described image, for `catsFirst`, or
     /// nil if the words do not say "cat".
@@ -1796,6 +1799,7 @@ final class EmojiIndex {
             let r = right[i]
             var sum = 0
             var matched = 0
+            var least = K.allSure // the worst fit of any counted word
             var usesLeft = false
             var usesRight = false
             for t in terms.indices {
@@ -1803,14 +1807,17 @@ final class EmojiIndex {
                 let b = scores[t].emoji[r]
                 if a == 0 && b == 0 { continue }
                 sum += max(a, b) * weights[t]
-                if counted[t] { matched += 1 }
+                if counted[t] {
+                    matched += 1
+                    least = min(least, max(a, b))
+                }
                 if a >= b { usesLeft = true }
                 if b >= a { usesRight = true }
             }
             var score = sum * 10 / total
             if matched == need {
                 // Prefer pictures where both halves are part of the description.
-                score += K.all + (usesLeft && usesRight && l != r ? K.both : 0)
+                score += K.all * least / K.allSure + (usesLeft && usesRight && l != r ? K.both : 0)
             }
             best[i] = max(score, whole[l], whole[r])
         }
@@ -1839,6 +1846,7 @@ final class EmojiIndex {
             var sum = 0
             var cat = 0
             var matched = 0
+            var least = K.allSure
             var inCaption = 0
             for t in terms.indices {
                 let c = scores[t].caption[k]
@@ -1848,10 +1856,11 @@ final class EmojiIndex {
                 if EmojiIndex.cats.contains(terms[t].word) { cat += s * weights[t] }
                 if !counted[t] { continue }
                 matched += 1
+                least = min(least, s)
                 if c > 0 { inCaption += 1 }
             }
             var score = sum * 10 / total + adjacent[k] * K.adjacent
-            if matched == need { score += K.all + (inCaption == need ? K.caption : 0) }
+            if matched == need { score += K.all * least / K.allSure + (inCaption == need ? K.caption : 0) }
             best[i] = max(best[i], score)
             alone[k] = cat * 10 / total
         }

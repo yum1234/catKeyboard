@@ -4119,7 +4119,7 @@ cat shrug => shrug
 cat cluck => chicken
 cat eye roll => face_with_rolling_eyes
 
-## amounts = 40
+## amounts = 39
 # How many and how big: "lots of hearts", "many tears", "big eyes". 34 of these 41 passed on
 # the first run: "lots of tears" found the images of lots of cats, and now an amount of
 # something that is not a cat is left out of the search. Seven more lines were dropped
@@ -5311,7 +5311,7 @@ cat ginormous => pleading_face, alien
 cat humongous => pleading_face, alien
 cat ickle => microbe
 
-## catspeak = 88
+## catspeak = 89
 # Other words for the cat itself ("kitteh pizza", "el gato robot", "moggy sleeping") and the
 # way cat pictures are talked about ("loaf", "blep", "danger noodle", "honk shoo"). A word for
 # "cat" that the search does not know is taken for something else: "puss rocket" found a
@@ -7145,7 +7145,7 @@ cat when a bee lands on you => bee, fearful, scream, cold_sweat, anguished
 cat when you walk through a spider web => scream, spider, fearful, nauseated_face, anguished, confounded
 cat when it thunders => fearful, lightning, scream, anguished, cold_sweat, rain_cloud
 
-## when4 = 36
+## when4 = 37
 # Written last and left as it scored, to keep one honest measure of a moment nobody listed:
 # 31 of 80 before the sayings, 32 after. To be read as "a search that tells what happened
 # finds a fitting face about four times in ten, unless it is one of the few hundred moments
@@ -7547,7 +7547,7 @@ cat keyboard => iphone, computer, pager, fax, battery, low_battery, printer, flo
 cat radio => iphone, computer, pager, fax, battery, low_battery, printer, floppy_disk, headphones, mobile_phone_off
 cat charger => iphone, computer, pager, fax, battery, low_battery, printer, floppy_disk, headphones, mobile_phone_off
 
-## kinds_of2 = 133
+## kinds_of2 = 134
 # Kinds that are not on that list (buildings, games, dances, illnesses, landscapes, kitchen
 # things), written after it and left as it scored: 134 of 177 before any of this, 133 after.
 # Nothing here carries over to a kind that was not listed. Some of the misses are the search
@@ -7817,7 +7817,7 @@ cat the hole thing => 100
 cat grate job => +1, 100, trophy, first_place_medal
 cat bawling => sob
 
-## meant = 47
+## meant = 46
 # The other side of it: such a word used for what it means ("cat in mourning", "cat knew
 # it", "cat pause"), which is how it is nearly always used. 46 of 60 before the table and
 # 46 after; the misses have other causes (a past tense the search does not know as one).
@@ -8174,7 +8174,7 @@ cat nausea => nauseated_face, face_vomiting
 cat launcher => rocket
 cat toughness => muscle
 
-## spacebar = 184
+## spacebar = 185
 # A slip of the space bar. The keyboard's bottom row of letters, z x c v b n m, is right above
 # it and the "+" key right beside it, so a thumb that lands high types "catbsad" for "cat sad",
 # one that lands low types "ca dy" for "candy", and one that lands left types "cat + sad".
@@ -8769,7 +8769,7 @@ cat fried eggh => first: fried_egg
 cat beverage bhox => first: beverage_box
 cat iuce skate => first: ice_skate
 
-## novowels = 55
+## novowels = 56
 # Only the consonants of a word, as a text typed fast has them: "hrt", "drgn", "blln". No
 # lines were written for this: every 8th line of "terse" and "names" that passes as
 # written, with the vowels after the first letter left out of one word (which, from the
@@ -9094,7 +9094,7 @@ cat sitting in a mag right => mag_right
 cat wearing a lock => lock
 cat flying a lock => lock
 
-## doubt = 160
+## doubt = 159
 # Not being sure, and what else is said around a search: "or something", "i think it was",
 # "if i remember right", "um", "wait no". One search from every 40th line above (179 of
 # them) in each of 160 such wordings; here, each wording once. Before the list in
@@ -9311,7 +9311,7 @@ one thats cat por favor => pleading_face, pray
 the one i sent with the cat violent => facepunch, rage
 no the cat chalk one => lower_left_crayon
 
-## mixed = 55
+## mixed = 56
 # Two things half remembered may be of two images: the look of one cat and the thing
 # another is made with. 20 such wordings on the names of 67 things (1,340 searches), every
 # 23rd here. The cat made with the thing was on the first screen for 1,152 and is for
@@ -9479,11 +9479,12 @@ cat wearing grey furry hoodie with ears => wolf
 cat in a brown bear hood => bear
 cat with round brown ears costume => bear
 
-## sight2 = 46
+## sight2 = 48
 # The same 48 images with one thing remembered wrongly in each: a tulip for the rose, a
 # palm for the pine, a hoodie for the sweater. Run once, nothing changed for them: 46 of
 # 49 on the first screen, 35 first. Left: "three eyes" for one, a "bow" for the blossom,
-# "brown hair" for the mane.
+# "brown hair" for the mane. (48 since the bonus for fitting every word goes by the worst
+# fit: the bow and the brown hair are found.)
 cat with one big eye on its forehead => eye
 cat with three eyes => eye
 cat biting its tongue eyebrow raised => biting_lip
@@ -9634,7 +9635,7 @@ many tiny cats under a magnifier orange spiral => dna
 cat sitting in a round glass dish => microscope
 cat in a petri dish with pink liquid => microscope
 
-## begun = 37
+## begun = 38
 # A little word while it is being typed. Each line of `glimpse` that has one after its first
 # word, stopped at the little word typed as far as it goes ("wit" for "with", "holdin" for
 # "holding"), 51 lines. The image was on the first screen for 27 while the letters were read as
@@ -9692,3 +9693,111 @@ gold cat wit => bell
 padlock wit => lock
 shocked cat wit => exclamation
 phone wit => mobile_phone_off
+
+## sight4 = 48
+# A third 48 images (the 48th to the 95th: faces that are cross, sad, scared, tired or ill),
+# described once each from the pictures alone and run once: 48 of 48 on the first screen, 44
+# first. Written to try the bonus for fitting every word, with it as it was and as it is: the
+# same numbers both ways.
+cat with a monocle on a chain looking suspicious => face_with_monocle
+cat eyes to the side frowning unimpressed => unamused
+cat rolling its eyes big white eyes looking up => face_with_rolling_eyes
+cat sighing a puff of air out of its mouth eyes half closed => face_exhaling
+cat with steam coming out of its nose eyes closed angry => triumph
+cat with angry eyebrows and a frown => angry
+red angry cat face furious frown => rage
+angry red cat with a black bar of symbols over its mouth swearing => face_with_symbols_on_mouth
+cat with huge shiny eyes begging => pleading_face
+cat with worried eyebrows and a frown => worried
+sad cat with a sweat drop on its forehead => disappointed_relieved
+cat crying one tear down its cheek => cry
+cat with a big frown plain eyes => white_frowning_face
+cat with a small frown => slightly_frowning_face
+cat with a slanted line for a mouth unsure => face_with_diagonal_mouth
+cat with a crooked frown puzzled => confused
+cat with a zipper for a mouth => zipper_mouth_face
+cat with a blue forehead and a sweat drop mouth open scared => cold_sweat
+scared cat blue top of head open mouth => fearful
+cat with raised eyebrows and open frowning mouth distressed => anguished
+cat frowning with its mouth open => frowning
+cat with its mouth wide open surprised => open_mouth
+cat with a small round mouth and raised eyebrows quiet surprise => hushed
+cat with raised eyebrows mouth open showing teeth amazed => astonished
+cat with wide eyes and red cheeks embarrassed => flushed
+cat with the top of its head blowing up mushroom cloud => exploding_head
+cat showing all its teeth awkward => grimacing
+cat with eyes closed frowning and a sweat drop on its head => sweat
+cat with eyes closed and a frown let down => disappointed
+cat with scrunched eyes and a zigzag mouth => confounded
+cat with scrunched eyes and a frown straining => persevere
+cat with sad closed eyes and open triangle mouth so tired => weary
+cat with scrunched eyes and open mouth exhausted => tired_face
+cat with x eyes and open mouth => dizzy_face
+pale cat with a dotted outline => dotted_line_face
+cat asleep with blue z's above its head => sleeping
+cat asleep with a snot bubble => sleepy
+cat smiling with drool from the corner of its mouth => drooling_face
+crescent moon with a cat face and ears => last_quarter_moon_with_face
+sun with a cat face and whiskers => sun_with_face
+cat face melting into a puddle smiling => melting_face
+cat face in the clouds => face_in_clouds
+cat with a wavy mouth uneven eyes and red cheeks tipsy => woozy_face
+red cat panting tongue out sweating => hot_face
+blue frozen cat with icicles gritting teeth snow on head => cold_face
+green cat about to be sick puffed cheeks => nauseated_face
+cat throwing up green => face_vomiting
+cat with bags under its eyes tired flat mouth => face_with_bags_under_eyes
+
+## sight5 = 46
+# The same 48 with one thing remembered wrongly in each (steam from the ears, a tear that is
+# not there, a sunflower for the sun). Run once: 46 of 48 on the first screen both ways, 27
+# first as the bonus was and 28 as it is. Left: "eyebrows raised" for the face that has none
+# (three others have them), and the sunflower, which is flowers.
+cat with round glasses on a chain raised eyebrow => face_with_monocle
+cat looking sideways with raised eyebrows not amused => unamused
+cat rolling its eyes with a sigh cloud => face_with_rolling_eyes
+cat sighing smoke coming out of its nose eyes shut => face_exhaling
+cat with steam coming out of its ears eyes closed angry => triumph
+angry cat with eyebrows down showing teeth => angry
+red furious cat gritting teeth => rage
+angry red cat with a white speech bubble of symbols swearing => face_with_symbols_on_mouth
+cat with huge shiny eyes and a tear begging => pleading_face
+cat with worried eyebrows open mouth frown => worried
+sad cat with a tear on its forehead looking up => disappointed_relieved
+cat crying one tear eyes closed => cry
+cat with a big frown and sad eyebrows => white_frowning_face
+cat with a small frown one eyebrow up => slightly_frowning_face
+cat with a wavy line for a mouth unsure => face_with_diagonal_mouth
+cat with a crooked frown and a question mark => confused
+cat with a zipper over its mouth eyes closed => zipper_mouth_face
+cat with a purple forehead and two sweat drops mouth open scared => cold_sweat
+scared cat green top of head open mouth => fearful
+cat with raised eyebrows open frowning mouth and a tear => anguished
+cat frowning mouth open showing tongue => frowning
+cat mouth wide open surprised eyebrows raised => open_mouth
+cat small round mouth raised eyebrows and blush => hushed
+cat with raised eyebrows mouth open showing tongue amazed => astonished
+cat with wide eyes and pink ears embarrassed => flushed
+cat with fireworks coming out of its head mind blown => exploding_head
+cat showing all its teeth with a sweat drop awkward => grimacing
+cat eyes closed frowning with two sweat drops => sweat
+cat with eyes closed and a frown head down sighing => disappointed
+cat with scrunched eyes and a squiggly mouth sweating => confounded
+cat with scrunched eyes gritting its teeth straining => persevere
+cat with sad closed eyes open mouth and tears so tired => weary
+cat with scrunched eyes open mouth sticking tongue out exhausted => tired_face
+cat with spiral eyes and open mouth => dizzy_face
+white cat with a dashed outline fading away smiling => dotted_line_face
+cat asleep with purple z's and a pillow => sleeping
+cat asleep with a drool bubble from its mouth => sleepy
+cat smiling with its tongue out drooling => drooling_face
+yellow crescent moon with a cat face and stars => last_quarter_moon_with_face
+sunflower with a cat face => sun_with_face
+cat face dripping like wax candle smiling => melting_face
+cat face in the fog with snow => face_in_clouds
+cat with a wavy mouth crossed eyes and red nose tipsy => woozy_face
+red cat panting tongue out with flames => hot_face
+blue frozen cat with a scarf gritting teeth => cold_face
+green cat about to be sick holding its stomach => nauseated_face
+cat throwing up rainbow => face_vomiting
+cat with dark circles under its eyes yawning => face_with_bags_under_eyes

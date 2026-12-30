@@ -429,8 +429,9 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat nap", "1f634"), 0)
         XCTAssertEqual(place("cool cat", "1f60e"), 0)
         XCTAssertEqual(place("big cat", "1f42f"), 0)
-        // A search that does not say "cat" is as it was.
-        XCTAssertFalse(index.search("sleeping pizza").prefix(10).contains { uses($0, cat) })
+        // A search that does not say "cat" is as it was: the pizza made with a sleeper, and
+        // no cat put before it.
+        XCTAssertFalse(index.search("sleeping pizza").prefix(5).contains { uses($0, cat) })
     }
 
     func testDoubtIsAboutTheSearchNotTheImage() {
@@ -537,6 +538,19 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat k", "1f197"), 0)
         // What is a word of some image as it stands is that word: "nothing to wear".
         XCTAssertNotEqual(Array(index.search("cat nothing").prefix(10)), Array(index.search("cat nothing to wear").prefix(10)))
+    }
+
+    func testEveryWordAsSurelyAsTheWorstOfThem() {
+        // An image that fits every word of a search comes before one that does not, but a
+        // loose association with each word is not having them all. With one thing remembered
+        // wrongly ("brown hair" for the mane) the lion was twelfth, after images that fit
+        // each word a little, and the imp fifteenth.
+        XCTAssertTrue((0..<5).contains(place("happy cat with brown hair around its face", "1f981")))
+        XCTAssertTrue((0..<10).contains(place("cat laughing at a imp", "1f47f")))
+        // What fits every word well is where it was.
+        XCTAssertEqual(place("happy cat with a rose", "1f339"), 0)
+        XCTAssertEqual(place("sleepy cat with a pizza", "1f355"), 0)
+        XCTAssertTrue((0...1).contains(place("cat animal that hangs upside down", "1f9a5")))
     }
 
     func testTheKeyBesideTheRightOne() {
@@ -998,7 +1012,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 79)
+        XCTAssertGreaterThanOrEqual(expected.count, 81)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

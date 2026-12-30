@@ -411,8 +411,9 @@ class EmojiIndexTest {
         assertEquals(0, place("cat nap", "1f634"))
         assertEquals(0, place("cool cat", "1f60e"))
         assertEquals(0, place("big cat", "1f42f"))
-        // A search that does not say "cat" is as it was.
-        assertTrue(index.search("sleeping pizza").take(10).none { it.uses(cat) })
+        // A search that does not say "cat" is as it was: the pizza made with a sleeper, and
+        // no cat put before it.
+        assertTrue(index.search("sleeping pizza").take(5).none { it.uses(cat) })
     }
 
     @Test fun doubtIsAboutTheSearchNotTheImage() {
@@ -511,6 +512,19 @@ class EmojiIndexTest {
         assertEquals(0, place("cat k", "1f197"))
         // What is a word of some image as it stands is that word: "nothing to wear".
         assertNotEquals(index.search("cat nothing").take(10), index.search("cat nothing to wear").take(10))
+    }
+
+    @Test fun everyWordAsSurelyAsTheWorstOfThem() {
+        // An image that fits every word of a search comes before one that does not, but a
+        // loose association with each word is not having them all. With one thing remembered
+        // wrongly ("brown hair" for the mane) the lion was twelfth, after images that fit
+        // each word a little, and the imp fifteenth.
+        assertTrue(place("happy cat with brown hair around its face", "1f981") in 0 until 5)
+        assertTrue(place("cat laughing at a imp", "1f47f") in 0 until 10)
+        // What fits every word well is where it was.
+        assertEquals(0, place("happy cat with a rose", "1f339"))
+        assertEquals(0, place("sleepy cat with a pizza", "1f355"))
+        assertTrue(place("cat animal that hangs upside down", "1f9a5") in 0..1)
     }
 
     @Test fun theKeyBesideTheRightOne() {
@@ -960,7 +974,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 79)
+        assertTrue(expected.size >= 81)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

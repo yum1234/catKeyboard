@@ -1409,7 +1409,9 @@ class EmojiIndex private constructor(
 
     /**
      * Each term counts in proportion to its weight, up to 1000 in all. On top: [ALL] when
-     * every term fits, [CAPTION] when the image's own description has them all, [ADJACENT]
+     * every term fits, and less of it the less surely the worst of them does (a loose
+     * association with each word is not the image that has them all); [CAPTION] when the
+     * image's own description has them all, [ADJACENT]
      * when two neighbouring query words are neighbours in the description ("blue hat").
      * Gives back what the word "cat" alone gives each described image, for [catsFirst], or
      * null if the words do not say "cat".
@@ -1462,6 +1464,7 @@ class EmojiIndex private constructor(
             val r = right[i]
             var sum = 0
             var matched = 0
+            var least = ALL_SURE // the worst fit of any counted word
             var usesLeft = false
             var usesRight = false
             for (t in terms.indices) {
@@ -1470,14 +1473,17 @@ class EmojiIndex private constructor(
                 val b = e[r]
                 if (a == 0 && b == 0) continue
                 sum += maxOf(a, b) * weights[t]
-                if (counted[t]) matched++
+                if (counted[t]) {
+                    matched++
+                    least = minOf(least, maxOf(a, b))
+                }
                 if (a >= b) usesLeft = true
                 if (b >= a) usesRight = true
             }
             var score = sum * 10 / total
             if (matched == need) {
                 // Prefer pictures where both halves are part of the description.
-                score += ALL + if (usesLeft && usesRight && l != r) BOTH else 0
+                score += ALL * least / ALL_SURE + if (usesLeft && usesRight && l != r) BOTH else 0
             }
             best[i] = maxOf(score, whole[l], whole[r])
         }
@@ -1506,6 +1512,7 @@ class EmojiIndex private constructor(
             var sum = 0
             var cat = 0
             var matched = 0
+            var least = ALL_SURE
             var inCaption = 0
             for (t in terms.indices) {
                 val c = scores[t].second[k]
@@ -1515,10 +1522,11 @@ class EmojiIndex private constructor(
                 if (terms[t].word in CATS) cat += s * weights[t]
                 if (!counted[t]) continue
                 matched++
+                least = minOf(least, s)
                 if (c > 0) inCaption++
             }
             var score = sum * 10 / total + adjacent[k] * ADJACENT
-            if (matched == need) score += ALL + if (inCaption == need) CAPTION else 0
+            if (matched == need) score += ALL * least / ALL_SURE + if (inCaption == need) CAPTION else 0
             best[i] = maxOf(best[i], score)
             alone[k] = cat * 10 / total
         }
@@ -1689,6 +1697,7 @@ class EmojiIndex private constructor(
         private const val GROUP = 40
 
         private const val ALL = 300
+        private const val ALL_SURE = 40 // a word fits at least this well for the image to have it surely
         private const val BOTH = 50
         private const val CAPTION = 100
         private const val ADJACENT = 40
