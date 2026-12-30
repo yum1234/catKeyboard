@@ -56,6 +56,11 @@ final class EmojiIndex {
         static let phrase = [60, 45, 30, 22, 0, 100] // ... for a phrase, which has fewer meanings
         static let literal = 60 // scales the plain meaning of words typed as a saying
         static let noCat = 50 // in a search that says "cat": scales all but the cats that fit more of it
+        static let screen = 10 // the images seen without scrolling
+        static let covered = 60 // how well one of them must fit a thing said for it to be there
+        static let coverSure = 80 // how well an image further down must fit it to be moved up
+        static let coverAt = 3 // the place it is moved up to
+        static let coverMost = 2 // how many are moved up at most
         static let imageMark: UInt8 = 48 // "0" begins the word that stands for one image in a saying
         static let images = 5 // the part of a dictionary line with the images a saying names
         static let sameSound = 6 // the part with the words that are said just like the word (homophones.txt)
@@ -452,8 +457,64 @@ final class EmojiIndex {
             order.append(((100_000 - Int64(best[i])) << 40) | (rank << 20) | Int64(i))
         }
         order.sort()
-        return order.prefix(limit).map { combo(Int($0 & 0xFFFFF)) }
+        var rows = order.prefix(limit).map { Int($0 & 0xFFFFF) }
+        if typed.count == 1 { cover(&rows) }
+        return rows.map { combo($0) }
     }
+
+    /// Something of everything said. Two things half remembered may be of two images: "cat
+    /// sitting in a rose" is ten sitting cats, and the cat made with the rose comes after
+    /// them all. When no image on the first screen has one of the things said, the first
+    /// image that surely has it is moved up to the third place (the second and third, for
+    /// two such things). Every image before it keeps its place and the rest come one later.
+    private func cover(_ rows: inout [Int]) {
+        if said.count < 2 || rows.count <= K.screen { return }
+        var moved: [Int] = [] // places in rows
+        // Heaviest first; of two as heavy, the one said first.
+        let byWeight = said.indices.sorted { a, b in
+            said[a].weight != said[b].weight ? said[a].weight > said[b].weight : a < b
+        }
+        for k in byWeight {
+            if moved.count == K.coverMost { break }
+            let s = said[k]
+            if (0..<K.screen).contains(where: { fit(s, rows[$0]) >= K.covered }) { continue }
+            let at = (K.screen..<rows.count).first { (n: Int) -> Bool in
+                let i = rows[n]
+                return !moved.contains(n) && fit(s, i) >= K.coverSure
+                    && (!saidCat || isCat[left[i]] || isCat[right[i]])
+            }
+            if let at = at { moved.append(at) }
+        }
+        if moved.isEmpty { return }
+        let up = moved.map { rows[$0] }
+        let rest = rows.indices.filter { !moved.contains($0) }.map { rows[$0] }
+        let place = K.coverAt - up.count
+        rows = Array(rest.prefix(place)) + up + Array(rest.dropFirst(place))
+    }
+
+    /// How well the image in row `i` fits one thing that was said.
+    private func fit(_ s: Said, _ i: Int) -> Int {
+        let k = captionAt[i]
+        return max(s.emoji[left[i]], s.emoji[right[i]], k < 0 ? 0 : s.caption[k])
+    }
+
+    /// One thing a description said: its weight, and how well each emoji and each caption fits it.
+    private struct Said {
+        let weight: Int
+        let emoji: [Int]
+        let caption: [Int]
+    }
+
+    /// What the last description said, thing by thing, and whether it said "cat": for `cover`.
+    private var said: [Said] = []
+    private var saidCat = false
+
+    /// Where a row's own description is among `captionRows`, or -1.
+    private lazy var captionAt: [Int] = {
+        var at = [Int](repeating: -1, count: self.left.count)
+        for (k, row) in self.captionRows.enumerated() { at[row] = k }
+        return at
+    }()
 
     // MARK: - What a query word may stand for
 
@@ -1377,6 +1438,22 @@ final class EmojiIndex {
         // The little words that no saying has say no more than "with" does: "cat holding a
         // crown", "cat on a cloud" and "cat crown or something" name both halves of an image.
         for w in words where EmojiIndex.filler.contains(w) && !claimed.contains(w) { idle.insert(w) }
+        // "The ghost one", "the one with a hat", "those heart ones": the word stands for the
+        // image and says nothing about it. Before what it counts ("one eye", "one big tooth")
+        // it is the number.
+        for k in out.indices {
+            let o = typed[k]
+            if (o != "one" && o != "ones") || claimed.contains(o) || spoken.contains(o) { continue }
+            let talk = spoken.union(out.indices.filter { out[$0].small }.map { typed[$0] })
+            let at = words.indices.filter { words[$0] == o }
+            let stands = at.allSatisfy { (n: Int) -> Bool in
+                if o == "ones" || n == words.count - 1 { return true }
+                let next = words[n + 1]
+                return EmojiIndex.filler.contains(next) || EmojiIndex.weak.contains(next)
+                    || EmojiIndex.cats.contains(next) || talk.contains(next)
+            }
+            if !at.isEmpty && stands { out[k].small = true }
+        }
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
         let described = out.indices.contains { (k: Int) -> Bool in
@@ -1675,6 +1752,9 @@ final class EmojiIndex {
         let strongCount = loose.filter { !$0 }.count
         let need = strongCount == 0 ? terms.count : strongCount
         let counted = loose.map { !$0 || need == terms.count }
+        said = terms.indices.filter { counted[$0] && weights[$0] > 1 && !EmojiIndex.cats.contains(terms[$0].word) }
+            .map { Said(weight: weights[$0], emoji: scores[$0].emoji, caption: scores[$0].caption) }
+        saidCat = words.contains { EmojiIndex.cats.contains($0) }
         // The whole query names one emoji, e.g. "four leaf clover". A name misspelt is still
         // the name: "eyws" is the eyes emoji, as "eyes" is.
         let phrase = words.joined(separator: " ")

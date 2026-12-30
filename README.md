@@ -66,6 +66,11 @@ description of what it looks like, so these all work:
   `cat with a hat if i remember right`, `um cat with a hat i forget what its called`,
   `wait no cat with a hat` all show what `cat with a hat` shows. Said alone the doubt is
   still an image: `cat i forget` is the thinking cat, `cat not sure` the shrug
+- which image is meant, said as people do: `the cat with a hat one`, `those cat with a
+  hat ones`, `that one cat with a hat`, `no the cat with a hat`, `the cat with a hat i sent`
+  show what `cat with a hat` shows; `cat one eye closed` is still the wink
+- two memories run together: `cat sitting in a rose` shows the sitting cats and, third,
+  the cat made with the rose, which came after every sitting cat
 - what the keys cannot type (they are a to z, space and "+"): `cat s o s`, `cat u f o`,
   `cat z z z`, `cat number three`, `cat x mas`, `cat six pack`, `cat question mark`
 - a word that ends in "-less" or "-ful": `cat speechless`, `cat clueless`, `cat heartless`,
@@ -757,5 +762,60 @@ same for 8,757 of 8,935; outside the new check lines the image comes later for 4
 they") now has the plain cat first, as "cat" has. Four leave the first screen, two of
 them by that one place and two because "er" and "um" are for one keystroke no longer the
 beginning of "erupting" and "umbrella".
+
+**Something of everything said.** What is half remembered may be of two images: the look
+of one cat and the thing another is made with. "Cat sitting in a rose" is ten sitting
+cats, since "sitting" is in the descriptions of 27 images and "rose" in few, and the one
+cat made with a rose came 28th. When no image on the first screen (the first ten) has
+one of the things said, the first image further down that surely has it (in its name,
+or as that word or a form of it in its description) is moved up to the third place, and for two such
+things to the second and third; the images before it keep their places and the rest come
+one later. Measured on 20 wordings of an expression with a thing ("sad cat with a",
+"cat ... eyes closed") on the names of 67 things, 1,340 searches: the cat made with the
+thing was on the first screen for 1,152 and is for 1,271, first for 703 as before. On
+the 2,680 "cat doing something with a thing" searches of two rounds ago it is 2,534 and
+2,610; "cat sitting in a question" was what that round left. What it does not do is
+choose between the two readings: the thing's cat is not first more often. A bonus for
+every word that is in an emoji's name did do that (first for 1,983 of the 2,680 where it
+is for 1,673, and for 862 of the 1,340) and was not kept: it lost 19 older checks for 8
+gained, since "cat eye" then shows "stuck out tongue winking eye" before the eye.
+
+**The one.** "The ghost one", "those heart ones", "that one cat with the hat": the word
+stands for the image and says nothing about it, and it was read as the number, which
+is a monocle, a wink and a medal. It is left out now, as small talk is, unless what it
+counts comes next ("one eye", "one big tooth") or a saying has it ("number one"). In 20
+wordings on the 179 searches used for doubt above, the image had left the first screen
+for 296 of 3,580 and does for none. Fifteen more wordings were written after the rule,
+as the fair measure: 327 of 2,685 before, 169 with the rule on its first run, and 25
+once what else stood in the way there was listed as small talk ("one ... please",
+"thats", "no the", "the one i sent"). Left: "the good ... one", since "good" is a thumbs
+up.
+
+Also tried: "cat with no hat" read as "cat without a hat", which it is not now (the hat
+cats come first). By rule it measures well, the unwanted thing's cat on the first screen
+for 4 of 125 searches where it was for 109. But what comes instead is every cat in the
+keyboard's own order, and "cat with no eyes" lost the cat covering its eyes that the
+word "no" happened to find; it was left as it was.
+
+Of the checks there were before these two rules none is lost and seven are gained ("cat
+and ghost in one", "cat sitting in a question", the two "one of those" lines that the
+last round left). Of 1,803 real misspellings 1,209 are found and of 1,470 half-typed
+names 1,356, and the half-typed sayings are found as often, all as before. Of the 8,007
+searches the check file had, the first ten are the same for 7,969; the image wanted comes
+sooner for eight, five of them onto the first screen, and later for four, each by one
+place, as an image moved up to third place costs those after it; none leaves the first
+screen. While a search is being typed (every eighth of 71,481 beginnings) the first ten
+are the same for 8,844 of 8,935, the image comes sooner for 18 and later for 15, 16 come
+onto the first screen and one leaves it, from tenth to eleventh.
+
+**From the pictures alone.** As a check that owes nothing to the stored descriptions,
+48 of the images were looked at side by side and described twice each as someone would
+who had seen them once ("cat stuck on top of a pine tree", "lots of tiny cat faces in a
+spiral"), and the 96 descriptions run once: all 96 had the image on the first screen and
+83 had it first. Then one thing was changed in each to something remembered wrongly (a
+tulip for the rose, a palm for the pine, a building for the cliff): 46 of 49 on the
+first screen, 35 first. Another 48 images, the ones made with balls, games, machines and
+jobs, gave 96 of 96 and 91 first. Nothing was changed for any of the three sets; they
+are in the check file as they were written.
 
 The images are Google's artwork; this project has no license to redistribute them.

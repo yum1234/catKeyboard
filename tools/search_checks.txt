@@ -5720,7 +5720,7 @@ cat sixpack => muscle
 cat one eye open => face_with_peeking_eye, wink
 cat one eyed => eye, wink, face_with_peeking_eye
 
-## mixwords = 41
+## mixwords = 42
 # The mix said in words instead of with the "+" key: "cat plus dog", "half cat half fish",
 # "cat x ghost", "cat frog hybrid", "cat turned into a frog", "pizza but cat". The image
 # of exactly those two has to be first. 25 of 44 on the first run: "plus", "half", "mix"
@@ -7145,7 +7145,7 @@ cat when a bee lands on you => bee, fearful, scream, cold_sweat, anguished
 cat when you walk through a spider web => scream, spider, fearful, nauseated_face, anguished, confounded
 cat when it thunders => fearful, lightning, scream, anguished, cold_sweat, rain_cloud
 
-## when4 = 35
+## when4 = 36
 # Written last and left as it scored, to keep one honest measure of a moment nobody listed:
 # 31 of 80 before the sayings, 32 after. To be read as "a search that tells what happened
 # finds a fitting face about four times in ten, unless it is one of the few hundred moments
@@ -8837,7 +8837,7 @@ cat bttry => first: battery
 cat shrt => first: shirt
 cat wtch => first: watch
 
-## saidasone = 132
+## saidasone = 134
 # The cat said to be the other thing, or made to be it: "cat dressed as a ghost", "cat in a
 # frog costume", "cat pretending to be a dog", "cat that looks like a rock", "rock shaped
 # cat", "frog but its a cat". No lines were written for this: 45 such ways of putting it
@@ -8985,7 +8985,7 @@ cat dressed up as a surfing => ocean
 cat disguised as a dustbin => wastebasket
 cat dressed as a amethyst => gem
 
-## catdoing = 96
+## catdoing = 97
 # What the cat is doing with a thing, said of the cat image made with that thing whether or
 # not it shows that: every 27th of 40 such phrasings on the names of 67 things (2,680
 # searches; made by rule, so "a alien" and "a up" are in it). The image is on the first
@@ -9094,7 +9094,7 @@ cat sitting in a mag right => mag_right
 cat wearing a lock => lock
 cat flying a lock => lock
 
-## doubt = 158
+## doubt = 160
 # Not being sure, and what else is said around a search: "or something", "i think it was",
 # "if i remember right", "um", "wait no". One search from every 40th line above (179 of
 # them) in each of 160 such wordings; here, each wording once. Before the list in
@@ -9264,3 +9264,372 @@ cat rightful please and thank you => crown, scales, white_check_mark
 can i get cat sun glasses => sunglasses
 got any cat wait => watch, alarm_clock, octagonal_sign
 cat por favor anyone => pleading_face, pray
+
+## which = 35
+# Which image is meant, not what it looks like: "the ... one", "those ... ones", "that one
+# cat ...", "the one i sent". "One" was read as the number (a monocle, a wink, a medal).
+# It now stands for the image unless what it counts comes next ("one eye"). The same 179
+# searches as for "doubt" above, in 35 wordings, each wording once here; 30 of these
+# passed before. The first 20 wordings were written with the rule: the image left the
+# first screen for 296 of 3,580 searches before and for none now. The last 15 were written
+# after it: 327 of 2,685 before, 169 with the rule alone, and 25 once "one ... please",
+# "thats", "no the" and "i sent" were seen to be in the way and listed as small talk.
+# Left: "the good ... one", where "good" is a thumbs up.
+the white swirl circle pink cat one => fish_cake
+that cat nesting one => bird
+cat chuffed one => blush, grin, smile, relieved
+one of those cat polite cat ones => slightly_smiling_face, relaxed
+the one with the plain cat face => magic_wand
+the one with a cat jam => strawberry
+that one with the cat not talking => zipper_mouth_face, no_mouth, shushing_face
+that one cat hund => dog
+the one thats a cat theatrical => clapper
+which one is the cat shears => scissors
+cat oof that one => grimacing, sweat_smile
+cat flirty the one i mean => wink, kissing_heart, smirk
+one cat valley => mountain, sunrise_over_mountains
+its the cat snip one => scissors
+those cat alloon ones => balloon
+the cat couldnt stop laughing ones => joy, rolling_on_the_floor_laughing
+one of the cat worm ones => bee, ladybug, butterfly, cockroach, spider, scorpion, snail, microbe
+i want the cat brown owl suit feathers one => owl
+the one where its a cat brrr => cold_face
+the one of the cat luck => fortune_cookie, slot_machine, game_die
+cat blubber is the one => whale
+the cat driving one please => taxi, truck, tractor
+looking for the cat dripping like wax one => melting_face
+theres one with a cat as a farmer => tractor
+that cat rightful one from before => crown, scales, white_check_mark
+the other cat on top of llama one => llama
+any one with the cat lip print => kiss
+the cat film one again => film_frames, clapper
+give me the cat on its toes one => ballet_shoes
+cat biting a wastebasket ones only => wastebasket
+the good cat mane one => lion_face
+my favorite one the cat darn => confounded, persevere, face_with_symbols_on_mouth
+one thats cat por favor => pleading_face, pray
+the one i sent with the cat violent => facepunch, rage
+no the cat chalk one => lower_left_crayon
+
+## mixed = 55
+# Two things half remembered may be of two images: the look of one cat and the thing
+# another is made with. 20 such wordings on the names of 67 things (1,340 searches), every
+# 23rd here. The cat made with the thing was on the first screen for 1,152 and is for
+# 1,271: when no image on the first screen has one of the things said, the first image
+# that surely has it is moved up to the third place. 50 of these passed before.
+# Left: a thing whose name is a look as well ("up", "new"), which the first screen has.
+cat alien crying => alien
+cat laughing at a imp => imp
+cat with tongue out and a dizzy => dizzy
+cat in love with a star => star
+cat thinking about a hole => hole
+cat blushing with a gift heart => gift_heart
+cat smiling with a mending heart => mending_heart
+sad cat with a speaking head in silhouette => speaking_head_in_silhouette
+happy cat facepunch => facepunch
+cat winking question => question
+sleepy cat mobile phone off => mobile_phone_off
+grumpy cat recycle => recycle
+cute cat up => up
+smiling cat rose => rose
+angry cat cherry blossom => cherry_blossom
+cat cactus eyes closed => cactus
+surprised cat with a rock => rock
+cat cyclone looking scared => cyclone
+cat partly sunny with big eyes => partly_sunny
+cat umbrella mouth open => umbrella
+cat dog crying => dog
+cat laughing at a panda face => panda_face
+cat with tongue out and a raccoon => raccoon
+cat in love with a dragon => dragon
+cat thinking about a poodle => poodle
+cat blushing with a llama => llama
+cat smiling with a dove of peace => dove_of_peace
+sad cat with a whale => whale
+happy cat scorpion => scorpion
+cat winking bee => bee
+sleepy cat cherries => cherries
+grumpy cat pineapple => pineapple
+cute cat hot pepper => hot_pepper
+smiling cat pizza => pizza
+angry cat fortune cookie => fortune_cookie
+cat ice cube eyes closed => ice_cube
+surprised cat with a octagonal sign => octagonal_sign
+cat truck looking scared => truck
+cat flying saucer with big eyes => flying_saucer
+cat carousel horse mouth open => carousel_horse
+cat first place medal crying => first_place_medal
+cat laughing at a soccer => soccer
+cat with tongue out and a volleyball => volleyball
+cat in love with a ski => ski
+cat thinking about a fishing pole and fish => fishing_pole_and_fish
+cat blushing with a chess pawn => chess_pawn
+cat smiling with a lower left crayon => lower_left_crayon
+sad cat with a clapper => clapper
+happy cat fax => fax
+cat winking computer => computer
+sleepy cat bulb => bulb
+grumpy cat gem => gem
+cute cat stethoscope => stethoscope
+smiling cat wastebasket => wastebasket
+angry cat chart with downwards trend => chart_with_downwards_trend
+cat ballot box with ballot eyes closed => ballot_box_with_ballot
+surprised cat with a mag right => mag_right
+cat lock looking scared => lock
+
+## sight = 96
+# Written from the pictures alone: 48 images side by side (the 144th to the 191st), two
+# descriptions of each as someone would give who saw it once, without reading what is
+# stored for it. Nothing was changed for these: all 96 were on the first screen the first
+# time they were run, and 83 were first.
+cat with one big eye in the middle => eye
+cat with a single giant eyeball => eye
+cat biting its lip one eyebrow up => biting_lip
+cat nervous teeth on lip => biting_lip
+orange striped hand giving thumbs up with pink paw pads => +1
+cat paw thumb up => +1
+cat face with a fist in front => facepunch
+cat about to punch => facepunch
+cat arm flexing bicep striped fur => muscle
+furry orange muscle arm => muscle
+two cat paws in the air with lines above => raised_hands
+paws up celebrating pink toe beans => raised_hands
+two cat paws pressed together claws => pray
+cat paws praying => pray
+cat with a finger pointing at you => index_pointing_at_the_viewer
+cat pointing at me => index_pointing_at_the_viewer
+cat in orange sweater with paws up at its sides => shrug
+cat with arms raised sideways like who knows => shrug
+little cat hanging from a yellow striped parachute => parachute
+cat skydiving => parachute
+cat hugging a bunch of flowers eyes closed => bouquet
+cat holding colorful flowers happy => bouquet
+cat with a rose in its teeth grinning => rose
+cat big toothy smile flower in mouth => rose
+sad cat with dead roses => wilted_flower
+cat frowning beside a drooping bouquet => wilted_flower
+hawaiian shirt with cat faces on it => hibiscus
+shirt with cat pattern yellow flowers => hibiscus
+cat wearing a flower crown => tulip
+cat with flowers on its head => tulip
+cat with a pink flower by its ear => cherry_blossom
+cat with small pink blossom on head => cherry_blossom
+pink outline stamp with a cat face inside => white_flower
+pink flower shaped outline cat drawing => white_flower
+cat face in the middle of a white daisy => blossom
+cat with white petals around its face => blossom
+dizzy cat with spiral eyes and a red mushroom on its head => mushroom
+cat with swirly eyes toadstool => mushroom
+green cat with a sprout growing from its head => seedling
+green cat leaf on top => seedling
+green cat covered in spikes => cactus
+prickly green cat with yellow flowers => cactus
+cat stuck on top of a pine tree => evergreen_tree
+cat hugging the top of a christmas tree => evergreen_tree
+cat rock climbing a cliff with a rope => mountain
+cat climbing a grey wall => mountain
+wooden cat statue => wood
+cat carved out of wood => wood
+stone cat statue grey => rock
+cat made of rock => rock
+snowman cat with a top hat => snowman_without_snow
+white cat snowman black hat stick arms => snowman_without_snow
+cat surfing a big blue wave => ocean
+cat riding a wave => ocean
+blue cat blowing air from its mouth side view => wind_blowing_face
+light blue cat blowing wind => wind_blowing_face
+lots of tiny cat faces in a spiral => cyclone
+swirl made of little cats => cyclone
+cat spinning in a grey twister => tornado
+cat inside a whirlwind => tornado
+angry cat face with lava erupting from its head => volcano
+cat volcano exploding => volcano
+cat face as the sun rising behind dark hills => sunrise_over_mountains
+cat sun rays purple mountains square picture => sunrise_over_mountains
+sun with cat ears behind a cloud => partly_sunny
+cat sun peeking from a cloud => partly_sunny
+cat angel with halo and wings standing on a cloud => cloud
+cat in heaven => cloud
+sad wet cat under a rain cloud => rain_cloud
+cat crying in the rain => rain_cloud
+cat skeleton getting electrocuted => lightning
+cat x ray zapped by lightning => lightning
+umbrella shaped like a cat face => umbrella
+orange cat umbrella with pink handle => umbrella
+rainbow coloured cat face => rainbow
+cat with rainbow gradient fur => rainbow
+dark blue purple cat with stars on it => milky_way
+galaxy cat => milky_way
+blue cat sitting with a globe around its head => earth_africa
+cat wearing the earth as a helmet => earth_africa
+cat covering its eyes with both paws => see_no_evil
+cat hiding its face behind paws => see_no_evil
+cat face with round brown monkey ears => monkey_face
+cat in a monkey costume => monkey_face
+happy cat with a lion mane => lion_face
+cat dressed as a lion laughing => lion_face
+cat in a tiger onesie => tiger
+cat wearing striped tiger suit => tiger
+cat wearing a cat hood => cat
+cat inside a cat costume => cat
+dog face with cat ears tongue out => dog
+puppy with brown spot on eye wearing orange cat hood => dog
+cat in a grey wolf hood => wolf
+cat wearing grey furry hoodie with ears => wolf
+cat in a brown bear hood => bear
+cat with round brown ears costume => bear
+
+## sight2 = 46
+# The same 48 images with one thing remembered wrongly in each: a tulip for the rose, a
+# palm for the pine, a hoodie for the sweater. Run once, nothing changed for them: 46 of
+# 49 on the first screen, 35 first. Left: "three eyes" for one, a "bow" for the blossom,
+# "brown hair" for the mane.
+cat with one big eye on its forehead => eye
+cat with three eyes => eye
+cat biting its tongue eyebrow raised => biting_lip
+orange striped glove thumbs up => +1
+cat holding up its fist angry => facepunch
+cat leg flexing muscles => muscle
+two cat feet in the air with sparkles above => raised_hands
+two cat paws clapping together claws out => pray
+cat with a thumb pointing at you => index_pointing_at_the_viewer
+cat in orange hoodie paws up at its sides => shrug
+little cat hanging from a yellow striped balloon => parachute
+cat hugging a bunch of tulips eyes closed => bouquet
+cat with a tulip in its teeth grinning => rose
+crying cat with dead roses => wilted_flower
+hawaiian dress with cat faces on it => hibiscus
+cat wearing a flower hat => tulip
+cat with a pink bow by its ear => cherry_blossom
+pink star shaped outline with a cat face inside => white_flower
+cat face in the middle of a sunflower => blossom
+dizzy cat with star eyes and a red mushroom on its head => mushroom
+green cat with a flower growing from its head => seedling
+green cat covered in thorns => cactus
+cat stuck on top of a palm tree => evergreen_tree
+cat climbing a building with a rope => mountain
+cat toy made of wood => wood
+concrete cat statue => rock
+snowman cat with a cowboy hat => snowman_without_snow
+cat swimming in a big blue wave => ocean
+blue cat whistling side view => wind_blowing_face
+lots of tiny cat faces in a circle => cyclone
+cat spinning in a grey cloud => tornado
+angry cat face with fire coming out of its head => volcano
+cat face as the sun setting behind dark hills => sunrise_over_mountains
+sun with cat ears above a cloud => partly_sunny
+cat angel with halo and wings flying on a cloud => cloud
+sad wet cat under a storm cloud => rain_cloud
+cat skeleton struck by thunder => lightning
+parasol shaped like a cat face => umbrella
+tie dye cat face => rainbow
+black cat with stars on it => milky_way
+blue cat sitting with a planet around its head => earth_africa
+cat covering its face with both hands => see_no_evil
+cat in an ape costume => monkey_face
+happy cat with brown hair around its face => lion_face
+cat in tiger pajamas => tiger
+cat wearing a cat mask => cat
+dog face with fox ears tongue out => dog
+cat in a grey husky hood => wolf
+cat in a brown teddy hood => bear
+
+## sight3 = 96
+# Another 48 images (the 288th to the 335th: balls, games, machines, jobs), described twice
+# each from the pictures alone and run once: 96 of 96 on the first screen, 91 first.
+cat lying on top of a basketball => basketball
+cat hugging an orange ball => basketball
+cat on a white volleyball => volleyball
+cat draped over a white ball with lines => volleyball
+cat lying on an american football => football
+cat on a brown rugby ball => football
+small cat above two crossed tennis rackets with a gold wreath => tennis
+crossed rackets with laurel leaves and a cat => tennis
+cat sitting in a soccer goal => goal_net
+cat goalkeeper in a red net => goal_net
+cat snowboarding down a hill => ski
+cat sliding down a snowy slope on a board => ski
+cat figure skating in a pink outfit => ice_skate
+cat ice skater spinning on one leg => ice_skate
+cat ballerina in an orange tutu => ballet_shoes
+cat dancing ballet on tiptoe => ballet_shoes
+yellow target with a dart in the middle and a cat face => dart
+bullseye with an arrow cat => dart
+cat head hanging from a fishing rod => fishing_pole_and_fish
+cat caught on a fishing line => fishing_pole_and_fish
+cat doing a karate kick in a pink uniform => martial_arts_uniform
+cat in a judo suit kicking => martial_arts_uniform
+cats fighting in a dust cloud with stars => boxing_glove
+cartoon fight cloud cats brawling => boxing_glove
+cat face bowling ball knocking over pins => bowling
+cat as a ball hitting white pins => bowling
+golden chess piece with a cat on top => chess_pawn
+cat sitting on a gold pawn => chess_pawn
+cat face on a puzzle piece => jigsaw
+pink and orange puzzle piece cat => jigsaw
+white dice with a red cat face on top => game_die
+dice with a cat drawn on one side => game_die
+slot machine showing three cats => slot_machine
+casino machine with cat faces jackpot => slot_machine
+playing card with a cat outline => black_joker
+white card with a cat drawing and stars in the corners => black_joker
+cat with camera lenses for eyes => camera
+cat with big round goggle eyes like a robot => camera
+painting of a cat in a gold frame => frame_with_picture
+framed portrait of a sitting cat blue background => frame_with_picture
+cat covered in paint splashes => art
+cat with colorful paint dripping on its face => art
+yellow crayon with a cat face on the label => lower_left_crayon
+cat crayon => lower_left_crayon
+cat singing on stage with a microphone doing rock hand => microphone
+rockstar cat with a mic => microphone
+cat wearing big grey headphones => headphones
+cat listening to music => headphones
+strip of film with a cat picture => film_frames
+cat on a movie reel frame pink => film_frames
+movie clapperboard with three cat faces => clapper
+black and white film slate with cats => clapper
+red ticket with a cat face on it => admission_tickets
+cat on a cinema ticket => admission_tickets
+phone with a cat wallpaper => iphone
+cat on a smartphone screen => iphone
+old beeper with a cat face made of symbols on a green screen => pager
+black pager showing a text cat face => pager
+yellow office phone printing a cat picture => fax
+fax machine with a cat coming out on paper => fax
+orange battery with a cat face on it => battery
+full battery cat => battery
+almost empty battery with a cat face => low_battery
+grey battery with a little orange left cat => low_battery
+yellow floppy disk with a cat on the label => floppy_disk
+old computer disk with cat sticker => floppy_disk
+cat typing on a laptop with green code behind => computer
+hacker cat at a computer => computer
+printer printing a black and white picture of a cat => printer
+cat photo coming out of a printer => printer
+flying stack of cash with wings and a cat on the bill => money_with_wings
+orange dollar bills with wings cat => money_with_wings
+cat judge holding a gavel => scales
+cat in a black robe with a wooden hammer => scales
+cat with a light bulb above its head => bulb
+cat having an idea => bulb
+pink t shirt with a cat face on it => shirt
+tee with cat print => shirt
+cat wearing a graduation cap and gown => mortar_board
+cat graduate with a black square hat => mortar_board
+cat wearing a gold crown with pink gems => crown
+royal cat with a jeweled crown => crown
+blue crystal cat => gem
+cat made of diamond light blue shiny => gem
+cat in a red dress dancing flamenco => high_heel
+cat lady dancer in a red ruffled dress => high_heel
+cat running in a pink shirt and orange shorts => athletic_shoe
+cat jogging => athletic_shoe
+cat scientist in a lab coat holding a flask => test_tube
+cat chemist with a blue potion => test_tube
+cat doctor with a stethoscope around its neck => stethoscope
+cat in a white coat medical => stethoscope
+magnifying glass over lots of little cat faces with a dna strand => dna
+many tiny cats under a magnifier orange spiral => dna
+cat sitting in a round glass dish => microscope
+cat in a petri dish with pink liquid => microscope

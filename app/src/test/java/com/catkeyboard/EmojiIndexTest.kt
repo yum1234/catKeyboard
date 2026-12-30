@@ -460,6 +460,34 @@ class EmojiIndexTest {
         assertEquals(0, place("cat on fire", "1f525"))
     }
 
+    @Test fun oneStandsForTheImage() {
+        // "The cat with a hat one", "those ... ones": the word stands for the image and says
+        // nothing about it. It was read as the number: a monocle, a wink, a medal.
+        val hat = index.search("cat with a hat").take(10)
+        val said = listOf(
+            "the cat with a hat one", "that one cat with a hat", "those cat with a hat ones",
+            "one of those cat with a hat ones", "the cat with a hat one please",
+            "the cat with a hat one again", "no the cat with a hat", "thats the cat with a hat",
+            "the cat with a hat i sent", "the cat with a hat from before",
+        )
+        for (q in said) assertEquals(q, hat, index.search(q).take(10))
+        // Before what it counts it is the number.
+        assertEquals(0, place("cat one eye closed", "1f609"))
+        assertEquals(0, place("cat number one", "1f947"))
+    }
+
+    @Test fun somethingOfEverythingSaid() {
+        // Two things half remembered may be of two images. "Cat sitting in a rose" was ten
+        // sitting cats, and the cat made with the rose came after them all. It is third now,
+        // and the two before it are the ones that were there.
+        assertEquals(2, place("cat sitting in a rose", "1f339"))
+        assertEquals(index.search("cat sitting").take(2), index.search("cat sitting in a rose").take(2))
+        assertEquals(2, place("cat sitting on a hole", "1f573-fe0f"))
+        // When the first screen has something of each already, nothing moves.
+        assertEquals(0, place("cat smiling with a tornado", "1f32a-fe0f"))
+        assertEquals(0, place("cat crying with a pizza", "1f355"))
+    }
+
     @Test fun theKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -907,7 +935,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 73)
+        assertTrue(expected.size >= 78)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

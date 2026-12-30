@@ -482,6 +482,36 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat on fire", "1f525"), 0)
     }
 
+    func testOneStandsForTheImage() {
+        // "The cat with a hat one", "those ... ones": the word stands for the image and says
+        // nothing about it. It was read as the number: a monocle, a wink, a medal.
+        let hat = Array(index.search("cat with a hat").prefix(10))
+        let said = [
+            "the cat with a hat one", "that one cat with a hat", "those cat with a hat ones",
+            "one of those cat with a hat ones", "the cat with a hat one please",
+            "the cat with a hat one again", "no the cat with a hat", "thats the cat with a hat",
+            "the cat with a hat i sent", "the cat with a hat from before",
+        ]
+        for q in said {
+            XCTAssertEqual(Array(index.search(q).prefix(10)), hat, q)
+        }
+        // Before what it counts it is the number.
+        XCTAssertEqual(place("cat one eye closed", "1f609"), 0)
+        XCTAssertEqual(place("cat number one", "1f947"), 0)
+    }
+
+    func testSomethingOfEverythingSaid() {
+        // Two things half remembered may be of two images. "Cat sitting in a rose" was ten
+        // sitting cats, and the cat made with the rose came after them all. It is third now,
+        // and the two before it are the ones that were there.
+        XCTAssertEqual(place("cat sitting in a rose", "1f339"), 2)
+        XCTAssertEqual(Array(index.search("cat sitting").prefix(2)), Array(index.search("cat sitting in a rose").prefix(2)))
+        XCTAssertEqual(place("cat sitting on a hole", "1f573-fe0f"), 2)
+        // When the first screen has something of each already, nothing moves.
+        XCTAssertEqual(place("cat smiling with a tornado", "1f32a-fe0f"), 0)
+        XCTAssertEqual(place("cat crying with a pizza", "1f355"), 0)
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -941,7 +971,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 73)
+        XCTAssertGreaterThanOrEqual(expected.count, 78)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

@@ -257,7 +257,54 @@ class EmojiIndex private constructor(
             order[count++] = ((100_000L - best[i]) shl 40) or (rank shl 20) or i.toLong()
         }
         order.sort(0, count)
-        return List(minOf(count, limit)) { combo((order[it] and 0xFFFFF).toInt()) }
+        val rows = IntArray(minOf(count, limit)) { (order[it] and 0xFFFFF).toInt() }
+        if (typed.size == 1) cover(rows)
+        return rows.map(::combo)
+    }
+
+    /**
+     * Something of everything said. Two things half remembered may be of two images: "cat
+     * sitting in a rose" is ten sitting cats, and the cat made with the rose comes after
+     * them all. When no image on the first screen has one of the things said, the first
+     * image that surely has it is moved up to the third place (the second and third, for
+     * two such things). Every image before it keeps its place and the rest come one later.
+     */
+    private fun cover(rows: IntArray) {
+        if (said.size < 2 || rows.size <= SCREEN) return
+        val moved = ArrayList<Int>() // places in rows
+        for (s in said.sortedByDescending { it.weight }) {
+            if (moved.size == COVER_MOST) break
+            if ((0 until SCREEN).any { fit(s, rows[it]) >= COVERED }) continue
+            val at = (SCREEN until rows.size).firstOrNull { n ->
+                val i = rows[n]
+                n !in moved && fit(s, i) >= COVER_SURE && (!saidCat || isCat[left[i]] || isCat[right[i]])
+            }
+            if (at != null) moved += at
+        }
+        if (moved.isEmpty()) return
+        val up = moved.map { rows[it] }
+        val rest = rows.filterIndexed { n, _ -> n !in moved }
+        val place = COVER_AT - up.size
+        val out = rest.take(place) + up + rest.drop(place)
+        for (n in rows.indices) rows[n] = out[n]
+    }
+
+    /** How well the image in row [i] fits one thing that was said. */
+    private fun fit(s: Said, i: Int): Int {
+        val k = captionAt[i]
+        return maxOf(s.emoji[left[i]], s.emoji[right[i]], if (k < 0) 0 else s.caption[k])
+    }
+
+    /** One thing a description said: its weight, and how well each emoji and each caption fits it. */
+    private class Said(val weight: Int, val emoji: IntArray, val caption: IntArray)
+
+    /** What the last description said, thing by thing, and whether it said "cat": for [cover]. */
+    private var said: List<Said> = emptyList()
+    private var saidCat = false
+
+    /** Where a row's own description is among [captionRows], or -1. */
+    private val captionAt: IntArray by lazy {
+        IntArray(left.size) { -1 }.also { for (k in captionRows.indices) it[captionRows[k]] = k }
     }
 
     // ---- what a query word may stand for ----------------------------------------------------
@@ -1081,6 +1128,22 @@ class EmojiIndex private constructor(
         // The little words that no saying has say no more than "with" does: "cat holding a
         // crown", "cat on a cloud" and "cat crown or something" name both halves of an image.
         if (idle != null) for (w in words) if (w in FILLER && w !in claimed) idle += w
+        // "The ghost one", "the one with a hat", "those heart ones": the word stands for the
+        // image and says nothing about it. Before what it counts ("one eye", "one big tooth")
+        // it is the number.
+        for ((k, t) in out.withIndex()) {
+            val o = typed[k]
+            if (o != "one" && o != "ones" || o in claimed || o in spoken) continue
+            val talk = out.indices.filter { out[it].small }.map { typed[it] }.toSet() + spoken
+            val at = words.indices.filter { words[it] == o }
+            if (at.isNotEmpty() && at.all { n ->
+                    o == "ones" || n == words.size - 1 ||
+                        words[n + 1].let { it in FILLER || it in WEAK || it in CATS || it in talk }
+                }
+            ) {
+                t.small = true
+            }
+        }
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
         val described = out.indices.any { k ->
@@ -1351,6 +1414,9 @@ class EmojiIndex private constructor(
         val loose = BooleanArray(terms.size) { terms[it].slight || terms[it].word.let { w -> w in WEAK || w in HUES || w in faint } }
         val need = loose.count { !it }.let { if (it == 0) terms.size else it }
         val counted = BooleanArray(terms.size) { !loose[it] || need == terms.size }
+        said = terms.indices.filter { counted[it] && weights[it] > 1 && terms[it].word !in CATS }
+            .map { Said(weights[it], scores[it].first, scores[it].second) }
+        saidCat = words.any { it in CATS }
         // The whole query names one emoji, e.g. "four leaf clover". A name misspelt is still
         // the name: "eyws" is the eyes emoji, as "eyes" is.
         val phrase = words.joinToString(" ")
@@ -1542,6 +1608,11 @@ class EmojiIndex private constructor(
         private val PHRASE = intArrayOf(60, 45, 30, 22, 0, 100) // ... for a phrase, which has fewer meanings
         private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
         private const val NO_CAT = 50 // in a search that says "cat": scales all but the cats that fit more of it
+        private const val SCREEN = 10 // the images seen without scrolling
+        private const val COVERED = 60 // how well one of them must fit a thing said for it to be there
+        private const val COVER_SURE = 80 // how well an image further down must fit it to be moved up
+        private const val COVER_AT = 3 // the place it is moved up to
+        private const val COVER_MOST = 2 // how many are moved up at most
         private const val IMAGE_MARK = '0' // begins the word that stands for one image in a saying
         private const val IMAGES = 5 // the part of a dictionary line with the images a saying names
         private const val SAME_SOUND = 6 // the part with the words that are said just like the word (homophones.txt)
