@@ -71,6 +71,8 @@ description of what it looks like, so these all work:
   show what `cat with a hat` shows; `cat one eye closed` is still the wink
 - two memories run together: `cat sitting in a rose` shows the sitting cats and, third,
   the cat made with the rose, which came after every sitting cat
+- a search that is still being typed: at `happy cat w`, `happy cat wi` and `happy cat
+  wit` the screen stays what `happy cat` found, until `with a b...` has something to add
 - what the keys cannot type (they are a to z, space and "+"): `cat s o s`, `cat u f o`,
   `cat z z z`, `cat number three`, `cat x mas`, `cat six pack`, `cat question mark`
 - a word that ends in "-less" or "-ful": `cat speechless`, `cat clueless`, `cat heartless`,
@@ -817,5 +819,35 @@ tulip for the rose, a palm for the pine, a building for the cliff): 46 of 49 on 
 first screen, 35 first. Another 48 images, the ones made with balls, games, machines and
 jobs, gave 96 of 96 and 91 first. Nothing was changed for any of the three sets; they
 are in the check file as they were written.
+
+**While it is typed.** The search runs at every keystroke, and what it showed could
+change for a keystroke or two and change back. The 192 descriptions written from the
+pictures were typed out a letter at a time (4,525 keystrokes): once the image was on the
+first screen it left again in 52 of them, for 166 keystrokes. Some of that is a word the
+image does not have ("flying stack" before "of cash"). The rest was the next word just
+begun: at "happy cat wi" the two letters were read as the beginning of any word (a wink,
+a wizard), at "wit" as another, and the first letter of every word took the best fit off
+the top. Two rules. A little word while it is being typed says nothing yet: thirteen
+beginnings ("wi", "wit", "th", "wea", "weari", "holdi", "looki", "lik") that in the image
+descriptions are a little word more often than all other words together. And nor does the
+first letter of the next word. With nothing else said the letters are still what they
+begin ("cat wi" shows the wink), a saying on the way is still the saying ("cat i wi" is
+"i wish"), and what is a word of some image as it stands is left alone ("nothing to
+wear"). It is 32 descriptions and 117 keystrokes now. Inside a little word (366
+keystrokes) the first screen was not what it was before the word for 298 and is for 90,
+and the image was gone for 54 and is for 9. On descriptions that were not looked at for
+this (`glimpse`), stopped at a little word half typed, the image is on the first screen
+for 37 of 51 where it was for 27 (`begun`); with only the first letter of the last word
+typed, for 321 of 341 where it was for 322, in the place it had before the letter for
+339. No check is lost or gained, of 1,803 real misspellings 1,209 are found and of 1,470
+half-typed names 1,356, and the half-typed sayings are found as often, all as before. Of
+the 8,334 searches of the check file the first ten are the same for 8,331 and no image
+moves down. While a search is being typed (every eighth of 77,813 beginnings) the first
+ten are the same for 8,714 of 9,726; the image comes sooner for 361 and later for 161, 54
+onto the first screen and 17 off it, each of those back to the place it had before the
+word was begun. Also tried: the beginnings as small talk in the sayings file, with no
+new rule. Two-word sayings then stopped being finished at that keystroke (46 of 152, "i
+wi" before "i wish"), so the rule is for the last word only and gives way to a saying.
+And "hold", "look" and "wear" as beginnings too, which lost "nothing to wear".
 
 The images are Google's artwork; this project has no license to redistribute them.

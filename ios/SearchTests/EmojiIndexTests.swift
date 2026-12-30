@@ -512,6 +512,33 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(place("cat crying with a pizza", "1f355"), 0)
     }
 
+    func testAWordJustBegunSaysNothingYet() {
+        // "Happy cat wit" is on the way to "happy cat with a bow", and the screen stays what
+        // "happy cat" found. It was winks at "wi", something else at "wit", and the first
+        // letter of any word took the best fit off the top.
+        let happy = Array(index.search("happy cat").prefix(10))
+        let typed = [
+            "happy cat w", "happy cat wi", "happy cat wit", "happy cat with", "happy cat with a b",
+            "happy cat th", "happy cat wea", "happy cat weari", "happy cat hol", "happy cat holdi",
+            "happy cat loo", "happy cat lookin", "happy cat lik", "happy cat b",
+        ]
+        for q in typed {
+            XCTAssertEqual(Array(index.search(q).prefix(10)), happy, q)
+        }
+        // A letter that is in no image is no more than "cat", with nothing else said too.
+        let cat = Array(index.search("cat").prefix(10))
+        XCTAssertEqual(Array(index.search("cat b").prefix(10)), cat)
+        XCTAssertEqual(Array(index.search("cat wearing b").prefix(10)), cat)
+        // A saying on the way is the saying, and with nothing else said the letters are what
+        // they begin or are: "i wish", "there there", a wink, "k".
+        XCTAssertEqual(place("cat i wi", "1f31f"), 0)
+        XCTAssertEqual(place("cat there th", "1f917"), 0)
+        XCTAssertTrue((0..<10).contains(place("cat wi", "1f609")))
+        XCTAssertEqual(place("cat k", "1f197"), 0)
+        // What is a word of some image as it stands is that word: "nothing to wear".
+        XCTAssertNotEqual(Array(index.search("cat nothing").prefix(10)), Array(index.search("cat nothing to wear").prefix(10)))
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -971,7 +998,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 78)
+        XCTAssertGreaterThanOrEqual(expected.count, 79)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

@@ -488,6 +488,31 @@ class EmojiIndexTest {
         assertEquals(0, place("cat crying with a pizza", "1f355"))
     }
 
+    @Test fun aWordJustBegunSaysNothingYet() {
+        // "Happy cat wit" is on the way to "happy cat with a bow", and the screen stays what
+        // "happy cat" found. It was winks at "wi", something else at "wit", and the first
+        // letter of any word took the best fit off the top.
+        val happy = index.search("happy cat").take(10)
+        val typed = listOf(
+            "happy cat w", "happy cat wi", "happy cat wit", "happy cat with", "happy cat with a b",
+            "happy cat th", "happy cat wea", "happy cat weari", "happy cat hol", "happy cat holdi",
+            "happy cat loo", "happy cat lookin", "happy cat lik", "happy cat b",
+        )
+        for (q in typed) assertEquals(q, happy, index.search(q).take(10))
+        // A letter that is in no image is no more than "cat", with nothing else said too.
+        val cat = index.search("cat").take(10)
+        assertEquals(cat, index.search("cat b").take(10))
+        assertEquals(cat, index.search("cat wearing b").take(10))
+        // A saying on the way is the saying, and with nothing else said the letters are what
+        // they begin or are: "i wish", "there there", a wink, "k".
+        assertEquals(0, place("cat i wi", "1f31f"))
+        assertEquals(0, place("cat there th", "1f917"))
+        assertTrue(place("cat wi", "1f609") in 0 until 10)
+        assertEquals(0, place("cat k", "1f197"))
+        // What is a word of some image as it stands is that word: "nothing to wear".
+        assertNotEquals(index.search("cat nothing").take(10), index.search("cat nothing to wear").take(10))
+    }
+
     @Test fun theKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
@@ -935,7 +960,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 78)
+        assertTrue(expected.size >= 79)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

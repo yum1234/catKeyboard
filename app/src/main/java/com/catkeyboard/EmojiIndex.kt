@@ -1144,6 +1144,26 @@ class EmojiIndex private constructor(
                 t.small = true
             }
         }
+        // A little word while it is being typed says nothing yet: "happy cat wit" is on the
+        // way to "happy cat with a bow", and what "happy cat" found is still what is meant.
+        // Nor does the first letter of the next word: "happy cat w". A letter that is in no
+        // image is no more than "cat" even when nothing else is said: "cat b".
+        val last = words.lastOrNull()
+        if (last != null && !taken[words.size - 1]) {
+            if (last in BEGINS_LITTLE) {
+                for ((k, t) in out.withIndex()) if (typed[k] == last) t.small = true
+            } else if (words.size > 1 && last.length == 1 && last[0] in 'a'..'z') {
+                for (k in out.indices.reversed()) {
+                    if (typed[k] != last) continue
+                    out[k].small = true
+                    if (out[k].alts.isEmpty()) {
+                        out.removeAt(k)
+                        typed.removeAt(k)
+                        leftOut?.add(last)
+                    }
+                }
+            }
+        }
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
         val described = out.indices.any { k ->
@@ -1805,6 +1825,15 @@ class EmojiIndex private constructor(
                 "kinda sorta quite basically literally actually probably looked seems seemed wore " +
                 "sticker where"
             ).split(' ').toSet()
+
+        /**
+         * What a little word is typed as on the way ("wi", "wit" for "with"; "holdi" for
+         * "holding"), where the image descriptions have a little word beginning so more often
+         * than all their other words together, and at least five words beginning so at all.
+         * Not what is a word of some image as it stands: "nothing to wear" is about clothes.
+         */
+        private val BEGINS_LITTLE =
+            "hol holdi holdin lik loo looki lookin th wea weari wearin wi wit".split(' ').toSet()
 
         /** The little words that are left out of a search: a misspelt one is one still. */
         private val LITTLE = FILLER.filter { it.length >= 4 }.sorted() + listOf("the", "and", "you", "its")

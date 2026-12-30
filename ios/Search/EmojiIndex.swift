@@ -1454,6 +1454,24 @@ final class EmojiIndex {
             }
             if !at.isEmpty && stands { out[k].small = true }
         }
+        // A little word while it is being typed says nothing yet: "happy cat wit" is on the
+        // way to "happy cat with a bow", and what "happy cat" found is still what is meant.
+        // Nor does the first letter of the next word: "happy cat w". A letter that is in no
+        // image is no more than "cat" even when nothing else is said: "cat b".
+        if let last = words.last, !taken[words.count - 1] {
+            if EmojiIndex.beginsLittle.contains(last) {
+                for k in out.indices where typed[k] == last { out[k].small = true }
+            } else if words.count > 1, last.utf8.count == 1, let c = last.utf8.first, c >= 97, c <= 122 {
+                for k in out.indices.reversed() where typed[k] == last {
+                    out[k].small = true
+                    if out[k].alts.isEmpty {
+                        out.remove(at: k)
+                        typed.remove(at: k)
+                        leftOut.insert(last)
+                    }
+                }
+            }
+        }
         // Small talk ("right now", "i think") is left out when something else in the search
         // describes the image; alone, it means what it always did.
         let described = out.indices.contains { (k: Int) -> Bool in
@@ -2151,6 +2169,13 @@ final class EmojiIndex {
         let vowels: Set<UInt8> = [97, 101, 105, 111, 117]
         return Array(w.prefix(1)) + w.dropFirst().filter { !vowels.contains($0) }
     }
+
+    /// What a little word is typed as on the way ("wi", "wit" for "with"; "holdi" for "holding"),
+    /// where the image descriptions have a little word beginning so more often than all their
+    /// other words together, and at least five words beginning so at all. Not what is a word of
+    /// some image as it stands: "nothing to wear" is about clothes.
+    private static let beginsLittle = Set(
+        "hol holdi holdin lik loo looki lookin th wea weari wearin wi wit".split(separator: " ").map(String.init))
 
     /// The little words that are left out of a search: a misspelt one is one still.
     private static let littleWords: [String] = filler.filter { $0.utf8.count >= 4 }.sorted() + ["the", "and", "you", "its"]

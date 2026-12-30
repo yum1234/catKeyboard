@@ -9633,3 +9633,62 @@ magnifying glass over lots of little cat faces with a dna strand => dna
 many tiny cats under a magnifier orange spiral => dna
 cat sitting in a round glass dish => microscope
 cat in a petri dish with pink liquid => microscope
+
+## begun = 37
+# A little word while it is being typed. Each line of `glimpse` that has one after its first
+# word, stopped at the little word typed as far as it goes ("wit" for "with", "holdin" for
+# "holding"), 51 lines. The image was on the first screen for 27 while the letters were read as
+# the beginning of any word, and is for 37, as many as before the word was begun. With only
+# the first letter of the last word typed (341 lines), 322 before and 321 now, and the place
+# is the one before the letter in 339.
+cat face th => upside_down_face
+cat smiling wit => smiling_face_with_tear
+cat licking its lips tongue to th => yum
+cat eyes closed lookin => pensive
+cat eyes but nothing below th => no_mouth
+cat eyes lookin => face_with_rolling_eyes
+cat puff of air out th => face_exhaling
+cat black bar wit => face_with_symbols_on_mouth
+cat wit => sun_with_face
+cat dripping lik => melting_face
+cat pink heart wit => gift_heart
+cat envelope wit => love_letter
+cat big googly eyes lookin => eyes
+cat single large eye in th => eye
+two paws up in th => raised_hands
+cat stuck at th => evergreen_tree
+cat on top of a canopy wit => umbrella
+cat wearin => cat
+cat holdin => mouse
+green cat wit => turtle
+white bird wit => dove_of_peace
+pink cat wit => flamingo
+cat in orange suit wit => octopus
+cat red wit => ladybug
+cat sitting in a red round fruit wit => cherries
+cat yellow oval fruit wit => lemon
+cat yellow wit => cheese_wedge
+cat round wit => pizza
+cat in a bun wit => hotdog
+folded pastry wit => fortune_cookie
+carton wit => beverage_box
+cat happily holdin => coffee
+cat as th => vertical_traffic_light
+yellow cab wit => taxi
+pink suitcase wit => luggage
+cat in th => fireworks
+cat on a gold coin wit => first_place_medal
+white cube wit => game_die
+playing card wit => black_joker
+cat splattered wit => art
+black white striped board wit => clapper
+cash wit => money_with_wings
+pink tee wit => shirt
+cat lab coat holdin => test_tube
+cat blue overalls holdin => hammer_and_wrench
+cat photo in th => newspaper
+cardboard carton wit => package
+gold cat wit => bell
+padlock wit => lock
+shocked cat wit => exclamation
+phone wit => mobile_phone_off
