@@ -101,6 +101,7 @@ approve thumbsup
 fist punch fistbump
 
 # looks: face and body
+face head
 mouth lips
 tooth teeth fang fangs
 nose snout

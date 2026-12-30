@@ -133,7 +133,7 @@ cat + exclamation: shocked cat, white eyes with black exclamation marks for pupi
 
 # hearts and symbols
 cat + fire: small cat face inside a big orange flame, fire in its eyes; on fire burning kitty lit hot flaming flames
-cat + star: cat in a yellow star costume, star with a cat face, body and tail, cat sitting in front of a five pointed star; star shaped five points
+cat + star: cat in a yellow star costume, star with a cat face, body and tail, cat sitting in front of a five pointed star; star shaped five points head poking through a star
 cat + star2: cat with small yellow sparkling stars in an arc over its head; seeing stars dazzled glowing sparkles
 cat + boom: red orange explosion burst with tiny cats flying out; exploding bang blast chaos
 cat + 100: red number 100 underlined, small cat sitting in front; hundred percent perfect score agree numbers
@@ -145,7 +145,7 @@ cat + cupid: smiling cat, pink hearts floating on top of its head, closed happy 
 cat + gift_heart: pink heart shaped box with a yellow ribbon bow and a cat face; valentine gift present love chocolate box
 cat + sparkling_heart: happy cat, open mouth smile, closed eyes, yellow four point sparkles; sparkling shiny delighted love twinkles
 cat + heartpulse: heart shaped cat face in front of a big pale pink heart; growing heart love glow behind
-cat + heartbeat: smiling cat, closed eyes, open mouth, curved shake lines vibrating around it; heartbeat excited thump love happy vibrating shaking buzzing
+cat + heartbeat: smiling cat, closed eyes, open mouth, curved shake lines vibrating around it; heartbeat excited thump love happy vibrating shaking buzzing trembling quivering arcs on all sides
 cat + revolving_hearts: two orange cats sitting cheek to cheek cuddling, red hearts above them; couple in love together best friends kittens nuzzling
 cat + two_hearts: happy cat, closed eyes, open mouth, two pink hearts floating beside it; love affection
 cat + love_letter: happy cat holding a white envelope sealed with a red heart, small hearts; love letter valentine mail message card
@@ -277,7 +277,7 @@ cat + lemon: yellow lemon shaped cat face with ears and a green leaf; sour citru
 cat + tomato: red tomato cat face with a green star shaped stem leaf on top; vegetable
 cat + hot_pepper: drooling blushing cat, red chili peppers reflected in its big eyes, drool; craving spicy hungry want it mouth watering wants
 cat + carrot: orange carrot cat face with green bushy leaves growing from the top of its head; vegetable broccoli tree leafy top
-cat + pea_pod: two small cats tucked inside a green pea pod; kittens snuggled sleeping peas in a pod bean
+cat + pea_pod: two small cats tucked inside a green pea pod; kittens snuggled sleeping peas in a pod bean lying in an open shell husk
 cat + avocado: green avocado half with a dark brown siamese cat sitting as the pit in the middle; avocato black cat dark cat
 cat + bread: cat with its face poking through a slice of bread, brown loaf, cat body sitting; bread cat inbread toast meme sandwich
 cat + fried_egg: chef cat, tall white chef hat, white jacket, holding a black frying pan with a cat face egg; cook cooking breakfast frying
@@ -290,7 +290,7 @@ cat + fish_cake: white bumpy edged circle with a pink cat face outline swirl; fi
 cat + fortune_cookie: tan folded fortune cookie with a paper slip showing a cat; lucky fortune
 cat + birthday: cat head as a birthday cake with three lit candles on top, orange frosting; happy birthday party candles on head
 cat + cupcake: cat cupcake in a blue wrapper liner, pink and white frosting, sprinkles; dessert sweet birthday muffin icing
-cat + candy: pink striped wrapped candy with twisted ends and a cat face; sweet treat wrapper
+cat + candy: pink striped wrapped candy with twisted ends and a cat face; sweet treat wrapper round bonbon
 cat + ice_cube: light blue ice sculpture figure of a cat standing; frozen statue cold icy
 cat + beverage_box: yellow juice box carton with a pink top, a straw and a cat logo; drink
 cat + coffee: cozy cat holding a steaming cup of coffee, steam, closed eyes, pink blushing cheeks; drinking tea morning relaxed warm mug latte hot drink

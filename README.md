@@ -40,7 +40,8 @@ description of what it looks like, so these all work:
 - memes: `cat this is fine`, `cat woman yelling at cat`, `cat one brain cell`,
   `cat hide the pain harold`, `cat caught in four k`
 - a person's words for the cat's parts: `cat hands on its face`, `cat finger on lips`,
-  `cat arms in the air`, `cat on its toes`, `cat eyebrows down`
+  `cat arms in the air`, `cat on its toes`, `cat eyebrows down`; and "head" for
+  its face: `heart shaped cat head`, `sun with a cat head`
 - the words of chat that no dictionary has: `cat vacay`, `cat brekkie`, `cat delish`,
   `cat doggo`, `cat owie`, `cat hubby`, `cat nosy`
 - another word for the cat: `kitteh pizza`, `puss rocket`, `el gato robot`, `tomcat ghost`
@@ -965,5 +966,27 @@ as happy, only shown the grinning cat every empty search shows; "syrap" is as ne
 "strap" and "scrap"). Words of the index were also misspelt by rule, 195 of them four
 ways each (a letter left out, a letter twice, two the wrong way round, the wrong vowel):
 683 of 726 find their image where 639 did, and one is lost. No check section moved.
+
+**"Head" for "face".** Two more rounds of describing images from the pictures alone, on
+sheets of 48 that had not been used that way, two descriptions an image and the second the
+looser: 95 of 96 on the first screen and 83 first for one (`sight6`), 93 of 96 and 76 first
+for the other (`sight7`). One of the three misses was "heart shaped cat head", which comes
+first when it says "face". Most of the images are only the cat's face, the descriptions and
+the emoji names say "face", and nothing said that a head is one. Each of the 282 passing
+lines that have the word "face" was run with "head" in its place: the image stayed on the
+first screen for 255 and first for 158 (266 with "face"). The two words are now one group
+in `synonyms.txt`: 279 and 243, and 95 of 96 for the second round. Every third of those
+lines is the section `headword`, 93 of 94 where 86 passed; no older check is lost or
+gained. The two lines still missed had words that one description lacked ("an open green
+shell" for the pea pod, a cat "trembling with joy" for the one that shakes); those words
+and a few more are added to four descriptions, and both rounds are 96 of 96, which is no
+first run any more. (One such word was taken out again: "bows" on the wrapped sweet put it
+before the cherry blossom for "a pink bow by its ear", an older line.) Eighty-six other swaps were run the same way to see what else is missing, and
+nothing of that size is: "shut" for "closed", "over" for "above", "beneath" for "under",
+"huge" for "big", "carrying" for "holding", "hand" for "paw", "golden" for "yellow",
+"violet" for "purple", "staring" for "looking", "photo" for "picture", "cap" for "hat",
+singulars for plurals and the like. Of 2,608 lines with a word swapped, the image stays
+on the first screen for 2,586. The loosest are "smile" said for "mouth" (88 of 92),
+"rosy" for "pink" (84 of 86) and "chocolate" for "brown" (46 of 48).
 
 The images are Google's artwork; this project has no license to redistribute them.
