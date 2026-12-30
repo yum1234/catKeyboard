@@ -260,7 +260,7 @@ class EmojiIndex private constructor(
     private fun ranked(typed: List<List<String>>, limit: Int): IntArray {
         // What the words describe, whatever stands between them: "cat + laughing on its side"
         // names no emoji, and the "+" key is right beside the space bar.
-        val described = lacking(typed.flatten()).flatMapIndexed { i, w -> apart(w, i == 0) }
+        val described = lacking(lessened(typed.flatten())).flatMapIndexed { i, w -> apart(w, i == 0) }
         val best = IntArray(left.size)
         val cut = unwanted(described)
         var alone: IntArray?
@@ -478,6 +478,65 @@ class EmojiIndex private constructor(
         val rest = ws.filter { it !in gone }
         return rest.ifEmpty { listOf("cat") } + gone.flatMap { listOf("without", it.dropLast(4)) }
     }
+
+    /**
+     * What is said to be missing, as the one word there is for it: "no hope", "without hope"
+     * and "not any hope" are "hopeless". Only where nothing was described before it ("laughing
+     * no tears" is laughing, without the tears), not where a saying or a name has the words
+     * ("no way", "no mouth"), and not where the word means something else ("timeless").
+     */
+    private fun lessened(ws: List<String>): List<String> {
+        if (ws.none { it in LESS_AFTER || it == "not" }) return ws
+        val out = ArrayList<String>()
+        var n = 0
+        while (n < ws.size) {
+            val w = ws[n]
+            var k = if (w in LESS_AFTER) 1 else if (w == "not" && ws.getOrNull(n + 1) == "any") 2 else 0
+            if (k == 1 && n + 2 < ws.size && ws[n + 1] in LESS_SKIP) k = 2 // "without a hope", "without any fear"
+            val word = if (k > 0 && n + k < ws.size) less(ws[n + k]) else null
+            if (word != null && !spokenFor(ws, n, n + k + 1) && !told(out)) {
+                out += word
+                n += k + 1
+            } else {
+                out += w
+                n++
+            }
+        }
+        return out
+    }
+
+    /**
+     * The word for being without [x], if there is one that means something: the index has it,
+     * or a list gives another word for it ("hopeless: desperate"), or images of its own. A
+     * loose link alone says too little: "tearless: eyed", "boneless: bee".
+     */
+    private fun less(x: String): String? {
+        val stems = if (x.length > 3 && x.endsWith("s") && !x.endsWith("ss")) listOf(x, x.dropLast(1)) else listOf(x)
+        for (s in stems) {
+            if (s in LESS_NOT || s.length < 3) continue
+            for (c in if (s.endsWith("y")) listOf(s + "less", s.dropLast(1) + "iless") else listOf(s + "less")) {
+                if (family(c, 100, HashMap())) return c
+                val entry = relatedTo(c) ?: continue
+                if (LESS_TIERS.any { tier -> entry.getOrNull(tier)?.any { it !in MARKS } == true }) return c
+            }
+        }
+        return null
+    }
+
+    /** True if a saying or an emoji's name has the words from [a] up to [b] among its own. */
+    private fun spokenFor(ws: List<String>, a: Int, b: Int): Boolean {
+        for (i in maxOf(0, a - 6)..a) {
+            for (j in maxOf(b, i + 2)..minOf(i + PHRASE_WORDS, ws.size)) {
+                if (knownPhrase(ws.subList(i, j), j == ws.size) != null) return true
+            }
+        }
+        val said = " " + ws.subList(a, b).joinToString(" ") + " "
+        return ownPhrases.any { said in it }
+    }
+
+    /** True if the words describe something, the cat aside. */
+    private fun told(ws: List<String>) =
+        !ws.all { it in FILLER || it in CATS } && terms(ws).any { !it.small && it.word !in CATS && it.word !in WEAK }
 
     /**
      * A word typed without its spaces, as the words it was: "bluehalo" is "blue halo". [first]
@@ -1157,6 +1216,16 @@ class EmojiIndex private constructor(
                 typed += key
                 if (doubt) doubted += key
             }
+        }
+        // How much of a thing there is says little beside the thing: "full of rage" is the
+        // rage, "covered in hearts" the hearts and "a pair of sunglasses" the sunglasses,
+        // before whatever else is full, covered or a pair.
+        val much = HashSet<String>()
+        for (n in 0 until words.size - 2) {
+            if (words[n] !in claimed && MUCH[words[n]]?.contains(words[n + 1]) == true) much += words[n]
+        }
+        if (much.isNotEmpty() && out.any { !it.small && it.word !in CATS && it.word !in WEAK && it.word !in much }) {
+            for (t in out) if (t.word in much) t.slight = true
         }
         // Between two names, a word for the mixing says nothing more: "cat x dog" is cat + dog.
         // So does a word that says the two are one thing: "cat that looks like a rock".
@@ -1951,6 +2020,30 @@ class EmojiIndex private constructor(
 
         /** "not cowboy or party": two things it is not. */
         private val NOT_BREAKS = setOf("or", "nor", "and")
+
+        // What says a thing is missing, before the thing: "no hope", "without hope".
+        private val LESS_AFTER = setOf("no", "without", "zero", "lacking")
+        private val LESS_SKIP = setOf("a", "an", "any", "the")
+
+        // "-less" words that do not mean being without the thing: "no time" is not "timeless".
+        private val LESS_NOT = setOf(
+            "time", "price", "count", "number", "tire", "match", "list", "shift", "fruit", "boot", "thank", "doubt",
+            "regard", "peer", "art", "care", "self", "pay", "loss", "date", "contact", "nerve", "shit", "thought",
+        )
+
+        // The parts of a dictionary line that say what a word means: the same or nearly, the
+        // word vectors, images.
+        private val LESS_TIERS = intArrayOf(0, 1, 4, IMAGES)
+        private val MARKS = setOf("*", "+", "-", "!")
+
+        // Words for how much of a thing there is, or for a measure of it, with the little word
+        // that follows them.
+        private val MUCH = mapOf(
+            "full" to setOf("of"), "filled" to setOf("with"), "covered" to setOf("in", "with", "by"),
+            "surrounded" to setOf("by"), "bursting" to setOf("with"), "overflowing" to setOf("with"),
+            "brimming" to setOf("with"), "pair" to setOf("of"), "type" to setOf("of"), "pile" to setOf("of"),
+            "row" to setOf("of"), "number" to setOf("of"), "stack" to setOf("of"),
+        )
 
         /** "trying not to laugh", "not only smiling": nothing is ruled out. */
         private val NOT_APART = setOf("to", "only", "just")

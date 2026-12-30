@@ -617,6 +617,36 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertNotEqual(Array(index.search("cat rythm").prefix(10)), Array(index.search("cat rhythm").prefix(10)))
     }
 
+    func testWhatIsMissingIsTheWordForIt() {
+        // "No hope" was about hope, and "without hope" every cat but the hopeful ones.
+        let hopeless = Array(index.search("cat hopeless").prefix(10))
+        for said in [
+            "cat no hope", "cat without hope", "cat with no hope", "cat has no hope", "cat not any hope",
+            "cat without any hope", "cat lacking hope", "cat zero hope",
+        ] {
+            XCTAssertEqual(Array(index.search(said).prefix(10)), hopeless, said)
+        }
+        XCTAssertEqual(place("cat with no expression", "1f611"), 0) // the expressionless face
+        XCTAssertEqual(place("cat without expression", "1f611"), 0)
+        XCTAssertEqual(place("cat without end", "267e-fe0f"), 0) // endless: the infinity sign
+        XCTAssertEqual(place("cat without a voice", "1f636"), 0) // voiceless: the face with no mouth
+        // A name keeps its words, and so does a word that means something else.
+        XCTAssertEqual(place("cat no mouth", "1f636"), 0)
+        XCTAssertNotEqual(Array(index.search("cat no time").prefix(10)), Array(index.search("cat timeless").prefix(10)))
+        // After something else is described it is what the image must not have.
+        XCTAssertFalse((0..<10).contains(place("cat laughing no tears", "1f602")))
+    }
+
+    func testHowMuchOfAThingSaysLittleBesideTheThing() {
+        // "Full" weighed more than "rage" did, and the bouquet is full of flowers.
+        XCTAssertEqual(place("cat full of rage", "1f621"), 0)
+        XCTAssertEqual(place("cat filled with rage", "1f621"), 0)
+        XCTAssertEqual(place("cat covered in hearts", "1f970"), 0) // the face with three hearts
+        XCTAssertEqual(place("cat bursting with joy", "1f602"), 0)
+        // Alone it is a word like any other.
+        XCTAssertEqual(Array(index.search("cat full of").prefix(10)), Array(index.search("cat full").prefix(10)))
+    }
+
     func testWordsGivenUpForOthersShowTheImageTheNextTime() throws {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
@@ -1102,7 +1132,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 85)
+        XCTAssertGreaterThanOrEqual(expected.count, 87)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

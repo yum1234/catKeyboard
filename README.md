@@ -81,6 +81,13 @@ description of what it looks like, so these all work:
 - a word that ends in "-less" or "-ful": `cat speechless`, `cat clueless`, `cat heartless`,
   `cat hopeful`, `cat bashful`; and one that only says what is not there is read as
   "without" it, so `hatless cat` and `cat wingless` no longer bring up hats and wings
+- the same in two words: `cat without hope`, `cat with no expression`, `cat no sound`,
+  `cat not any luck`, `cat without a clue` are what `cat hopeless`, `cat expressionless`,
+  `cat soundless`, `cat luckless` and `cat clueless` are
+- how much of it there was, or a measure of it: `cat full of rage`, `cat covered in hearts`,
+  `cat bursting with joy`, `cat pair of sunglasses`, `cat pile of money` are the rage, the
+  hearts, the joy, the sunglasses and the money, before whatever else is full, covered,
+  a pair or a pile
 - saying no: `cat not ok` (not the OK sign), `cat not talking`, `cat cant wait`,
   `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiles`,
   `cat doesnt care`, `cat did not know`, `cat couldnt sleep`
@@ -988,5 +995,37 @@ nothing of that size is: "shut" for "closed", "over" for "above", "beneath" for 
 singulars for plurals and the like. Of 2,608 lines with a word swapped, the image stays
 on the first screen for 2,586. The loosest are "smile" said for "mouth" (88 of 92),
 "rosy" for "pink" (84 of 86) and "chocolate" for "brown" (46 of 48).
+
+**What is missing, and how much there is.** A round of describing the 48 plain faces from
+the pictures alone (95 of 96 on the first screen, 80 first; not kept as a section) missed
+"cat with no expression eyes open". "Expressionless" finds that face and "no expression"
+did not: a word after "no" was read as what the search is about ("cat no coffee"), and a
+word after "without" as what the image must not have, which left every other cat. Each of
+the 70 passing "cat Xless" lines whose X is a word was said five ways: "no X" found the
+image for 32, "with no X" and "has no X" for 32 each, "without X" for 6 and "not any X"
+for 2. Where there is a "-less" word that a list explains, and nothing has been described
+before it, the words are now read as that word: 64 of 70 each way. The rest are words that
+mean something else ("timeless", "priceless", "tireless", "countless", "listless",
+"selfless"), which are listed and left as they were, with eighteen more like them. Left as
+they were too are sayings and names ("no way", "no mouth") and what follows a description:
+"laughing no tears" is still laughing, without the tears. A word that only a loose link
+explains is not used either ("tearless" is listed beside "eyed", "boneless" beside "bee").
+Section `noless` is 49 such lines made by rule, of which 4 found their image before; they
+find what the "-less" word finds, so the count says only that the reading is made.
+
+Probing that showed something larger: "cat full of rage" found the ocean, the crab and the
+bouquet, and the angry cat seventh. "Full" is in few descriptions and "rage" fits many
+images, so "full" weighed more. Words that say how much of a thing there is, or name a
+measure of it ("full of", "filled with", "covered in", "surrounded by", "bursting with",
+"overflowing with", "brimming with"; "pair of", "type of", "pile of", "row of", "number
+of", "stack of") now count as words of position do: a little, and an image need not have
+them. Two-word lines of the check file were given such words by rule, sense or no sense.
+Of 117 with the first kind, 96 found the image on the first screen before and 116 after,
+and it came first for 40 before and 98 after; of 118 with the second kind, 92 and 117, and
+first for 31 and 93. They are the section `muchof`. "Bunch of" and "lots of" were tried
+and left out: a bunch is part of what the bouquet is ("cat hugging a bunch of tulips" went
+from first to eighth), and "lots of" already counted for little. In the older sections
+one line is gained ("cat covered in hearts", which found the cat covered in kisses) and
+none is lost.
 
 The images are Google's artwork; this project has no license to redistribute them.

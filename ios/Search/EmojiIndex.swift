@@ -469,7 +469,8 @@ final class EmojiIndex {
     private func ranked(_ typed: [[String]], limit: Int) -> [Int] {
         // What the words describe, whatever stands between them: "cat + laughing on its side"
         // names no emoji, and the "+" key is right beside the space bar.
-        let described = lacking(typed.flatMap { $0 }).enumerated().flatMap { apart($0.element, first: $0.offset == 0) }
+        let described = lacking(lessened(typed.flatMap { $0 })).enumerated()
+            .flatMap { apart($0.element, first: $0.offset == 0) }
         var best = [Int](repeating: 0, count: left.count)
         var alone: [Int]?
         if let cut = unwanted(described) {
@@ -683,6 +684,70 @@ final class EmojiIndex {
         if gone.isEmpty { return ws }
         let rest = ws.filter { !gone.contains($0) }
         return (rest.isEmpty ? ["cat"] : rest) + gone.flatMap { ["without", String($0.dropLast(4))] }
+    }
+
+    /// What is said to be missing, as the one word there is for it: "no hope", "without hope"
+    /// and "not any hope" are "hopeless". Only where nothing was described before it ("laughing
+    /// no tears" is laughing, without the tears), not where a saying or a name has the words
+    /// ("no way", "no mouth"), and not where the word means something else ("timeless").
+    private func lessened(_ ws: [String]) -> [String] {
+        if !ws.contains(where: { EmojiIndex.lessAfter.contains($0) || $0 == "not" }) { return ws }
+        var out: [String] = []
+        var n = 0
+        while n < ws.count {
+            let w = ws[n]
+            var k = EmojiIndex.lessAfter.contains(w) ? 1 : (w == "not" && n + 1 < ws.count && ws[n + 1] == "any") ? 2 : 0
+            if k == 1 && n + 2 < ws.count && EmojiIndex.lessSkip.contains(ws[n + 1]) { k = 2 } // "without a hope"
+            if k > 0 && n + k < ws.count, let word = less(ws[n + k]), !spokenFor(ws, n, n + k + 1), !told(out) {
+                out.append(word)
+                n += k + 1
+            } else {
+                out.append(w)
+                n += 1
+            }
+        }
+        return out
+    }
+
+    /// The word for being without `x`, if there is one that means something: the index has it,
+    /// or a list gives another word for it ("hopeless: desperate"), or images of its own. A
+    /// loose link alone says too little: "tearless: eyed", "boneless: bee".
+    private func less(_ x: String) -> String? {
+        let stems = x.utf8.count > 3 && x.hasSuffix("s") && !x.hasSuffix("ss") ? [x, String(x.dropLast())] : [x]
+        for s in stems where !EmojiIndex.lessNot.contains(s) && s.utf8.count >= 3 {
+            let forms = s.hasSuffix("y") ? [s + "less", String(s.dropLast()) + "iless"] : [s + "less"]
+            for c in forms {
+                var none: [Int: Int] = [:]
+                if family(c, 100, &none) { return c }
+                guard let entry = relatedTo(c) else { continue }
+                if EmojiIndex.lessTiers.contains(where: { tier in
+                    tier < entry.count && entry[tier].contains { !EmojiIndex.marks.contains($0) }
+                }) {
+                    return c
+                }
+            }
+        }
+        return nil
+    }
+
+    /// True if a saying or an emoji's name has the words from `a` up to `b` among its own.
+    private func spokenFor(_ ws: [String], _ a: Int, _ b: Int) -> Bool {
+        for i in max(0, a - 6)...a {
+            let (from, to) = (max(b, i + 2), min(i + K.phraseWords, ws.count))
+            if from > to { continue }
+            for j in from...to where knownPhrase(Array(ws[i..<j]), typing: j == ws.count) != nil { return true }
+        }
+        let said = " " + ws[a..<b].joined(separator: " ") + " "
+        return ownPhrases.contains { $0.contains(said) }
+    }
+
+    /// True if the words describe something, the cat aside.
+    private func told(_ ws: [String]) -> Bool {
+        if ws.allSatisfy({ EmojiIndex.filler.contains($0) || EmojiIndex.cats.contains($0) }) { return false }
+        var leftOut: Set<String> = []
+        return terms(ws, leftOut: &leftOut).contains {
+            !$0.small && !EmojiIndex.cats.contains($0.word) && !EmojiIndex.weak.contains($0.word)
+        }
     }
 
     /// A word typed without its spaces, as the words it was: "bluehalo" is "blue halo". `first`
@@ -1476,6 +1541,21 @@ final class EmojiIndex {
                 if doubt { doubted.insert(key) }
             }
         }
+        // How much of a thing there is says little beside the thing: "full of rage" is the
+        // rage, "covered in hearts" the hearts and "a pair of sunglasses" the sunglasses,
+        // before whatever else is full, covered or a pair.
+        var much: Set<String> = []
+        if words.count > 2 {
+            for n in 0..<(words.count - 2) where !claimed.contains(words[n])
+                && EmojiIndex.much[words[n]]?.contains(words[n + 1]) == true {
+                much.insert(words[n])
+            }
+        }
+        if !much.isEmpty && out.contains(where: {
+            !$0.small && !EmojiIndex.cats.contains($0.word) && !EmojiIndex.weak.contains($0.word) && !much.contains($0.word)
+        }) {
+            for k in out.indices where much.contains(out[k].word) { out[k].slight = true }
+        }
         // Between two names, a word for the mixing says nothing more: "cat x dog" is cat + dog.
         for w in words where EmojiIndex.mixing.contains(w) && !claimed.contains(w) { leftOut.insert(w) }
         // So does a word that says the two are one thing: "cat that looks like a rock".
@@ -2115,6 +2195,29 @@ final class EmojiIndex {
 
     /// "not cowboy or party": two things it is not.
     private static let notBreaks: Set<String> = ["or", "nor", "and"]
+
+    /// What says a thing is missing, before the thing: "no hope", "without hope".
+    private static let lessAfter: Set<String> = ["no", "without", "zero", "lacking"]
+    private static let lessSkip: Set<String> = ["a", "an", "any", "the"]
+
+    /// "-less" words that do not mean being without the thing: "no time" is not "timeless".
+    private static let lessNot: Set<String> = [
+        "time", "price", "count", "number", "tire", "match", "list", "shift", "fruit", "boot", "thank", "doubt",
+        "regard", "peer", "art", "care", "self", "pay", "loss", "date", "contact", "nerve", "shit", "thought",
+    ]
+
+    /// The parts of a dictionary line that say what a word means: the same or nearly, the word
+    /// vectors, images.
+    private static let lessTiers = [0, 1, 4, K.images]
+    private static let marks: Set<String> = ["*", "+", "-", "!"]
+
+    /// Words for how much of a thing there is, or for a measure of it, with the little word
+    /// that follows them.
+    private static let much: [String: Set<String>] = [
+        "full": ["of"], "filled": ["with"], "covered": ["in", "with", "by"], "surrounded": ["by"],
+        "bursting": ["with"], "overflowing": ["with"], "brimming": ["with"],
+        "pair": ["of"], "type": ["of"], "pile": ["of"], "row": ["of"], "number": ["of"], "stack": ["of"],
+    ]
 
     /// "trying not to laugh", "not only smiling": nothing is ruled out.
     private static let notApart: Set<String> = ["to", "only", "just"]

@@ -582,6 +582,34 @@ class EmojiIndexTest {
         assertNotEquals(index.search("cat rhythm").take(10), index.search("cat rythm").take(10))
     }
 
+    @Test fun whatIsMissingIsTheWordForIt() {
+        // "No hope" was about hope, and "without hope" every cat but the hopeful ones.
+        val hopeless = index.search("cat hopeless").take(10)
+        for (said in listOf(
+            "cat no hope", "cat without hope", "cat with no hope", "cat has no hope", "cat not any hope",
+            "cat without any hope", "cat lacking hope", "cat zero hope",
+        )) assertEquals(said, hopeless, index.search(said).take(10))
+        assertEquals(0, place("cat with no expression", "1f611")) // the expressionless face
+        assertEquals(0, place("cat without expression", "1f611"))
+        assertEquals(0, place("cat without end", "267e-fe0f")) // endless: the infinity sign
+        assertEquals(0, place("cat without a voice", "1f636")) // voiceless: the face with no mouth
+        // A name keeps its words, and so does a word that means something else.
+        assertEquals(0, place("cat no mouth", "1f636"))
+        assertNotEquals(index.search("cat timeless").take(10), index.search("cat no time").take(10))
+        // After something else is described it is what the image must not have.
+        assertFalse(place("cat laughing no tears", "1f602") in 0..9)
+    }
+
+    @Test fun howMuchOfAThingSaysLittleBesideTheThing() {
+        // "Full" weighed more than "rage" did, and the bouquet is full of flowers.
+        assertEquals(0, place("cat full of rage", "1f621"))
+        assertEquals(0, place("cat filled with rage", "1f621"))
+        assertEquals(0, place("cat covered in hearts", "1f970")) // the face with three hearts
+        assertEquals(0, place("cat bursting with joy", "1f602"))
+        // Alone it is a word like any other.
+        assertEquals(index.search("cat full").take(10), index.search("cat full of").take(10))
+    }
+
     @Test fun wordsGivenUpForOthersShowTheImageTheNextTime() {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
@@ -1055,7 +1083,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 85)
+        assertTrue(expected.size >= 87)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }
