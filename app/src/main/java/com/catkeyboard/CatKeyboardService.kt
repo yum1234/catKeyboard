@@ -9,6 +9,7 @@ import android.inputmethodservice.InputMethodService
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.text.TextUtils
 import android.util.Log
 import android.view.Gravity
@@ -40,6 +41,7 @@ class CatKeyboardService : InputMethodService() {
     private lateinit var images: ImageStore
     private val prefs by lazy { getSharedPreferences("recents", MODE_PRIVATE) }
     private val picks by lazy { Picks(prefs.getString("picks", "").orEmpty().split('\n')) } // main thread
+    private val tries = Tries() // main thread
 
     private var query = ""
     private var typed = "" // the last search typed by hand, not one borrowed from an image
@@ -98,6 +100,7 @@ class CatKeyboardService : InputMethodService() {
             leaving = false
             warned = false
             keysView?.visibility = View.VISIBLE
+            tries.clear()
             setQuery("")
         }
     }
@@ -108,9 +111,14 @@ class CatKeyboardService : InputMethodService() {
         if (destroyed) return
         query = text
         queryView?.text = text
-        if (byHand) typed = text
-        // What was chosen for these words before goes first.
+        if (byHand) {
+            typed = text
+            tries.typed(text, SystemClock.elapsedRealtime())
+        }
+        // What was chosen for these words before goes first; what they may have meant
+        // before, when they were given up for others, goes on the first screen.
         val chosen = if (byHand) picks.first(text) else emptyList()
+        val guessed = if (byHand) picks.guessed(text) else emptyList()
         val id = ++searchId
         if (results.isEmpty()) showStatus(R.string.loading)
         searcher.execute {
@@ -127,11 +135,13 @@ class CatKeyboardService : InputMethodService() {
             } else {
                 // After a long press, the images most like the one pressed go first.
                 val alike = like?.let { index.similar(it) } ?: emptyList()
-                (index.find(chosen) + alike + index.search(text)).distinctBy { it.id }
+                val own = (index.find(chosen) + alike + index.search(text)).distinctBy { it.id }
+                Picks.withGuesses(own, index.find(guessed))
             }
             main.post {
                 if (id == searchId) {
                     results = found
+                    if (byHand) tries.shown(text, found.take(10).map { it.id })
                     adapter.notifyDataSetChanged()
                     grid?.setSelection(0)
                     showStatus(if (found.isEmpty()) R.string.no_results else null)
@@ -166,6 +176,9 @@ class CatKeyboardService : InputMethodService() {
         if (options and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0) return
         val ids = (listOf(combo.id) + recents()).distinct().take(24)
         picks.add(combo.id, typed)
+        // What was tried and given up on the way to this image may find it the next time.
+        for (earlier in tries.before(combo.id).reversed()) picks.tried(combo.id, earlier)
+        tries.clear()
         prefs.edit()
             .putString("ids", ids.joinToString(","))
             .putString("picks", picks.lines.joinToString("\n"))

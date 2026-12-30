@@ -156,7 +156,11 @@ description goes into the search box, which shows the words that find it.
 
 The keyboard remembers what you typed when you chose an image. Type those words again,
 however odd they were, and that image comes first, even if you only found it by
-long-pressing something close. This is kept on the phone and nowhere else.
+long-pressing something close. It remembers the words that did not work too: look at a
+search, take it back, choose an image with other words, and the first wording is kept as
+a guess at the same image. Type it again and the image is on the first screen, in fourth
+place; choose it there and it comes first from then on, choose something else and the
+guess is forgotten. This is kept on the phone and nowhere else.
 
 Rare words count for more than common ones, so `cat halo` is about the halo. A detail you
 got wrong does not hide the image: an extra word that is not in the picture only lowers it,
@@ -885,5 +889,26 @@ gained, five lost, and from 50 the sloth and the bat are no longer the first two
 "animal that hangs upside down"); never less than a third or half of the bonus (five
 or six gained, four lost); and the same for the bonus an image gets when its own description has every
 word (four gained, eight lost). None of those is in.
+
+**The second try.** What still fails is mostly a word that no list connects with the
+image: "cat stony" shows the rock, not the expressionless face (44 of the 324 unusual
+words of `fresh2` fail like that, and 43 of the 80 moments of `when4`). More lists have
+stopped closing that gap, but the person searching closes it every time: they look, take
+the words back and say it another way. The keyboard now keeps what was given up. A search
+that was there for a second with its results showing, and was then taken back or
+replaced rather than added to, is a try; when an image is chosen that the first screen
+of the try did not have, the words of the try are kept for it as a guess. A search with
+just those words shows the image in fourth place, not first, because a guess may be
+wrong (a change of mind looks the same as a second try). Choosing it there makes it a
+pick like any other; choosing anything else with those words drops it; giving the words
+up again for another image replaces it. Three tries are kept in one visit to the
+keyboard and at most two guesses are shown. This one has unit tests and no measurement:
+there are no real searches to measure it on, and like the rest of the keyboard it has
+not been run on a phone. Checked on the way, as a source that might have had something
+to add: the short names that GitHub, Slack, JoyPixels and emojibase give each emoji
+(":tada:", ":sob:", ":triumph:"; 387 to 538 names a list, from emojibase 18) find the cat
+image made with the emoji on the first screen for 98.9 to 100% of the names as it is, so
+nothing was taken from them; only emojibase's older list, which names faces by a feeling
+("blissful" for the grin, "coy" for the wink), is at 95%.
 
 The images are Google's artwork; this project has no license to redistribute them.

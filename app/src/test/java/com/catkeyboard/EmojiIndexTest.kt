@@ -527,6 +527,32 @@ class EmojiIndexTest {
         assertTrue(place("cat animal that hangs upside down", "1f9a5") in 0..1)
     }
 
+    @Test fun wordsGivenUpForOthersShowTheImageTheNextTime() {
+        // What the keyboard does with a wording that did not find the image: it is looked at,
+        // cleared, and the image is then chosen with other words.
+        val picks = Picks()
+        val tries = Tries()
+        val before = index.search("cat zzzzqq")
+        val wanted = index.search("cat volcano").first()
+        assertTrue(wanted.uses(cat) && wanted.uses("1f30b"))
+        assertFalse(wanted in before.take(10))
+        tries.typed("cat zzzzqq", 0)
+        tries.shown("cat zzzzqq", before.take(10).map { it.id })
+        tries.typed("", 4000)
+        tries.typed("cat volcano", 9000)
+        picks.add(wanted.id, "cat volcano")
+        for (earlier in tries.before(wanted.id).reversed()) picks.tried(wanted.id, earlier)
+        // The same wording again: the image is on the first screen, after the first three.
+        val again = Picks.withGuesses(index.search("cat zzzzqq"), index.find(picks.guessed("cat zzzzqq")))
+        assertEquals(wanted, again[3])
+        assertEquals(before.take(3), again.take(3))
+        assertEquals(before.size, again.size)
+        // Chosen with it, it comes first from then on, as anything chosen does.
+        picks.add(wanted.id, "cat zzzzqq")
+        assertEquals(listOf(wanted.id), picks.first("cat zzzzqq"))
+        assertTrue(picks.guessed("cat zzzzqq").isEmpty())
+    }
+
     @Test fun theKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".

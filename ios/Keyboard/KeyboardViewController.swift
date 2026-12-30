@@ -17,6 +17,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
     private var query = ""
     private var typed = "" // the last search typed by hand, not one borrowed from an image
     private lazy var picks = Picks(UserDefaults.standard.stringArray(forKey: "picks") ?? [])
+    private var tries = Tries()
     private var searchID = 0
     private var toastID = 0
     private var results: [Combo] = []
@@ -56,6 +57,7 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         showLetters(true)
+        tries.clear()
         setQuery("")
     }
 
@@ -71,7 +73,10 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
 
     private func setQuery(_ text: String, byHand: Bool = true, like: Combo? = nil) {
         query = text
-        if byHand { typed = text }
+        if byHand {
+            typed = text
+            tries.typed(text, at: Int(ProcessInfo.processInfo.systemUptime * 1000))
+        }
         queryLabel.text = text.isEmpty ? Self.hint : text
         queryLabel.textColor = text.isEmpty ? .secondaryLabel : .label
         guard hasFullAccess else {
@@ -85,8 +90,10 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         searchID += 1
         let id = searchID
         let recents = self.recents
-        // What was chosen for these words before goes first.
+        // What was chosen for these words before goes first; what they may have meant
+        // before, when they were given up for others, goes on the first screen.
         let chosen = byHand ? picks.first(text) : []
+        let guessed = byHand ? picks.guessed(text) : []
         if results.isEmpty { statusLabel.text = "Loading…" }
         pending?.cancel() // a search that has not started is no longer wanted
         let work = DispatchWorkItem { [weak self] in
@@ -110,11 +117,13 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
                 var seen = Set<String>()
                 // After a long press, the images most like the one pressed go first.
                 let alike = like.map { index.similar($0) } ?? []
-                found = (index.find(chosen) + alike + index.search(text)).filter { seen.insert($0.id).inserted }
+                let own = (index.find(chosen) + alike + index.search(text)).filter { seen.insert($0.id).inserted }
+                found = Picks.withGuesses(own, index.find(guessed))
             }
             DispatchQueue.main.async {
                 guard let self, id == self.searchID else { return } // a newer keystroke has taken over
                 self.results = found
+                if byHand { self.tries.shown(text, ids: found.prefix(10).map { $0.id }) }
                 self.grid.reloadData()
                 self.grid.setContentOffset(.zero, animated: false)
                 self.statusLabel.text = found.isEmpty ? "No combinations found" : nil
@@ -132,6 +141,9 @@ final class KeyboardViewController: UIInputViewController, UICollectionViewDataS
         let ids = [combo.id] + recents.filter { $0 != combo.id }
         UserDefaults.standard.set(Array(ids.prefix(24)), forKey: "recents")
         picks.add(combo.id, typed: typed)
+        // What was tried and given up on the way to this image may find it the next time.
+        for earlier in tries.before(combo.id).reversed() { picks.tried(combo.id, typed: earlier) }
+        tries.clear()
         UserDefaults.standard.set(picks.lines, forKey: "picks")
     }
 

@@ -553,6 +553,32 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue((0...1).contains(place("cat animal that hangs upside down", "1f9a5")))
     }
 
+    func testWordsGivenUpForOthersShowTheImageTheNextTime() throws {
+        // What the keyboard does with a wording that did not find the image: it is looked at,
+        // cleared, and the image is then chosen with other words.
+        var picks = Picks()
+        var tries = Tries()
+        let before = index.search("cat zzzzqq")
+        let wanted = try XCTUnwrap(index.search("cat volcano").first)
+        XCTAssertTrue(uses(wanted, cat) && uses(wanted, "1f30b"))
+        XCTAssertFalse(before.prefix(10).contains(wanted))
+        tries.typed("cat zzzzqq", at: 0)
+        tries.shown("cat zzzzqq", ids: before.prefix(10).map { $0.id })
+        tries.typed("", at: 4000)
+        tries.typed("cat volcano", at: 9000)
+        picks.add(wanted.id, typed: "cat volcano")
+        for earlier in tries.before(wanted.id).reversed() { picks.tried(wanted.id, typed: earlier) }
+        // The same wording again: the image is on the first screen, after the first three.
+        let again = Picks.withGuesses(index.search("cat zzzzqq"), index.find(picks.guessed("cat zzzzqq")))
+        XCTAssertEqual(again[3], wanted)
+        XCTAssertEqual(Array(again.prefix(3)), Array(before.prefix(3)))
+        XCTAssertEqual(again.count, before.count)
+        // Chosen with it, it comes first from then on, as anything chosen does.
+        picks.add(wanted.id, typed: "cat zzzzqq")
+        XCTAssertEqual(picks.first("cat zzzzqq"), [wanted.id])
+        XCTAssertTrue(picks.guessed("cat zzzzqq").isEmpty)
+    }
+
     func testTheKeyBesideTheRightOne() {
         // A finger on the key beside the right one: of the words one slip away, the one such
         // a slip gives is the likeliest. "nask" is "mask" before it is "nasa".
