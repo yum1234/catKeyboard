@@ -647,6 +647,17 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertEqual(Array(index.search("cat full of").prefix(10)), Array(index.search("cat full").prefix(10)))
     }
 
+    func testASizeOrTheLikeIsNotNeeded() {
+        // The ghost's description has no "huge", and the balloon's no "two": every image with
+        // one of those words came before them.
+        XCTAssertEqual(place("cat with a huge ghost", "1f47b"), 0)
+        XCTAssertEqual(place("cat with a tiny ghost", "1f47b"), 0)
+        XCTAssertEqual(place("cat with two balloons", "1f388"), 0)
+        XCTAssertEqual(place("cat with three balloons", "1f388"), 0)
+        // Where a description has the word it still counts: the big frown, not the slight one.
+        XCTAssertEqual(place("cat with a big frown", "2639-fe0f"), 0)
+    }
+
     func testWordsGivenUpForOthersShowTheImageTheNextTime() throws {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
@@ -1132,7 +1143,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 89)
+        XCTAssertGreaterThanOrEqual(expected.count, 90)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

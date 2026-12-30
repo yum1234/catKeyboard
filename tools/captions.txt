@@ -28,7 +28,7 @@ cat + star_struck: cat with orange red stars for eyes, big open grin; amazed exc
 cat + partying_face: party cat, striped cone party hat, blowing a party horn blower, confetti, pink cheeks; celebrating birthday woohoo celebration noisemaker festive new year
 cat + head_shaking_vertically: cat nodding its head up and down, motion lines above, closed eyes, small smile; yes agree nod nodding
 cat + upside_down_face: upside down cat face, flipped the wrong way up, ears at the bottom, small smile; silly sarcastic ironic inverted
-cat + slightly_smiling_face: cat with a slight little smile, round dot eyes; polite fine okay content smiling subtle small calm
+cat + slightly_smiling_face: cat with a slight little smile, round dot eyes; polite fine okay content smiling subtle small calm closed mouth
 cat + smiling_face_with_tear: smiling cat with a single blue tear on its cheek, round eyes; bittersweet touched grateful happy sad crying smiling through pain
 cat + face_holding_back_tears: cat with big round watery shiny eyes holding back tears, raised sad eyebrows, small smile; teary emotional touched about to cry welling up wet eyes
 cat + yum: smiling cat licking its lips, pink tongue out to the side, closed happy eyes; yummy delicious hungry tasty savoring
@@ -178,7 +178,7 @@ cat + new: orange square sign with the word new in white letters and a cat outli
 cat + free: orange square sign with the word free in white letters and a cat outline; badge
 cat + up: the word up spelled out with tiny cat faces, letters u p; text
 cat + ok: the word ok spelled out with tiny cat faces, letters o k; okay text
-cat + yin_yang: orange and white yin yang circle made of two cat faces; balance harmony symbol
+cat + yin_yang: orange and white yin yang circle made of two cat faces; balance harmony symbol swirl two halves curled around each other
 cat + infinity: infinity symbol made of tiny cat faces, sideways figure eight loop; forever endless
 cat + right_anger_bubble: cat inside a black spiky jagged speech bubble; shouting yelling mad angry
 cat + speech_balloon: cat inside a round black outlined speech bubble; talking saying meow chat message

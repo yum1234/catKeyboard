@@ -1541,8 +1541,10 @@ class EmojiIndex private constructor(
         val weights = IntArray(terms.size) { if (terms[it].slight || terms[it].word in faint) 1 else weight(terms[it]) }
         val total = weights.sum()
         // Words like "on" and "behind" help the order but an image need not have them, and
-        // nor need it have a colour, which is easily misremembered.
-        val loose = BooleanArray(terms.size) { terms[it].slight || terms[it].word.let { w -> w in WEAK || w in HUES || w in faint } }
+        // nor need it have a colour, which is easily misremembered, or a size or the like.
+        val loose = BooleanArray(terms.size) {
+            terms[it].slight || terms[it].word.let { w -> w in WEAK || w in HUES || w in VAGUE || w in faint }
+        }
         val need = loose.count { !it }.let { if (it == 0) terms.size else it }
         val counted = BooleanArray(terms.size) { !loose[it] || need == terms.size }
         said = terms.indices.filter { counted[it] && weights[it] > 1 && terms[it].word !in CATS }
@@ -2057,6 +2059,18 @@ class EmojiIndex private constructor(
 
         /** Colours: they count in full, but an image is not marked down for lacking them. */
         private val HUES = "red orange yellow green blue purple pink brown black white grey gray".split(' ').toSet()
+
+        /**
+         * Words of size and number, of a look that many things have, and of how a thing struck
+         * someone. They are as easily misremembered as a colour, and a description may well
+         * not have them: "cat with a big trophy" is the cat with the trophy. They count in
+         * full, but an image is not marked down for lacking them.
+         */
+        private val VAGUE = (
+            "big large huge giant gigantic enormous massive humongous colossal oversized small little tiny mini lil teeny itty " +
+                "whole real single dark round long shiny bright fat strange odd weird funny crazy cool pretty scary good great nice cute " +
+                "lovely adorable fancy silly special new old toy two three four five six couple half"
+            ).split(' ').toSet()
 
         /** Words that may sit between the names of two emojis. */
         private val GLUE = setOf("a", "an", "the", "with", "and")

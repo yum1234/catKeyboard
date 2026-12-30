@@ -88,6 +88,10 @@ description of what it looks like, so these all work:
   `cat bursting with joy`, `cat pair of sunglasses`, `cat pile of money` are the rage, the
   hearts, the joy, the sunglasses and the money, before whatever else is full, covered,
   a pair or a pile
+- a size, a number, or what you thought of it, right or not: `cat with a huge ghost`,
+  `cat with two balloons`, `cat with a cute ghost` are the ghost and the balloon, whether
+  or not their descriptions say huge, two or cute. Where a description does say it, that
+  image still comes first: `cat with a big frown`
 - saying no: `cat not ok` (not the OK sign), `cat not talking`, `cat cant wait`,
   `cat dont worry`, or the same another way: `cat isnt amused`, `cat never smiles`,
   `cat doesnt care`, `cat did not know`, `cat couldnt sleep`
@@ -1044,5 +1048,42 @@ that looked likely to do the same were left out without being tried alone ("blac
 "spotted", "red ball"). With those gone no older line is lost and one is gained. The lines are
 the sections `sight8` and `sight9` (the plain faces), both 96 of 96 now, which is no first
 run and no measure of anything: it only keeps them from being lost again.
+
+**A size, a number, an opinion.** To find wordings that lose an image, 68 passing two-word
+lines ("cat X") were each put into 134 ways of saying more than that, sense or no sense.
+Most kept nearly all 68 ("cat that has a X", "cat with several X", "X themed cat"). The
+ones that did not had a word of quality in front of the thing: "cat with a big X" kept 33,
+"dark" 32, "round" 38, "small" 39, "little" 41, "two" 28, "three" 32. Measured on things
+with a name: for 42 cat images made with a thing that has a one-word name, "cat with a W
+thing" with each of 34 such words is 1,428 searches. The image was on the first screen
+for 1,282, but first for only 608, though the search has the thing's own name in it. Such
+a word is in few descriptions, so it weighs as much as the name or more, and every image
+that has only "big" stood level with the one that has only the ghost.
+
+Three ways of treating 53 such words (sizes, a few numbers, "dark", "round", "long",
+"shiny", and what one thought of it: "weird", "cute", "scary", "fancy", "new", "old") were
+tried on those searches and on the check lines that have one of the words:
+
+| | first screen | first | older lines lost | gained |
+|---|---|---|---|---|
+| as it was | 1,282 | 608 | | |
+| counting for little, as "on" and "behind" do | 1,367 | 1,155 | 8 of 470 | 2 |
+| not needed, counting in full, as a colour does | 1,355 | 1,042 | 3 of 568 | 3 |
+| not needed, counting half | 1,364 | 1,125 | 5 of 568 | 3 |
+| not needed, counting a third | 1,367 | 1,148 | 6 of 568 | 3 |
+
+(The first trial was run before the numbers were added to the list, hence 470.) The third
+row is what the search now does: an image need not have the word, and one that has it
+still gains by it. It costs the fewest lines written from the pictures, where "one big eye
+on its forehead" and "a small frown" are what tells two images apart. Of the three lines
+it lost, two said something their image's description did not have (the yin-yang is a
+"swirl", the slight smile is "closed"), and those words were added; the third is one of
+the lines with a deliberately wrong memory in it ("a big frown and sad eyebrows" for the
+face that has no eyebrows), which only "big" had kept third, and it is left failing:
+`sight5` is 45 of 48. Gained: "half cat half robot", "cat when you eat the whole pizza",
+"cat big mussels". The section `adjthing` is 168 such searches on other things than the
+ones measured: 153 on the first screen and 82 first before, 163 and 138 since. What is
+still not first is mostly a rare word again, which keeps its weight: "cat with a tiny
+crown" shows three images that are tiny before the crown.
 
 The images are Google's artwork; this project has no license to redistribute them.

@@ -1892,9 +1892,10 @@ final class EmojiIndex {
         let weights = terms.map { $0.slight || faint.contains($0.word) ? 1 : weight($0) }
         let total = weights.reduce(0, +)
         // Words like "on" and "behind" help the order but an image need not have them, and
-        // nor need it have a colour, which is easily misremembered.
+        // nor need it have a colour, which is easily misremembered, or a size or the like.
         let loose = terms.map {
-            $0.slight || EmojiIndex.weak.contains($0.word) || EmojiIndex.hues.contains($0.word) || faint.contains($0.word)
+            $0.slight || EmojiIndex.weak.contains($0.word) || EmojiIndex.hues.contains($0.word)
+                || EmojiIndex.vague.contains($0.word) || faint.contains($0.word)
         }
         let strongCount = loose.filter { !$0 }.count
         let need = strongCount == 0 ? terms.count : strongCount
@@ -2232,6 +2233,16 @@ final class EmojiIndex {
     /// Position words: they count a little, and an image is not marked down for lacking them.
     /// Colours: they count in full, but an image is not marked down for lacking them.
     private static let hues = Set("red orange yellow green blue purple pink brown black white grey gray".split(separator: " ").map(String.init))
+
+    /// Words of size and number, of a look that many things have, and of how a thing struck
+    /// someone. They are as easily misremembered as a colour, and a description may well not
+    /// have them: "cat with a big trophy" is the cat with the trophy. They count in full, but
+    /// an image is not marked down for lacking them.
+    private static let vague = Set((
+        "big large huge giant gigantic enormous massive humongous colossal oversized small little tiny mini lil teeny itty "
+            + "whole real single dark round long shiny bright fat strange odd weird funny crazy cool pretty scary good great nice cute "
+            + "lovely adorable fancy silly special new old toy two three four five six couple half"
+    ).split(separator: " ").map(String.init))
 
     /// Words that may sit between the names of two emojis.
     private static let glue: Set<String> = ["a", "an", "the", "with", "and"]

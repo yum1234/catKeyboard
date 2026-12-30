@@ -5723,7 +5723,8 @@ cat sixpack => muscle
 cat one eye open => face_with_peeking_eye, wink
 cat one eyed => eye, wink, face_with_peeking_eye
 
-## mixwords = 42
+## mixwords = 43
+# (43 since "half" is a word an image need not have, see adjthing: "half cat half robot".)
 # The mix said in words instead of with the "+" key: "cat plus dog", "half cat half fish",
 # "cat x ghost", "cat frog hybrid", "cat turned into a frog", "pizza but cat". The image
 # of exactly those two has to be first. 25 of 44 on the first run: "plus", "half", "mix"
@@ -7148,7 +7149,9 @@ cat when a bee lands on you => bee, fearful, scream, cold_sweat, anguished
 cat when you walk through a spider web => scream, spider, fearful, nauseated_face, anguished, confounded
 cat when it thunders => fearful, lightning, scream, anguished, cold_sweat, rain_cloud
 
-## when4 = 37
+## when4 = 38
+# (38 since "whole" is a word an image need not have, see adjthing: "cat when you eat the whole
+# pizza". No saying was written for it.)
 # Written last and left as it scored, to keep one honest measure of a moment nobody listed:
 # 31 of 80 before the sayings, 32 after. To be read as "a search that tells what happened
 # finds a fitting face about four times in ten, unless it is one of the few hundred moments
@@ -7732,7 +7735,8 @@ cat slide => roller_coaster, carousel_horse
 cat ferris wheel => roller_coaster, carousel_horse
 cat waterslide => roller_coaster, ocean
 cat dodgems => roller_coaster, carousel_horse, taxi, truck
-## heard = 56
+## heard = 57
+# (57 since "big" is a word an image need not have, see adjthing: "cat big mussels".)
 # The wrong one of two words that are said the same: "on a thrown", "waist basket", "egg
 # yoke". A real word is no misspelling to mend, so each went by what the word typed means.
 # 93 lines were written first, and 48 found their image. Seventeen of them do not find it
@@ -9751,7 +9755,10 @@ green cat about to be sick puffed cheeks => nauseated_face
 cat throwing up green => face_vomiting
 cat with bags under its eyes tired flat mouth => face_with_bags_under_eyes
 
-## sight5 = 46
+## sight5 = 45
+# (45 since words of size are ones an image need not have, see adjthing: "cat with a big frown
+# and sad eyebrows" was third because only the frowning face has "big frown"; the eyebrows
+# it does not have are now found on other sad cats that frown, and it is eleventh.)
 # The same 48 with one thing remembered wrongly in each (steam from the ears, a tear that is
 # not there, a sunflower for the sun). Run once: 46 of 48 on the first screen both ways, 27
 # first as the bonus was and 28 as it is. Left: "eyebrows raised" for the face that has none
@@ -10720,3 +10727,179 @@ cat with a blue forehead wide white eyes open mouth and paws on its cheeks => sc
 terrified cat holding its face screaming => scream
 cat with one eyebrow raised and a flat mouth => face_with_raised_eyebrow
 doubtful suspicious cat one brow up => face_with_raised_eyebrow
+
+## adjthing = 163
+# A word of size or number, or of how the thing struck someone, before a thing that is named:
+# "cat with a big ghost". Made by rule: every third cat image made with a thing that has a
+# one-word name (and that "cat" and the name find first), with three such words each, in
+# turn through a list of 45. Before these words were ones an image need not have, as a
+# colour is, 153 of the 168 were on the first screen and 82 first; 163 and 138 since. The
+# five that fail are "eye" and "up" as the thing.
+cat with a big ghost => ghost
+cat with a large ghost => ghost
+cat with a huge ghost => ghost
+cat with a giant imp => imp
+cat with a gigantic imp => imp
+cat with an enormous imp => imp
+cat with a massive star => star
+cat with a small star => star
+cat with a little star => star
+cat with a tiny hearts => hearts
+cat with a mini hearts => hearts
+cat with a whole hearts => hearts
+cat with a real heartbeat => heartbeat
+cat with a single heartbeat => heartbeat
+cat with a dark heartbeat => heartbeat
+cat with a round microbe => microbe
+cat with a long microbe => microbe
+cat with a shiny microbe => microbe
+cat with a bright eye => eye
+cat with a fat eye => eye
+cat with a strange eye => eye
+cat with an odd shrug => shrug
+cat with a weird shrug => shrug
+cat with a funny shrug => shrug
+cat with a crazy rose => rose
+cat with a cool rose => rose
+cat with a pretty rose => rose
+cat with a scary blossom => blossom
+cat with a good blossom => blossom
+cat with a great blossom => blossom
+cat with a nice cactus => cactus
+cat with a cute cactus => cactus
+cat with a lovely cactus => cactus
+cat with an adorable rock => rock
+cat with a fancy rock => rock
+cat with a silly rock => rock
+cat with a special tornado => tornado
+cat with a new tornado => tornado
+cat with an old tornado => tornado
+cat with a toy lightning => lightning
+cat with two lightning => lightning
+cat with three lightning => lightning
+cat with four tiger => tiger
+cat with a couple tiger => tiger
+cat with a big tiger => tiger
+cat with a large bear => bear
+cat with a huge bear => bear
+cat with a giant bear => bear
+cat with a gigantic rabbit => rabbit
+cat with an enormous rabbit => rabbit
+cat with a massive rabbit => rabbit
+cat with a small pig => pig
+cat with a little pig => pig
+cat with a tiny pig => pig
+cat with a mini snake => snake
+cat with a whole snake => snake
+cat with a real snake => snake
+cat with a single racehorse => racehorse
+cat with a dark racehorse => racehorse
+cat with a round racehorse => racehorse
+cat with a long llama => llama
+cat with a shiny llama => llama
+cat with a bright llama => llama
+cat with a fat bat => bat
+cat with a strange bat => bat
+cat with an odd bat => bat
+cat with a weird chicken => chicken
+cat with a funny chicken => chicken
+cat with a crazy chicken => chicken
+cat with a cool penguin => penguin
+cat with a pretty penguin => penguin
+cat with a scary penguin => penguin
+cat with a good fish => fish
+cat with a great fish => fish
+cat with a nice fish => fish
+cat with a cute scorpion => scorpion
+cat with a lovely scorpion => scorpion
+cat with an adorable scorpion => scorpion
+cat with a fancy cockroach => cockroach
+cat with a silly cockroach => cockroach
+cat with a special cockroach => cockroach
+cat with a new butterfly => butterfly
+cat with an old butterfly => butterfly
+cat with a toy butterfly => butterfly
+cat with two watermelon => watermelon
+cat with three watermelon => watermelon
+cat with four watermelon => watermelon
+cat with a couple pineapple => pineapple
+cat with a big pineapple => pineapple
+cat with a large pineapple => pineapple
+cat with a huge tomato => tomato
+cat with a giant tomato => tomato
+cat with a gigantic tomato => tomato
+cat with an enormous bread => bread
+cat with a massive bread => bread
+cat with a small bread => bread
+cat with a little spaghetti => spaghetti
+cat with a tiny spaghetti => spaghetti
+cat with a mini spaghetti => spaghetti
+cat with a whole candy => candy
+cat with a real candy => candy
+cat with a single candy => candy
+cat with a dark truck => truck
+cat with a round truck => truck
+cat with a long truck => truck
+cat with a shiny rocket => rocket
+cat with a bright rocket => rocket
+cat with a fat rocket => rocket
+cat with a strange luggage => luggage
+cat with an odd luggage => luggage
+cat with a weird luggage => luggage
+cat with a funny fireworks => fireworks
+cat with a crazy fireworks => fireworks
+cat with a cool fireworks => fireworks
+cat with a pretty baseball => baseball
+cat with a scary baseball => baseball
+cat with a good baseball => baseball
+cat with a great volleyball => volleyball
+cat with a nice volleyball => volleyball
+cat with a cute volleyball => volleyball
+cat with a lovely ski => ski
+cat with an adorable ski => ski
+cat with a fancy ski => ski
+cat with a silly jigsaw => jigsaw
+cat with a special jigsaw => jigsaw
+cat with a new jigsaw => jigsaw
+cat with an old microphone => microphone
+cat with a toy microphone => microphone
+cat with two microphone => microphone
+cat with three iphone => iphone
+cat with four iphone => iphone
+cat with a couple iphone => iphone
+cat with a big battery => battery
+cat with a large battery => battery
+cat with a huge battery => battery
+cat with a giant scales => scales
+cat with a gigantic scales => scales
+cat with an enormous scales => scales
+cat with a massive crown => crown
+cat with a small crown => crown
+cat with a little crown => crown
+cat with a tiny dna => dna
+cat with a mini dna => dna
+cat with a whole dna => dna
+cat with a real gear => gear
+cat with a single gear => gear
+cat with a dark gear => gear
+cat with a round books => books
+cat with a long books => books
+cat with a shiny books => books
+cat with a bright package => package
+cat with a fat package => package
+cat with a strange package => package
+cat with an odd amphora => amphora
+cat with a weird amphora => amphora
+cat with a funny amphora => amphora
+cat with a crazy question => question
+cat with a cool question => question
+cat with a pretty question => question
+cat with a scary hotsprings => hotsprings
+cat with a good hotsprings => hotsprings
+cat with a great hotsprings => hotsprings
+cat with a nice recycle => recycle
+cat with a cute recycle => recycle
+cat with a lovely recycle => recycle
+cat with an adorable up => up
+cat with a fancy up => up
+cat with a silly up => up

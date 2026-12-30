@@ -610,6 +610,17 @@ class EmojiIndexTest {
         assertEquals(index.search("cat full").take(10), index.search("cat full of").take(10))
     }
 
+    @Test fun aSizeOrTheLikeIsNotNeeded() {
+        // The ghost's description has no "huge", and the balloon's no "two": every image with
+        // one of those words came before them.
+        assertEquals(0, place("cat with a huge ghost", "1f47b"))
+        assertEquals(0, place("cat with a tiny ghost", "1f47b"))
+        assertEquals(0, place("cat with two balloons", "1f388"))
+        assertEquals(0, place("cat with three balloons", "1f388"))
+        // Where a description has the word it still counts: the big frown, not the slight one.
+        assertEquals(0, place("cat with a big frown", "2639-fe0f"))
+    }
+
     @Test fun wordsGivenUpForOthersShowTheImageTheNextTime() {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
@@ -1083,7 +1094,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 89)
+        assertTrue(expected.size >= 90)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }
