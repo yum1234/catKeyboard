@@ -57,6 +57,8 @@ final class EmojiIndex {
         static let literal = 60 // scales the plain meaning of words typed as a saying
         static let noCat = 50 // in a search that says "cat": scales all but the cats that fit more of it
         static let screen = 10 // the images seen without scrolling
+        static let catToo = 3 // images shown for "cat" in place of a first word that may be a slip of it
+        static let catTooAt = 3 // ... after this many for the word as it is
         static let covered = 60 // how well one of them must fit a thing said for it to be there
         static let coverSure = 80 // how well an image further down must fit it to be moved up
         static let coverAt = 3 // the place it is moved up to
@@ -427,10 +429,37 @@ final class EmojiIndex {
     func search(_ query: String, limit: Int = 400) -> [Combo] {
         if cache.count > 2000 { cache.removeAll() }
         // By code point, as the Kotlin does: a "+" stays a "+" whatever mark follows it.
-        let typed = query.unicodeScalars.split(separator: "+")
+        let sides = query.unicodeScalars.split(separator: "+")
             .map { little(rejoined(spelled(EmojiIndex.words(String(String.UnicodeScalarView($0)))).map { settle($0) })) }
             .filter { !$0.isEmpty }
-        if typed.isEmpty { return [] }
+        if sides.isEmpty { return [] }
+        let every = sides.flatMap { $0 }
+        let typed = sides.map { catMeant($0, said: every) }
+        let rows = ranked(typed, limit: limit)
+        // "car sad" may well be "cat sad": the first of what that finds, after the first three.
+        guard let too = catToo(typed) else { return rows.map { combo($0) } }
+        let first = rows.prefix(K.screen)
+        let more = Array(ranked(too, limit: K.screen).filter { !first.contains($0) }.prefix(K.catToo))
+        let rest = rows.filter { !more.contains($0) }
+        let at = min(K.catTooAt, rest.count)
+        return (Array(rest.prefix(at)) + more + Array(rest.dropFirst(at))).map { combo($0) }
+    }
+
+    /// A search that begins with a slip of "cat" which some image has as a word ("car sad",
+    /// "fat sad"), as it would be with "cat" there: it may be either. Nil if it is not one.
+    private func catToo(_ typed: [[String]]) -> [[String]]? {
+        let ws = typed[0]
+        let w = ws[0]
+        if ws.count < 2 || typed.contains(where: { $0.contains(where: { EmojiIndex.cats.contains($0) }) }) { return nil }
+        if !EmojiIndex.catSlips.contains(w) || w == "ca" || EmojiIndex.filler.contains(w) { return nil }
+        if standing(w, piece: false) != 2 { return nil }
+        // A saying: "fat chance".
+        for j in 2...min(3, ws.count) where knownPhrase(Array(ws[..<j]), typing: j == ws.count) != nil { return nil }
+        return [["cat"] + Array(ws.dropFirst())] + Array(typed.dropFirst())
+    }
+
+    /// The rows of the images for a search, best first.
+    private func ranked(_ typed: [[String]], limit: Int) -> [Int] {
         // What the words describe, whatever stands between them: "cat + laughing on its side"
         // names no emoji, and the "+" key is right beside the space bar.
         let described = lacking(typed.flatMap { $0 }).enumerated().flatMap { apart($0.element, first: $0.offset == 0) }
@@ -445,10 +474,10 @@ final class EmojiIndex {
         }
         if let alone = alone { catsFirst(&best, alone) }
         if typed.count > 1 {
-            let sides = typed.enumerated().map { n, side in
+            let pair = typed.enumerated().map { n, side in
                 side.enumerated().flatMap { apart($0.element, first: n == 0 && $0.offset == 0) }
             }
-            scorePair(sides[0], sides[1], &best)
+            scorePair(pair[0], pair[1], &best)
         }
 
         // Pack (score desc, Gboard rank asc, position) into one number to sort on.
@@ -460,7 +489,7 @@ final class EmojiIndex {
         order.sort()
         var rows = order.prefix(limit).map { Int($0 & 0xFFFFF) }
         if typed.count == 1 { cover(&rows) }
-        return rows.map { combo($0) }
+        return rows
     }
 
     /// Something of everything said. Two things half remembered may be of two images: "cat
@@ -1972,6 +2001,30 @@ final class EmojiIndex {
         return out
     }
 
+    /// The word most searches have, with a slip of the finger in it: "cst sad", "cta with a
+    /// hat". Not when the search says cat as it is; not a word some image has ("car", "fat"),
+    /// but for "ca", which is how "cat" begins; another real word only where "cat" mostly is,
+    /// first ("act", "vat"), and not in a saying ("act up"); and not a last word that may be
+    /// the start of one ("caf").
+    private func catMeant(_ ws: [String], said: [String]) -> [String] {
+        if said.contains(where: { EmojiIndex.cats.contains($0) }) { return ws }
+        for (n, w) in ws.enumerated() {
+            if !EmojiIndex.catSlips.contains(w) || EmojiIndex.filler.contains(w) { continue }
+            let real = standing(w, piece: false)
+            if (real == 2 && w != "ca") || (real > 0 && n > 0) || (n == ws.count - 1 && starts(w)) { continue }
+            var saying = false
+            for i in max(n - 2, 0)...n {
+                let from = max(i + 2, n + 1), to = min(i + 3, ws.count)
+                if from > to { continue }
+                for j in from...to where knownPhrase(Array(ws[i..<j]), typing: j == ws.count) != nil {
+                    saying = true
+                }
+            }
+            if !saying { return Array(ws[..<n]) + ["cat"] + Array(ws[(n + 1)...]) }
+        }
+        return ws
+    }
+
     // MARK: - Words
 
     /// How letters are said. Each "a>b" is applied in turn to "^word$"; what is left is read a
@@ -2185,6 +2238,13 @@ final class EmojiIndex {
     /// some image as it stands: "nothing to wear" is about clothes.
     private static let beginsLittle = Set(
         "hol holdi holdin lik loo looki lookin th wea weari wearin wi wit".split(separator: " ").map(String.init))
+
+    /// "cat" with one slip of the finger: the key beside the right one, two letters the wrong
+    /// way round, a letter left out or twice, or the key beside one typed along with it.
+    private static let catSlips = Set((
+        "ca ct act caf cag car cay cqt cst cta cwt czt dat fat vat xat caat caft cagt caqt cart cast catf "
+            + "catg catr catt caty cawt cayt cazt ccat cdat cfat cqat csat cvat cwat cxat czat dcat fcat vcat xcat"
+    ).split(separator: " ").map(String.init))
 
     /// The little words that are left out of a search: a misspelt one is one still.
     private static let littleWords: [String] = filler.filter { $0.utf8.count >= 4 }.sorted() + ["the", "and", "you", "its"]

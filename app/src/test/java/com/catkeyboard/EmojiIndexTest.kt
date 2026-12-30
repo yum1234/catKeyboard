@@ -527,6 +527,44 @@ class EmojiIndexTest {
         assertTrue(place("cat animal that hangs upside down", "1f9a5") in 0..1)
     }
 
+    @Test fun theWordMostSearchesHaveWithASlipInIt() {
+        // Most searches begin with "cat", so it is the word most often mistyped, and in a
+        // short search no other word says that a cat is meant. A slip that some list has as a
+        // word was read as that word: "cst" as cost or cast, "cwt" as a weight.
+        val sad = index.search("cat sad").take(10)
+        for (q in listOf(
+            "cst sad", "cta sad", "caf sad", "cwt sad", "vat sad", "act sad", "cay sad", "dat sad",
+            "ca sad", "xat sad", "catr sad", "csat sad", "sad cst",
+        )) assertEquals(q, sad, index.search(q).take(10))
+        assertEquals(index.search("cat with a hat").take(10), index.search("cta with a hat").take(10))
+        assertEquals(index.search("happy cat with a rose").take(10), index.search("happy cst with a rose").take(10))
+        assertEquals(index.search("cat"), index.search("cst"))
+        assertEquals(index.search("cat + fire").take(10), index.search("cst + fire").take(10))
+        // A word that some image has means what it says, and so does a saying.
+        assertTrue(index.search("car sad").first().uses("1f697"))
+        assertNotEquals(sad, index.search("fat sad").take(10))
+        // ... but first in a search it may be "cat" all the same: after three images for the
+        // word as it is come the first three for "cat" in its place, and then the rest.
+        for (slip in listOf("car", "fat", "cart", "cast")) {
+            val asTyped = index.search("$slip sad")
+            assertEquals(slip, sad.take(3), asTyped.subList(3, 6))
+            assertFalse(slip, asTyped.take(3).any { it in sad })
+            assertEquals(slip, asTyped.size, asTyped.distinct().size)
+        }
+        assertEquals(index.search("sad car").take(10), index.search("sad car ").take(10)) // not first: as it is
+        assertFalse(index.search("car").take(10).any { it in index.search("cat").take(3) })
+        assertFalse(index.search("car + fire").take(10).any { it.uses(cat) })
+        assertTrue(index.search("act up").first().uses("1f3ad"))
+        assertNotEquals(index.search("cat surprised").take(10), index.search("act surprised").take(10))
+        // Another real word is "cat" only where "cat" mostly is, first.
+        assertNotEquals(index.search("sad cat").take(10), index.search("sad vat").take(10))
+        // A last word may be the start of another: "caf" of "cafe", "ca" of "cat" itself.
+        assertTrue(index.search("caf").first().uses("2615"))
+        assertNotEquals(index.search("sad cat").take(10), index.search("sad ca").take(10))
+        // A search that says cat has the word already.
+        assertTrue(index.search("cat act").first().uses("1f3ac"))
+    }
+
     @Test fun wordsGivenUpForOthersShowTheImageTheNextTime() {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
@@ -1000,7 +1038,7 @@ class EmojiIndexTest {
                 failed += "[$section] $query => ${names.joinToString()} (at $place)"
             }
         }
-        assertTrue(expected.size >= 81)
+        assertTrue(expected.size >= 82)
         assertEquals("Lines that do not pass:\n" + failed.joinToString("\n") + "\n", expected, passed)
     }
 }

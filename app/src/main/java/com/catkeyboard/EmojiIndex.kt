@@ -227,9 +227,37 @@ class EmojiIndex private constructor(
      */
     fun search(query: String, limit: Int = 400): List<Combo> {
         if (cache.size > 2000) cache.clear()
-        val typed = query.split('+').map { side -> little(rejoined(spelled(words(side)).map { settle(it) })) }
+        val sides = query.split('+').map { side -> little(rejoined(spelled(words(side)).map { settle(it) })) }
             .filter { it.isNotEmpty() }
-        if (typed.isEmpty()) return emptyList()
+        if (sides.isEmpty()) return emptyList()
+        val said = sides.flatten()
+        val typed = sides.map { catMeant(it, said) }
+        val rows = ranked(typed, limit)
+        // "car sad" may well be "cat sad": the first of what that finds, after the first three.
+        val too = catToo(typed) ?: return rows.map(::combo)
+        val first = rows.take(SCREEN)
+        val more = ranked(too, SCREEN).filter { it !in first }.take(CAT_TOO)
+        val rest = rows.filter { it !in more }
+        val at = minOf(CAT_TOO_AT, rest.size)
+        return (rest.take(at) + more + rest.drop(at)).map(::combo)
+    }
+
+    /**
+     * A search that begins with a slip of "cat" which some image has as a word ("car sad",
+     * "fat sad"), as it would be with "cat" there: it may be either. Null if it is not one.
+     */
+    private fun catToo(typed: List<List<String>>): List<List<String>>? {
+        val ws = typed[0]
+        val w = ws[0]
+        if (ws.size < 2 || typed.any { side -> side.any { it in CATS } }) return null
+        if (w !in CAT_SLIPS || w == "ca" || w in FILLER || standing(w, false) != 2) return null
+        // A saying: "fat chance".
+        for (j in 2..minOf(3, ws.size)) if (knownPhrase(ws.subList(0, j), j == ws.size) != null) return null
+        return listOf(listOf("cat") + ws.drop(1)) + typed.drop(1)
+    }
+
+    /** The rows of the images for a search, best first. */
+    private fun ranked(typed: List<List<String>>, limit: Int): IntArray {
         // What the words describe, whatever stands between them: "cat + laughing on its side"
         // names no emoji, and the "+" key is right beside the space bar.
         val described = lacking(typed.flatten()).flatMapIndexed { i, w -> apart(w, i == 0) }
@@ -244,8 +272,8 @@ class EmojiIndex private constructor(
         }
         if (alone != null) catsFirst(best, alone)
         if (typed.size > 1) {
-            val sides = typed.mapIndexed { n, side -> side.flatMapIndexed { i, w -> apart(w, n == 0 && i == 0) } }
-            scorePair(sides[0], sides[1], best)
+            val pair = typed.mapIndexed { n, side -> side.flatMapIndexed { i, w -> apart(w, n == 0 && i == 0) } }
+            scorePair(pair[0], pair[1], best)
         }
 
         // Pack (score desc, Gboard rank asc, position) into longs to sort without boxing.
@@ -259,7 +287,7 @@ class EmojiIndex private constructor(
         order.sort(0, count)
         val rows = IntArray(minOf(count, limit)) { (order[it] and 0xFFFFF).toInt() }
         if (typed.size == 1) cover(rows)
-        return rows.map(::combo)
+        return rows
     }
 
     /**
@@ -1623,6 +1651,30 @@ class EmojiIndex private constructor(
         if (!found.known && (sure || (found.alts.values.maxOrNull() ?: 0) < LITTLE_UNLESS)) f else w
     }
 
+    /**
+     * The word most searches have, with a slip of the finger in it: "cst sad", "cta with a
+     * hat". Not when the search says cat as it is; not a word some image has ("car", "fat"),
+     * but for "ca", which is how "cat" begins; another real word only where "cat" mostly is,
+     * first ("act", "vat"), and not in a saying ("act up"); and not a last word that may be
+     * the start of one ("caf").
+     */
+    private fun catMeant(ws: List<String>, said: List<String>): List<String> {
+        if (said.any { it in CATS }) return ws
+        for ((n, w) in ws.withIndex()) {
+            if (w !in CAT_SLIPS || w in FILLER) continue
+            val real = standing(w, false)
+            if ((real == 2 && w != "ca") || (real > 0 && n > 0) || (n == ws.size - 1 && starts(w))) continue
+            var saying = false
+            for (i in maxOf(n - 2, 0)..n) {
+                for (j in maxOf(i + 2, n + 1)..minOf(i + 3, ws.size)) {
+                    if (knownPhrase(ws.subList(i, j), j == ws.size) != null) saying = true
+                }
+            }
+            if (!saying) return ws.subList(0, n) + "cat" + ws.subList(n + 1, ws.size)
+        }
+        return ws
+    }
+
     companion object {
         // How sure a match is, out of 100.
         private const val STEM = 90 // another ending of the same word: "smiles" for "smile"
@@ -1637,6 +1689,8 @@ class EmojiIndex private constructor(
         private const val LITERAL = 60 // scales the plain meaning of words typed as a saying
         private const val NO_CAT = 50 // in a search that says "cat": scales all but the cats that fit more of it
         private const val SCREEN = 10 // the images seen without scrolling
+        private const val CAT_TOO = 3 // images shown for "cat" in place of a first word that may be a slip of it
+        private const val CAT_TOO_AT = 3 // ... after this many for the word as it is
         private const val COVERED = 60 // how well one of them must fit a thing said for it to be there
         private const val COVER_SURE = 80 // how well an image further down must fit it to be moved up
         private const val COVER_AT = 3 // the place it is moved up to
@@ -1843,6 +1897,15 @@ class EmojiIndex private constructor(
          */
         private val BEGINS_LITTLE =
             "hol holdi holdin lik loo looki lookin th wea weari wearin wi wit".split(' ').toSet()
+
+        /**
+         * "cat" with one slip of the finger: the key beside the right one, two letters the
+         * wrong way round, a letter left out or twice, or the key beside one typed along with it.
+         */
+        private val CAT_SLIPS = (
+            "ca ct act caf cag car cay cqt cst cta cwt czt dat fat vat xat caat caft cagt caqt cart cast catf " +
+                "catg catr catt caty cawt cayt cazt ccat cdat cfat cqat csat cvat cwat cxat czat dcat fcat vcat xcat"
+            ).split(' ').toSet()
 
         /** The little words that are left out of a search: a misspelt one is one still. */
         private val LITTLE = FILLER.filter { it.length >= 4 }.sorted() + listOf("the", "and", "you", "its")

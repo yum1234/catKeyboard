@@ -553,6 +553,48 @@ final class EmojiIndexTests: XCTestCase {
         XCTAssertTrue((0...1).contains(place("cat animal that hangs upside down", "1f9a5")))
     }
 
+    func testTheWordMostSearchesHaveWithASlipInIt() throws {
+        // Most searches begin with "cat", so it is the word most often mistyped, and in a
+        // short search no other word says that a cat is meant. A slip that some list has as a
+        // word was read as that word: "cst" as cost or cast, "cwt" as a weight.
+        let sad = Array(index.search("cat sad").prefix(10))
+        for q in [
+            "cst sad", "cta sad", "caf sad", "cwt sad", "vat sad", "act sad", "cay sad", "dat sad",
+            "ca sad", "xat sad", "catr sad", "csat sad", "sad cst",
+        ] {
+            XCTAssertEqual(Array(index.search(q).prefix(10)), sad, q)
+        }
+        XCTAssertEqual(Array(index.search("cta with a hat").prefix(10)), Array(index.search("cat with a hat").prefix(10)))
+        XCTAssertEqual(Array(index.search("happy cst with a rose").prefix(10)), Array(index.search("happy cat with a rose").prefix(10)))
+        XCTAssertEqual(index.search("cst"), index.search("cat"))
+        XCTAssertEqual(Array(index.search("cst + fire").prefix(10)), Array(index.search("cat + fire").prefix(10)))
+        // A word that some image has means what it says, and so does a saying.
+        XCTAssertTrue(uses(try XCTUnwrap(index.search("car sad").first), "1f697"))
+        XCTAssertNotEqual(Array(index.search("fat sad").prefix(10)), sad)
+        // ... but first in a search it may be "cat" all the same: after three images for the
+        // word as it is come the first three for "cat" in its place, and then the rest.
+        for slip in ["car", "fat", "cart", "cast"] {
+            let asTyped = index.search("\(slip) sad")
+            XCTAssertEqual(Array(asTyped[3..<6]), Array(sad.prefix(3)), slip)
+            XCTAssertFalse(asTyped.prefix(3).contains { sad.contains($0) }, slip)
+            XCTAssertEqual(Set(asTyped.map { $0.id }).count, asTyped.count, slip)
+        }
+        // Not first: as it is.
+        XCTAssertEqual(Array(index.search("sad car ").prefix(10)), Array(index.search("sad car").prefix(10)))
+        let cats = Array(index.search("cat").prefix(3))
+        XCTAssertFalse(index.search("car").prefix(10).contains { cats.contains($0) })
+        XCTAssertFalse(index.search("car + fire").prefix(10).contains { uses($0, cat) })
+        XCTAssertTrue(uses(try XCTUnwrap(index.search("act up").first), "1f3ad"))
+        XCTAssertNotEqual(Array(index.search("act surprised").prefix(10)), Array(index.search("cat surprised").prefix(10)))
+        // Another real word is "cat" only where "cat" mostly is, first.
+        XCTAssertNotEqual(Array(index.search("sad vat").prefix(10)), Array(index.search("sad cat").prefix(10)))
+        // A last word may be the start of another: "caf" of "cafe", "ca" of "cat" itself.
+        XCTAssertTrue(uses(try XCTUnwrap(index.search("caf").first), "2615"))
+        XCTAssertNotEqual(Array(index.search("sad ca").prefix(10)), Array(index.search("sad cat").prefix(10)))
+        // A search that says cat has the word already.
+        XCTAssertTrue(uses(try XCTUnwrap(index.search("cat act").first), "1f3ac"))
+    }
+
     func testWordsGivenUpForOthersShowTheImageTheNextTime() throws {
         // What the keyboard does with a wording that did not find the image: it is looked at,
         // cleared, and the image is then chosen with other words.
@@ -1038,7 +1080,7 @@ final class EmojiIndexTests: XCTestCase {
             }
             if ok { passed[section, default: 0] += 1 } else { failed.append("\(section): \(line)") }
         }
-        XCTAssertGreaterThanOrEqual(expected.count, 81)
+        XCTAssertGreaterThanOrEqual(expected.count, 82)
         // The lines that miss are listed, so a count that differs here can be traced without a Mac.
         XCTAssertEqual(passed, expected, "\n" + failed.joined(separator: "\n"))
     }

@@ -110,6 +110,10 @@ description of what it looks like, so these all work:
 - the key beside the right one: `cat dpg`, `cat pjg`, `cat nask`, `cat whape`. A name
   misspelt is still the name: `cat eyws` is the cat made with the eyes emoji, as `cat eyes`
   is, before every cat that has eyes
+- the word "cat" itself with a slip in it: `cst sad`, `cta with a hat`, `vat sad`, `ca sad`,
+  `catr sad` are the searches they would be with `cat`. A slip that is a word of some image
+  means what it says, and may be "cat" all the same: `car sad` shows three sad cars, then
+  the first three sad cats, then the rest of the cars
 - a word spelt the way it sounds: `cat sercus`, `cat kristal ball`, `cat sizzors`,
   `cat delishus`
 - the wrong one of two words that sound the same: `cat good mourning`, `cat peak a boo`,
@@ -910,5 +914,31 @@ to add: the short names that GitHub, Slack, JoyPixels and emojibase give each em
 image made with the emoji on the first screen for 98.9 to 100% of the names as it is, so
 nothing was taken from them; only emojibase's older list, which names faces by a feeling
 ("blissful" for the grin, "coy" for the wink), is at 95%.
+
+**The word every search has.** Most searches begin with "cat", so "cat" is the word
+mistyped most often, and in a short search no other word says that a cat is meant: a
+long description finds its image whatever stands in front of it (72 of 72 lines of
+`glimpse`, either way), "cst sad" did not. "cat" was given each of 42 slips by rule (the
+key beside the right one, two letters the wrong way round, a letter left out or twice, a
+second key along with the right one) in 94 short searches. Thirty of the slips are in no
+list and were mended already, as any short unknown word is. Eight are in some list as a
+word and were read as that word, "cst" as cost or cast, "cwt" as a weight: the image was
+on the first screen for 30 of the 94 with "cst", 23 with "caf", 19 with "cay", 15 with
+"act", 21 with "dat", 40 with "cwt", 57 with "vat", 68 with "cta". Such a word is now
+"cat", in a search that does not say cat already, unless some image has the word; a real
+word ("act", "vat") only as the first word, where "cat" mostly is, and not in a saying
+("act up", "act surprised"); and not as a last word that may be the start of another
+("caf" of "cafe"). "ca" before another word is "cat" too. Over the 42 slips the image is
+on the first screen for 3,727 of 3,948 searches where it was for 3,248, and first for
+3,606 (2,941). On 94 other short searches, one slip each (`catslip`), 94 where it was 80,
+and first for 90 (68). The four slips left are words of some image: "car", "fat", "cart",
+"cast". They mean what they say, but as the first word of a search they are as likely
+the slip, "car" above all, with its "r" beside the "t". So such a search is run a second
+time with "cat" in that place, and the first three images of that go after the first
+three of the search as typed: "car sad" is three sad cars, three sad cats, and the cars
+again. With those four the image is on the first screen for 344 of 376 short searches
+where it was for 185. No older check search is read differently; of their beginnings,
+152 are, all on the way through a space typed too soon ("ca tw" for "cat w"), sooner
+for 142 and later for 5, two onto the first screen and none off it.
 
 The images are Google's artwork; this project has no license to redistribute them.
