@@ -1028,4 +1028,21 @@ from first to eighth), and "lots of" already counted for little. In the older se
 one line is gained ("cat covered in hearts", which found the cat covered in kisses) and
 none is lost.
 
+**Animals and fruit without their names.** One more round from the pictures alone, on the
+48 animals and fruit, described mostly without saying which animal or fruit it is ("cat
+wearing a grey bear costume with fluffy ears"): 89 of 96 on the first screen and 76 first,
+on its one run. The seven misses were things anyone would see that the descriptions did
+not say: the panda's pink tongue, the pig's nostrils, the little snake beside the cat, the
+dark stripes across the sloth's eyes, the frog's head around the cat's face. Forty-seven
+descriptions were given such words, and one more the plain face ("expressionless", "open
+round eyes"). Every search of the check file was then run on the index as it was and as it
+became. Some of the new words had cost an older line its image and were taken out or
+changed: "fur" for the sloth put it before the lion for "cat leopard", a banana peel
+"draped over" the cat and a dragon "wrapped around" it came before two cats that are
+draped over balls, and a snake "at its feet" came first for "cat soccer field". Three more
+that looked likely to do the same were left out without being tried alone ("black spots",
+"spotted", "red ball"). With those gone no older line is lost and one is gained. The lines are
+the sections `sight8` and `sight9` (the plain faces), both 96 of 96 now, which is no first
+run and no measure of anything: it only keeps them from being lost again.
+
 The images are Google's artwork; this project has no license to redistribute them.

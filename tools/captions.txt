@@ -43,7 +43,7 @@ cat + smirk: smirking cat, half closed eyes looking sideways, lopsided half smil
 cat + relieved: relieved cat, peaceful closed eyes, slight smile; calm content zen phew serene
 cat + pensive: sad pensive cat, closed eyes looking down, sad eyebrows, small flat mouth; gloomy sorry regret thoughtful dejected
 cat + expressionless: cat with flat horizontal lines for eyes and a straight line mouth; blank annoyed done unimpressed dash eyes deadpan
-cat + neutral_face: straight faced cat, dot eyes, flat straight line mouth; neutral meh blank unimpressed poker face stare
+cat + neutral_face: straight faced cat, dot eyes, flat straight line mouth; neutral meh blank unimpressed poker face stare open round eyes expressionless emotionless
 cat + no_mouth: cat with no mouth, only eyes and a nose; speechless silent quiet mouthless missing mouth
 cat + saluting_face: cat saluting, paw raised to its forehead, straight mouth; yes sir respect aye captain soldier salute
 cat + thinking_face: thinking cat, orange paw on its chin, one raised eyebrow, frown, eyes looking up; hmm wondering pondering suspicious hand on chin
@@ -224,56 +224,56 @@ cat + cat: cat wearing an orange cat hood; double cat inside a cat costume kitty
 cat + dog: cat wearing a cream dog hood, brown floppy ear, dog nose, tongue out; dog costume puppy disguise mask
 cat + wolf: cat in a grey wolf hood with pointy ears; wolf costume
 cat + bear: cat in a brown bear hood with round ears; bear costume teddy
-cat + koala: cat in a grey koala hood with fluffy round ears; koala costume
-cat + panda_face: black and white panda cat, white face, black eye patches, black ears; panda coloured kitty
-cat + mouse: happy cat with a little grey mouse with pink ears under its chin, closed eyes; caught mouse friends hugging smiling holding
-cat + rabbit: cat in a grey bunny hood with tall ears, pink inside; rabbit costume easter long ears
-cat + fox_face: cat in an orange fox hood with white cheeks and pointed ears; fox costume
-cat + raccoon: cat wearing a grey furry raccoon hat with a striped grey tail; coonskin cap fur hat
-cat + cow: cat in a white cow suit with black patches, horns and a bell; spotted costume moo
-cat + pig: pink pig with a cat face, pink cat hood, pig snout nose and floppy pink ears; piggy cat hybrid
-cat + unicorn_face: unicorn cat, striped purple and blue horn on its forehead, big black sparkly eyes, white sparkles; magical caticorn rainbow
-cat + dragon: golden orange chinese dragon coiled in a circle around a small cat in a glowing blue ball; lunar new year orb
-cat + turtle: green cat with a dark green turtle shell on its back, walking; tortoise slow
-cat + snake: cat sitting with a green snake wrapped around its body; coiled scarf
-cat + frog: cat in a green frog hood with big frog eyes; frog costume hat inside frog head
-cat + poodle: cat with white fluffy poodle fur, grey pom pom puffs on its head and tail, tongue out; fancy groomed poofy fur balls haircut curly pompoms woolly
-cat + racehorse: small cat riding on a brown galloping horse; jockey cowboy running
-cat + goat: cat in a brown goat hood with long curved horns and a grey beard; goat costume
-cat + deer: cat in a brown deer hood with antlers; reindeer costume christmas rudolph
-cat + llama: small orange cat sitting on top of a white fluffy llama; alpaca riding
-cat + sloth: brown sloth face with a cat nose, mouth and whiskers; sleepy slow lazy sloth cat hybrid
-cat + hedgehog: cat in a brown spiky hedgehog hood; hedgehog costume spikes
-cat + bat: orange cat sitting with brown bat wings spread; vampire halloween flying dracula
-cat + owl: cat in a brown owl costume with ear tufts and a feathered belly; owl hood wise suit feathers
-cat + bird: guilty happy cat, orange paw covering its mouth, blue feather sticking out, closed eyes; ate the bird eating canary oops eaten
-cat + chicken: cat in a white chicken hood with a red comb crest and yellow beak; rooster costume hen
-cat + goose: cat in a white goose hood with an orange beak bill; duck costume honk
-cat + dove_of_peace: winking cat with a white dove holding a green olive branch sitting on its head; bird friend peace pigeon
-cat + flamingo: pink cat standing upright with grey wings; hairless sphynx pink kitty
+cat + koala: cat in a grey koala hood with fluffy round ears; koala costume face inside a furry animal hood big round ears bear costume
+cat + panda_face: black and white panda cat, white face, black eye patches, black ears; panda coloured kitty pink tongue open mouth smile dark grey ears bear
+cat + mouse: happy cat with a little grey mouse with pink ears under its chin, closed eyes; caught mouse friends hugging smiling holding small rodent beside its chin smiling
+cat + rabbit: cat in a grey bunny hood with tall ears, pink inside; rabbit costume easter long ears two long upright ears face inside an animal hood
+cat + fox_face: cat in an orange fox hood with white cheeks and pointed ears; fox costume face inside an orange and white animal hood animal costume head
+cat + raccoon: cat wearing a grey furry raccoon hat with a striped grey tail; coonskin cap fur hat ringed tail hanging down trapper hat
+cat + cow: cat in a white cow suit with black patches, horns and a bell; spotted costume moo standing whole body yellow horns gold bell on its neck farm animal costume
+cat + pig: pink pig with a cat face, pink cat hood, pig snout nose and floppy pink ears; piggy cat hybrid round pink nose with two holes nostrils
+cat + unicorn_face: unicorn cat, striped purple and blue horn on its forehead, big black sparkly eyes, white sparkles; magical caticorn rainbow spiral horn stars
+cat + dragon: golden orange chinese dragon coiled in a circle around a small cat in a glowing blue ball; lunar new year orb long golden serpent monster around the cat
+cat + turtle: green cat with a dark green turtle shell on its back, walking; tortoise slow whole body green tortoise shell
+cat + snake: cat sitting with a green snake wrapped around its body; coiled scarf small snake curled beside it with its tongue out serpent
+cat + frog: cat in a green frog hood with big frog eyes; frog costume hat inside frog head cat face inside a big green smiling animal head two eyes on top
+cat + poodle: cat with white fluffy poodle fur, grey pom pom puffs on its head and tail, tongue out; fancy groomed poofy fur balls haircut curly pompoms woolly white pom poms on its legs fancy dog
+cat + racehorse: small cat riding on a brown galloping horse; jockey cowboy running tan pony riding on its back
+cat + goat: cat in a brown goat hood with long curved horns and a grey beard; goat costume dark brown hood two horns goatee
+cat + deer: cat in a brown deer hood with antlers; reindeer costume christmas rudolph branching horns brown ears
+cat + llama: small orange cat sitting on top of a white fluffy llama; alpaca riding standing on the back of a white woolly animal with a long neck
+cat + sloth: brown sloth face with a cat nose, mouth and whiskers; sleepy slow lazy sloth cat hybrid pale cream face dark stripes across its eyes round brown furry head around it smiling
+cat + hedgehog: cat in a brown spiky hedgehog hood; hedgehog costume spikes face surrounded by brown spikes prickly quills spiny
+cat + bat: orange cat sitting with brown bat wings spread; vampire halloween flying dracula leathery wings one fang
+cat + owl: cat in a brown owl costume with ear tufts and a feathered belly; owl hood wise suit feathers scalloped belly brown bird costume night bird
+cat + bird: guilty happy cat, orange paw covering its mouth, blue feather sticking out, closed eyes; ate the bird eating canary oops eaten feather falling by its mouth
+cat + chicken: cat in a white chicken hood with a red comb crest and yellow beak; rooster costume hen red crest on top
+cat + goose: cat in a white goose hood with an orange beak bill; duck costume honk wide orange bill duck head hat bird hood
+cat + dove_of_peace: winking cat with a white dove holding a green olive branch sitting on its head; bird friend peace pigeon white bird on its head holding a twig looking up
+cat + flamingo: pink cat standing upright with grey wings; hairless sphynx pink kitty pink wings spread open winged sitting upright
 cat + penguin: black and white tuxedo cat sitting, white chest, bow tie; formal fancy gentleman tux
-cat + shark: cat face inside the open jaws of a grey shark hood, white teeth, red gums; shark costume eaten mouth
-cat + whale: cat in a blue whale hood with a water spout; whale costume hat
-cat + fish: mermaid cat, cat upper body with a blue fish tail; purrmaid swimming
-cat + crab: orange crab cat with claws and crab legs; crabby pinching
-cat + octopus: cat in an orange octopus hood with tentacles arms; squid costume
-cat + scorpion: orange scorpion with a cat face, pincers claws and a curled stinger tail; bug
-cat + spider: dark grey spider with a cat face and eight legs; creepy halloween bug
-cat + snail: cat with an orange spiral snail shell on its back; slow slug
-cat + cockroach: orange cockroach bug body with a cat head, long antennae feelers, legs; insect roach cricket grasshopper gross
-cat + bee: yellow round bee cat with black stripes and two antennae; bumblebee buzz striped
-cat + ladybug: red ladybug cat face with black spots dots and antennae; ladybird bug
-cat + butterfly: standing cat with orange and black monarch butterfly wings; fairy wings
+cat + shark: cat face inside the open jaws of a grey shark hood, white teeth, red gums; shark costume eaten mouth sharp teeth grey fish head
+cat + whale: cat in a blue whale hood with a water spout; whale costume hat peeking out from under a big blue sea animal
+cat + fish: mermaid cat, cat upper body with a blue fish tail; purrmaid swimming fish tail instead of legs
+cat + crab: orange crab cat with claws and crab legs; crabby pinching pincers thin legs on both sides yellow
+cat + octopus: cat in an orange octopus hood with tentacles arms; squid costume eight wavy arms with suckers
+cat + scorpion: orange scorpion with a cat face, pincers claws and a curled stinger tail; bug segmented tail arched over its back tan
+cat + spider: dark grey spider with a cat face and eight legs; creepy halloween bug eight long legs round grey body on its back many legs
+cat + snail: cat with an orange spiral snail shell on its back; slow slug swirl shell house sliding slowly
+cat + cockroach: orange cockroach bug body with a cat head, long antennae feelers, legs; insect roach cricket grasshopper gross yellow thin legs see through wings long bug
+cat + bee: yellow round bee cat with black stripes and two antennae; bumblebee buzz striped striped forehead feelers
+cat + ladybug: red ladybug cat face with black spots dots and antennae; ladybird bug feelers
+cat + butterfly: standing cat with orange and black monarch butterfly wings; fairy wings patterned wings on its back standing on its hind legs
 
 # food
-cat + strawberry: red strawberry cat face with yellow seeds and a green leaf top; berry fruit leaves hat
-cat + cherries: cat sitting in a round red cherry costume with a stem and a green leaf; cherry fruit suit
-cat + watermelon: watermelon cat face, pink cat face, pink red inside, green rind ears; fruit summer melon
-cat + tangerine: happy messy cat eating a peeled tangerine, orange slices segments, peel, pink cheeks, closed eyes; orange fruit snack mandarin clementine
-cat + mango: mango coloured cat face fading red orange to green, green leaf and red stem on its head; fruit tropical gradient
-cat + pineapple: cat sitting inside a pineapple body, spiky green leaves crown on top; fruit tropical
-cat + banana: cat with a yellow banana peel over its head; banana cat fruit peeled hat
-cat + lemon: yellow lemon shaped cat face with ears and a green leaf; sour citrus fruit
+cat + strawberry: red strawberry cat face with yellow seeds and a green leaf top; berry fruit leaves hat white dots leafy top
+cat + cherries: cat sitting in a round red cherry costume with a stem and a green leaf; cherry fruit suit small cat inside a round red fruit stalk
+cat + watermelon: watermelon cat face, pink cat face, pink red inside, green rind ears; fruit summer melon black seeds green striped rim slice
+cat + tangerine: happy messy cat eating a peeled tangerine, orange slices segments, peel, pink cheeks, closed eyes; orange fruit snack mandarin clementine full cheeks peel pieces below it
+cat + mango: mango coloured cat face fading red orange to green, green leaf and red stem on its head; fruit tropical gradient ripe
+cat + pineapple: cat sitting inside a pineapple body, spiky green leaves crown on top; fruit tropical yellow diamond pattern prickly
+cat + banana: cat with a yellow banana peel over its head; banana cat fruit peeled hat peel hanging down around it fruit skin as a hat
+cat + lemon: yellow lemon shaped cat face with ears and a green leaf; sour citrus fruit oval pointed end leaves
 cat + tomato: red tomato cat face with a green star shaped stem leaf on top; vegetable
 cat + hot_pepper: drooling blushing cat, red chili peppers reflected in its big eyes, drool; craving spicy hungry want it mouth watering wants
 cat + carrot: orange carrot cat face with green bushy leaves growing from the top of its head; vegetable broccoli tree leafy top
