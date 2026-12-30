@@ -10,8 +10,8 @@ android {
         applicationId = "com.catkeyboard"
         minSdk = 28 // switchToPreviousInputMethod()
         targetSdk = 34 // 35+ forces edge-to-edge, which would need inset handling
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
